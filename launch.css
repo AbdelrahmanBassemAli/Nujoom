@@ -1,0 +1,50 @@
+/* Mission Lab launch layer: achievements strip, Nujoom credit, mascot line. Additive only. */
+.nj-pill{display:inline-flex;align-items:center;gap:8px;margin:0 auto 10px;padding:6px 14px;border:1px solid #ffd47955;border-radius:999px;background:#ffd4790f;color:#ffd479;font-size:12.5px;letter-spacing:.3px}
+.nj-pill b{font-weight:700}
+.nj-pill i{font-style:normal;font-size:14px}
+.ach{margin:0 0 22px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#0d1a4acc,#1a1458aa);position:relative;overflow:hidden}
+.ach::before{content:"";position:absolute;inset:-40% -10% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ac8bff33,transparent 70%);pointer-events:none}
+.ach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.ach-c{text-align:center;padding:10px 6px;border-radius:14px;background:#050b1b88;border:1px solid #56e4ff22}
+.ach-c b{display:block;font-size:clamp(22px,6vw,30px);line-height:1.1;background:linear-gradient(90deg,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ach-c span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.ach-m{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #56e4ff22;position:relative}
+.ach-m img{width:46px;height:52px;flex:none;filter:drop-shadow(0 6px 10px #0008)}
+.ach-m p{margin:0;font-size:13.5px;line-height:1.5;color:#c9d8f3}
+.ach-m p b{color:#ffd479}
+.foot .nj-credit{display:block;width:100%;margin-top:6px;font-size:12px;color:#8fa3cc;text-align:center}
+.foot .nj-credit b{color:#ffd479}
+@media (max-width:360px){.ach-c span{font-size:11px}}
+
+/* ===== Nujoom theme: midnight + star gold, constellation sky ===== */
+:root{--nj-gold:#ffd479;--nj-gold2:#ffb454;--nj-mid:#0a0f2c}
+body{background:radial-gradient(900px 520px at 85% -8%,#1a2b6acc 0%,transparent 60%),radial-gradient(800px 420px at 8% 108%,#ffb45422 0%,transparent 65%),radial-gradient(1200px 800px at 50% 0,#10163f 0%,var(--navy) 62%) fixed,var(--navy)}
+.nj-const{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.95}
+.top{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#ffd47966,transparent) 1}
+.brand .nj-by{display:block;font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--nj-gold);line-height:1.2;margin-bottom:1px;text-transform:uppercase}
+html[dir=rtl] .brand .nj-by{letter-spacing:0;font-size:11px}
+.brand img{box-shadow:0 0 20px -4px #ffd47977}
+.hero{border-color:#ffd47944;background:radial-gradient(600px 240px at 50% 0,#3a2f7a66,transparent),radial-gradient(400px 200px at 50% 110%,#ffb45422,transparent),var(--glass)}
+.hero h2{background:linear-gradient(90deg,#fff1c9,var(--nj-gold),#ac8bff,#56e4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-kicker{color:var(--nj-gold)}
+.hero-stats b{color:var(--nj-gold)}
+.area-card:hover,.panel:hover{border-color:#ffd47955}
+.ach{border-color:#ffd47944}
+.foot .nj-credit{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.nj-const{opacity:.45}}
+.ach-m p{font-weight:400}
+.hero-stats{gap:clamp(8px,3.4vw,44px)}
+.hero-stats>div{min-width:0}
+
+/* AI privacy notice */
+.aic-wrap{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;background:#02050fcc;backdrop-filter:blur(6px)}
+.aic-card{max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px 20px;border-radius:20px;border:1px solid #ffd47955;background:linear-gradient(135deg,#0d1a4af2,#1a1458f2);box-shadow:0 30px 80px -20px #000,0 0 40px -12px #ffd47966;color:#eaf3ff}
+.aic-card h2{margin:0 0 12px;font-size:20px;color:#ffd479}
+.aic-card p{margin:0 0 10px;font-size:14.5px;line-height:1.6;color:#d3e0f7}
+.aic-card .aic-on{color:#5ef0b8;font-size:13px}
+.aic-btns{display:flex;gap:10px;margin-top:16px}
+.aic-btns button{flex:1;padding:12px 10px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #56e4ff55;background:#0b153acc;color:#eaf3ff}
+.aic-btns .aic-ok{background:linear-gradient(135deg,#ffd479,#ffb454);color:#1b1458;border-color:transparent}
+.aic-btns button:focus-visible{outline:2px solid #56e4ff;outline-offset:2px}
+.foot .aic-foot{display:block;width:100%;margin-top:8px;font-size:11.5px;line-height:1.5;color:#8fa3cc;text-align:center}
+.foot .aic-foot .linkish{font-size:11.5px}
