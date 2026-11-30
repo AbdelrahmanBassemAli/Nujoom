@@ -9,6 +9,11 @@ const TXT={
   mas:"<b>نجم</b> هو الماسكوت الرسمي للمعمل. معمل المهام أول منتج من <b>نجوم لمهندسي الفضاء</b>، شركة ناشئة إماراتية لتعليم الفضاء والروبوتكس (<b>نجوم</b> يعني النجوم).",
   foot:"معمل المهام أول منتج من <b>نجوم لمهندسي الفضاء</b>"}
 };
+const FACTS={
+ en:["The Sun is a star. About 1.3 million Earths could fit inside it.","Sunlight takes about 8 minutes to reach Earth.","On Venus, one day is longer than one year.","Stars are born inside giant clouds of gas and dust called nebulae.","A teaspoon of a neutron star would weigh billions of tons.","The space station circles Earth every 90 minutes, so the crew sees about 16 sunrises a day.","The UAE's Hope probe reached Mars in February 2021.","There is no sound in space, because there is no air to carry it.","Jupiter's Great Red Spot is a storm bigger than Earth.","A satellite does not float. It keeps falling around Earth while moving sideways very fast.","Footprints on the Moon can last for a very long time, because there is no wind there.","Some of the stars you see at night are much bigger than our Sun."],
+ ar:["الشمس نجمة. وممكن يدخل جواها حوالي ١٫٣ مليون كرة أرضية.","ضوء الشمس بياخد حوالي ٨ دقايق عشان يوصل للأرض.","على كوكب الزهرة، اليوم الواحد أطول من السنة.","النجوم بتتولد جوه سحب ضخمة من الغاز والغبار اسمها السدم.","معلقة صغيرة من نجم نيوتروني وزنها مليارات الأطنان.","محطة الفضاء بتلف حوالين الأرض كل ٩٠ دقيقة، فالرواد بيشوفوا حوالي ١٦ شروق في اليوم.","مسبار الأمل الإماراتي وصل المريخ في فبراير ٢٠٢١.","مفيش صوت في الفضاء، لأن مفيش هوا ينقله.","البقعة الحمراء على المشتري عاصفة أكبر من الأرض.","القمر الصناعي مش طايف. هو بيقع حوالين الأرض طول الوقت وهو ماشي بسرعة جانبية كبيرة.","آثار الأقدام على القمر ممكن تفضل وقت طويل جدا، لأن مفيش هوا هناك.","فيه نجوم بتشوفها بالليل أكبر بكتير من شمسنا."],
+ t:{en:"Star fact",ar:"معلومة نجمية"}};
+function fact(){const d=Math.floor(Date.now()/864e5),l=lang();return '<div class="ach-f"><i aria-hidden="true">✦</i><div><small>'+FACTS.t[l]+'</small><p>'+FACTS[l][d%FACTS[l].length]+'</p></div></div>'}
 function lang(){try{return LANG==="ar"?"ar":"en"}catch(e){return "en"}}
 function nArt(){let n=0;for(const k of ["LESSONS","ELEC","PROJECTS","ORBTYPES","CONCEPTS","SPACE_MORE","AI_MORE","AILESS"]){try{const a=eval(k);if(a&&a.length)n+=a.length}catch(e){}}return n||58}
 function nVid(){const n=document.querySelectorAll("[id^=vid-],#orbvideo").length;return n>=39?n:39}
@@ -25,7 +30,7 @@ function build(){
       if(!a){a=document.createElement("section");a.className="ach";hero.insertAdjacentElement("afterend",a)}
       a.setAttribute("aria-label","Mission Lab at a glance");
       a.innerHTML='<div class="ach-row"><div class="ach-c"><b>'+nArt()+'</b><span>'+L.arts+'</span></div><div class="ach-c"><b>'+n+'</b><span>'+L.lessons+'</span></div><div class="ach-c"><b>EN · ع</b><span>'+L.langs+'</span></div></div>'
-       +'<div class="ach-m"><img src="assets/najm-mascot.svg" alt="" width="46" height="52"><p>'+L.mas+'</p></div>';
+       +fact()+'<div class="ach-m"><img src="assets/najm-mascot.svg" alt="" width="46" height="52"><p>'+L.mas+'</p></div>';
     }
   }
   const bb=document.querySelector(".brand b"),bs=document.querySelector(".brand small");
