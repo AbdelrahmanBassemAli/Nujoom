@@ -186,7 +186,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="mock">${ic("nova")} ${t("mqOpen")}</button><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="${nLess||40}">0</b><span>${t("hsLessons")}</span></div><div><b data-cv="4">0</b><span>${t("hsTracks")}</span></div><div><b>EN·ع</b><span>${t("hsLangs")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="4">0</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
