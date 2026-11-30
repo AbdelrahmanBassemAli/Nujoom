@@ -1,8 +1,5 @@
-# Abdelrahman Bassem Ali: portfolio and Nujoom Mission Lab
+# Nujoom Mission Lab
 
-This repository serves two things through GitHub Pages.
-
-## Nujoom Mission Lab (`/lab`)
 
 The first product of **Nujoom Space Engineers**: a bilingual (English and Arabic) learning lab for robotics, space and AI in Python.
 
