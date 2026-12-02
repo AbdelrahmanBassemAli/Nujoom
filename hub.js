@@ -2,7 +2,7 @@
 /* Mission Lab hub: home, navigation, search, progress, photo gallery, quizzes, credits, install (PWA). */
 
 Object.assign(STR.en,{
- tagline:"Robotics · Space · AI",navHome:"Home",navNova:"Ask NOVA",install:"Install app",
+ tagline:"Robotics · Space · AI",navHome:"Home",navNova:"Ask NOVA",navBooks:"Library",install:"Install app",
  heroKicker:"Learn by building",hsReels:"cinematic reels",hsTracks:"tracks",hsLessons:"written articles",hsLangs:"languages",
  homeTitle:"Your learning hub for robotics, space and AI",
  homeSub:"Real boards, live simulators, Python lessons and NOVA, an AI teacher that answers in English and Arabic.",
@@ -30,7 +30,7 @@ Object.assign(STR.en,{
  close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They stay on this device and are only used to personalise Listen mode suggestions. Never include secrets.",profileSave:"Save",
  openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
 Object.assign(STR.ar,{
- tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",install:"ثبّت التطبيق",
+ tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",navBooks:"المكتبة",install:"ثبّت التطبيق",
  heroKicker:"اتعلّم وإنت بتبني",hsReels:"ريل سينمائي",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتين",
  homeTitle:"مركز تعلّمك للروبوتكس والفضاء والذكاء الاصطناعي",
  homeSub:"لوحات حقيقية ومحاكيات حية ودروس بايثون ونوفا، معلّم ذكي بيرد بالعربي والإنجليزي.",
@@ -81,7 +81,7 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat","rover"];
+const AREAS=["home","robotics","space","ai","cubesat","rover","books"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
@@ -90,7 +90,8 @@ const IC={
  ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/>',
  nova:'<path d="M12 2c.6 6 3.4 8.4 10 10-6.600 1.600-9.400 4-10 10-.6-6-3.400-8.400-10-10 6.600-1.600 9.400-4 10-10z"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
- quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 115 0c0 1.500-2.500 2-2.500 4M12 17v.5"/>'};
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 115 0c0 1.500-2.500 2-2.500 4M12 17v.5"/>',
+ books:'<path d="M2 4h6a4 4 0 014 4v12a3 3 0 00-3-3H2zM22 4h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||""}</svg>`;
 const ICON=new Proxy({},{get:(_,k)=>ic(k)});
 const nrm=s=>String(s||"").toLowerCase().replace(/[\u0640\u064B-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
@@ -301,7 +302,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["books","navBooks"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }
