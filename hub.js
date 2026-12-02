@@ -3,7 +3,7 @@
 
 Object.assign(STR.en,{
  tagline:"Robotics · Space · AI",navHome:"Home",navNova:"Ask NOVA",navBooks:"Library",install:"Install app",
- heroKicker:"Learn by building",hsReels:"cinematic reels",hsTracks:"tracks",hsLessons:"written articles",hsLangs:"languages",
+ heroKicker:"Learn by building",hsReels:"cinematic reels",hsTracks:"tracks",hsLessons:"written articles",hsLangs:"languages",hsVideos:"narrated videos",
  homeTitle:"Your learning hub for robotics, space and AI",
  homeSub:"Real boards, live simulators, Python lessons and NOVA, an AI teacher that answers in English and Arabic.",
  searchPh:"Search lessons, parts and topics…",noRes:"Nothing found. Try another word, or ask NOVA.",
@@ -31,7 +31,7 @@ Object.assign(STR.en,{
  openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
 Object.assign(STR.ar,{
  tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",navBooks:"المكتبة",install:"ثبّت التطبيق",
- heroKicker:"تعلّم وأنت تبني",hsReels:"ريل سينمائي",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتين",
+ heroKicker:"تعلّم وأنت تبني",hsReels:"ريل سينمائي",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتان",hsVideos:"فيديو مشروح",
  homeTitle:"مركز تعلّمك للروبوتكس والفضاء والذكاء الاصطناعي",
  homeSub:"لوحات حقيقية ومحاكيات حية ودروس بايثون ونوفا، معلّم ذكي يردّ بالعربية والإنجليزية.",
  searchPh:"ابحث في الدروس والأجزاء والمواضيع…",noRes:"لا توجد نتيجة. جرّب كلمة أخرى أو اسأل نوفا.",
@@ -190,7 +190,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="47">0</b><span>${t("hsVideos")}</span></div><div><b data-cv="58">0</b><span>${t("hsLessons")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div><div><b data-cv="2">0</b><span>${t("hsLangs")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
