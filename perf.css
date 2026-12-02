@@ -1,0 +1,10 @@
+/* Mobile / low-power performance layer: same look, no blur, no endless animation on small screens. */
+@media (max-width:900px),(pointer:coarse){
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ body::before,body::after{filter:none!important;animation:none!important;will-change:auto!important;opacity:.22}
+ .ls-bg i{filter:none!important;animation:none!important}
+ .hero .orb,.brand::after,.hero-logo,.nova-head img,.brand img,.hero h2,.bar b,.nj-float{animation:none!important}
+ .primary::before,.chat-form button::before{display:none!important}
+ .vid-panel,.panel{content-visibility:auto;contain-intrinsic-size:auto 420px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
