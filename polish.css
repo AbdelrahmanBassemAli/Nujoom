@@ -30,3 +30,6 @@
 
 @media(prefers-reduced-motion:reduce){.hero h2,.bar b,.lesson.open .l-body>*{animation:none!important}}
 .q-end-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.dl-bar{height:6px;border-radius:99px;background:#56e4ff1a;overflow:hidden;margin:6px 0 12px}
+.dl-bar b{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s}
+html[data-theme="light"] .dl-bar{background:#0888b81f}
