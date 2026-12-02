@@ -8,3 +8,8 @@
  .vid-panel,.panel{content-visibility:auto;contain-intrinsic-size:auto 420px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* lite mode (phones, touch screens, data saver): set by an inline script in index.html. Stop decorative motion; reels keep theirs. */
+html.lite *:not(.rl-wrap *):not(.rl-wrap),html.lite *:not(.rl-wrap *)::before,html.lite *:not(.rl-wrap *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.lite body::before,html.lite body::after{display:none!important}
+html.lite .g-shoot{display:none!important}
