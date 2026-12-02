@@ -15,8 +15,8 @@ function $(s,r){return (r||document).querySelector(s)}
 
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
- home:{i:"🧭",ar:"إزاي تذاكر هنا؟",en:"How to use Mission Lab",
-  steps:[["1","اختار مسار","Pick a track"],["2","اتعلم درس درس وعلّم اللي خلصته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
+ home:{i:"🧭",ar:"كيف تذاكر هنا؟",en:"How to use Mission Lab",
+  steps:[["1","اختار مسار","Pick a track"],["2","تعلّم درسًا درسًا وعلّم ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
  robotics:{i:"🤖",ar:"مسار الروبوتات",en:"Robotics track",
   steps:[["1","دوس على أجزاء البورد","Tap the parts of the board"],["2","دروس بايثون واحد واحد","Python lesson by lesson"],["3","اختبار ٥ أسئلة","A 5-question quiz"]]},
  space:{i:"🛰",ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
@@ -124,32 +124,32 @@ var SVG=''
 
 
 var STEPS=[
- ["home",".hero","أهلاً في Mission Lab! هنا بتتعلم روبوتات وفضاء وذكاء اصطناعي من غير ما تحس إنك بتذاكر… تقريباً 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
- ["home",".area-cards","ثلاث مسارات: روبوتات، مدارات، ذكاء اصطناعي. اختار اللي نفسك فيه، وكل مسار عليه عداد بيوريك خلصت كام.","Three tracks, each with a progress bar so you can watch yourself win."],
- ["home",".quick","دي اختصارات سريعة: NOVA، وضع الاستماع، واختبار. زي زرار الطوارئ بس للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
- ["robotics","#boards","هنا بقا الأردوينو والراسبيري باي بجد. دوس على أي رقم وهيقولك الجزء ده بيعمل إيه. مفيش خطر الكهربا 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
+ ["home",".hero","أهلًا في Mission Lab! هنا تتعلم الروبوتات والفضاء والذكاء الاصطناعي دون أن تشعر أنك تذاكر… تقريبًا 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
+ ["home",".area-cards","ثلاثة مسارات: روبوتات، ومدارات، وذكاء اصطناعي. اختر ما تريده، وعلى كل مسار عداد يريك كم أنهيت.","Three tracks, each with a progress bar so you can watch yourself win."],
+ ["home",".quick","هذه اختصارات سريعة: NOVA، ووضع الاستماع، واختبار. مثل زر الطوارئ لكن للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
+ ["robotics","#boards","هنا الأردوينو والراسبيري باي حقًا. اضغط على أي رقم وسيخبرك ماذا يفعل هذا الجزء. لا خطر من الكهرباء 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
  ["robotics","#quiz-robotics","بعد الدروس جرّب الكويز. خمس أسئلة، وأنا هشجعك لو غلطت… وهشجعك أكتر لو صح.","After the lessons, take the quiz. Five questions. I cheer for wrong answers too."],
- ["space","#orbits","محاكي المدارات: غيّر الارتفاع واتفرج الستالايت بيعمل إيه. جرّب تخليه يقع… بس لعبة طبعاً.","The orbit simulator: change the altitude and watch the satellite react. Try to crash it. It's only a game."],
- ["ai","#aiLessons","الذكاء الاصطناعي في بايثون: ديموهات حية تشوف فيها الموديل بيتعلم قدامك.","AI in Python: live demos where you watch a model learn in front of you."],
- ["ai","#teacher","ودي NOVA، المدرّسة بتاعتنا. اسألها أي حاجة بالعربي أو الإنجليزي، ومش هتزهق منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
+ ["space","#orbits","محاكي المدارات: غيّر الارتفاع وشاهد ماذا يفعل القمر الصناعي. جرّب أن تجعله يسقط… لعبة فقط طبعًا.","The orbit simulator: change the altitude and watch the satellite react. Try to crash it. It's only a game."],
+ ["ai","#aiLessons","الذكاء الاصطناعي في بايثون: عروض حية ترى فيها النموذج يتعلم أمامك.","AI in Python: live demos where you watch a model learn in front of you."],
+ ["ai","#teacher","وهذه NOVA، معلّمتنا. اسألها أي شيء بالعربية أو الإنجليزية، ولن تملّ منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
 ];
 var JOKES=[
- ["ليه الروبوت ما بيخافش من الامتحان؟ لأنه عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],
- ["الستالايت بيدور طول اليوم ومش بيزهق. وانت زهقت من ربع ساعة؟ 🛰","A satellite orbits all day and never complains. You've been here fifteen minutes."],
- ["الأردوينو والراسبيري بيتخانقوا؟ لأ، واحد بيفكر والتاني بيفتكر 🤓","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
- ["خطأ في الكود؟ ده مش bug، ده feature لسه ما اتعلمش 🐛","A bug in your code? It's a feature that hasn't finished learning."],
- ["قهوة ☕ + درس واحد + نجم بيشجعك = معادلة النجاح","Coffee + one lesson + a cheering robot = the success formula."],
- ["أنا مش بنام، بس تعالى نذاكر قبل ما البطارية تخلص 🔋","I never sleep. Let's study before my battery dies."],
- ["الجاذبية مش مسؤولة عن إنك بتأجل المذاكرة… دي إرادتك الحرة 😌","Gravity isn't why you're procrastinating. That's all you."]
+ ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],
+ ["القمر الصناعي يدور طوال اليوم ولا يملّ. وأنت مللت بعد ربع ساعة؟ 🛰","A satellite orbits all day and never complains. You've been here fifteen minutes."],
+ ["هل يتخاصم الأردوينو والراسبيري؟ لا، واحد يفكّر والآخر يتذكّر 🤓","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
+ ["خطأ في الشيفرة؟ هذا ليس bug، هذه feature لم تُتعلَّم بعد 🐛","A bug in your code? It's a feature that hasn't finished learning."],
+ ["قهوة ☕ + درس واحد + نجم يشجعك = معادلة النجاح","Coffee + one lesson + a cheering robot = the success formula."],
+ ["أنا لا أنام، لكن تعال نذاكر قبل أن تنتهي البطارية 🔋","I never sleep. Let's study before my battery dies."],
+ ["الجاذبية ليست مسؤولة عن تأجيلك المذاكرة… هذه إرادتك الحرة 😌","Gravity isn't why you're procrastinating. That's all you."]
 ];
 var CHEER_DONE=[
- ["درس كمان خلص! أنت ماشي زي الصاروخ 🚀","Another lesson down. You're moving like a rocket."],
- ["عاش! كمّل كده وهتبقى أستاذ المدارات 🛰","Nice! Keep going and you'll be the orbit professor."],
- ["تمام! ده اللي بيتسمى تقدم 📈","That's what progress looks like."],
+ ["انتهى درس آخر! أنت تمضي كالصاروخ 🚀","Another lesson down. You're moving like a rocket."],
+ ["أحسنت! واصل هكذا وستصبح أستاذ المدارات 🛰","Nice! Keep going and you'll be the orbit professor."],
+ ["ممتاز! هذا هو التقدم 📈","That's what progress looks like."],
  ["ممتاز! ريّح دقيقتين وبعدين كمّل 😄","Great. Rest two minutes, then continue."]
 ];
 var CHEER_RIGHT=[["صح! 👏","Correct!"],["ضربة معلم 🎯","Right on target."],["إجابة نضيفة ✨","Clean answer."]];
-var CONSOLE_WRONG=[["ولا يهمك، الغلط بيعلّم أكتر من الصح 🙂","No stress, mistakes teach more than hits."],["قريبة! الإجابة الصح متظللة، خدها تمرين 💪","Close! The right one is highlighted. Free practice."]];
+var CONSOLE_WRONG=[["لا يهم، الخطأ يعلّم أكثر من الصواب 🙂","No stress, mistakes teach more than hits."],["قريبة! الإجابة الصح متظللة، خدها تمرين 💪","Close! The right one is highlighted. Free practice."]];
 
 var wrap,bud,bub,pAr,pEn,btns,tourIdx=-1,touring=false,spotEl=null,idleT=null,hideT=null,ready=false,clicks=[],doneCount=0,lastToast=0;
 
@@ -191,7 +191,7 @@ function wave(){wrap.dataset.wave="1";setTimeout(function(){delete wrap.dataset.
 function dizzy(){
  if(touring)return;
  bud.classList.add("nj-spin");setTimeout(function(){bud.classList.remove("nj-spin")},1300);
- toast(pick([["أنا دايخ! بالراحة عليّا 🥴","Easy! I'm dizzy."],["كفاية بقى، أنا مش دوّارة ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
+ toast(pick([["أنا دايخ! بالراحة عليّا 🥴","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
 function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
 function show(ar,en,list){
@@ -212,17 +212,17 @@ function react(list,gap){
 }
 
 function greet(){
- show("أهلاً بيك في Mission Lab! أنا "+NAME_AR+"، دليلك هنا. أفهّمك الأقسام في دقيقة وبعدها تذاكر وانت فاهم كل حاجة. يلا؟",
+ show("أهلًا بك في Mission Lab! أنا "+NAME_AR+"، دليلك هنا. أشرح لك الأقسام في دقيقة ثم تذاكر وأنت فاهم كل شيء. هيا؟",
   "Welcome to Mission Lab! I'm "+NAME_EN+". One-minute tour of how everything works, then you study knowing where things are. Ready?",
-  [["يلا بينا 🚀",startTour],["بعدين / Later",function(){hideBubble();idleNudge()},true]]);
+  [["هيا بنا 🚀",startTour],["بعدين / Later",function(){hideBubble();idleNudge()},true]]);
 }
 function menu(){
- show("تحب أعملك إيه؟","What can I do for you?",
-  [["جولة سريعة 🚀",startTour],["نكتة 😄",joke,true],["مين انت؟",who,true],["اختفي 👋",bye,true]]);
+ show("ماذا تحب أن أفعل لك؟","What can I do for you?",
+  [["جولة سريعة 🚀",startTour],["نكتة 😄",joke,true],["من أنت؟",who,true],["اختفي 👋",bye,true]]);
 }
 function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة تانية 😄",joke],["كفاية 👍",hideBubble,true]])}
 function who(){
- show("أنا "+NAME_AR+"، روبوت صغير ساكن في Mission Lab. بشرحلك الأقسام وبشجعك وانت بتذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
+ show("أنا "+NAME_AR+"، روبوت صغير يسكن في Mission Lab. أشرح لك الأقسام وأشجعك وأنت تذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
   [["جولة 🚀",startTour],["تمام 👍",hideBubble,true]]);
 }
 function bye(){hideBubble();sessionStorage.setItem(SS_HIDE,"1");setTimeout(function(){wrap.dataset.hidden="1"},250)}
@@ -256,7 +256,7 @@ function endTour(){
  if(spotEl)spotEl.classList.remove("najm-spot");spotEl=null;
  try{setArea("home");scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}catch(e){}
  confetti();
- show("كده عرفت كل حاجة! دوس عليّا في أي وقت لو تهت أو عايز نكتة.","That's the full tour! Tap me anytime if you get lost or need a joke.",
+ show("هكذا عرفت كل شيء! اضغط عليّ في أي وقت إن تهت أو أردت نكتة.","That's the full tour! Tap me anytime if you get lost or need a joke.",
   [["يلا نذاكر 💪",function(){hideBubble();idleNudge()}]]);
 }
 
@@ -278,7 +278,7 @@ function confetti(){
 var AREA_LINES={
  robotics:["الروبوتات! أحلى قسم… رأيي أنا طبعاً 🤖","Robotics! Best section. Totally unbiased opinion."],
  space:["مدارات! اربط الحزام 🛰","Orbits! Buckle up."],
- ai:["الذكاء الاصطناعي… يعني هعلّمك تعلّم الآلة تتعلم 🧠","AI: teaching machines to learn. Meta, I know."],
+ ai:["الذكاء الاصطناعي… أي سأعلّمك كيف تتعلم الآلة 🧠","AI: teaching machines to learn. Meta, I know."],
  cubesat:["كيوبسات! قمر صناعي في علبة جزمة 📡","CubeSats! A satellite in a shoebox."],
  rover:["روفرز! يلا نسوق على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
 };
@@ -292,7 +292,7 @@ function watch(){
   if(d){setTimeout(function(){
    if(!d.classList.contains("on"))return;
    doneCount++;
-   if(doneCount%5===0){wave();confetti();toast("خمس دروس! أنت وحش 🔥 ريّح شوية","Five lessons! Beast mode.",true)}
+   if(doneCount%5===0){wave();confetti();toast("خمسة دروس! أنت رائع 🔥 استرح قليلًا","Five lessons! Beast mode.",true)}
    else react(CHEER_DONE,2500);
   },120);return}
   var o=t.closest(".q-opts button");
@@ -309,10 +309,10 @@ function watch(){
    if(!q)return;
    var s=parseInt((q.querySelector(".q-score")||{}).textContent,10),tot=5;
    if(isNaN(s))return;
-   var r=s>=tot?[["علامة كاملة! 🏆 أنت كده تقدر تعلّمني أنا","Perfect score! You could teach me."],true]
+   var r=s>=tot?[["علامة كاملة! 🏆 وبهذا تستطيع أن تعلّمني أنا","Perfect score! You could teach me."],true]
     :s>=4?[["تقريباً كاملة! شغل عالي 👏","Almost perfect! Strong work."],true]
-    :s>=3?[["كويس! جولة كمان وتبقى ٥ من ٥ 💪","Solid! One more round for a perfect score."],false]
-    :[["مش مشكلة! ارجع للدروس وجرب تاني، أنا مصدقك 🤝","No problem. Revisit the lessons and retry. I believe in you."],false];
+    :s>=3?[["جيد! جولة أخرى وتصبح 5 من 5 💪","Solid! One more round for a perfect score."],false]
+    :[["لا مشكلة! ارجع إلى الدروس وجرّب مرة أخرى، أنا أصدّقك 🤝","No problem. Revisit the lessons and retry. I believe in you."],false];
    if(r[1]){wave();confetti()}
    toast(r[0][0],r[0][1],true);
   })});
@@ -340,8 +340,8 @@ function init(){
   localStorage.setItem(LS_HELLO,"1");setTimeout(greet,1800);
  }else{
   var h=new Date().getHours();
-  if(h>=0&&h<5)setTimeout(function(){toast("لسه صاحي؟ الفضاء مش هيهرب، بس خد استراحة 😴","Still up? Space isn't going anywhere.")},2200);
-  else setTimeout(function(){toast("أهلاً تاني! نكمّل من فين؟ 😄","Welcome back! Where do we continue?")},2200);
+  if(h>=0&&h<5)setTimeout(function(){toast("ما زلت مستيقظًا؟ الفضاء لن يهرب، لكن خذ استراحة 😴","Still up? Space isn't going anywhere.")},2200);
+  else setTimeout(function(){toast("أهلًا مجددًا! من أين نكمل؟ 😄","Welcome back! Where do we continue?")},2200);
   idleNudge();
  }
 }

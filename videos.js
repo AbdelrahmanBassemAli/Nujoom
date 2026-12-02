@@ -21,7 +21,7 @@ const VIDEOS=[
   src:{en:"media/meo-en.mp4",ar:"media/meo-ar.mp4"},
   poster:{en:"media/meo-en.jpg",ar:"media/meo-ar.jpg"},
   title:{en:"Watch: medium Earth orbit (MEO)",ar:"شاهد: المدار الأرضي المتوسط MEO"},
-  hint:{en:"Narrated lesson: the navigation zone, GPS and GLONASS, and twelve-hour orbits.",ar:"درس بالشرح الصوتي: منطقة الملاحة، GPS وGLONASS، ومدارات الاتناشر ساعة."},
+  hint:{en:"Narrated lesson: the navigation zone, GPS and GLONASS, and twelve-hour orbits.",ar:"درس بالشرح الصوتي: منطقة الملاحة، GPS وGLONASS، ومدارات اثنتي عشرة ساعة."},
   credit:{en:"Earth texture: Solar System Scope.",ar:"نسيج الأرض: Solar System Scope."}},
  {id:"vid-geo",area:"space",before:"orbits",sub:"subVidGeo",
   src:{en:"media/geo-en.mp4",ar:"media/geo-ar.mp4"},

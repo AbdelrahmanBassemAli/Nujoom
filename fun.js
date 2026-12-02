@@ -42,7 +42,7 @@ const B=[
  ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شوف ٢٠ ريل"],
  ["st3","📅","3-Day Streak","٣ أيام ورا بعض","Learn 3 days in a row","ذاكر ٣ أيام ورا بعض"],
  ["st7","🌟","Weekly Legend","أسطورة الأسبوع","Learn 7 days in a row","ذاكر ٧ أيام ورا بعض"],
- ["owl","🦉","Night Owl","بومة الليل","Learn after 10 PM","ذاكر بعد ١٠ بالليل"],
+ ["owl","🦉","Night Owl","بومة الليل","Learn after 10 PM","ذاكر بعد العاشرة ليلًا"],
  ["poly","🌍","Bilingual","ثنائي اللغة","Use both English and Arabic","استخدم الإنجليزي والعربي"],
  ["curious","💬","Curious Mind","عقل فضولي","Ask NOVA a question","اسأل NOVA سؤال"],
  ["explore","🧭","Explorer","مستكشف","Visit all four areas","زور الأقسام الأربعة"],
@@ -72,7 +72,7 @@ function touchDay(){
   S.streak=S.last===ago(1)?S.streak+1:1;
   S.last=t;S.days=S.days.filter(d=>d!==t).concat(t).slice(-14);
   S.best=Math.max(S.best,S.streak);save();
-  if(S.streak>=2)setTimeout(()=>note("🔥",T("Streak: "+S.streak+" days!","سلسلة: "+S.streak+" أيام!"),T("Come back tomorrow to keep it alive","ارجع بكرة عشان تكمّلها"),"gold"),900);
+  if(S.streak>=2)setTimeout(()=>note("🔥",T("Streak: "+S.streak+" days!","سلسلة: "+S.streak+" أيام!"),T("Come back tomorrow to keep it alive","عُد غدًا لتكملها"),"gold"),900);
   if(S.streak>=3)unlock("st3");if(S.streak>=7)unlock("st7");
  }
  const h=new Date().getHours();if(h>=22||h<5)unlock("owl");
@@ -283,7 +283,7 @@ document.addEventListener("keydown",e=>{
  if(e.key.length===1){
   tbuf=(tbuf+e.key.toLowerCase()).slice(-4);
   if(tbuf==="najm"){tbuf="";setTimeout(()=>{unlock("najm");if(!RM.matches)confetti(innerWidth/2,innerHeight*.45,30,260)},400)}
-  else if(tbuf==="nova"){tbuf="";const c=centerOf();confetti(c.x,c.y,22,200);sfx("pop");note("✦",T("NOVA says hi!","NOVA بتسلم عليك!"),"")}
+  else if(tbuf==="nova"){tbuf="";const c=centerOf();confetti(c.x,c.y,22,200);sfx("pop");note("✦",T("NOVA says hi!","NOVA تسلّم عليك!"),"")}
  }
 });
 function warp(){
@@ -319,7 +319,7 @@ function luckyLoop(){
   dayRoll();
   if(!document.hidden&&!rlOpen()&&!$(".fun-modal")&&S.lucky.n<3&&!$("#funStar")){
    const s=document.createElement("button");s.type="button";s.id="funStar";s.className="fun-star";s.textContent="⭐";
-   s.setAttribute("aria-label",T("Lucky star! Tap to catch","نجمة الحظ! اضغط عشان تمسكها"));
+   s.setAttribute("aria-label",T("Lucky star! Tap to catch","نجمة الحظ! اضغط لتمسكها"));
    s.style.top=(18+Math.random()*50)+"vh";
    s.addEventListener("click",()=>{
     const c=centerOf(s);s.remove();S.lucky.n++;save();
@@ -334,16 +334,16 @@ function luckyLoop(){
 /* ---------- chest ---------- */
 const FACTS=[
  ["A day on Venus is longer than its year.","اليوم على الزهرة أطول من سنتها."],
- ["The ISS circles Earth every ~90 minutes: about 16 sunrises a day.","محطة الفضاء بتلف حوالين الأرض كل ٩٠ دقيقة تقريباً: ١٦ شروق في اليوم."],
+ ["The ISS circles Earth every ~90 minutes: about 16 sunrises a day.","تدور محطة الفضاء حول الأرض كل ٩٠ دقيقة تقريبًا: ١٦ شروقًا في اليوم."],
  ["The UAE's Hope probe reached Mars orbit in February 2021.","مسبار الأمل الإماراتي وصل لمدار المريخ في فبراير ٢٠٢١."],
- ["GPS needs at least 4 satellites to fix your position and the time.","الـGPS محتاج ٤ أقمار على الأقل عشان يحدد مكانك والوقت."],
- ["Python is named after Monty Python, not the snake.","اسم بايثون جاي من فرقة Monty Python مش من الثعبان."],
- ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الكمبيوتر كان فراشة حقيقية عالقة في ريليه سنة ١٩٤٧."],
+ ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى ٤ أقمار على الأقل ليحدد مكانك والوقت."],
+ ["Python is named after Monty Python, not the snake.","جاء اسم بايثون من فرقة Monty Python لا من الثعبان."],
+ ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان فراشة حقيقية عالقة في مرحّل سنة ١٩٤٧."],
  ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك ١ اتطلق سنة ١٩٥٧ وفضل يصفّر حوالي ٣ أسابيع."],
- ["Sunlight takes about 8 minutes to reach Earth.","ضوء الشمس بياخد حوالي ٨ دقايق عشان يوصل الأرض."],
- ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب حجمه ١٠ سم بس."],
- ["A Raspberry Pi can run a full Linux desktop for the price of a snack dinner.","الراسبيري باي بيشغّل ديسكتوب لينكس كامل بسعر رخيص جداً."],
- ["An Arduino Uno runs at 16 MHz; your phone's clock is over 100 times faster.","الأردوينو أونو بيشتغل على ١٦ ميجاهرتز؛ موبايلك أسرع بأكتر من ١٠٠ مرة."]
+ ["Sunlight takes about 8 minutes to reach Earth.","يستغرق ضوء الشمس نحو ٨ دقائق ليصل إلى الأرض."],
+ ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب طول ضلعه ١٠ سم فقط."],
+ ["A Raspberry Pi can run a full Linux desktop for the price of a snack dinner.","يشغّل الراسبيري باي سطح مكتب لينكس كاملًا بسعر رخيص جدًا."],
+ ["An Arduino Uno runs at 16 MHz; your phone's clock is over 100 times faster.","يعمل الأردوينو أونو على ١٦ ميغاهرتز؛ وهاتفك أسرع منه بأكثر من ١٠٠ مرة."]
 ];
 function openChest(){
  dayRoll();
@@ -374,7 +374,7 @@ function lightning(){
   cancelAnimationFrame(raf);
   const xp=score*6+best*2;
   S.rounds=(S.rounds||0)+1;S.lbest=Math.max(S.lbest||0,score);save();
-  box.innerHTML='<div class="ln-end"><p class="lv-k">'+esc(T("ROUND COMPLETE","خلصت الجولة"))+'</p><div class="lv-n">'+score+'<small>/10</small></div><p class="fc-xp" dir="ltr">+'+xp+' XP</p><p class="lv-s">'+esc(T("Best streak in the round: "+best+" · Your record: "+S.lbest+"/10","أطول سلسلة صح: "+best+" · رقمك القياسي: "+S.lbest+"/10"))+'</p><div class="ln-btns"><button type="button" class="primary" data-again="1">'+esc(T("Again ⚡","كمان مرة ⚡"))+'</button><button type="button" class="fm-ok">'+esc(T("Done","تمام"))+'</button></div></div>';
+  box.innerHTML='<div class="ln-end"><p class="lv-k">'+esc(T("ROUND COMPLETE","خلصت الجولة"))+'</p><div class="lv-n">'+score+'<small>/10</small></div><p class="fc-xp" dir="ltr">+'+xp+' XP</p><p class="lv-s">'+esc(T("Best streak in the round: "+best+" · Your record: "+S.lbest+"/10","أطول سلسلة صح: "+best+" · رقمك القياسي: "+S.lbest+"/10"))+'</p><div class="ln-btns"><button type="button" class="primary" data-again="1">'+esc(T("Again ⚡","مرة أخرى ⚡"))+'</button><button type="button" class="fm-ok">'+esc(T("Done","تمام"))+'</button></div></div>';
   add(xp,"lightning",null);if(score>=8){unlock("speed");sfx("level");const c=centerOf(box);confetti(c.x,c.y-40,44,280)}else sfx("coin");
   if(score>=1)qprog("c",0);
   const ag=$("[data-again]",box);if(ag)ag.addEventListener("click",()=>{closeModals();setTimeout(lightning,80)});
@@ -427,7 +427,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".fun-modal"))clo
 function levelModal(l){
  sfx("level");buzz([40,50,40,50,80]);
  const nj=typeof NJ_SVG!=="undefined"?'<div class="lv-nj">'+NJ_SVG+'</div>':'<div class="lv-nj">⭐</div>';
- modal(nj+'<p class="lv-k">'+esc(T("LEVEL UP","مستوى جديد"))+'</p><div class="lv-n">'+l+'</div><h3>'+esc(lvName(l))+'</h3><p class="lv-s">'+esc(T("Najm is proud of you. Keep the streak going!","نجم فخور بيك. كمّل بنفس الحماس!"))+'</p><button type="button" class="primary fm-ok">'+esc(T("Let's go","يلا نكمّل"))+'</button>',"lvl");
+ modal(nj+'<p class="lv-k">'+esc(T("LEVEL UP","مستوى جديد"))+'</p><div class="lv-n">'+l+'</div><h3>'+esc(lvName(l))+'</h3><p class="lv-s">'+esc(T("Najm is proud of you. Keep the streak going!","نجم فخور بك. واصل بالحماس نفسه!"))+'</p><button type="button" class="primary fm-ok">'+esc(T("Let's go","يلا نكمّل"))+'</button>',"lvl");
  setTimeout(()=>confetti(innerWidth/2,innerHeight*.35,52,320),150);
  setTimeout(()=>confetti(innerWidth*.25,innerHeight*.5,24,200),450);
  setTimeout(()=>confetti(innerWidth*.75,innerHeight*.5,24,200),650);
@@ -495,7 +495,7 @@ function panelHTML(){
  +'<h4>'+esc(T("Badges","الشارات"))+' <small>'+have+'/'+B.length+'</small></h4><div class="fp-badges">'
  +B.map(b=>{const on=!!S.badges[b[0]],hid=SECRET[b[0]]&&!on;
   return '<button type="button" class="bd'+(on?" on":"")+'" data-bd="'+b[0]+'" aria-label="'+esc(hid?T("Secret badge","شارة سرية"):bname(b)+": "+(isAr()?b[5]:b[4]))+'"><i>'+(hid?"❔":b[1])+'</i><span>'+esc(hid?"???":bname(b))+'</span></button>'}).join("")
- +'</div><p class="fp-hint" id="fpHint" role="status">'+esc(T("Tap a badge to see how to earn it. Some are secret.","اضغط على أي شارة تعرف تكسبها إزاي. فيه شارات سرية."))+'</p>'
+ +'</div><p class="fp-hint" id="fpHint" role="status">'+esc(T("Tap a badge to see how to earn it. Some are secret.","اضغط على أي شارة لتعرف كيف تكسبها. هناك شارات سرية."))+'</p>'
  +'<label class="fp-snd"><input type="checkbox" id="fpSnd"'+(S.sound?" checked":"")+'> '+esc(T("Reward sounds","أصوات المكافآت"))+'</label>';
 }
 function openPanel(){
