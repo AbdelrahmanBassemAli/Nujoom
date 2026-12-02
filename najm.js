@@ -194,10 +194,20 @@ function dizzy(){
  toast(pick([["أنا دايخ! بالراحة عليّا 🥴","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
 function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
+var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","كفاية 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","خلصت ✨":"Done ✨","بطل جولة":"Stop tour","تمام 👌":"OK 👌"};
+function lbl(t){
+ if(t.indexOf(" / ")>0){var p=t.split(" / ");return isAr()?p[0]:p[p.length-1]}
+ return isAr()?t:(BTN_EN[t]||t);
+}
 function show(ar,en,list){
  clearTimeout(hideT);
- pAr.textContent=ar;pEn.textContent=en;btns.innerHTML="";
- list.forEach(function(b){var x=el("button",b[2]?"ghost":"");x.type="button";x.textContent=b[0];x.addEventListener("click",b[1]);btns.appendChild(x)});
+ /* one language at a time: follows the site's EN / AR toggle */
+ var A=isAr();
+ pAr.textContent=ar;pEn.textContent=en;pAr.hidden=!A;pEn.hidden=A;
+ if(A){pAr.style.cssText="";}else{pEn.style.cssText="color:#e6eeff;font-size:14px;font-weight:700;margin:0";}
+ var nmEl=bub.querySelector(".name");if(nmEl)nmEl.textContent=A?NAME_AR:NAME_EN;
+ btns.innerHTML="";
+ list.forEach(function(b){var x=el("button",b[2]?"ghost":"");x.type="button";x.textContent=lbl(b[0]);x.addEventListener("click",b[1]);btns.appendChild(x)});
  bub.classList.add("on");
 }
 /* short, self-dismissing reaction (never interrupts a tour or an open menu) */
