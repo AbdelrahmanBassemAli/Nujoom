@@ -25,7 +25,7 @@ Object.assign(STR.en,{
  projTitle:"Build projects",projHint:"Six projects from a night light to a CanSat-style probe. Each lists parts, the idea, and starter code.",
  galTitle:"Real satellites and missions",galHint:"Photographs of real spacecraft and ground stations. Tap a photo to enlarge it.",
  quizTitle:"Check yourself",quizHint:"Five quick questions. Your best score is saved on this device.",
- quizCorrect:"Correct!",quizWrong:"Not quite. The right answer is highlighted.",quizNext:"Next",quizFinish:"See score",quizAgain:"Try again",quizScore:"Your score",
+ quizCorrect:"Correct!",quizWrong:"Not quite. The right answer is highlighted.",quizNext:"Next",quizFinish:"See score",quizAgain:"Try again",quizScore:"Your score",shareScore:"Share my score",
  credTitle:"Photo credits and licences",credBody:"Photographs come from Wikimedia Commons and are shown under their original licences. Tap a photo name to open its source page. The NOVA icon and the diagrams are original to Mission Lab.",
  close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They stay on this device and are only used to personalise Listen mode suggestions. Never include secrets.",profileSave:"Save",
  openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
@@ -53,7 +53,7 @@ Object.assign(STR.ar,{
  projTitle:"ابني مشاريع",projHint:"ستة مشاريع من أباجورة لحد مجس على طريقة CanSat. كل مشروع فيه القطع والفكرة وكود البداية.",
  galTitle:"أقمار ومهمات حقيقية",galHint:"صور حقيقية لمركبات فضائية ومحطات أرضية. دوس على الصورة لتكبيرها.",
  quizTitle:"اختبر نفسك",quizHint:"خمس أسئلة سريعة. أفضل نتيجة بتتحفظ على جهازك.",
- quizCorrect:"صح!",quizWrong:"مش بالظبط. الإجابة الصح متظللة.",quizNext:"التالي",quizFinish:"شوف النتيجة",quizAgain:"حاول تاني",quizScore:"نتيجتك",
+ quizCorrect:"صح!",quizWrong:"مش بالظبط. الإجابة الصح متظللة.",quizNext:"التالي",quizFinish:"شوف النتيجة",quizAgain:"حاول تاني",quizScore:"نتيجتك",shareScore:"شارك نتيجتك",
  credTitle:"حقوق الصور والتراخيص",credBody:"الصور من ويكيميديا كومنز وبتظهر بتراخيصها الأصلية. دوس على اسم الصورة لفتح صفحة المصدر. أيقونة نوفا والرسوم التوضيحية أصلية لمعمل المهام.",
  close:"إغلاق",profileBtn:"ملاحظاتي",profileTitle:"ملاحظاتي لنوفا",profileHint:"اختياري. اكتب كام معلومة عنك (شغلك ومهاراتك ومشاريعك). بتفضل على جهازك وبتستخدم بس لتخصيص اقتراحات وضع الاستماع. متكتبش أسرار.",profileSave:"حفظ",
  openSource:"صفحة المصدر",resPart:"جزء من اللوحة",resLesson:"درس"});
@@ -250,8 +250,8 @@ const QS={};
 function renderQuiz(root){
   const a=root.dataset.area,Q=QUIZ[a],st=QS[a]||(QS[a]={i:0,score:0,done:false,picked:null});
   if(st.done){
-    root.innerHTML=`<div class="q-end"><div class="q-score">${st.score}<small>/${Q.length}</small></div><p>${t("quizScore")}</p><button type="button" class="primary" id="qa-${a}">${t("quizAgain")}</button></div>`;
-    $("button",root).addEventListener("click",()=>{QS[a]=null;renderQuiz(root)});return;
+    root.innerHTML=`<div class="q-end"><div class="q-score">${st.score}<small>/${Q.length}</small></div><p>${t("quizScore")}</p><div class="q-end-btns"><button type="button" class="primary" id="qa-${a}">${t("quizAgain")}</button><button type="button" class="primary q-share" data-area="${a}" data-score="${st.score}" data-total="${Q.length}">📤 ${t("shareScore")}</button></div>`;
+    $("#qa-"+a,root).addEventListener("click",()=>{QS[a]=null;renderQuiz(root)});return;
   }
   const q=Q[st.i][LANG];
   root.innerHTML=`<div class="q-top"><span>${st.i+1}/${Q.length}</span><div class="bar"><b style="width:${st.i/Q.length*100}%"></b></div></div>

@@ -29,3 +29,4 @@
 .bar{overflow:hidden}
 
 @media(prefers-reduced-motion:reduce){.hero h2,.bar b,.lesson.open .l-body>*{animation:none!important}}
+.q-end-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
