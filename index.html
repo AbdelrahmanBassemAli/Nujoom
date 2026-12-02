@@ -30,7 +30,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="lab.css?v=54">
+<link rel="stylesheet" href="lab.css?v=55">
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="polish.css?v=52">
 <link rel="stylesheet" href="najm.css">
@@ -69,6 +69,7 @@
     <button type="button" role="tab" data-area="ai"><i aria-hidden="true">🧠</i><span data-i18n="areaAi">AI in Python</span></button>
     <button type="button" role="tab" data-area="cubesat"><i aria-hidden="true">📡</i><span data-i18n="areaCubesat">CubeSat Design</span></button>
     <button type="button" role="tab" data-area="rover"><i aria-hidden="true">🚙</i><span data-i18n="areaRover">Planetary Rovers</span></button>
+    <button type="button" role="tab" data-area="books"><i aria-hidden="true">📚</i><span data-i18n="navBooks">Library</span></button>
     <button type="button" class="nav-nova" id="navNova"><i aria-hidden="true">✦</i><span data-i18n="navNova">Ask NOVA</span></button>
     <button type="button" class="listen-open" id="listenOpen"><i aria-hidden="true">🎙</i><span data-i18n="listenOpen">Listen mode</span></button>
     <button type="button" class="reels-open" id="reelsOpen" aria-expanded="false" aria-haspopup="dialog"><i aria-hidden="true">▶</i><span data-i18n="rlOpen">Reels</span></button>
@@ -120,6 +121,7 @@
   <div class="area" id="area-ai"><div id="aiRoot"></div></div>
   <div class="area" id="area-cubesat"><div id="cubesatRoot"></div></div>
   <div class="area" id="area-rover"><div id="roverRoot"></div></div>
+  <div class="area" id="area-books"><div id="booksRoot"></div></div>
 
   <section id="teacher" class="panel">
     <div class="nova-head"><img src="assets/nova.svg" alt="" width="52" height="52"><div><h2 data-i18n="teacherTitle">Ask NOVA, your AI teacher</h2></div></div>
@@ -147,13 +149,14 @@
 <div id="modalRoot"></div>
 <script src="lab.js"></script>
 <script src="sources.js?v=54"></script>
-<script src="common.js?v=54"></script>
+<script src="books.js?v=55"></script>
+<script src="common.js?v=55"></script>
 <script src="space.js"></script>
 <script src="ai.js"></script>
 <script src="listen.js"></script>
 <script src="diagrams.js"></script>
 <script src="content.js"></script>
-<script src="hub.js?v=53"></script>
+<script src="hub.js?v=55"></script>
 <script src="motion.js"></script>
 <script>boot();</script>
 <script src="najm.js?v=53"></script>
