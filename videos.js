@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V="9";
+const VIDEO_V="10";
 const VIDEOS=[
  {id:"orbvideo",area:"space",before:"orbits",sub:"subVideo",land:1,
   src:{en:"media/s06-msa-en.mp4",ar:"media/s06-msa-ar.mp4"},
@@ -240,7 +240,102 @@ const VIDEOS=[
   poster:{en:"media/kal-msa-en.jpg",ar:"media/kal-msa-ar.jpg"},
   title:{en:"Watch: Kalman filter",ar:"شاهد: مرشح كالمان"},
   hint:{en:"Narrated short (Arabic, bilingual captions): every sensor lies a little; predict, then correct, trusting each source by its accuracy.",ar:"درس صوتي قصير: كل حساس يخطئ قليلًا؛ توقع ثم صحح، وثق بكل مصدر بمقدار دقته."},
-  credit:{en:"Source: the Nujoom lesson of the same name; full sources line inside the video.",ar:"المصدر: درس نجوم المطابق؛ سطر المصادر الكامل داخل الفيديو."}}
+  credit:{en:"Source: the Nujoom lesson of the same name; full sources line inside the video.",ar:"المصدر: درس نجوم المطابق؛ سطر المصادر الكامل داخل الفيديو."}},
+ {id:"vid-c01",area:"cubesat",before:"cubesatRoot",sub:"subVidC01",land:1,
+  src:{en:"media/c01-msa-en.mp4",ar:"media/c01-msa-ar.mp4"},
+  poster:{en:"media/c01-msa-en.jpg",ar:"media/c01-msa-ar.jpg"},
+  title:{en:"Watch: what is a CubeSat?",ar:"شاهد: ما هو الكيوبسات؟"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c02",area:"cubesat",before:"cubesatRoot",sub:"subVidC02",land:1,
+  src:{en:"media/c02-msa-en.mp4",ar:"media/c02-msa-ar.mp4"},
+  poster:{en:"media/c02-msa-en.jpg",ar:"media/c02-msa-ar.jpg"},
+  title:{en:"Watch: structure and sizes",ar:"شاهد: الهيكل والأحجام"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c03",area:"cubesat",before:"cubesatRoot",sub:"subVidC03",land:1,
+  src:{en:"media/c03-msa-en.mp4",ar:"media/c03-msa-ar.mp4"},
+  poster:{en:"media/c03-msa-en.jpg",ar:"media/c03-msa-ar.jpg"},
+  title:{en:"Watch: subsystems overview",ar:"شاهد: نظرة على الأنظمة"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c04",area:"cubesat",before:"cubesatRoot",sub:"subVidC04",land:1,
+  src:{en:"media/c04-msa-en.mp4",ar:"media/c04-msa-ar.mp4"},
+  poster:{en:"media/c04-msa-en.jpg",ar:"media/c04-msa-ar.jpg"},
+  title:{en:"Watch: power, panels and batteries",ar:"شاهد: الطاقة، الألواح والبطاريات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c05",area:"cubesat",before:"cubesatRoot",sub:"subVidC05",land:1,
+  src:{en:"media/c05-msa-en.mp4",ar:"media/c05-msa-ar.mp4"},
+  poster:{en:"media/c05-msa-en.jpg",ar:"media/c05-msa-ar.jpg"},
+  title:{en:"Watch: orbits and lifetime",ar:"شاهد: المدارات وعمر المهمة"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c06",area:"cubesat",before:"cubesatRoot",sub:"subVidC06",land:1,
+  src:{en:"media/c06-msa-en.mp4",ar:"media/c06-msa-ar.mp4"},
+  poster:{en:"media/c06-msa-en.jpg",ar:"media/c06-msa-ar.jpg"},
+  title:{en:"Watch: communications",ar:"شاهد: الاتصالات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c07",area:"cubesat",before:"cubesatRoot",sub:"subVidC07",land:1,
+  src:{en:"media/c07-msa-en.mp4",ar:"media/c07-msa-ar.mp4"},
+  poster:{en:"media/c07-msa-en.jpg",ar:"media/c07-msa-ar.jpg"},
+  title:{en:"Watch: onboard computer and software",ar:"شاهد: الحاسوب والبرمجيات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c08",area:"cubesat",before:"cubesatRoot",sub:"subVidC08",land:1,
+  src:{en:"media/c08-msa-en.mp4",ar:"media/c08-msa-ar.mp4"},
+  poster:{en:"media/c08-msa-en.jpg",ar:"media/c08-msa-ar.jpg"},
+  title:{en:"Watch: thermal design",ar:"شاهد: التصميم الحراري"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-c09",area:"cubesat",before:"cubesatRoot",sub:"subVidC09",land:1,
+  src:{en:"media/c09-msa-en.mp4",ar:"media/c09-msa-ar.mp4"},
+  poster:{en:"media/c09-msa-en.jpg",ar:"media/c09-msa-ar.jpg"},
+  title:{en:"Watch: from idea to launch",ar:"شاهد: من الفكرة إلى الإطلاق"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v01",area:"rover",before:"roverRoot",sub:"subVidV01",land:1,
+  src:{en:"media/v01-msa-en.mp4",ar:"media/v01-msa-ar.mp4"},
+  poster:{en:"media/v01-msa-en.jpg",ar:"media/v01-msa-ar.jpg"},
+  title:{en:"Watch: why send rovers?",ar:"شاهد: لماذا نرسل الروفرات؟"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v02",area:"rover",before:"roverRoot",sub:"subVidV02",land:1,
+  src:{en:"media/v02-msa-en.mp4",ar:"media/v02-msa-ar.mp4"},
+  poster:{en:"media/v02-msa-en.jpg",ar:"media/v02-msa-ar.jpg"},
+  title:{en:"Watch: wheels, tracks or legs?",ar:"شاهد: عجلات أم جنازير أم أرجل؟"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v03",area:"rover",before:"roverRoot",sub:"subVidV03",land:1,
+  src:{en:"media/v03-msa-en.mp4",ar:"media/v03-msa-ar.mp4"},
+  poster:{en:"media/v03-msa-en.jpg",ar:"media/v03-msa-ar.jpg"},
+  title:{en:"Watch: the rocker-bogie suspension",ar:"شاهد: نظام التعليق روكر بوجي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v04",area:"rover",before:"roverRoot",sub:"subVidV04",land:1,
+  src:{en:"media/v04-msa-en.mp4",ar:"media/v04-msa-ar.mp4"},
+  poster:{en:"media/v04-msa-en.jpg",ar:"media/v04-msa-ar.jpg"},
+  title:{en:"Watch: power on another world",ar:"شاهد: الطاقة على عالم آخر"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v05",area:"rover",before:"roverRoot",sub:"subVidV05",land:1,
+  src:{en:"media/v05-msa-en.mp4",ar:"media/v05-msa-ar.mp4"},
+  poster:{en:"media/v05-msa-en.jpg",ar:"media/v05-msa-ar.jpg"},
+  title:{en:"Watch: rover senses",ar:"شاهد: حواس الروفر"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v06",area:"rover",before:"roverRoot",sub:"subVidV06",land:1,
+  src:{en:"media/v06-msa-en.mp4",ar:"media/v06-msa-ar.mp4"},
+  poster:{en:"media/v06-msa-en.jpg",ar:"media/v06-msa-ar.jpg"},
+  title:{en:"Watch: knowing where you are",ar:"شاهد: كيف تعرف مكانك"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v07",area:"rover",before:"roverRoot",sub:"subVidV07",land:1,
+  src:{en:"media/v07-msa-en.mp4",ar:"media/v07-msa-ar.mp4"},
+  poster:{en:"media/v07-msa-en.jpg",ar:"media/v07-msa-ar.jpg"},
+  title:{en:"Watch: SLAM, mapping while moving",ar:"شاهد: سلام، رسم الخريطة أثناء السير"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v08",area:"rover",before:"roverRoot",sub:"subVidV08",land:1,
+  src:{en:"media/v08-msa-en.mp4",ar:"media/v08-msa-ar.mp4"},
+  poster:{en:"media/v08-msa-en.jpg",ar:"media/v08-msa-ar.jpg"},
+  title:{en:"Watch: teleop vs autonomy",ar:"شاهد: التحكم المباشر أم الذاتي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v09",area:"rover",before:"roverRoot",sub:"subVidV09",land:1,
+  src:{en:"media/v09-msa-en.mp4",ar:"media/v09-msa-ar.mp4"},
+  poster:{en:"media/v09-msa-en.jpg",ar:"media/v09-msa-ar.jpg"},
+  title:{en:"Watch: how a drive actually happens",ar:"شاهد: كيف يحدث المشوار"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-v10",area:"rover",before:"roverRoot",sub:"subVidV10",land:1,
+  src:{en:"media/v10-msa-en.mp4",ar:"media/v10-msa-ar.mp4"},
+  poster:{en:"media/v10-msa-en.jpg",ar:"media/v10-msa-ar.jpg"},
+  title:{en:"Watch: science tools and samples",ar:"شاهد: أدوات العلم والعينات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
 ];
 const L=()=>(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";
 if(typeof STR!=="undefined"){
@@ -291,6 +386,25 @@ if(typeof STR!=="undefined"){
  STR.en.subVidPid="Video: PID control";STR.ar.subVidPid="فيديو: التحكم PID";
  STR.en.subVidIrq="Video: interrupts";STR.ar.subVidIrq="فيديو: المقاطعات";
  STR.en.subVidKal="Video: Kalman filter";STR.ar.subVidKal="فيديو: مرشح كالمان";
+ STR.en.subVidC01="Video: CubeSat";STR.ar.subVidC01="فيديو: الكيوبسات";
+ STR.en.subVidC02="Video: sizes";STR.ar.subVidC02="فيديو: الأحجام";
+ STR.en.subVidC03="Video: systems";STR.ar.subVidC03="فيديو: الأنظمة";
+ STR.en.subVidC04="Video: power";STR.ar.subVidC04="فيديو: الطاقة";
+ STR.en.subVidC05="Video: lifetime";STR.ar.subVidC05="فيديو: العمر";
+ STR.en.subVidC06="Video: comms";STR.ar.subVidC06="فيديو: الاتصالات";
+ STR.en.subVidC07="Video: computer";STR.ar.subVidC07="فيديو: الحاسوب";
+ STR.en.subVidC08="Video: thermal";STR.ar.subVidC08="فيديو: الحرارة";
+ STR.en.subVidC09="Video: launch";STR.ar.subVidC09="فيديو: الإطلاق";
+ STR.en.subVidV01="Video: why";STR.ar.subVidV01="فيديو: لماذا";
+ STR.en.subVidV02="Video: wheels";STR.ar.subVidV02="فيديو: العجلات";
+ STR.en.subVidV03="Video: rocker";STR.ar.subVidV03="فيديو: التعليق";
+ STR.en.subVidV04="Video: power";STR.ar.subVidV04="فيديو: الطاقة";
+ STR.en.subVidV05="Video: senses";STR.ar.subVidV05="فيديو: الحواس";
+ STR.en.subVidV06="Video: location";STR.ar.subVidV06="فيديو: المكان";
+ STR.en.subVidV07="Video: SLAM";STR.ar.subVidV07="فيديو: سلام";
+ STR.en.subVidV08="Video: autonomy";STR.ar.subVidV08="فيديو: القيادة الذاتية";
+ STR.en.subVidV09="Video: drive";STR.ar.subVidV09="فيديو: المشوار";
+ STR.en.subVidV10="Video: science";STR.ar.subVidV10="فيديو: العلم";
 }
 function addSub(){try{
  if(typeof SUB==="undefined")return;
