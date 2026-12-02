@@ -93,3 +93,4 @@
 /* keep the duo anchored right even when the page is RTL */
 .najm-wrap{direction:ltr}
 .najm-bubble .en{direction:ltr;text-align:left}
+.najm-bubble p[hidden]{display:none!important}

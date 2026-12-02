@@ -475,6 +475,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh;if(STR[LANG][k])el.placeholder=STR[LANG][k]});
   document.getElementById("langEn").classList.toggle("on",LANG==="en");
   document.getElementById("langAr").classList.toggle("on",LANG==="ar");
+  document.querySelectorAll('.msg.bot[data-greet]').forEach(m=>{const w=m.querySelector(".who");m.lastChild.nodeValue=STR[LANG].greet;if(w)w.textContent=STR[LANG].who});
   document.getElementById("swUno").textContent=LANG==="ar"?"أردوينو أونو":"Arduino Uno";
   document.getElementById("swRpi").textContent=LANG==="ar"?"راسبيري باي 4":"Raspberry Pi 4";
   refreshPartCard();renderLessons();renderChips2();setStatus(!forceOffline);
@@ -495,7 +496,7 @@ kbAnswer=function(q){
 function boot(){
   switchBoard("uno");
   applyLang();
-  addMsg("bot",t("greet"),t("who"));
+  addMsg("bot",t("greet"),t("who")).dataset.greet="1";
   /* no request to any AI provider until the visitor accepts the AI privacy notice (consent.js) */
   let aiOk=false;try{aiOk=localStorage.getItem("lab-ai-ok")==="1"}catch(e){}
   if(!forceOffline&&aiOk)askRemote([{role:"system",content:"Reply with the single word OK."},{role:"user",content:"ping"}]).then(a=>setStatus(!!a));
