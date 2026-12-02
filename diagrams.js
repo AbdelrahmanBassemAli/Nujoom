@@ -31,7 +31,7 @@ const DIAG={
  <path d="M160 46a46 46 0 0 1 40 23" fill="none" stroke="${DG_C}" stroke-width="3" marker-end="url(#dgAr2)"/>
  ${[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*(2*Math.PI/5),x=160+46*Math.cos(a),y=92+46*Math.sin(a);return `<circle cx="${x}" cy="${y}" r="13" fill="#071026" stroke="${DG_V}" stroke-width="1.6"/><text x="${x}" y="${y+4}" fill="${DG_G}" font-size="12" text-anchor="middle">${i}</text>`}).join("")}
  ${dgT(160,97,"for i",DG_I,13)}
- ${dgT(160,164,l==="ar"?"range(5) بتعد من 0 لـ 4":"range(5) counts 0 to 4",DG_M,11)}
+ ${dgT(160,164,l==="ar"?"range(5) تعدّ من 0 إلى 4":"range(5) counts 0 to 4",DG_M,11)}
  <defs><marker id="dgAr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${DG_C}"/></marker></defs>`),
 "py-func":l=>dgWrap(`
  <path d="M52 90h54" stroke="${DG_G}" stroke-width="2.5" marker-end="url(#dgAr3)"/>
@@ -43,7 +43,7 @@ const DIAG={
  ${dgT(238,80,"return",DG_A,11)}
  <rect x="236" y="106" width="60" height="26" rx="7" fill="#0d1a3f" stroke="${DG_A}66"/>
  ${dgT(266,123,l==="ar"?"أهلًا":"Hello",DG_I,11)}
- ${dgT(160,160,l==="ar"?"مدخل واحد، نتيجة واحدة، استخدام لا نهائي":"one input, one result, endless reuse",DG_M,11)}
+ ${dgT(160,160,l==="ar"?"مدخل واحد، ونتيجة واحدة، واستخدام لا نهائي":"one input, one result, endless reuse",DG_M,11)}
  <defs><marker id="dgAr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${DG_G}"/></marker><marker id="dgAr4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${DG_A}"/></marker></defs>`),
 "gpio-blink":l=>dgWrap(`
  <rect x="26" y="46" width="86" height="92" rx="10" fill="#071026" stroke="${DG_C}" stroke-width="1.6"/>
@@ -70,7 +70,7 @@ const DIAG={
  <path d="M84 64v26" stroke="${DG_G}" stroke-width="2"/>
  <circle cx="84" cy="90" r="4" fill="${DG_C}"/>
  <path d="M84 90h70" stroke="${DG_C}" stroke-width="2"/>
- ${dgT(130,82,l==="ar"?"الطرف بيقرا":"pin reads",DG_C,10)}
+ ${dgT(130,82,l==="ar"?"الطرف يقرأ":"pin reads",DG_C,10)}
  <rect x="154" y="70" width="70" height="40" rx="9" fill="#071026" stroke="${DG_C}" stroke-width="1.6"/>
  ${dgT(189,94,l==="ar"?"LOW لمضغوط":"LOW when pressed",DG_I,9.5)}
  <path d="M60 128v-22h48M60 128h24" stroke="${DG_M}" stroke-width="2" fill="none"/>
@@ -78,7 +78,7 @@ const DIAG={
  <path d="M63 121l21-10" stroke="${DG_M}" stroke-width="2.4"/>
  ${dgT(48,148,l==="ar"?"زرار":"button",DG_M,10)}
  <path d="M52 132h16M55 136h10M58 140h4" stroke="${DG_M}" stroke-width="1.8"/>
- ${dgT(160,168,l==="ar"?"Pull-up: مش مضغوط = HIGH، مضغوط = LOW":"pull-up: released = HIGH, pressed = LOW",DG_M,11)}`),
+ ${dgT(160,168,l==="ar"?"Pull-up: غير مضغوط = HIGH، مضغوط = LOW":"pull-up: released = HIGH, pressed = LOW",DG_M,11)}`),
 /* --- electronics --- */
 "ohm":l=>dgWrap(`
  <path d="M160 30L70 140h180z" fill="#071026" stroke="${DG_C}" stroke-width="2" stroke-linejoin="round"/>
@@ -87,7 +87,7 @@ const DIAG={
  ${dgT(160,78,"V",DG_G,22)}
  ${dgT(112,128,"I",DG_C,20)}
  ${dgT(208,128,"R",DG_V,20)}
- ${dgT(160,164,l==="ar"?"غطّي اللي عايزه: V = I × R":"cover the one you want: V = I × R",DG_M,11)}`),
+ ${dgT(160,164,l==="ar"?"غطِّ ما تريد معرفته: V = I × R":"cover the one you want: V = I × R",DG_M,11)}`),
 "breadboard":l=>dgWrap(`
  <rect x="40" y="26" width="240" height="128" rx="10" fill="#071026" stroke="${DG_C}55"/>
  <rect x="52" y="38" width="216" height="10" rx="5" fill="${DG_R}33" stroke="${DG_R}88"/>
@@ -96,7 +96,7 @@ const DIAG={
  <rect x="52" y="77.5" width="90" height="42" rx="4" fill="${DG_G}14" stroke="${DG_G}"/>
  <rect x="154" y="112" width="18" height="36" rx="3" fill="${DG_V}22" stroke="${DG_V}"/>
  ${dgT(97,132,l==="ar"?"صفوف متوصلة":"connected rows",DG_G,9.5)}
- ${dgT(163,164,l==="ar"?"الفاصل بيعزل النصفين":"the gap isolates the halves",DG_M,10)}
+ ${dgT(163,164,l==="ar"?"الفاصل يعزل النصفين":"the gap isolates the halves",DG_M,10)}
  ${dgT(268,48,"+",DG_R,11)}${dgT(268,66,"−",DG_C,11)}`),
 "dig-analog":l=>dgWrap(`
  ${dgT(80,24,l==="ar"?"رقمي":"digital",DG_C,12)}
@@ -128,7 +128,7 @@ const DIAG={
  ${[[232,58],[252,74],[268,58]].map(([x,y])=>`<rect x="${x-9}" y="${y-8}" width="18" height="16" rx="4" fill="#071026" stroke="${DG_V}"/><path d="M${x} ${y-8}V40" stroke="${DG_V}" stroke-width="1.6"/>`).join("")}
  ${dgT(250,26,"I2C",DG_V,10.5)}
  ${dgT(250,108,l==="ar"?"عناوين على سلكين":"addresses on 2 wires",DG_M,9)}
- ${dgT(62,140,l==="ar"?"سلكين بين جهازين":"2 wires, 2 devices",DG_M,9)}
+ ${dgT(62,140,l==="ar"?"سلكان بين جهازين":"2 wires, 2 devices",DG_M,9)}
  <path d="M176 128h96M176 142h96M176 156h96" stroke="${DG_A}" stroke-width="2"/>
  ${dgT(160,142,"SPI",DG_A,10.5,"end")}
  ${dgT(224,170,l==="ar"?"الأسرع، 4 أسلاك":"fastest, 4 wires",DG_M,9)}`),
@@ -138,7 +138,7 @@ const DIAG={
  <circle cx="160" cy="90" r="20" fill="#071026" stroke="${DG_G}" stroke-width="2"/>
  ${dgT(160,95,"M",DG_G,16)}
  <path d="M160 34V14M138 24l8-10M182 24l-8-10" stroke="${DG_A}" stroke-width="2"/>
- ${dgT(160,168,l==="ar"?"أربع مفاتيح بتعكس اتجاه الموتور":"four switches reverse the motor",DG_M,11)}
+ ${dgT(160,168,l==="ar"?"أربعة مفاتيح تعكس اتجاه المحرك":"four switches reverse the motor",DG_M,11)}
  ${dgT(64,90,l==="ar"?"اتجاه":"dir A",DG_C,10)}${dgT(258,90,l==="ar"?"عكس":"dir B",DG_V,10)}`),
 "level-shift":l=>dgWrap(`
  <circle cx="52" cy="52" r="6" fill="${DG_R}"/>
@@ -152,7 +152,7 @@ const DIAG={
  ${dgT(96,36,"R1",DG_G,9.5)}${dgT(158,100,"R2",DG_V,9.5)}
  <path d="M148 104h20M152 108h12M155 112h6" stroke="${DG_M}" stroke-width="1.8"/>
  <path d="M232 40l14 12-14 12zM246 40l14 12-14 12z" fill="none" stroke="${DG_G}" stroke-width="2"/>
- ${dgT(160,158,l==="ar"?"مقسّم الجهد بيحمي أطراف الباي من 5 فولت":"a divider protects Pi pins from 5 V",DG_M,11)}`),
+ ${dgT(160,158,l==="ar"?"مقسّم الجهد يحمي أطراف الباي من 5 فولت":"a divider protects Pi pins from 5 V",DG_M,11)}`),
 "pullup":l=>dgWrap(`
  <path d="M160 26v22" stroke="${DG_G}" stroke-width="2"/>${dgT(160,20,"VCC",DG_G,10)}
  <path d="M152 48l6-8 12 16 12-16 6 8" fill="none" stroke="${DG_G}" stroke-width="2"/>
@@ -167,7 +167,7 @@ const DIAG={
  <path d="M160 128v12" stroke="${DG_M}" stroke-width="2"/>
  <path d="M148 140h24M153 144h14M157 148h6" stroke="${DG_M}" stroke-width="1.8"/>
  ${dgT(96,70,"pull-up",DG_G,9.5)}${dgT(96,124,l==="ar"?"زرار":"button",DG_M,9.5)}
- ${dgT(160,168,l==="ar"?"من غير مقاومة الطرف بيبقى عايم":"without it the pin floats and reads noise",DG_M,11)}`),
+ ${dgT(160,168,l==="ar"?"من دون مقاومة يصبح الطرف عائمًا":"without it the pin floats and reads noise",DG_M,11)}`),
 "vdivider":l=>dgWrap(`
  <path d="M120 24v20" stroke="${DG_G}" stroke-width="2"/>${dgT(120,18,"5V",DG_G,10)}
  <circle cx="120" cy="56" r="14" fill="#071026" stroke="${DG_G}" stroke-width="2"/>
@@ -182,7 +182,7 @@ const DIAG={
  <path d="M108 140h24M113 144h14M117 148h6" stroke="${DG_M}" stroke-width="1.8"/>
  <path d="M226 60a26 26 0 0 1 0 64" fill="${DG_C}18" stroke="${DG_C}" stroke-width="1.6"/>
  ${dgT(258,96,l==="ar"?"ضلمة":"dark",DG_C,9)}
- ${dgT(160,168,l==="ar"?"النور بيغيّر المقاومة، فالجهد بيغيّر القراءة":"light changes resistance, so the voltage changes",DG_M,11)}`),
+ ${dgT(160,168,l==="ar"?"الضوء يغيّر المقاومة، فيغيّر الجهد القراءة":"light changes resistance, so the voltage changes",DG_M,11)}`),
 "ultrasonic":l=>dgWrap(`
  <rect x="36" y="60" width="64" height="56" rx="10" fill="#071026" stroke="${DG_C}" stroke-width="1.8"/>
  <circle cx="58" cy="88" r="12" fill="none" stroke="${DG_C}" stroke-width="2"/>
@@ -191,7 +191,7 @@ const DIAG={
  ${[0,1,2].map(i=>`<path d="M${108+i*16} ${72-i*3}q14 16 0 32" fill="none" stroke="${DG_G}" stroke-width="2" opacity="${1-i*0.3}"/>`).join("")}
  <rect x="238" y="66" width="16" height="44" rx="4" fill="${DG_V}55" stroke="${DG_V}"/>
  ${[0,1].map(i=>`<path d="M${228-i*14} ${76-i*2}q-12 12 0 24" fill="none" stroke="${DG_A}" stroke-width="2" opacity="${0.9-i*0.35}"/>`).join("")}
- ${dgT(160,160,l==="ar"?"بيبعت صوت وبيقيس زمن الصدى = المسافة":"it shouts a ping and times the echo = distance",DG_M,11)}`),
+ ${dgT(160,160,l==="ar"?"يرسل صوتًا ويقيس زمن الصدى = المسافة":"it shouts a ping and times the echo = distance",DG_M,11)}`),
 /* --- space concepts --- */
 "newton":l=>dgWrap(`
  <path d="M30 150q130 26 260 0" fill="none" stroke="${DG_A}" stroke-width="2.4"/>
@@ -203,7 +203,7 @@ const DIAG={
  <path d="M59 40q140-8 210 66" fill="none" stroke="${DG_C}" stroke-width="2.4" marker-end="url(#dgN1)"/>
  <circle cx="269" cy="106" r="5" fill="${DG_C}"/>
  <path d="M269 111q-6 22 -24 30" fill="none" stroke="${DG_C}" stroke-width="1.6" stroke-dasharray="3 4"/>
- ${dgT(160,172,l==="ar"?"سرعة كفاية = بيقع بس بيفوت الأرض":"fast enough = falls but keeps missing Earth",DG_M,10.5)}
+ ${dgT(160,172,l==="ar"?"سرعة كافية = يسقط لكنه يخطئ الأرض":"fast enough = falls but keeps missing Earth",DG_M,10.5)}
  <defs><marker id="dgN1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${DG_C}"/></marker></defs>`),
 "kepler":l=>dgWrap(`
  <ellipse cx="170" cy="90" rx="110" ry="52" fill="none" stroke="${DG_C}" stroke-width="2"/>
@@ -226,7 +226,7 @@ const DIAG={
  <path d="M198 84l10-10" stroke="${DG_G}" stroke-width="2.6" marker-end="url(#dgH2)"/>
  ${dgT(58,150,l==="ar"?"حرقة 1":"burn 1",DG_G,9.5)}
  ${dgT(240,70,l==="ar"?"حرقة 2":"burn 2",DG_G,9.5)}
- ${dgT(160,172,l==="ar"?"حرقتين بيغيّروا المدار":"two burns change the orbit",DG_M,10.5)}
+ ${dgT(160,172,l==="ar"?"حرقتان تغيّران المدار":"two burns change the orbit",DG_M,10.5)}
  <defs><radialGradient id="dgH1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#0b3b8c"/></radialGradient><marker id="dgH2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="${DG_G}"/></marker></defs>`),
 "gnss-trilat":l=>dgWrap(`
  <circle cx="160" cy="112" r="58" fill="none" stroke="${DG_C}" stroke-width="1.8"/>
@@ -257,7 +257,7 @@ const DIAG={
  <rect x="224" y="34" width="34" height="20" rx="4" fill="#071026" stroke="${DG_V}" stroke-width="1.8"/>
  <rect x="206" y="38" width="16" height="12" fill="${DG_C}55" stroke="${DG_C}"/>
  <rect x="260" y="38" width="16" height="12" fill="${DG_C}55" stroke="${DG_C}"/>
- ${dgT(160,158,l==="ar"?"الإشارة بتضعف بالمسافة والتردد: من هنا link budget":"signal fades with distance and frequency: the link budget",DG_M,10.5)}
+ ${dgT(160,158,l==="ar"?"تضعف الإشارة مع المسافة والتردد: ومن هنا link budget":"signal fades with distance and frequency: the link budget",DG_M,10.5)}
  ${dgT(241,72,l==="ar"?"قمر":"sat",DG_V,9.5)}`),
 /* --- AI lessons --- */
 "neuron":l=>dgWrap(`
@@ -278,12 +278,12 @@ const DIAG={
  ${dgT(120,69,"TP",DG_A,13)}${dgT(180,69,"FP",DG_R,13)}${dgT(120,119,"FN",DG_R,13)}${dgT(180,119,"TN",DG_A,13)}
  ${dgT(150,30,l==="ar"?"توقّع خطأ/صح":"predicted fault / ok",DG_M,9.5)}
  ${dgT(66,90,l==="ar"?"الحقيقة":"actual",DG_M,9.5)}
- ${dgT(150,164,l==="ar"?"Precision: إنذاراتك الصح · Recall: الأعطال اللي لقطتها":"precision: alarms that were real · recall: faults you caught",DG_M,10)}`),
+ ${dgT(150,164,l==="ar"?"Precision: إنذاراتك الصحيحة · Recall: الأعطال التي التقطتها":"precision: alarms that were real · recall: faults you caught",DG_M,10)}`),
 "pandas":l=>dgWrap(`
  <rect x="30" y="44" width="110" height="90" rx="8" fill="#071026" stroke="${DG_R}99"/>
  ${[0,1,2,3].map(r=>`<path d="M30 ${64+r*18}h110" stroke="${DG_R}44"/>`).join("")}
  <path d="M52 58l10 8M96 76l-12 6M70 112l14-10" stroke="${DG_R}" stroke-width="2"/>
- ${dgT(85,36,l==="ar"?"بيانات بايظة":"messy data",DG_R,10)}
+ ${dgT(85,36,l==="ar"?"بيانات تالفة":"messy data",DG_R,10)}
  <path d="M146 88h28" stroke="${DG_G}" stroke-width="2.6" marker-end="url(#dgP1)"/>
  <rect x="180" y="44" width="110" height="90" rx="8" fill="#071026" stroke="${DG_A}"/>
  ${[0,1,2,3].map(r=>`<path d="M180 ${64+r*18}h110" stroke="${DG_A}44"/>`).join("")}
@@ -298,7 +298,7 @@ const DIAG={
  <circle cx="262" cy="128" r="6" fill="${DG_R}"/>
  <path d="M262 122v-22" stroke="${DG_R}" stroke-width="1.6" stroke-dasharray="3 3"/>
  ${dgT(262,96,"35.2!",DG_R,10)}
- ${dgT(160,168,l==="ar"?"اللي بره الانحرافين يستاهل نظرة":"beyond 2σ deserves a look",DG_M,10.5)}`)
+ ${dgT(160,168,l==="ar"?"ما يقع خارج الانحرافين يستحق نظرة":"beyond 2σ deserves a look",DG_M,10.5)}`)
 };
 /* attach diagrams to lessons by English title prefix. Runs after every render
    (content.js arrays exist by then); idempotent thanks to the !x.dg guard. */

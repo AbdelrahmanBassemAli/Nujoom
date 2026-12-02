@@ -33,19 +33,19 @@ Object.assign(STR.en,{
  lsNotice:"Always check the suggestion. NOVA can be wrong."});
 Object.assign(STR.ar,{
  lsTitle:"وضع الاستماع",lsStart:"ابدأ الاستماع",lsStop:"إيقاف",lsClose:"إغلاق",
- lsHeard:"بيسمع دلوقتي",lsQuestion:"السؤال",lsAnswer:"نوفا يقترح",
- lsWaiting:"افتح الصفحة دي وقت المكالمة. أول ما يسألوك، الإجابة المقترحة هتظهر هنا بخط كبير.",
- lsListening:"بيسمع",lsPaused:"الميكروفون مقفول",lsThinking:"نوفا بيفكر…",lsReady:"جاهز للسؤال اللي بعده",
- lsTapStart:"اضغط عشان تبدأ",
+ lsHeard:"يستمع الآن",lsQuestion:"السؤال",lsAnswer:"نوفا يقترح",
+ lsWaiting:"افتح هذه الصفحة وقت المكالمة. وعندما يسألونك، ستظهر الإجابة المقترحة هنا بخط كبير.",
+ lsListening:"يستمع",lsPaused:"الميكروفون مقفول",lsThinking:"نوفا يفكّر…",lsReady:"جاهز للسؤال التالي",
+ lsTapStart:"اضغط لتبدأ",
  lsLangLabel:"لغة الكلام",lsEg:"مصري",lsMsa:"فصحى",lsEn:"English",lsAuto:"تلقائي",
- lsNow:"اسأل دلوقتي",lsCopy:"انسخ",lsCopied:"اتنسخ ✓",
+ lsNow:"اسأل الآن",lsCopy:"انسخ",lsCopied:"اتنسخ ✓",
  lsWakeOn:"الشاشة هتفضل شغالة",lsWakeOff:"الشاشة ممكن تنطفي: خلّي القفل التلقائي أبدًا",
- lsUnsupported:"المتصفح ده مفيهوش تعرّف مباشر على الكلام. افتح الصفحة في Chrome على أندرويد، أو اكتب السؤال تحت.",
- lsDenied:"الوصول للميكروفون متقفّل. اسمح بالميكروفون للموقع ده من إعدادات كروم وبعدين دوس على الميكروفون عشان تبدأ.",
- lsNoMic:"مفيش ميكروفون.",lsNet:"خدمة الكلام مش متاحة. بحاول تاني…",
+ lsUnsupported:"هذا المتصفح لا يدعم التعرّف المباشر على الكلام. افتح الصفحة في Chrome على أندرويد، أو اكتب السؤال في الأسفل.",
+ lsDenied:"الوصول إلى الميكروفون مغلق. اسمح بالميكروفون لهذا الموقع من إعدادات كروم ثم اضغط على الميكروفون لتبدأ.",
+ lsNoMic:"لا يوجد ميكروفون.",lsNet:"خدمة الكلام غير متاحة. أحاول مرة أخرى…",
  lsType:"أو اكتب السؤال…",lsAsk:"اسأل",lsOffline:"إجابة بدون إنترنت",lsOnline:"ذكاء اصطناعي مباشر",
- lsTip:"حط التليفون جنب سماعة اللابتوب وسيب التبويب ده قدامك. الصفحة مبتسمعش والشاشة مقفولة.",
- lsFallback:"معرفتش أطابق السؤال ده بإجابة جاهزة. الهيكل: جاوب في جملة، اديهم مثال حقيقي واحد، واختم بالنتيجة أو اللي اتعلمته.",
+ lsTip:"ضع الهاتف بجانب سماعة الحاسوب المحمول واترك هذا التبويب أمامك. الصفحة لا تستمع والشاشة مغلقة.",
+ lsFallback:"لم أستطع مطابقة هذا السؤال بإجابة جاهزة. الهيكل: أجب في جملة، وأعطهم مثالًا حقيقيًا واحدًا، واختم بالنتيجة أو بما تعلمته.",
  lsNotice:"راجع الاقتراح دايمًا. نوفا ممكن يغلط."});
 
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -60,7 +60,7 @@ let MOCKN=0; /* session counter is shared across mock instances: each restart
    silence -> silence) must advance across restarts like a real conversation */
 function MockRec(){this.continuous=true;this.interimResults=true;this.maxAlternatives=1;
   const qs={
-    "ar-EG":["يعني ايه المدار الجغرافي الثابت؟","ايه الفرق بين الأردوينو والراسبيري باي؟","إزاي الأقمار الصناعية بتحدد موقعي بالجي بي إس؟","يعني ايه شبكة عصبية؟"],
+    "ar-EG":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين الأردوينو والراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي بالـGPS؟","ما هي الشبكة العصبية؟"],
     "ar-SA":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين أردوينو وراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي عبر GPS؟","ما هي الشبكة العصبية؟"],
     "en-US":["what is the difference between arduino and raspberry pi","what is a geostationary orbit","how do gps satellites know where I am","what is a neural network"]};
   let timers=[];
