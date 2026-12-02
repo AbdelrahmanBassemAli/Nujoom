@@ -96,6 +96,10 @@ html[dir=rtl] .lesson>button{text-align:right}
   font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#e8f2ff}
 .l-code .cm{color:#7f8db3}.l-code .st{color:#5ef0b8}.l-code .kw{color:#ac8bff}
 .l-cap{display:block;color:var(--muted);font-size:12.5px;margin-top:8px;direction:inherit}
+.l-src{display:block;color:var(--muted);font-size:12px;margin-top:8px;line-height:1.8;direction:inherit}
+.l-src b{color:var(--ink);font-weight:600;margin-inline-end:6px}
+.l-src a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--cyan)}
+.l-src a:hover{text-decoration:underline}
 
 .chat{border:1px solid var(--line);border-radius:16px;background:#0a1230cc;padding:12px}
 .chat-status{font-size:12px;color:var(--muted);margin:0 2px 8px;display:flex;align-items:center;gap:7px}
