@@ -27,7 +27,7 @@ Object.assign(STR.en,{
  quizTitle:"Check yourself",quizHint:"Five quick questions. Your best score is saved on this device.",
  quizCorrect:"Correct!",quizWrong:"Not quite. The right answer is highlighted.",quizNext:"Next",quizFinish:"See score",quizAgain:"Try again",quizScore:"Your score",shareScore:"Share my score",
  credTitle:"Photo credits and licences",credBody:"Photographs come from Wikimedia Commons and are shown under their original licences. Tap a photo name to open its source page. The NOVA icon and the diagrams are original to Mission Lab.",
- close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They stay on this device and are only used to personalise Listen mode suggestions. Never include secrets.",profileSave:"Save",
+ close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They are saved on this device. If you use Listen mode, they are sent with your request to a third-party AI service to personalise suggestions, so never include secrets or personal details.",profileSave:"Save",
  openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
 Object.assign(STR.ar,{
  tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",navBooks:"المكتبة",install:"ثبّت التطبيق",
@@ -55,7 +55,7 @@ Object.assign(STR.ar,{
  quizTitle:"اختبر نفسك",quizHint:"خمسة أسئلة سريعة. تُحفظ أفضل نتيجة على جهازك.",
  quizCorrect:"صح!",quizWrong:"ليس بالضبط. الإجابة الصحيحة مظلّلة.",quizNext:"التالي",quizFinish:"شاهد النتيجة",quizAgain:"حاول مرة أخرى",quizScore:"نتيجتك",shareScore:"شارك نتيجتك",
  credTitle:"حقوق الصور والتراخيص",credBody:"الصور من ويكيميديا كومنز وتظهر بتراخيصها الأصلية. اضغط على اسم الصورة لفتح صفحة المصدر. أيقونة نوفا والرسوم التوضيحية أصلية لمعمل المهام.",
- close:"إغلاق",profileBtn:"ملاحظاتي",profileTitle:"ملاحظاتي لنوفا",profileHint:"اختياري. اكتب بعض المعلومات عنك (عملك ومهاراتك ومشاريعك). تبقى على جهازك وتُستخدم فقط لتخصيص اقتراحات وضع الاستماع. لا تكتب أسرارًا.",profileSave:"حفظ",
+ close:"إغلاق",profileBtn:"ملاحظاتي",profileTitle:"ملاحظاتي لنوفا",profileHint:"اختياري. اكتب بعض المعلومات عنك (عملك ومهاراتك ومشاريعك). تُحفظ على جهازك. وإذا استخدمت وضع الاستماع فإنها تُرسل مع طلبك إلى خدمة ذكاء اصطناعي تابعة لجهة أخرى لتخصيص الاقتراحات، فلا تكتب أسرارًا ولا بيانات شخصية.",profileSave:"حفظ",
  openSource:"صفحة المصدر",resPart:"جزء من اللوحة",resLesson:"درس"});
 
 /* ---------- extra content wired into the existing arrays ---------- */

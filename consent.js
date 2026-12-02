@@ -4,17 +4,17 @@
 const KEY="lab-ai-ok";
 const T={
  en:{h:"Before you use the AI features",
-  p1:"Ask NOVA and Listen mode send what you type or say to third-party AI services (ch.at, which runs GPT-4o, and Pollinations) to get an answer. If you saved \"My notes\", that text is sent too.",
+  p1:"Ask NOVA and Listen mode send what you type or say to third-party AI services (ch.at, which runs GPT-4o, and Pollinations) to get an answer. In Listen mode, your saved \"My notes\" text is sent too. Ask NOVA does not send your notes.",
   p2:"Voice is turned into text by your browser's speech service (Google in Chrome, Apple in Safari), which may process your audio.",
   p3:"Please do not type or say personal details: your name, contact details, ID numbers or passwords. Lessons, videos and quizzes never send anything.",
   ok:"Continue",no:"Not now",withdraw:"Stop using AI features",close:"Close",
-  foot:"AI features send your typed or spoken text to third-party AI services, so please share no personal details. Progress and notes stay on this device.",link:"AI privacy",on:"You agreed on this device."},
- ar:{h:"قبل ما تستخدم مزايا الذكاء الاصطناعي",
-  p1:"اسأل نوفا ووضع الاستماع يرسلان ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي تابعة لجهات أخرى (ch.at التي تشغّل GPT-4o، وPollinations) ليصلك الرد. وإذا حفظت \"ملاحظاتي\" فإن هذا النص يُرسل أيضًا.",
+  foot:"AI features send your typed or spoken text to third-party AI services (Listen mode also sends your saved My notes), so please share no personal details. Progress and notes are stored only on this device and leave it only when you use an AI feature.",link:"AI privacy",on:"You agreed on this device."},
+ ar:{h:"قبل استخدام مزايا الذكاء الاصطناعي",
+  p1:"يرسل «اسأل نوفا» ووضع الاستماع ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي تابعة لجهات أخرى (ch.at التي تشغّل GPT-4o، وPollinations) ليصلك الرد. وفي وضع الاستماع يُرسل أيضًا نص «ملاحظاتي» المحفوظ، أما «اسأل نوفا» فلا يرسل ملاحظاتك.",
   p2:"يتحوّل الصوت إلى نص عبر خدمة الكلام في متصفحك (جوجل في كروم، وآبل في سفاري)، وقد تعالج هذه الخدمة صوتك.",
   p3:"من فضلك لا تكتب ولا تقل بيانات شخصية: اسمك أو وسائل التواصل أو أرقام الهوية أو كلمات السر. الدروس والفيديوهات والاختبارات لا ترسل أي شيء.",
-  ok:"كمّل",no:"ليس الآن",withdraw:"أوقف مزايا الذكاء الاصطناعي",close:"إغلاق",
-  foot:"مزايا الذكاء الاصطناعي ترسل النص المكتوب أو المنطوق إلى خدمات ذكاء اصطناعي تابعة لجهات أخرى، فمن فضلك لا تشارك بيانات شخصية. يبقى التقدم والملاحظات على جهازك.",link:"خصوصية الذكاء الاصطناعي",on:"وافقتَ على ذلك على هذا الجهاز."}
+  ok:"متابعة",no:"ليس الآن",withdraw:"أوقف مزايا الذكاء الاصطناعي",close:"إغلاق",
+  foot:"ترسل مزايا الذكاء الاصطناعي النص المكتوب أو المنطوق إلى خدمات ذكاء اصطناعي تابعة لجهات أخرى (ويرسل وضع الاستماع أيضًا ملاحظاتي المحفوظة)، فمن فضلك لا تشارك بيانات شخصية. يُحفظ التقدم والملاحظات على جهازك فقط، ولا تغادره إلا عند استخدام إحدى مزايا الذكاء الاصطناعي.",link:"خصوصية الذكاء الاصطناعي",on:"وافقتَ على ذلك على هذا الجهاز."}
 };
 function L(){let l="en";try{l=LANG==="ar"?"ar":"en"}catch(e){}return T[l]}
 function ok(){try{return localStorage.getItem(KEY)==="1"}catch(e){return false}}
