@@ -193,6 +193,7 @@ function renderHome(){
     <section class="panel"><h2>${t("contTitle")}</h2>${lastHTML}</section>
     <section class="panel fact"><h2>${t("factTitle")}</h2><p>${fact[LANG]}</p></section>
   </div>
+  <section class="panel cl-panel" id="classPanel"></section>
   <section class="panel install-card"><div><h2>${t("installTitle")}</h2><p>${t("installBody")}</p><p class="muted">${t("installAndroid")}<br>${t("installIos")}</p></div><button type="button" class="primary" id="installNow">${t("installNow")}</button></section>`;
   $$("[data-go]",$("#homeRoot")).forEach(el=>{
     const go=()=>{setArea(el.dataset.go);if(el.dataset.id)openLesson(el.dataset.id);else window.scrollTo({top:0,behavior:"smooth"})};
