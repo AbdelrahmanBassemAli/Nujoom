@@ -62,6 +62,8 @@ if(typeof QUIZ!=="undefined")QUIZ.cubesat=[
 {en:{q:"Below about 600 km, what ends most CubeSat missions?",o:["Solar storms","Atmospheric drag pulling the satellite down","Running out of software","Moonlight"]},ar:{q:"تحت حوالي 600 كم، إيه اللي بيخلّص أغلب مهمات الكيوبسات؟",o:["العواصف الشمسية","سحب الغلاف الجوي للقمر لتحت","خلاص السوفتوير","ضوء القمر"]},a:1},
 {en:{q:"Why do imaging CubeSats like Sun-synchronous orbits?",o:["The satellite never enters eclipse","Same local lighting on every pass","They are closer to the Sun","The radio works better"]},ar:{q:"ليه أقمار التصوير بتحب المدار المتزامن مع الشمس؟",o:["القمر مبيدخلش خسوف أبدًا","نفس الإضاءة المحلية في كل مرور","أقرب للشمس","الراديو بيشتغل أحسن"]},a:1}];
 
+window.CSL=CSL;
+
 /* ---------- mission designer ---------- */
 const S={u:3,alt:450,pl:1,tx:2,duty:20};
 const R=6371,MU=398600;

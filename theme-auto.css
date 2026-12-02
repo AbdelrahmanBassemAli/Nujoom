@@ -132,6 +132,8 @@ html[data-theme="light"] .primary:hover,html[data-theme="light"] .quick button:h
 html[data-theme="light"] .ghost{border:1px solid #16213c2a;background:#16213c0a;color:var(--ink);border-radius:999px;padding:10px 18px;font:700 14px/1 inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .16s}
 html[data-theme="light"] .ghost:hover{border-color:var(--cyan);background:#0888b812}
 html[data-theme="light"] .dl-bar{height:6px;border-radius:99px;background:#0888b81a;overflow:hidden;margin:6px 0 12px}
+html[data-theme="light"] .lv-b{background:#0c8f602e}
+html[data-theme="light"] .lv-i{background:#9a6b102e}
 html[data-theme="light"] .najm-bud:focus-visible{outline:2px solid #0888b8;outline-offset:3px;border-radius:18px}
 html[data-theme="light"] .nj-eyes{filter:drop-shadow(0 0 3px #0888b8)}
 html[data-theme="light"] .najm-bubble{position:relative;max-width:min(300px,calc(100vw - 40px));margin-right:6px;

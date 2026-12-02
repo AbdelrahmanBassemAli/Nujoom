@@ -249,13 +249,13 @@ function runSearch(q){
 /* ---------- quiz ---------- */
 const QS={};
 function renderQuiz(root){
-  const a=root.dataset.area,Q=QUIZ[a],st=QS[a]||(QS[a]={i:0,score:0,done:false,picked:null});
+  const a=root.dataset.area,Q=(typeof LEVELS!=="undefined"&&LEVELS.pool?LEVELS.pool(a):QUIZ[a]),st=QS[a]||(QS[a]={i:0,score:0,done:false,picked:null});
   if(st.done){
     root.innerHTML=`<div class="q-end"><div class="q-score">${st.score}<small>/${Q.length}</small></div><p>${t("quizScore")}</p><div class="q-end-btns"><button type="button" class="primary" id="qa-${a}">${t("quizAgain")}</button><button type="button" class="primary q-share" data-area="${a}" data-score="${st.score}" data-total="${Q.length}">📤 ${t("shareScore")}</button></div>`;
     $("#qa-"+a,root).addEventListener("click",()=>{QS[a]=null;renderQuiz(root)});return;
   }
   const q=Q[st.i][LANG];
-  root.innerHTML=`<div class="q-top"><span>${st.i+1}/${Q.length}</span><div class="bar"><b style="width:${st.i/Q.length*100}%"></b></div></div>
+  root.innerHTML=`<div class="q-top"><span>${st.i+1}/${Q.length}${Q[st.i].l?` · <em class="lv lv-${Q[st.i].l}">${t("lv"+Q[st.i].l.toUpperCase())}</em>`:""}</span><div class="bar"><b style="width:${st.i/Q.length*100}%"></b></div></div>
    <h3 class="q-text" dir="auto">${q.q}</h3>
    <div class="q-opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}" dir="auto">${o}</button>`).join("")}</div>
    <div class="q-fb" role="status"></div><div class="q-nav"></div>`;
