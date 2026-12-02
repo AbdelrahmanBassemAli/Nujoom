@@ -220,7 +220,7 @@ function menu(){
  show("ماذا تحب أن أفعل لك؟","What can I do for you?",
   [["جولة سريعة 🚀",startTour],["نكتة 😄",joke,true],["من أنت؟",who,true],["اختفي 👋",bye,true]]);
 }
-function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة تانية 😄",joke],["كفاية 👍",hideBubble,true]])}
+function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة أخرى 😄",joke],["كفاية 👍",hideBubble,true]])}
 function who(){
  show("أنا "+NAME_AR+"، روبوت صغير يسكن في Mission Lab. أشرح لك الأقسام وأشجعك وأنت تذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
   [["جولة 🚀",startTour],["تمام 👍",hideBubble,true]]);
@@ -257,7 +257,7 @@ function endTour(){
  try{setArea("home");scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}catch(e){}
  confetti();
  show("هكذا عرفت كل شيء! اضغط عليّ في أي وقت إن تهت أو أردت نكتة.","That's the full tour! Tap me anytime if you get lost or need a joke.",
-  [["يلا نذاكر 💪",function(){hideBubble();idleNudge()}]]);
+  [["هيا نذاكر 💪",function(){hideBubble();idleNudge()}]]);
 }
 
 function confetti(){
@@ -280,7 +280,7 @@ var AREA_LINES={
  space:["مدارات! اربط الحزام 🛰","Orbits! Buckle up."],
  ai:["الذكاء الاصطناعي… أي سأعلّمك كيف تتعلم الآلة 🧠","AI: teaching machines to learn. Meta, I know."],
  cubesat:["كيوبسات! قمر صناعي في علبة جزمة 📡","CubeSats! A satellite in a shoebox."],
- rover:["روفرز! يلا نسوق على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
+ rover:["روفرز! هيا نقود على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
 };
 function reactArea(a){
  if(AREA_LINES[a]&&Math.random()<.45)react([AREA_LINES[a]],9000);
@@ -318,7 +318,7 @@ function watch(){
   })});
  }).observe(document.body,{childList:true,subtree:true});
  /* NOVA opener get a quick wink */
- var ps={navNova:["هتلاقيها تحت! NOVA مستنياك ✦","NOVA is waiting below."]};
+ var ps={navNova:["ستجدها بالأسفل! NOVA في انتظارك ✦","NOVA is waiting below."]};
  Object.keys(ps).forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){react([ps[id]],3000)},700)})});
 }
 
@@ -327,7 +327,7 @@ function idleNudge(){
  idleT=setTimeout(function(){
   if(touring||bub.classList.contains("on"))return;
   var j=pick(JOKES);
-  show(j[0],j[1],[["نكتة تانية 😄",joke],["تمام 👌",hideBubble,true]]);
+  show(j[0],j[1],[["نكتة أخرى 😄",joke],["تمام 👌",hideBubble,true]]);
  },60000);
 }
 

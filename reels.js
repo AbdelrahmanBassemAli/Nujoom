@@ -9,7 +9,7 @@ Object.assign(STR.en,{
  rlNoVoiceEn:"No voice on this device: captions only"});
 Object.assign(STR.ar,{
  rlOpen:"ريلز",rlWatch:"▶ اتفرّج على الريلز",rlSwipe:"اسحب لفوق · دوس للإيقاف",
- rlReplay:"↻ اتفرّج تاني",rlClose:"قفل الريلز",rlNext:"الريل التالي",rlPrev:"الريل السابق",
+ rlReplay:"↻ شاهد مجددًا",rlClose:"قفل الريلز",rlNext:"الريل التالي",rlPrev:"الريل السابق",
  rlDone:"خلصت كل الريلز. افتح أي درس وتعمّق أكتر!",rlSnd:"الصوت شغال أو مقفول",rlNoVoice:"لا يوجد صوت عربي على هذا الجهاز: الكلام مكتوب فقط",
  rlNoVoiceEn:"لا يوجد صوت على هذا الجهاز: الكلام مكتوب فقط"});
 

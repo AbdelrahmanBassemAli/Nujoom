@@ -11,7 +11,7 @@ const BOOKS=[
   who:{en:"Serious students ready for the real equations, step by step with examples.",ar:"للطلاب الجادين الذين يريدون المعادلات الحقيقية، خطوة بخطوة مع الأمثلة."}},
  {id:"sutton",ti:"Rocket Propulsion Elements",au:"George P. Sutton & Oscar Biblarz",ed:"9th ed., 2017 · Wiley",lv:"advanced",tracks:["space","cubesat"],url:"https://www.wiley.com/en-us/Rocket+Propulsion+Elements,+9th+Edition-p-9781118753651",
   use:{en:"The classic on how rockets and their engines actually work: thrust, the rocket equation, propellants and nozzle design.",ar:"المرجع الكلاسيكي في كيفية عمل الصواريخ ومحركاتها فعلًا: الدفع، ومعادلة الصاروخ، والوقود، وتصميم الفوهة."},
-  who:{en:"Anyone who finished our rocket equation lesson and wants the full engineering picture.",ar:"أي حد خلّص درس معادلة الصاروخ عندنا وعايز الصورة الهندسية الكاملة."}},
+  who:{en:"Anyone who finished our rocket equation lesson and wants the full engineering picture.",ar:"لكل من أنهى درس معادلة الصاروخ لدينا ويريد الصورة الهندسية الكاملة."}},
  {id:"smad",ti:"Space Mission Engineering: The New SMAD",au:"James Wertz, David Everett & Jeffrey Puschell (eds.)",ed:"2011 · Microcosm Press",lv:"advanced",tracks:["space","cubesat"],url:"https://microcosmpress.com/publishing/space-mission-engineering-the-new-smad/",
   use:{en:"The standard reference for designing a whole space mission: requirements, subsystems, budgets and trades.",ar:"المرجع القياسي لتصميم مهمة فضائية كاملة: المتطلبات والأنظمة الفرعية والميزانيات والمقايضات."},
   who:{en:"Builders moving from single subsystems to designing a complete satellite.",ar:"لمن يبني ويريد الانتقال من نظام فرعي واحد إلى تصميم قمر صناعي كامل."}},
@@ -27,7 +27,7 @@ const BOOKS=[
   who:{en:"Students who want to go from driving motors to controlling real manipulators.",ar:"للطلاب الذين يريدون الانتقال من تشغيل المحركات إلى التحكم في أذرع حقيقية."}},
  {id:"handbook",ti:"Springer Handbook of Robotics",au:"Bruno Siciliano & Oussama Khatib (eds.)",ed:"2nd ed., 2016 · Springer",lv:"advanced",tracks:["robotics","rover"],url:"https://link.springer.com/book/10.1007/978-3-319-32552-1",
   use:{en:"The encyclopedia of the field: sensing, estimation (including Kalman filters), control, locomotion and field robots, each chapter by its specialists.",ar:"موسوعة المجال: الحساسات والتقدير (ومنها مرشحات كالمان) والتحكم والحركة والروبوتات الميدانية، وكل فصل يكتبه متخصصون فيه."},
-  who:{en:"A reference to grow into, one chapter at a time.",ar:"مرجع تكبر معاه، فصل فصل."}},
+  who:{en:"A reference to grow into, one chapter at a time.",ar:"مرجع تكبر معه، فصلًا فصلًا."}},
  /* ----- ai ----- */
  {id:"mlkids",ti:"Machine Learning for Kids",au:"Dale Lane",ed:"2021 · No Starch Press",lv:"starter",tracks:["ai"],url:"https://nostarch.com/machine-learning-kids",
   use:{en:"Hands-on AI projects you build in a browser - train text, image and number models with no setup, exactly the spirit of our AI track.",ar:"مشروعات ذكاء اصطناعي عملية تبنيها في المتصفح: درّب نماذج للنصوص والصور والأرقام دون أي تجهيز، بروح مسار الذكاء الاصطناعي لدينا."},
@@ -57,7 +57,7 @@ const BOOKS=[
   who:{en:"Builders going from teleop to real autonomy.",ar:"لمن يبني ويريد الانتقال من التحكم عن بُعد إلى قيادة ذاتية حقيقية."}},
  {id:"roving",ti:"Roving Mars",au:"Steve Squyres",ed:"2005 · Hachette",lv:"starter",tracks:["rover"],url:"https://www.hachette.co.uk/titles/steven-squyres/roving-mars/9781401308513/",
   use:{en:"The story of Spirit and Opportunity by the scientist who led them - how a rover mission gets proposed, built, landed and driven.",ar:"قصة سبيريت وأوبورتيونيتي بلسان العالم الذي قادهما: كيف تُقترح مهمة الروفر وتُبنى وتهبط وتُقاد."},
-  who:{en:"Everyone; a story first, engineering second.",ar:"أي حد؛ قصة أولاً وهندسة تانيًا."}}
+  who:{en:"Everyone; a story first, engineering second.",ar:"لكل من يريد؛ القصة أولًا والهندسة ثانيًا."}}
 ];
 const BOOKS_BY_ID={};BOOKS.forEach(b=>BOOKS_BY_ID[b.id]=b);
 const LESSON_BOOKS={

@@ -140,7 +140,7 @@ const QUIZ=[
 ["Does a higher orbit mean a faster or slower satellite?","Slower. Higher orbits have lower speed and a longer period.","المدار الأعلى يعني قمرًا أسرع أم أبطأ؟","أبطأ. المدارات الأعلى سرعتها أقل وزمنها أطول."],
 ["What does PWM do on a digital pin?","It switches on and off very fast; the on-time ratio acts like an analog level.","ماذا تفعل PWM على طرف رقمي؟","تفتح وتغلق بسرعة كبيرة، ونسبة وقت التشغيل تعمل كمستوى تماثلي."],
 ["What does for i in range(3) print if you print(i)?","0, 1, 2.","ماذا سيُطبع لو طبعت i في for i in range(3)؟","0 و1 و2."],
-["What is overfitting?","A model that memorised the training data and fails on new data.","ماذا يعني overfitting؟","موديل حفظ داتا التدريب وبيفشل على داتا جديدة."],
+["What is overfitting?","A model that memorised the training data and fails on new data.","ماذا يعني overfitting؟","نموذج حفظ بيانات التدريب ويفشل على بيانات جديدة."],
 ["Which orbit lets a satellite hover over one spot on Earth?","Geostationary orbit, about 35,786 km up.","أي مدار يجعل القمر ثابتًا فوق نقطة على الأرض؟","المدار الثابت بالنسبة للأرض GEO على ارتفاع حوالي 35,786 كم."],
 ["Arduino or Raspberry Pi: which one runs a full operating system?","The Raspberry Pi.","أردوينو أم راسبيري باي: من يشغّل نظام تشغيل كاملًا؟","الراسبيري باي."]];
 let quizLast=null;

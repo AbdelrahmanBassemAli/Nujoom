@@ -108,14 +108,14 @@ R("Talking to chips: UART, I2C and SPI","robotics","UART: two wires, two devices
  ["UART uses two wires, TX and RX, between two devices.","الـUART يستخدم سلكين، TX وRX، بين جهازين.","point"],
  ["Like your Arduino talking to the PC over USB, or to a GPS module.","مثل الأردوينو وهو يخاطب الحاسوب عبر USB، أو وحدة GPS.","happy"],
  ["I talk, you listen. Then we swap. Polite wires.","أنا أتكلم وإنت تسمع. وبعدين نبدّل. أسلاك مؤدبة.","laugh"]]);
-R("Talking to chips: UART, I2C and SPI","robotics","I2C: one bus, many addresses","I2C: ناقل واحد وعناوين كتير",{k:"chain",nodes:[["🧠","Master",C.vi],["🌡️","0x76",C.cy],["🧭","0x1E",C.gr],["📟","0x3C",C.or]],tag:"SDA + SCL"},[
+R("Talking to chips: UART, I2C and SPI","robotics","I2C: one bus, many addresses","I2C: ناقل واحد وعناوين كثيرة",{k:"chain",nodes:[["🧠","Master",C.vi],["🌡️","0x76",C.cy],["🧭","0x1E",C.gr],["📟","0x3C",C.or]],tag:"SDA + SCL"},[
  ["I2C uses two shared wires: SDA for data and SCL for the clock.","الـI2C يستخدم سلكين مشتركين: SDA للبيانات وSCL للساعة.","point"],
  ["Every device gets an address, so many sensors can share one bus.","لكل جهاز عنوان، فتتشارك حساسات كثيرة ناقلًا واحدًا.","happy"],
  ["On the Uno it is A4 and A5. On the Pi, GPIO 2 and 3.","على الأونو هو A4 وA5. وعلى الباي GPIO 2 و3.","think"]]);
 R("Talking to chips: UART, I2C and SPI","robotics","SPI: four wires, fast","SPI: ٤ أسلاك وسريع",{k:"chain",nodes:[["🧠","MOSI",C.vi],["⚡","CLK",C.yl],["💾","SD card",C.cy],["🖼️","Display",C.pk]],tag:"4 wires = speed"},[
  ["SPI uses four wires, and it is faster. Think displays and SD cards.","الـSPI يستخدم ٤ أسلاك وهو أسرع. فكّر في الشاشات وبطاقات الذاكرة.","point"],
- ["Rule of thumb: UART for modules, I2C for many slow sensors, SPI for speed.","قاعدة سريعة: UART للموديولز، I2C لحساسات كتير بطيئة، وSPI للسرعة.","think"],
- ["Four wires is my limit. Five and I am lost.","أربعة أسلاك أقصى حد. خمسة وأتوه.","laugh"]]);
+ ["Rule of thumb: UART for modules, I2C for many slow sensors, SPI for speed.","قاعدة سريعة: UART للموديولز، I2C لحساسات كثيرة بطيئة، وSPI للسرعة.","think"],
+ ["Four wires is my limit. Five and I am lost.","أربعة أسلاك على الأكثر. خمسة وأضيع.","laugh"]]);
 R("Motors and drivers","robotics","Why a pin can't drive a motor","لماذا لا يستطيع الطرف تشغيل محرك",{k:"bars",bars:[["Pin",.08,C.cy,"20mA"],["Motor",.9,C.pk,"500mA+"]],line:.12,tag:["power gap","فجوة القدرة"]},[
  ["A GPIO pin gives only about 20 milliamps. A small motor needs hundreds.","طرف الـGPIO يعطي نحو 20 مللي أمبير فقط. والمحرك الصغير يحتاج مئات.","wow"],
  ["Never drive a motor directly from a pin. Use a driver, like a transistor.","لا تشغّل محركًا من الطرف مباشرة. استخدم مشغّلًا، مثل ترانزستور.","point"],
@@ -123,7 +123,7 @@ R("Motors and drivers","robotics","Why a pin can't drive a motor","لماذا ل
 R("Motors and drivers","robotics","H-bridge: reverse and speed","H-bridge: عكس الاتجاه والسرعة",{k:"motor",tag:"H-bridge + PWM",sub:"L298N"},[
  ["An H-bridge, like the L298N, reverses the motor direction.","الـH-bridge، مثل L298N، يعكس اتجاه المحرك.","point"],
  ["Add PWM and you control the speed too. Give the motor its own supply, share the ground, and add a diode.","زد PWM وتتحكم في السرعة أيضًا. أعطِ المحرك مصدره، واشتركوا في الأرضي، وضع دايودًا.","think"],
- ["Servos have the driver built in. Steppers need their own driver.","السيرفو الدرايفر جواه. والستيبر محتاج درايفر خاص.","happy"]]);
+ ["Servos have the driver built in. Steppers need their own driver.","السيرفو فيه درايفر داخله. والستيبر يحتاج درايفر خاصًا.","happy"]]);
 R("Power and safety rules","robotics","3.3V Pi vs 5V Uno","باي 3.3 فولت وأونو 5 فولت",{k:"duel",a:["🤖","Uno 5V",1],b:["🍓","Pi 3.3V",.66],tag:["Pi is NOT 5V tolerant","الباي لا يتحمل 5 فولت"]},[
  ["The Arduino Uno works at 5 volts. The Raspberry Pi GPIO works at 3.3 volts.","يعمل الأردوينو أونو بـ 5 فولت. وGPIO الراسبيري باي يعمل بـ 3.3 فولت.","point"],
  ["The Pi is not 5-volt tolerant. A 5-volt signal can destroy it. Use a level shifter or a voltage divider.","الباي لا يتحمل 5 فولت. إشارة 5 فولت قد تحرقه. استخدم level shifter أو مقسّم جهد.","wow"],
@@ -138,7 +138,7 @@ R("Buttons: pull-ups and debouncing","robotics","Floating pins and pull-ups","ا
  ["With INPUT_PULLUP, pressed means LOW. It surprises everyone once.","مع INPUT_PULLUP، الضغط يعني LOW. يفاجئ الجميع مرة.","laugh"]]);
 R("Buttons: pull-ups and debouncing","robotics","Debouncing: one press, one count","Debounce: ضغطة واحدة = عدّة واحدة",{k:"sw",mode:"bounce",tag:["ignore changes for 20–50 ms","تجاهل التغيير 20–50 مللي"]},[
  ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزرار الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
- ["Ignore changes for about 20 to 50 milliseconds, or one press counts as many.","تجاهل التغيير حوالي 20 لـ 50 مللي ثانية، وإلا الضغطة الواحدة هتتعد كتير.","think"],
+ ["Ignore changes for about 20 to 50 milliseconds, or one press counts as many.","تجاهل التغيير نحو 20 إلى 50 ملي ثانية، وإلا عُدّت الضغطة الواحدة مرات كثيرة.","think"],
  ["Even buttons get nervous when pressed. Relatable.","حتى الأزرار تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
 
 /* ===== Projects ===== */
@@ -223,7 +223,7 @@ R("Attitude control (ADCS)","space","Attitude: which way it faces","Attitude: ن
  ["Sensors tell it: sun sensors, magnetometers, gyroscopes, and star trackers, the most accurate.","تخبره الحساسات: حساسات الشمس والمغناطيسية والجيروسكوب، ومتتبعات النجوم الأدق.","think"],
  ["A star tracker recognises star patterns, like GPS made of stars.","يتعرف متتبع النجوم على أنماط النجوم، مثل GPS مصنوع من النجوم.","wow"]]);
 R("Attitude control (ADCS)","space","Actuators: wheels and magnets","المنفّذات: عجلات ومغناطيسات",{k:"spin",tag:"wheel →  ←  satellite"},[
- ["Reaction wheels: spin up a wheel inside, and the satellite turns the other way.","عجلات رد الفعل: دوّر عجلة جوه والقمر يلف عكسها.","point"],
+ ["Reaction wheels: spin up a wheel inside, and the satellite turns the other way.","عجلات رد الفعل: أدر عجلة في الداخل فيدور القمر عكسها.","point"],
  ["Magnetorquers are coils that push against Earth's magnetic field. Thrusters are the third option.","المغناطيسات ملفات تدفع ضد مجال الأرض المغناطيسي. والدافعات الخيار الثالث.","think"],
  ["Spin the wheel one way, the satellite goes the other. Newton is always watching.","أدر العجلة يمينًا فيدور القمر يسارًا. نيوتن يراقب دائمًا.","laugh"]]);
 R("Attitude control (ADCS)","space","Kalman filter: one best guess","فلتر كالمان: أحسن تقدير واحد",{k:"net",v:"kalman",layers:[3,1],tag:["noisy sensors → 1 estimate","حساسات مزعجة → تقدير واحد"]},[
@@ -264,7 +264,7 @@ R("GNSS constellations and accuracy","space","Fixes: dual-frequency, SBAS, RTK",
  ["From 5 metres to 2 centimetres. That is a glow-up.","من 5 أمتار إلى 2 سنتيمتر. هذه ترقية حقيقية.","laugh"]]);
 R("Relativity inside your phone","space","Relativity fixes GPS clocks","النسبية تضبط ساعات GPS",{k:"bars",bars:[["Gravity",.8,C.gr,"+45µs"],["Speed",.15,C.pk,"−7µs"],["Net",.7,C.yl,"+38µs"]],tag:"per day"},[
  ["GPS clocks run fast by about 45 microseconds a day, because gravity is weaker up there.","تجري ساعات GPS أسرع بنحو 45 ميكروثانية في اليوم، لأن الجاذبية أضعف هناك.","point"],
- ["And slow by about 7, because of their speed. Net: plus 38 microseconds a day.","وبتتأخر حوالي 7 بسبب سرعتها. الصافي: زائد 38 ميكروثانية في اليوم.","think"],
+ ["And slow by about 7, because of their speed. Net: plus 38 microseconds a day.","وتتأخر نحو 7 بسبب سرعتها. الصافي: زائد 38 ميكروثانية في اليوم.","think"],
  ["Uncorrected, that is about 11 kilometres of error every day. So the clocks are tuned before launch.","ومن دون تصحيح يكون هذا نحو 11 كم خطأ كل يوم. فتُضبط الساعات قبل الإطلاق.","wow"]]);
 R("Navigation for robots and spacecraft","space","Sensor fusion: no single sensor","دمج الحساسات: لا يكفي حساس واحد",{k:"chain",nodes:[["🌀","IMU",C.cy],["🛰️","GNSS",C.vi],["📷","Camera",C.pk],["🧠","Kalman",C.gr]],tag:["fuse them","ادمجهم"]},[
  ["Inertial sensors are fast but they drift. GNSS is absolute, but slow and can be blocked.","حساسات القصور سريعة لكنها تنحرف. والـGNSS مطلق لكنه بطيء وقد يُحجب.","point"],
@@ -293,7 +293,7 @@ R("Rockets and the rocket equation","space","Rocket equation: Δv = ve × ln(m0/
  ["The speed gain depends on the exhaust speed, and the logarithm of the full-to-empty mass ratio.","مكسب السرعة يعتمد على سرعة العادم ولوغاريتم نسبة الكتلة الممتلئة إلى الفارغة.","think"],
  ["Doubling the fuel does not double the speed gain. The logarithm is why space is hard.","مضاعفة الوقود لا تضاعف السرعة. اللوغاريتم هو سبب صعوبة الفضاء.","laugh"]]);
 R("Rockets and the rocket equation","space","Reaching orbit: 9.3–10 km/s","الوصول للمدار: 9.3–10 كم/ث",{k:"rocket",tag:"9.3–10 km/s",side:["staging","مراحل"]},[
- ["Reaching low Earth orbit needs about 9.3 to 10 kilometres a second, once gravity and drag are counted.","الوصول لمدار منخفض محتاج حوالي 9.3 لـ 10 كم في الثانية، بعد حساب الجاذبية والمقاومة.","wow"],
+ ["Reaching low Earth orbit needs about 9.3 to 10 kilometres a second, once gravity and drag are counted.","الوصول إلى مدار منخفض يحتاج نحو 9.3 إلى 10 كم في الثانية، بعد حساب الجاذبية والمقاومة.","wow"],
  ["So most of a rocket is fuel. Staging drops empty tanks so the rest does not carry dead weight.","فأغلب الصاروخ وقود. والمراحل تُسقط الخزانات الفارغة لكي لا يحمل الباقي وزنًا ميتًا.","point"],
  ["Launching eastward gives a free boost of up to 0.46 kilometres a second from Earth's spin.","الإطلاق نحو الشرق يعطي دفعة مجانية تصل إلى 0.46 كم في الثانية من دوران الأرض.","happy"]]);
 R("Earth observation and remote sensing","space","Bands: seeing more than light","النطاقات: نشوف أكتر من الضوء",{k:"bars",bars:[["Visible",.5,C.cy,""],["NIR",.9,C.gr,"plants"],["Thermal",.6,C.or,"heat"],["Radar",.75,C.vi,"night"]],tag:"each band shows something"},[
@@ -326,9 +326,9 @@ R("What is machine learning?","ai","Rules vs examples","قواعد مقابل أ
  ["In normal programming, you write the rules. In machine learning, you give examples and the computer finds the rules.","في البرمجة العادية تكتب أنت القواعد. وفي الـmachine learning تعطي أمثلة ويجد الحاسوب القواعد.","point"],
  ["Supervised learning has answers, like photos labelled cat or dog. Unsupervised finds groups with no answers.","التعلم الموجّه فيه إجابات، مثل صور عليها قطة أو كلب. وغير الموجّه يجد مجموعات دون إجابات.","think"],
  ["And reinforcement learning is trial and reward, like a robot learning to walk. Falling is part of it.","والتعلم بالتعزيز تجربة ومكافأة، مثل روبوت يتعلم المشي. السقوط جزء من الموضوع.","laugh"]]);
-R("Data with NumPy","ai","NumPy arrays: many numbers at once","مصفوفات NumPy: أرقام كتير مرة واحدة",{k:"table",rows:[["2","4","6"],["8","10","12"],["14","16","18"]],fixed:[["","",""],["","",""],["","",""]],tag:"",sub:"arr * 2  →  no loop!"},[
+R("Data with NumPy","ai","NumPy arrays: many numbers at once","مصفوفات NumPy: أرقام كثيرة دفعة واحدة",{k:"table",rows:[["2","4","6"],["8","10","12"],["14","16","18"]],fixed:[["","",""],["","",""],["","",""]],tag:"",sub:"arr * 2  →  no loop!"},[
  ["Almost all AI in Python starts with NumPy. An array holds many numbers and works on all of them at once.","تقريبًا كل الـAI في بايثون يبدأ بـNumPy. المصفوفة تحمل أرقامًا كثيرة وتعمل عليها كلها دفعة واحدة.","point"],
- ["No loops needed. Mean, standard deviation, slicing and reshaping, you will use them all the time.","من غير حلقات. المتوسط والانحراف المعياري والقص وإعادة التشكيل هتستخدمهم دايما.","think"],
+ ["No loops needed. Mean, standard deviation, slicing and reshaping, you will use them all the time.","بلا حلقات. المتوسط والانحراف المعياري والقص وإعادة التشكيل ستستخدمها دائمًا.","think"],
  ["Pandas builds tables on top of it. NumPy is the foundation. Respect the foundation.","Pandas تبني جداول فوقها. NumPy هو الأساس. احترم الأساس.","laugh"]]);
 R("Your first model: linear regression","ai","Linear regression: predict a number","الانحدار الخطي: توقّع رقم",{k:"bars",bars:[["1h",.2,C.cy,"40"],["2h",.4,C.cy,"55"],["3h",.6,C.cy,"70"],["4h",.8,C.gr,"?"]],tag:["hours studied → score","ساعات المذاكرة → الدرجة"]},[
  ["Regression predicts a number. You give it inputs, like hours studied, and answers, like scores.","الانحدار يتوقع رقمًا. تعطيه مدخلات مثل ساعات المذاكرة، وإجابات مثل الدرجات.","point"],
@@ -363,7 +363,7 @@ R("Cleaning data with pandas","ai","Cleaning data with pandas","تنضيف ال�
  ["Load a CSV, look at it with head and describe, then handle missing values: drop or fill.","حمّل CSV، وانظر فيه بـhead وdescribe، ثم تعامل مع القيم الناقصة: احذف أو املأ.","think"],
  ["Fix types, remove obvious errors, scale numbers. Good data beats a fancier model.","صحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد. البيانات الجيدة تغلب نموذجًا أنيقًا.","happy"]]);
 R("Cleaning data with pandas","ai","Garbage in, garbage out","Garbage in, garbage out",{k:"table",rows:[["???","NaN","999"],["12","4","NaN"],["NaN","???","7"]],fixed:[["10","8","9"],["12","4","6"],["11","5","7"]],tag:"",sub:"plot it before you trust it"},[
- ["Garbage in, garbage out. Always plot the data before you trust it.","Garbage in, garbage out. ارسم البيانات دايما قبل ما تثق فيها.","point"],
+ ["Garbage in, garbage out. Always plot the data before you trust it.","Garbage in, garbage out. ارسم البيانات دائمًا قبل أن تثق بها.","point"],
  ["A weird spike or a missing block shows up in one plot, and saves you hours.","قيمة شاذة أو جزء ناقص يظهر في رسمة واحدة، ويوفر عليك ساعات.","wow"],
  ["I plotted my lunch budget once. Never again.","رسمت ميزانية الغداء مرة. لن أفعلها ثانية.","laugh"]]);
 R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: كيف يرى الروبوت",{k:"chain",nodes:[["📷","Frame",C.cy],["⬜","Grey",C.vi],["🌫️","Blur",C.gr],["✏️","Edges",C.pk]],tag:["then shapes","وبعدين الأشكال"]},[

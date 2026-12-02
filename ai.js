@@ -148,7 +148,7 @@ KB.push(
  ar:"الخسارة رقم يبيّن مقدار خطأ النموذج. والانحدار التدريجي يحرك كل وزن خطوة صغيرة في اتجاه يقلل الخسارة. ومعدل التعلّم هو حجم الخطوة: الكبير يتخطى الهدف والصغير يستغرق وقتًا طويلًا."},
 {keys:["numpy","pandas","scikit","sklearn","libraries for ai","python libraries","مكتبات الذكاء","نمباي","باندا"],boost:3,
  en:"The core Python stack for AI: NumPy for arrays, pandas for tables, matplotlib for charts, scikit-learn for classic machine learning, and TensorFlow or PyTorch for neural networks. Start with NumPy and scikit-learn, they are enough for your first projects.",
- ar:"الأساس في بايثون للذكاء الاصطناعي: NumPy للمصفوفات وpandas للجداول وmatplotlib للرسوم وscikit-learn لتعلّم الآلة الكلاسيكي وTensorFlow أو PyTorch للشبكات العصبية. ابدأ بـNumPy وscikit-learn وهيكفوا لأول مشاريعك."},
+ ar:"الأساس في بايثون للذكاء الاصطناعي: NumPy للمصفوفات وpandas للجداول وmatplotlib للرسوم وscikit-learn لتعلّم الآلة الكلاسيكي وTensorFlow أو PyTorch للشبكات العصبية. ابدأ بـNumPy وscikit-learn وستكفيانك لأول مشاريعك."},
 {keys:["opencv","computer vision","tensorflow lite","tflite","edge ai","object detection","الرؤية الحاسوبية","اوبن سي في","كشف الاجسام"],boost:3,
  en:"Computer vision lets a robot see. OpenCV reads camera frames as NumPy arrays: grey, blur, edges, shapes. For deep-learning detection on a Raspberry Pi use TensorFlow Lite, which runs small optimised models on the device itself, called edge AI, with no internet needed.",
  ar:"الرؤية الحاسوبية تجعل الروبوت يرى. OpenCV تقرأ إطارات الكاميرا كمصفوفات NumPy: رمادي وتغبيش وحواف وأشكال. ولكشف الأجسام بالتعلّم العميق على الراسبيري باي استخدم TensorFlow Lite الذي يشغّل نماذج صغيرة محسّنة على الجهاز نفسه، ويسمى edge AI، دون إنترنت."},

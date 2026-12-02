@@ -13,7 +13,7 @@ placeholder:"Type your question…",send:"Ask",online:"Live AI teacher online",o
 thinking:"NOVA is thinking…",who:"NOVA",
 greet:"Hi! I'm NOVA, your AI teacher on this page. Ask me anything about Arduino, Raspberry Pi or Python, or tap a question below.",
 photoBy:"Photo",diagramNote:"Simplified diagram of the board.",viewPhoto:"Photo",viewDiagram:"Diagram",foot:"Mission Lab · learn robotics, space and AI in English & Arabic",back2:"Photo credits"},
-ar:{back:"→ رجوع للموقع",title:"معمل المهام",subtitle:"اضغط على اللوحات، اتعلم بايثون، واسأل معلّمك الذكي — بالعربي وEnglish",
+ar:{back:"→ رجوع للموقع",title:"معمل المهام",subtitle:"اضغط على اللوحات، وتعلّم بايثون، واسأل معلّمك الذكي — بالعربية وEnglish",
 tabBoards:"اللوحات",tabPython:"بايثون",tabTeacher:"المعلّم الذكي",
 boardsTitle:"اضغط على أي جزء لتتعرف عليه",boardsHint:"كل جزء مرقّم في اللوحة يفتح شرحًا قصيرًا: ما هو، وماذا يفعل، ومعلومة تتذكرها.",
 pickPart:"اختار جزءًا مرقّمًا على اللوحة، أو من الأزرار تحت.",
@@ -23,7 +23,7 @@ teacherTitle:"اسأل نوفا، معلّمك الذكي",teacherHint:"اسأل
 placeholder:"اكتب سؤالك…",send:"اسأل",online:"المعلّم الذكي متصل",offline:"وضع عدم الاتصال — إجابات مدمجة",
 thinking:"نوفا يفكّر…",who:"نوفا",
 greet:"أهلًا! أنا نوفا، معلّمك الذكي في هذه الصفحة. اسألني أي شيء عن الأردوينو أو الراسبيري باي أو بايثون، أو اضغط على سؤال من الأسفل.",
-photoBy:"الصورة",diagramNote:"رسم مبسط للوحة.",viewPhoto:"صورة حقيقية",viewDiagram:"رسم توضيحي",foot:"معمل المهام · اتعلم الروبوتكس والفضاء والذكاء الاصطناعي بالعربي والإنجليزي",back2:"حقوق الصور"}};
+photoBy:"الصورة",diagramNote:"رسم مبسط للوحة.",viewPhoto:"صورة حقيقية",viewDiagram:"رسم توضيحي",foot:"معمل المهام · تعلّم الروبوتات والفضاء والذكاء الاصطناعي بالعربية والإنجليزية",back2:"حقوق الصور"}};
 
 let LANG=localStorage.getItem("lab-lang")||"en";
 const t=k=>STR[LANG][k]||k;
@@ -105,7 +105,7 @@ parts:[
  draw:`<rect x="770" y="420" width="70" height="50" rx="4" fill="#111" stroke="#334155"/>${dotpins(787,435,3,26)}${dotpins(787,455,3,26)}<text x="805" y="490" font-size="11" fill="#bfe9f2" text-anchor="middle" font-family="sans-serif">ICSP</text>`,
  hit:`<rect class="hit" x="766" y="416" width="78" height="58"/>`,glow:`<rect class="glow" x="770" y="420" width="70" height="50" rx="4"/>`,
  en:{name:"ICSP header",what:"The 2×3 pin block — a direct line into the chip.",does:"Engineers use it to burn the bootloader or program the chip without USB. Beginners rarely need it, but it is how the board first came alive.",tip:"Advanced: this is how you revive a 'bricked' Uno."},
- ar:{name:"مدخل ICSP",what:"بلوك الـ6 أطراف (2×3) — خط مباشر جوّه الشريحة.",does:"يستخدمه المهندسون في حرق الـbootloader أو برمجة الشريحة دون USB. نادرًا ما يحتاجه المبتدئون.",tip:"للمحترفين: هذا ما يعيد لوحة Uno «الميتة» إلى الحياة."}}
+ ar:{name:"مدخل ICSP",what:"بلوك الـ6 أطراف (2×3) — خط مباشر داخل الشريحة.",does:"يستخدمه المهندسون في حرق الـbootloader أو برمجة الشريحة دون USB. نادرًا ما يحتاجه المبتدئون.",tip:"للمحترفين: هذا ما يعيد لوحة Uno «الميتة» إلى الحياة."}}
 ]};
 
 const RPI={viewBox:"0 0 900 560",base:`
@@ -165,7 +165,7 @@ parts:[
  draw:`<rect x="560" y="495" width="80" height="42" rx="4" fill="#e7d8b0" stroke="#b8a070" stroke-width="2"/><rect x="568" y="510" width="64" height="12" fill="#b8a070"/>`,
  hit:`<rect class="hit" x="556" y="491" width="88" height="50"/>`,glow:`<rect class="glow" x="560" y="495" width="80" height="42" rx="4"/>`,
  en:{name:"Camera port (CSI)",what:"The flat ribbon connector for the official Pi Camera.",does:"The camera talks straight to the graphics processor, so video stays fast and smooth — perfect for computer-vision projects.",tip:"Lift the collar, slide the ribbon in, press the collar down."},
- ar:{name:"منفذ الكاميرا (CSI)",what:"موصّل الشريط المسطح الخاص بكاميرا الباي الرسمية.",does:"تتحدث الكاميرا مع معالج الرسوميات مباشرة، فيبقى الفيديو سريعًا وسلسًا، وهذا مثالي لمشاريع الرؤية الحاسوبية.",tip:"ارفع الحلقة، دخّل الشريط، واقفل الحلقة تاني."}},
+ ar:{name:"منفذ الكاميرا (CSI)",what:"موصّل الشريط المسطح الخاص بكاميرا الباي الرسمية.",does:"تتحدث الكاميرا مع معالج الرسوميات مباشرة، فيبقى الفيديو سريعًا وسلسًا، وهذا مثالي لمشاريع الرؤية الحاسوبية.",tip:"ارفع الحلقة، وأدخل الشريط، ثم أغلق الحلقة مجددًا."}},
 {id:"dsi",badge:[90,235],
  draw:`<rect x="35" y="180" width="36" height="110" rx="4" fill="#e7d8b0" stroke="#b8a070" stroke-width="2"/><rect x="47" y="192" width="12" height="86" fill="#b8a070"/>`,
  hit:`<rect class="hit" x="31" y="176" width="44" height="118"/>`,glow:`<rect class="glow" x="35" y="180" width="36" height="110" rx="4"/>`,
@@ -272,7 +272,7 @@ const LESSONS=[
  ar:{title:"المتغيرات — تسمية الأشياء",tag:"تخزين القيم",body:"المتغير علبة عليها اسم تخزّن قيمة: نصًا (string) أو عددًا صحيحًا (int) أو كسرًا (float) أو صح/خطأ (bool). أنت تختار الاسم، ويعرف بايثون النوع وحده.",cap:"الأسماء الكويسة نص الكود الكويس."},
  code:'robot = "ORBIT"      # string\nwheels = 6           # int\nvoltage = 3.3        # float\nis_alive = True      # bool\nprint(robot, "has", wheels, "wheels")'},
 {en:{title:"Loops — do it again",tag:"for & while",body:"Loops repeat actions without copy-paste. for counts through a range; while keeps going as long as a condition is true. This is exactly how a robot blinks forever.",cap:"range(5) gives 0, 1, 2, 3, 4 — counting starts at zero."},
- ar:{title:"الحلقات — كرّرها تاني",tag:"for وwhile",body:"الحلقات تكرر الأوامر دون نسخ ولصق. for تعدّ في مدى؛ وwhile تبقى تعمل ما دام الشرط صحيحًا. هكذا بالضبط يومض الروبوت إلى الأبد.",cap:"range(5) تعطيك 0 و1 و2 و3 و4: العد يبدأ من الصفر."},
+ ar:{title:"الحلقات — كرّرها مجددًا",tag:"for وwhile",body:"الحلقات تكرر الأوامر دون نسخ ولصق. for تعدّ في مدى؛ وwhile تبقى تعمل ما دام الشرط صحيحًا. هكذا بالضبط يومض الروبوت إلى الأبد.",cap:"range(5) تعطيك 0 و1 و2 و3 و4: العد يبدأ من الصفر."},
  code:'for i in range(5):\n    print("Blink", i)\n\ncount = 3\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint("Liftoff!")'},
 {en:{title:"Functions — your own commands",tag:"def & return",body:"A function packages steps under one name so you can reuse them. def creates it, arguments feed it data, and return hands back a result. Good programs are mostly small, well-named functions.",cap:"Write once, call a thousand times."},
  ar:{title:"الدوال — أوامر من صنعك",tag:"def وreturn",body:"الدالة تجمّع خطوات تحت اسم واحد لإعادة استخدامها. def تنشئها، والمدخلات تغذّيها بالبيانات، وreturn ترجع النتيجة. أغلب البرامج الجيدة دوال صغيرة بأسماء واضحة.",cap:"اكتب مرة، نادِ ألف مرة."},
