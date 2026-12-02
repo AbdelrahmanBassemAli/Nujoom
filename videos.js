@@ -301,6 +301,7 @@ function mount(v){
   <div class="vid-wrap"><video controls playsinline preload="metadata" poster="${v.poster[l]}${q}" src="${v.src[l]}${q}"></video></div>
   <p class="vid-credit">${v.credit[l]}</p>`;
 }
+window.NJVIDEOS=VIDEOS;
 function run(){addSub();VIDEOS.forEach(mount)}
 (window.EXT_RENDER=window.EXT_RENDER||[]).push(run);
 run();
