@@ -3,7 +3,7 @@
    (canvas only, no dependencies, works offline) and share or download it. */
 (function(){
 
-const TRACK={robotics:"Robotics",space:"Orbits & Space",ai:"AI in Python",cubesat:"CubeSat Design"};
+const TRACK={robotics:"Robotics",space:"Orbits & Space",ai:"AI in Python",cubesat:"CubeSat Design",rover:"Planetary Rovers"};
 
 function roundRect(g,x,y,w,h,r){
   g.beginPath();

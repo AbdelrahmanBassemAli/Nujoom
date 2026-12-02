@@ -24,6 +24,12 @@ const WORLDS={
   move:{en:["📡","Budget challenge","Break the power budget on purpose: raise the payload until it goes red, then bring it back to green by changing one thing at a time."],ar:["📡","تحدي الميزانية","اكسر ميزانية الطاقة عمدًا: زوّد الحمولة لحد ما تبقى حمرا، وبعدين رجّعها خضرا بتغيير حاجة واحدة كل مرة."]},
   rail:{en:["Size","Orbit","Payload","Budget"],ar:["الحجم","المدار","الحمولة","الميزانية"]},
   lbl:{why:["🛰","Mission reason","سبب المهمة"],mist:["⚠️","Design trap","فخ التصميم"],tryit:["📡","Try in the sim","جرّب في المحاكي"],fun:["✨","CubeSat fact","معلومة كيوبسات"]}},
+ rover:{i:"🚙",en:["The Mars Yard","Drive it, sense it, trust it"],ar:["ساحة المريخ","سوقه، حسّه، اثق فيه"],
+  teachEn:["Learn like a rover driver","Every move is planned first, then the rover checks the ground itself. Slow is smooth, smooth is fast."],
+  teachAr:["اتعلم زي سايق روفر","كل حركة بتتخطط الأول، وبعدين الروفر بيتأكد من الأرض بنفسه. اللي بيمشي بهدوء بيوصل أسرع."],
+  move:{en:["🚙","Driver challenge","Set the signal delay to 6 seconds and still reach the flag. That is what Earth operators live with. Then flip AutoNav and feel the difference."],ar:["🚙","تحدي السواقة","خلّي تأخير الإشارة 6 ثواني وحاول توصل للعلَم. ده اللي مشغّلي الأرض عايشين فيه. وبعدين شغّل AutoNav واحس بالفرق."]},
+  rail:{en:["Plan","Drive","Sense","Arrive"],ar:["خطط","سوق","احس","اوصل"]},
+  lbl:{why:["🌍","Why it matters on Mars","أهميتها على المريخ"],mist:["🪨","Driving trap","فخ السواقة"],tryit:["🚙","Try in the sim","جرّب في المحاكي"],fun:["✨","Rover fact","معلومة روفر"]}},
  ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
   teachAr:["اتعلم زي عالم بيانات","اقرا الفكرة، خمّن الناتج، شغّل الخلية، وبعدين اتأكد إنت صح ولا لأ."],
@@ -42,7 +48,7 @@ function fit(){const d=1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;i
 
 /* ---------- scenes ---------- */
 function build(w){
-  if(w==="cubesat")w="space"; /* the CubeSat world flies the deep-space scene */
+  if(w==="cubesat"||w==="rover")w="space"; /* CubeSat and rover worlds fly the deep-space scene */
   const n=lite?.5:1,m=mobile()?.6:1,k=n*m;scene={w,parts:[]};
   if(w==="robotics"){
     const g=44,cols=Math.ceil(W/g),rows=Math.ceil(H/g),N=Math.round(16*k+4);
