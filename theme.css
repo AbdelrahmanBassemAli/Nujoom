@@ -1,0 +1,28 @@
+/* Theme system: toggle button + hand-tuned light-mode fixes.
+   Bulk color overrides live in theme-auto.css (generated). */
+
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;flex:none;
+  border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--muted);cursor:pointer;padding:0}
+.theme-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+.theme-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.theme-btn svg{display:block}
+@media(max-width:759px){.theme-btn{width:33px;height:33px}}
+
+/* Generated overrides raise specificity above the site's own [hidden]{display:none} guards; restore them. */
+html[data-theme="light"] [hidden]{display:none!important}
+
+/* Stars: faint texture in light mode */
+html[data-theme="light"] .stars{opacity:.22}
+html[data-theme="light"] .stars-2{opacity:.1}
+
+/* Shooting-star streaks are invisible on a light sky */
+html[data-theme="light"] .g-shoot{opacity:0!important}
+
+/* Brand/logo glow reads better toned down on light */
+html[data-theme="light"] .brand img{box-shadow:0 0 14px -4px #0888b866}
+html[data-theme="light"] .hero-logo{box-shadow:0 0 28px -8px #0888b877}
+
+/* Video panels, simulator stages and code blocks keep their dark "screen" look on purpose. */
