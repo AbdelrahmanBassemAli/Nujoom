@@ -6,6 +6,7 @@
 <title>Nujoom Mission Lab: Robotics, Space &amp; AI in Python</title>
 <meta name="description" content="Mission Lab: 58 written articles and 39 narrated video lessons in English and Arabic on robotics, space and AI in Python, with live simulators, quizzes and NOVA the AI teacher. By Nujoom Space Engineers.">
 <meta name="theme-color" content="#050b1b">
+<script>(function(){try{var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=localStorage.getItem("nj-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
 <meta name="application-name" content="Nujoom Mission Lab">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40,6 +41,8 @@
 <link rel="stylesheet" href="worlds.css?v=24">
 <link rel="stylesheet" href="reels4.css?v=27">
 <link rel="stylesheet" href="launch.css?v=40">
+<link rel="stylesheet" href="theme-auto.css?v=44">
+<link rel="stylesheet" href="theme.css?v=44">
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
@@ -49,6 +52,7 @@
   <div class="top-row">
     <a class="brand" href="#home" id="brand" aria-label="Mission Lab home"><img src="assets/nova.svg" alt="" width="40" height="40"><span><b data-i18n="title">Mission Lab</b><small data-i18n="tagline">Robotics · Space · AI</small></span></a>
     <div class="top-tools">
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch theme"><svg class="tb-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="5.2" y1="5.2" x2="7" y2="7"/><line x1="17" y1="17" x2="18.8" y2="18.8"/><line x1="5.2" y1="18.8" x2="7" y2="17"/><line x1="17" y1="7" x2="18.8" y2="5.2"/></g></svg><svg class="tb-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden><path d="M20 13.2A8.1 8.1 0 0 1 10.8 4 6.6 6.6 0 1 0 20 13.2z" fill="currentColor"/></svg></button>
       <button type="button" class="install-btn" id="installBtn" hidden data-i18n="install">Install app</button>
       <div class="lang" role="group" aria-label="Language">
         <button id="langEn" type="button">EN</button>
@@ -160,5 +164,6 @@
 <script src="videos.js?v=39"></script>
 <script src="launch.js?v=40"></script>
 <script src="consent.js?v=39"></script>
+<script src="theme.js?v=44"></script>
 </body>
 </html>
