@@ -31,14 +31,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="hub.css">
-<link rel="stylesheet" href="orbitworks.css">
+<link rel="stylesheet" href="polish.css?v=43">
 <link rel="stylesheet" href="najm.css">
 <link rel="stylesheet" href="glow.css">
 <link rel="stylesheet" href="reels.css?v=22">
 <link rel="stylesheet" href="studio.css?v=22">
 <link rel="stylesheet" href="fun.css?v=23">
 <link rel="stylesheet" href="worlds.css?v=24">
-<link rel="stylesheet" href="reels4.css?v=26">
+<link rel="stylesheet" href="reels4.css?v=27">
 <link rel="stylesheet" href="launch.css?v=40">
 </head>
 <body>
@@ -58,13 +58,11 @@
   </div>
   <nav class="areas" role="tablist" aria-label="Areas">
     <button type="button" role="tab" data-area="home"><i aria-hidden="true">⌂</i><span data-i18n="navHome">Home</span></button>
-    <button type="button" role="tab" data-area="ow" class="nav-ow"><i aria-hidden="true">🚀</i><span data-i18n="areaOw">Orbitworks prep</span></button>
     <button type="button" role="tab" data-area="robotics"><i aria-hidden="true">🤖</i><span data-i18n="areaRobotics">Robotics</span></button>
     <button type="button" role="tab" data-area="space"><i aria-hidden="true">🛰</i><span data-i18n="areaSpace">Orbits &amp; Space</span></button>
     <button type="button" role="tab" data-area="ai"><i aria-hidden="true">🧠</i><span data-i18n="areaAi">AI in Python</span></button>
     <button type="button" class="nav-nova" id="navNova"><i aria-hidden="true">✦</i><span data-i18n="navNova">Ask NOVA</span></button>
     <button type="button" class="listen-open" id="listenOpen"><i aria-hidden="true">🎙</i><span data-i18n="listenOpen">Listen mode</span></button>
-    <button type="button" class="mock-open" id="mockOpen"><i aria-hidden="true"></i><span data-i18n="mqOpen">Mock interview</span></button>
     <button type="button" class="reels-open" id="reelsOpen" aria-expanded="false" aria-haspopup="dialog"><i aria-hidden="true">▶</i><span data-i18n="rlOpen">Reels</span></button>
   </nav>
   <div class="subnav" id="subnav" aria-label="On this page"></div>
@@ -72,7 +70,6 @@
 
 <main>
   <div class="area" id="area-home"><div id="homeRoot"></div></div>
-  <div class="area" id="area-ow"><div id="owRoot"></div></div>
   <div class="area" id="area-robotics">
   <section id="boards" class="panel">
     <h2 data-i18n="boardsTitle">Tap a part to learn it</h2>
@@ -136,7 +133,6 @@
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 
 <div id="listenRoot"></div>
-<div id="mockRoot"></div>
 <div id="reelsRoot"></div>
 <div id="modalRoot"></div>
 <script src="lab.js"></script>
@@ -144,14 +140,9 @@
 <script src="space.js"></script>
 <script src="ai.js"></script>
 <script src="listen.js"></script>
-<script src="mock.js"></script>
 <script src="diagrams.js"></script>
 <script src="content.js"></script>
 <script src="hub.js"></script>
-<script src="ow-diagrams.js"></script>
-<script src="ow-content.js"></script>
-<script src="ow-nova.js"></script>
-<script src="orbitworks.js"></script>
 <script src="motion.js"></script>
 <script>boot();</script>
 <script src="najm.js"></script>

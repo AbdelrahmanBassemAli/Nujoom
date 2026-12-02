@@ -1,0 +1,31 @@
+/* Premium polish layer. Loaded after the other stylesheets. */
+:root{--soft-glow:0 18px 50px -22px #56e4ffaa}
+::selection{background:#ac8bff55;color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+*{scrollbar-width:thin;scrollbar-color:#2a3a78 transparent}
+
+/* ----- global polish ----- */
+.panel{position:relative;background:linear-gradient(180deg,#0e1c4acc,#0a1334cc);box-shadow:0 1px 0 #ffffff0d inset,0 20px 50px -34px #000}
+.panel::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,#56e4ff66,#ac8bff55,transparent);border-radius:20px 20px 0 0;pointer-events:none}
+.lesson{transition:border-color .25s,box-shadow .3s,transform .25s}
+.lesson:hover{border-color:#56e4ff66}
+.lesson.open{border-color:#56e4ff88;box-shadow:var(--soft-glow)}
+.lesson.open .l-body,.area .lesson.open .l-body{max-height:3200px}
+.l-body{transition:max-height .5s cubic-bezier(.22,1,.36,1)}
+.lesson.open .l-body>*{animation:polFade .5s both}
+.lesson.open .l-body>*:nth-child(2){animation-delay:.06s}.lesson.open .l-body>*:nth-child(3){animation-delay:.12s}.lesson.open .l-body>*:nth-child(4){animation-delay:.18s}
+@keyframes polFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar b{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--aurora));background-size:200% 100%;animation:polShim 4s linear infinite}
+@keyframes polShim{to{background-position:-200% 0}}
+.area-card{background:linear-gradient(180deg,#0e1c4acc,#0a1334cc)}
+.area-card:hover{box-shadow:var(--soft-glow)}
+.hero h2{background-size:200% 100%;animation:polShim 9s linear infinite}
+.primary,.quick button{background:linear-gradient(135deg,#0f3a52,#2a1d78);box-shadow:0 8px 26px -14px #56e4ff}
+.primary:hover,.quick button:hover{box-shadow:0 10px 32px -10px #56e4ffcc;transform:translateY(-1px)}
+.ghost{border:1px solid #ffffff2a;background:#ffffff0a;color:var(--ink);border-radius:999px;padding:10px 18px;font:700 14px/1 inherit;cursor:pointer;transition:border-color .2s,background .2s,transform .16s}
+.ghost:hover{border-color:var(--cyan);background:#56e4ff12}.ghost:active{transform:scale(.96)}
+.bnav button i svg{transition:transform .25s}.bnav button.on i svg{transform:translateY(-2px) scale(1.12)}
+.subnav button.on,.subnav button:focus-visible{border-color:var(--cyan)}
+.bar{overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){.hero h2,.bar b,.lesson.open .l-body>*{animation:none!important}}

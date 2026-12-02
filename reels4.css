@@ -59,7 +59,14 @@
 .vid-panel .vid-wrap{display:flex;justify-content:center;margin:14px 0 6px}
 .vid-panel video{width:min(100%,340px);aspect-ratio:9/16;max-height:78vh;border-radius:20px;background:#050a1c;border:1px solid #ffffff22;box-shadow:0 14px 40px #0009,0 0 0 1px #56e4ff33;object-fit:contain}
 .vid-panel .vid-credit{text-align:center;font-size:12px;opacity:.6;margin:6px 0 0}
-@media(min-width:900px){.vid-panel{max-width:760px}}
+@media(min-width:900px){
+ .vid-panel{display:grid;grid-template-columns:300px 1fr;column-gap:34px;align-items:center}
+ .vid-panel h2,.vid-panel .hint,.vid-panel .vid-credit{grid-column:2;text-align:start}
+ .vid-panel{grid-template-rows:1fr auto auto auto 1fr}
+ .vid-panel h2{grid-row:2}.vid-panel .hint{grid-row:3}.vid-panel .vid-credit{grid-row:4}
+ .vid-panel .vid-wrap{grid-column:1;grid-row:1 / -1;margin:0}
+ .vid-panel video{width:300px}
+}
 .rl-wrap .rl-title{unicode-bidi:plaintext}
 body:has(.rl-wrap:not([hidden])) #worldEnter,body:has(.rl-wrap:not([hidden])) #worldFlash{display:none!important}
 

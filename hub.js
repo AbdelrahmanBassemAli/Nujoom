@@ -19,7 +19,7 @@ Object.assign(STR.en,{
  installNow:"Install now",installedOk:"Installed. Open Mission Lab from your home screen.",
  markDone:"Mark as learned",isDone:"Learned ✓",
  subBoards:"Boards",subPython:"Python",subElec:"Electronics",subProjects:"Projects",subQuiz:"Quiz",
- subSim:"Orbit simulator",subTypes:"Orbit types",subGnss:"GNSS demo",subGallery:"Photos",subConcepts:"Concepts",subCareer:"Career",
+ subSim:"Orbit simulator",subTypes:"Orbit types",subGnss:"GNSS demo",subGallery:"Photos",subConcepts:"Concepts",
  subRegress:"Regression",subKnn:"k-NN",subLessons:"Lessons",
  elecTitle:"Electronics essentials",elecHint:"The short theory behind every circuit, from Ohm's law to safe power.",
  projTitle:"Build projects",projHint:"Six projects from a night light to a CanSat-style probe. Each lists parts, the idea, and starter code.",
@@ -47,7 +47,7 @@ Object.assign(STR.ar,{
  installNow:"ثبّت الآن",installedOk:"اتثبّت. افتح معمل المهام من الشاشة الرئيسية.",
  markDone:"علّم إنه اتعلّم",isDone:"اتعلّم ✓",
  subBoards:"اللوحات",subPython:"بايثون",subElec:"الإلكترونيات",subProjects:"المشاريع",subQuiz:"اختبار",
- subSim:"محاكي المدارات",subTypes:"أنواع المدارات",subGnss:"عرض GNSS",subGallery:"الصور",subConcepts:"المفاهيم",subCareer:"الوظائف",
+ subSim:"محاكي المدارات",subTypes:"أنواع المدارات",subGnss:"عرض GNSS",subGallery:"الصور",subConcepts:"المفاهيم",
  subRegress:"الانحدار",subKnn:"k-NN",subLessons:"الدروس",
  elecTitle:"أساسيات الإلكترونيات",elecHint:"النظرية المختصرة ورا كل دايرة، من قانون أوم لحد الكهربا الآمنة.",
  projTitle:"ابني مشاريع",projHint:"ستة مشاريع من أباجورة لحد مجس على طريقة CanSat. كل مشروع فيه القطع والفكرة وكود البداية.",
@@ -117,7 +117,7 @@ function injectPanels(){
    <section class="panel quiz-panel" id="quiz-robotics"><h2 data-i18n="quizTitle"></h2><p class="hint" data-i18n="quizHint"></p><div class="quiz" data-area="robotics"></div></section>`);
   const conc=$("#spConcepts").closest(".panel");
   conc.insertAdjacentHTML("beforebegin",`<section class="panel" id="gallery"><h2 data-i18n="galTitle"></h2><p class="hint" data-i18n="galHint"></p><div class="gallery" id="galGrid"></div></section>`);
-  $("#spInterview").closest(".panel").insertAdjacentHTML("afterend",`<section class="panel quiz-panel" id="quiz-space"><h2 data-i18n="quizTitle"></h2><p class="hint" data-i18n="quizHint"></p><div class="quiz" data-area="space"></div></section>`);
+  $("#spConcepts").closest(".panel").insertAdjacentHTML("afterend",`<section class="panel quiz-panel" id="quiz-space"><h2 data-i18n="quizTitle"></h2><p class="hint" data-i18n="quizHint"></p><div class="quiz" data-area="space"></div></section>`);
   $("#aiLessons").closest(".panel").insertAdjacentHTML("afterend",`<section class="panel quiz-panel" id="quiz-ai"><h2 data-i18n="quizTitle"></h2><p class="hint" data-i18n="quizHint"></p><div class="quiz" data-area="ai"></div></section>`);
 }
 injectPanels();
@@ -185,7 +185,7 @@ function renderHome(){
     <p class="hero-kicker">${t("heroKicker")}</p>
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
-    <div class="quick"><button type="button" data-qa="mock">${ic("nova")} ${t("mqOpen")}</button><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
+    <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
     <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="4">0</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
@@ -200,7 +200,7 @@ function renderHome(){
   });
   $$("[data-qa]",$("#homeRoot")).forEach(b=>b.addEventListener("click",()=>{
     const q=b.dataset.qa;
-    if(q==="mock")$("#mockOpen").click();else if(q==="nova")gotoNova();else if(q==="listen")$("#listenOpen").click();
+    if(q==="nova")gotoNova();else if(q==="listen")$("#listenOpen").click();
     else{setArea("robotics");setTimeout(()=>$("#quiz-robotics").scrollIntoView({behavior:"smooth",block:"start"}),60)}
   }));
   $("#installNow").addEventListener("click",doInstall);
@@ -279,7 +279,7 @@ function renderQuizzes(){$$(".quiz").forEach(renderQuiz)}
 /* ---------- subnav ---------- */
 const SUB={
  robotics:[["#boards","subBoards"],["#python","subPython"],["#elec","subElec"],["#projects","subProjects"],["#quiz-robotics","subQuiz"]],
- space:[["#orbits","subSim"],["#orbTypes","subTypes",1],["#gnss","subGnss"],["#gallery","subGallery"],["#spConcepts","subConcepts",1],["#spInterview","subCareer",1],["#quiz-space","subQuiz"]],
+ space:[["#orbits","subSim"],["#orbTypes","subTypes",1],["#gnss","subGnss"],["#gallery","subGallery"],["#spConcepts","subConcepts",1],["#quiz-space","subQuiz"]],
  ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]]
 };
 function renderSubnav(){
@@ -295,7 +295,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["ow","navOw"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }

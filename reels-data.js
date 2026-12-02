@@ -193,7 +193,7 @@ R("HEO — Molniya and other elliptical orbits","space","Molniya: a stretched el
 R("What is an orbit?","space","Falling that keeps missing","سقوط بيفضل يغلط الأرض",{k:"orbit",v:"fall",rx:70,ry:70,n:1,dur:6,er:30,labels:[[150,16,"7.7 km/s",14,C.yl]]},[
  ["An orbit is falling that keeps missing the ground.","المدار هو سقوط بيفضل يغلط الأرض.","point"],
  ["The satellite moves sideways so fast, about 7.7 kilometres a second, that as it falls, Earth's surface curves away beneath it.","القمر بيتحرك جنب بسرعة كبيرة، حوالي 7.7 كم في الثانية، فكل ما يقع سطح الأرض بيتحني من تحته.","wow"],
- ["One sentence for the interview: an orbit is a balance between sideways speed and gravity.","جملة للمقابلة: المدار توازن بين السرعة الجانبية والجاذبية.","happy"]]);
+ ["One sentence to remember: an orbit is a balance between sideways speed and gravity.","جملة تفتكرها: المدار توازن بين السرعة الجانبية والجاذبية.","happy"]]);
 R("What is an orbit?","space","Why astronauts float","ليه رواد الفضاء بيعوموا",{k:"duel",a:["👩‍🚀","Astronaut",null],b:["🛰️","Station",null],tag:["both in free fall","الاتنين في سقوط حر"]},[
  ["Gravity never switches off up there. It is still strong at the station's height.","الجاذبية عمرها ما بتقفل هناك. لسه قوية على ارتفاع المحطة.","think"],
  ["Astronauts float because they and the station fall together, in free fall.","رواد الفضاء بيعوموا لأنهم والمحطة بيقعوا مع بعض، سقوط حر.","point"],
@@ -281,11 +281,11 @@ R("Space debris and safety","space","Tracking and avoiding","التتبع وتج
 R("Space debris and safety","space","Kessler syndrome","متلازمة كيسلر",{k:"chain",nodes:[["💥","Crash",C.pk],["🪨","Debris",C.or],["💥","More crashes",C.pk],["🚫","Orbit lost",C.vi]],tag:"chain reaction"},[
  ["Kessler syndrome is the fear of a chain reaction of collisions.","متلازمة كيسلر هي الخوف من تفاعل متسلسل من التصادمات.","point"],
  ["Each crash makes more debris, which causes more crashes, until an orbit becomes unusable.","كل تصادم بيعمل حطام أكتر، والحطام بيعمل تصادمات أكتر، لحد ما المدار يبقى مش صالح.","wow"],
- ["Space sustainability is a hot topic. A great thing to mention in interviews.","استدامة الفضاء موضوع ساخن. حاجة حلوة تذكرها في المقابلات.","happy"]]);
+ ["Space sustainability is a hot topic.","استدامة الفضاء موضوع ساخن.","happy"]]);
 R("The UAE in space","space","The UAE in space","الإمارات في الفضاء",{k:"chain",nodes:[["🏛️","2014",C.cy],["🛰️","Nayif-1",C.vi],["🔭","KhalifaSat",C.gr],["🔴","Hope",C.pk]],tag:"UAE Space Agency → Mars"},[
  ["The UAE Space Agency was founded in 2014. MBRSC in Dubai built Nayif-1, a CubeSat, and KhalifaSat.","وكالة الإمارات للفضاء اتأسست 2014. ومركز محمد بن راشد في دبي بنى نايف-1، كيوبسات، وخليفة سات.","point"],
  ["And the Hope probe, which entered Mars orbit in February 2021.","ومسبار الأمل، اللي دخل مدار المريخ في فبراير 2021.","wow"],
- ["This is general background. Before any interview, read the company's own website and news.","دي خلفية عامة. قبل أي مقابلة، اقرا موقع الشركة وأخبارها.","think"]]);
+ ["This is general background. For details, read the agency's own website and news.","دي خلفية عامة. للتفاصيل، اقرا موقع الجهة وأخبارها.","think"]]);
 
 /* ===== Space: more ===== */
 R("Rockets and the rocket equation","space","Rocket equation: Δv = ve × ln(m0/mf)","معادلة الصاروخ: Δv = ve × ln(m0/mf)",{k:"rocket",tag:"Δv = ve · ln(m0 / mf)"},[
@@ -373,4 +373,4 @@ R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: الروبوت �
 R("Space project: spot a bad sensor reading","ai","z-score: spot a bad reading","z-score: اكتشف القراءة الغلط",{k:"bars",bars:[["t1",.4,C.cy,""],["t2",.45,C.cy,""],["t3",.42,C.cy,""],["t4",.95,C.pk,"z>3"],["t5",.44,C.cy,""]],line:.7,tag:"anomaly"},[
  ["Satellites send telemetry: temperatures, voltages, currents. How do you spot a bad reading?","الأقمار بتبعت تليمتري: حرارة وفولت وتيار. إزاي تكتشف قراءة غلط؟","point"],
  ["Use the z-score: how many standard deviations a reading is from the average. Beyond 2 or 3 deserves a look.","استخدم الـz-score: القراءة بعيدة كام انحراف معياري عن المتوسط. أكتر من 2 أو 3 تستاهل نظرة.","think"],
- ["Real systems use richer models, but the idea is the same. A nice story for a space interview.","الأنظمة الحقيقية بتستخدم موديلات أغنى، بس الفكرة واحدة. حكاية حلوة لمقابلة فضاء.","happy"]]);
+ ["Real systems use richer models, but the idea is the same. A nice space story.","الأنظمة الحقيقية بتستخدم موديلات أغنى، بس الفكرة واحدة. حكاية فضاء حلوة.","happy"]]);

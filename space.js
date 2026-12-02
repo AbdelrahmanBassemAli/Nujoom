@@ -1,5 +1,5 @@
 "use strict";
-/* Orbits & Space area: orbit simulator, GNSS demo, concept cards, interview prep, NOVA knowledge */
+/* Orbits & Space area: orbit simulator, GNSS demo, concept cards, NOVA knowledge */
 Object.assign(STR.en,{
  orbTitle:"Orbit simulator",orbHint:"Set the lowest and highest point of an orbit. The satellite moves with Kepler's laws: faster near Earth, slower far away. The flag on Earth turns with the planet, so you can see why GEO looks fixed.",
  perigee:"Lowest point (perigee)",apogee:"Highest point (apogee)",alt:"km",
@@ -11,7 +11,7 @@ Object.assign(STR.en,{
  gnssTitle:"How GNSS finds you",gnssHint:"Tap anywhere on the map to move the receiver. Each satellite measures its distance by signal travel time. Add a clock error and watch the circles stop meeting, then fix it with one more satellite.",
  gClock:"Receiver clock error",gMode2:"2 satellites (ignore clock)",gMode3:"3 satellites (solve clock too)",gErr:"Position error",gErr0:"none",
  gNote:"Toy 2D model. Real GNSS works in 3D, so it needs 4 satellites: x, y, z and time. A clock error of 1 microsecond is about 300 m.",
- conceptsTitle:"Space concepts",interviewTitle:"Career and interview prep",interviewHint:"Short frameworks you can adapt. Use your own real experience, NOVA only gives the structure."});
+ conceptsTitle:"Space concepts"});
 Object.assign(STR.ar,{
  orbTitle:"محاكي المدار",orbHint:"حدد أقل وأعلى نقطة في المدار. القمر الصناعي بيتحرك بقوانين كبلر: أسرع قريب من الأرض وأبطأ بعيد عنها. العلم على الأرض بيلف مع الكوكب، فتشوف ليه الـGEO شكله ثابت.",
  perigee:"أقل نقطة (الحضيض)",apogee:"أعلى نقطة (الأوج)",alt:"كم",
@@ -23,7 +23,7 @@ Object.assign(STR.ar,{
  gnssTitle:"إزاي الـGNSS بيعرف مكانك",gnssHint:"دوس في أي مكان على الخريطة عشان تحرك المستقبِل. كل قمر بيقيس بعده من زمن وصول الإشارة. زوّد خطأ في الساعة وشوف الدواير ما بقتش تتقابل، وبعدين صلّحه بقمر زيادة.",
  gClock:"خطأ ساعة المستقبِل",gMode2:"قمرين (تجاهل الساعة)",gMode3:"3 أقمار (احسب الساعة كمان)",gErr:"خطأ الموقع",gErr0:"صفر",
  gNote:"نموذج ثنائي الأبعاد للتبسيط. الـGNSS الحقيقي ثلاثي الأبعاد فبيحتاج 4 أقمار: x وy وz والوقت. خطأ ساعة ميكروثانية واحدة يساوي حوالي 300 متر.",
- conceptsTitle:"مفاهيم الفضاء",interviewTitle:"تحضير الوظائف والمقابلات",interviewHint:"هياكل قصيرة تعدّلها على مزاجك. استخدم خبرتك الحقيقية، ونوفا بيدّيك الشكل بس."});
+ conceptsTitle:"مفاهيم الفضاء"});
 
 const MU=398600.4418,RE=6378.137;
 const hm=min=>{const h=Math.floor(min/60),m=Math.round(min-h*60);return h?`${h}h ${m}m`:`${m} min`};
@@ -41,8 +41,8 @@ const ORBTYPES=[
  ar:{title:"HEO — مولنيا والمدارات الإهليلجية",tag:"زمن دورة 12 ساعة، ميل 63.4 درجة",body:"قطع ناقص مستطيل جدًا: حضيض منخفض وأوج عالي جدًا. القمر بيزحف قرب الأوج (قانون كبلر التاني) فبيفضل فوق خطوط العرض العالية لساعات. روسيا استخدمت مدارات مولنيا لأن الـGEO بيغطي أقصى شمالها ضعيف. 63.4 درجة هو الميل الخاص اللي المدار عنده ما بيلفش.",cap:"جرّب إعداد Molniya في المحاكي."}}];
 
 const CONCEPTS=[
-{en:{title:"What is an orbit?",tag:"falling around the Earth",body:"An orbit is falling that keeps missing the ground. A satellite moves sideways so fast (about 7.7 km/s in LEO) that as it falls, the Earth's surface curves away beneath it. Gravity never switches off up there; the astronauts float because they and the station are in free fall together.",cap:"One sentence for the interview: an orbit is a balance between sideways speed and gravity."},
- ar:{title:"يعني إيه مدار؟",tag:"سقوط حوالين الأرض",body:"المدار هو سقوط بيفضل يغلط الأرض. القمر بيتحرك جنب بسرعة كبيرة (حوالي 7.7 كم/ث في LEO) فكل ما يقع سطح الأرض بيتحني من تحته. الجاذبية ما بتقفلش هناك؛ رواد الفضاء بيعوموا لأنهم والمحطة في سقوط حر مع بعض.",cap:"جملة للمقابلة: المدار توازن بين السرعة الجانبية والجاذبية."}},
+{en:{title:"What is an orbit?",tag:"falling around the Earth",body:"An orbit is falling that keeps missing the ground. A satellite moves sideways so fast (about 7.7 km/s in LEO) that as it falls, the Earth's surface curves away beneath it. Gravity never switches off up there; the astronauts float because they and the station are in free fall together.",cap:"One sentence to remember: an orbit is a balance between sideways speed and gravity."},
+ ar:{title:"يعني إيه مدار؟",tag:"سقوط حوالين الأرض",body:"المدار هو سقوط بيفضل يغلط الأرض. القمر بيتحرك جنب بسرعة كبيرة (حوالي 7.7 كم/ث في LEO) فكل ما يقع سطح الأرض بيتحني من تحته. الجاذبية ما بتقفلش هناك؛ رواد الفضاء بيعوموا لأنهم والمحطة في سقوط حر مع بعض.",cap:"جملة تفتكرها: المدار توازن بين السرعة الجانبية والجاذبية."}},
 {en:{title:"Kepler's three laws",tag:"the rules of motion",body:"1) Orbits are ellipses with the Earth at one focus. 2) A line from Earth to the satellite sweeps equal areas in equal times, so the satellite is fastest at perigee and slowest at apogee. 3) The period squared is proportional to the semi-major axis cubed: T = 2π √(a³ / μ), with μ = 398,600 km³/s² for Earth. The speed at distance r is v = √(μ (2/r − 1/a)), called the vis-viva equation.",cap:"The simulator above uses exactly these formulas."},
  ar:{title:"قوانين كبلر التلاتة",tag:"قواعد الحركة",body:"1) المدارات قطع ناقص والأرض في إحدى البؤرتين. 2) الخط من الأرض للقمر بيمسح مساحات متساوية في أزمنة متساوية، فالقمر أسرع ما يكون عند الحضيض وأبطأ عند الأوج. 3) مربع زمن الدورة يتناسب مع مكعب نصف المحور الأكبر: T = 2π √(a³ / μ)، وμ = 398,600 كم³/ث² للأرض. السرعة عند بعد r هي v = √(μ (2/r − 1/a))، واسمها معادلة vis-viva.",cap:"المحاكي فوق بيستخدم المعادلات دي بالظبط."}},
 {en:{title:"Anatomy of a satellite",tag:"subsystems",body:"Payload (camera, radio, navigation signal generator) is the reason for the mission. The bus keeps it alive: power (solar panels + battery), on-board computer (OBC), communications (antennas, radio), attitude control (ADCS) to point correctly, thermal control (hot in sun, freezing in shadow), structure, and sometimes propulsion. A CubeSat is a standard small satellite built from 10 cm cubes called units (1U, 3U, 6U).",cap:"Every subsystem trades mass, power and cost."},
@@ -61,22 +61,8 @@ const CONCEPTS=[
  ar:{title:"الملاحة للروبوتات والمركبات الفضائية",tag:"Dead reckoning وكالمان وSLAM",body:"مفيش حساس واحد كفاية. حساسات القصور (IMU) سريعة بس بتنحرف مع الوقت؛ الـGNSS مطلق بس بطيء وممكن يتحجب؛ والكاميرات والليدار بيشوفوا المحيط. فلتر كالمان بيدمجهم. على المريخ أو القمر مفيش GNSS، فالمركبات بتستخدم الـvisual odometry ومتتبعات النجوم والـSLAM (بناء خريطة وتحديد مكانك فيها في نفس الوقت). ده الجسر بين تدريسك للروبوتكس وملاحة الفضاء.",cap:"نفس الرياضيات على روبوت راسبيري باي وعلى مركبة."}},
 {en:{title:"Space debris and safety",tag:"Kessler syndrome",body:"Thousands of dead satellites and fragments circle Earth at 7 to 8 km/s, so even a small piece hits with huge energy. Operators track objects, plan collision-avoidance manoeuvres, and must de-orbit satellites at end of life (many guidelines ask for within 25 years, newer rules are stricter). Kessler syndrome is the fear of a chain reaction of collisions that makes an orbit unusable.",cap:"Space sustainability is a hot topic for every operator."},
  ar:{title:"حطام الفضاء والأمان",tag:"متلازمة كيسلر",body:"آلاف الأقمار الميتة والشظايا بتلف حوالين الأرض بسرعة 7 لـ 8 كم/ث، فحتى قطعة صغيرة بتخبط بطاقة ضخمة. المشغّلون بيتتبعوا الأجسام ويخططوا مناورات تجنب التصادم ولازم ينزّلوا الأقمار من المدار في نهاية العمر (إرشادات كتير بتطلب خلال 25 سنة، والقواعد الأحدث أشد). متلازمة كيسلر هي الخوف من تفاعل متسلسل من التصادمات يخلّي المدار غير صالح.",cap:"استدامة الفضاء موضوع ساخن لكل مشغّل."}},
-{en:{title:"The UAE in space",tag:"background",body:"The UAE Space Agency was founded in 2014. The Mohammed Bin Rashid Space Centre (MBRSC) in Dubai built satellites such as Nayif-1 (2017, a CubeSat) and KhalifaSat (2018), and the Emirates Mars Mission Hope probe, which entered Mars orbit in February 2021. Before any application or interview, read the company's own website and latest news: this card is general background, not facts about them.",cap:"Check the company's current missions yourself."},
- ar:{title:"الإمارات في الفضاء",tag:"خلفية",body:"وكالة الإمارات للفضاء اتأسست سنة 2014. مركز محمد بن راشد للفضاء (MBRSC) في دبي بنى أقمار زي نايف-1 (2017، كيوبسات) وخليفة سات (2018)، ومسبار الأمل في مهمة الإمارات للمريخ، اللي دخل مدار المريخ في فبراير 2021. قبل أي مقابلة، اقرا موقع الشركة وآخر أخبارها: الكارت ده خلفية عامة مش معلومات عنهم.",cap:"راجع مهام الشركة الحالية بنفسك."}}];
-
-const INTERVIEW=[
-{en:{title:"Tell me about yourself (30 seconds)",tag:"present, past, future",body:"Present: who you are now (your current role and what you work on). Past: one or two real projects or results that prove it. Future: why this role connects them (your target field). End with a question back to them. Practise it aloud until it fits 30 seconds.",cap:"Use your real details. Do not memorise word for word."},
- ar:{title:"عرّفنا بنفسك (30 ثانية)",tag:"الحاضر والماضي والمستقبل",body:"الحاضر: إنت مين دلوقتي (شغلك الحالي وبتشتغل على إيه). الماضي: مشروع أو اتنين حقيقيين أو نتيجة تثبت ده. المستقبل: ليه الوظيفة دي بتربطهم (المجال اللي عايزه). اختم بسؤال ليهم. اتمرّن بصوت عالي لحد ما تساع 30 ثانية.",cap:"استخدم تفاصيلك الحقيقية. ما تحفظش كلمة كلمة."}},
-{en:{title:"Explain GPS to a non-engineer",tag:"30-second version",body:"Satellites broadcast the time very precisely. Your phone measures how long each signal took to arrive, and since signals travel at the speed of light that gives the distance to each satellite. With distances to four satellites, it solves for where you are and fixes its own clock error. Like finding your spot on a map from several friends telling you how far you are from each of them.",cap:"Mention: 4 satellites = x, y, z and time."},
- ar:{title:"اشرح الـGPS لغير مهندس",tag:"نسخة 30 ثانية",body:"الأقمار بتبث الوقت بدقة عالية. تليفونك بيقيس الإشارة أخدت وقت قد إيه توصل، ولأن الإشارة بتسافر بسرعة الضوء ده بيدّي المسافة لكل قمر. ومع المسافات لأربع أقمار بيحسب مكانك ويصلّح خطأ ساعته. زي إنك تعرف مكانك على خريطة من كذا صاحب كل واحد بيقولك إنت بعيد عنه قد إيه.",cap:"اذكر: 4 أقمار = x وy وz والوقت."}},
-{en:{title:"Why do you want to work in space?",tag:"motivation",body:"Structure: a spark (a moment or project that pulled you in), what you bring (your skills and way of working), and what you want to learn there. Keep it honest and specific. Connect it to the UAE's space direction if that is true for you.",cap:"Specific beats impressive."},
- ar:{title:"ليه عايز تشتغل في الفضاء؟",tag:"الدافع",body:"الهيكل: شرارة (لحظة أو مشروع شدّك)، وإيه اللي بتقدمه (مهاراتك وطريقة شغلك)، وعايز تتعلم إيه عندهم. خليها صادقة ومحددة. اربطها باتجاه الإمارات في الفضاء لو ده حقيقي بالنسبة لك.",cap:"المحدد أحسن من المبهر."}},
-{en:{title:"How does your background help?",tag:"transferable skills",body:"Name the skills your background gives you: breaking hard ideas into steps, debugging patiently, communicating with non-experts, working in a team. Then add the technical side: projects with Arduino, Raspberry Pi, Python or sensors, and the habit of testing in small steps. Give one concrete example of a problem you solved.",cap:"Tell a short story with a result."},
- ar:{title:"خلفيتك بتفيد إزاي؟",tag:"مهارات قابلة للنقل",body:"سمّي المهارات اللي خلفيتك بتديهالك: تقسيم الأفكار الصعبة لخطوات، وتصحيح الأخطاء بصبر، والتواصل مع غير المتخصصين، والشغل في فريق. وبعدين زوّد الجانب التقني: مشاريع بأردوينو أو راسبيري باي أو بايثون أو حساسات، وعادة الاختبار على خطوات صغيرة. اديهم مثال واحد محدد لمشكلة حليتها.",cap:"احكي قصة قصيرة ليها نتيجة."}},
-{en:{title:"How could AI help a space company?",tag:"ideas that are real",body:"Anomaly detection on satellite telemetry (spot a failing battery early), image analysis for Earth observation (clouds, land use, ships), autonomous operations and scheduling, collision-risk prediction, and smarter navigation filters. Mention that models need good data, testing, and a human in the loop for safety-critical decisions.",cap:"See the AI in Python area for a small anomaly detector."},
- ar:{title:"الذكاء الاصطناعي يفيد شركة فضاء إزاي؟",tag:"أفكار حقيقية",body:"اكتشاف الشذوذ في تليمترية الأقمار (تلاقي بطارية بتفشل بدري)، تحليل صور رصد الأرض (سحاب واستخدام أراضي وسفن)، العمليات والجدولة الذاتية، توقع خطر التصادم، وفلاتر ملاحة أذكى. اذكر إن النماذج محتاجة بيانات كويسة واختبار وإنسان في الحلقة في القرارات الحساسة للسلامة.",cap:"شوف قسم الذكاء الاصطناعي لكاشف شذوذ صغير."}},
-{en:{title:"Questions to ask them",tag:"always have two",body:"What does a typical week look like for this role? Which missions or products will I support in the first six months? How do you train new engineers? What are the biggest technical challenges your team faces right now? Good questions show you thought about the work, not just the job title.",cap:"Never end with no questions."},
- ar:{title:"أسئلة تسألها ليهم",tag:"دايمًا جهّز اتنين",body:"شكل الأسبوع العادي في الوظيفة دي عامل إزاي؟ أنهي مهام أو منتجات هدعمها في أول ستة شهور؟ بتدرّبوا المهندسين الجداد إزاي؟ إيه أكبر التحديات التقنية قدام فريقكم دلوقتي؟ الأسئلة الكويسة بتبين إنك فكرت في الشغل مش في اسم الوظيفة بس.",cap:"ما تنهيش من غير أسئلة."}}];
+{en:{title:"The UAE in space",tag:"background",body:"The UAE Space Agency was founded in 2014. The Mohammed Bin Rashid Space Centre (MBRSC) in Dubai built satellites such as Nayif-1 (2017, a CubeSat) and KhalifaSat (2018), and the Emirates Mars Mission Hope probe, which entered Mars orbit in February 2021. For details, read the agency's own website and latest news: this card is general background, not facts about them.",cap:"Check the company's current missions yourself."},
+ ar:{title:"الإمارات في الفضاء",tag:"خلفية",body:"وكالة الإمارات للفضاء اتأسست سنة 2014. مركز محمد بن راشد للفضاء (MBRSC) في دبي بنى أقمار زي نايف-1 (2017، كيوبسات) وخليفة سات (2018)، ومسبار الأمل في مهمة الإمارات للمريخ، اللي دخل مدار المريخ في فبراير 2021. للتفاصيل، اقرا موقع الجهة وآخر أخبارها: الكارت ده خلفية عامة مش معلومات عنهم.",cap:"راجع مهام الشركة الحالية بنفسك."}}];
 
 const SP_PRESETS={ISS:[410,420],Star:[550,550],GPS:[20180,20180],GEO:[35786,35786],Mol:[500,39700]};
 const orb={rp:420,ra:420,M:0,tsim:0,last:0};
@@ -121,8 +107,7 @@ function buildSpace(){
     <div class="readouts" id="gRead"></div>
     <p class="note" data-i18n="gNote"></p>
   </section>
-  <section class="panel"><h2 data-i18n="conceptsTitle"></h2><div class="lessons" id="spConcepts"></div></section>
-  <section class="panel"><h2 data-i18n="interviewTitle"></h2><p class="hint" data-i18n="interviewHint"></p><div class="lessons" id="spInterview"></div></section>`;
+  <section class="panel"><h2 data-i18n="conceptsTitle"></h2><div class="lessons" id="spConcepts"></div></section>`;
   orbCtx=fitCanvas(document.getElementById("orbCanvas"),OW,OH);
   gCtx=fitCanvas(document.getElementById("gCanvas"),GW,GH);
   const rpIn=document.getElementById("rpIn"),raIn=document.getElementById("raIn");
@@ -144,7 +129,6 @@ function renderSpace(){
   document.querySelectorAll("#gMode button").forEach(b=>b.addEventListener("click",()=>{gMode=+b.dataset.m;renderSpace();gDraw()}));
   mountAcc(document.getElementById("orbTypes"),ORBTYPES,-1);
   mountAcc(document.getElementById("spConcepts"),CONCEPTS,-1);
-  mountAcc(document.getElementById("spInterview"),INTERVIEW,-1);
   orbReadout();gDraw();
 }
 function orbElems(){const rp=RE+orb.rp,ra=RE+orb.ra,a=(rp+ra)/2,e=(ra-rp)/(ra+rp),T=2*Math.PI*Math.sqrt(a**3/MU);return{rp,ra,a,e,T}}
@@ -321,15 +305,12 @@ KB.push(
  en:"Dead satellites and fragments circle Earth at 7 to 8 km/s, so even a small piece hits with huge energy. Operators track objects, plan avoidance manoeuvres and de-orbit satellites at end of life. Kessler syndrome is the fear of a collision chain reaction that makes an orbit unusable.",
  ar:"الأقمار الميتة والشظايا بتلف بسرعة 7 لـ 8 كم/ث، فحتى قطعة صغيرة بتخبط بطاقة ضخمة. المشغّلون بيتتبعوا الأجسام ويخططوا مناورات تجنب وينزّلوا الأقمار من المدار في نهاية العمر. متلازمة كيسلر هي الخوف من تفاعل تصادمات متسلسل يخلّي المدار غير صالح."},
 {keys:["uae space","emirates space","mbrsc","hope probe","khalifasat","nayif","الامارات الفضاء","مسبار الامل","خليفة سات","مركز محمد بن راشد","الامارات في الفضاء"],boost:3,
- en:"UAE space background: the UAE Space Agency was founded in 2014. MBRSC in Dubai built Nayif-1 (2017, CubeSat) and KhalifaSat (2018), and the Hope probe entered Mars orbit in February 2021. For your interview, also read the company's own site and latest news, since this is only general background.",
- ar:"خلفية عن الإمارات في الفضاء: وكالة الإمارات للفضاء اتأسست سنة 2014. مركز محمد بن راشد للفضاء في دبي بنى نايف-1 (2017، كيوبسات) وخليفة سات (2018)، ومسبار الأمل دخل مدار المريخ في فبراير 2021. للمقابلة اقرا كمان موقع الشركة وآخر أخبارها لأن ده خلفية عامة بس."},
-{keys:["interview","tell me about yourself","introduce myself","مقابلة","عرف بنفسك","اعرف نفسي","نصايح المقابلة","تحضير المقابلة"],boost:3,
- en:"For 'tell me about yourself' use present, past, future in about 30 seconds: who you are now, one real proof from your past, and why this role is your next step. Use your real details, end with a question back, and practise aloud. More frameworks are in the interview prep cards in the Orbits & Space tab.",
- ar:"في سؤال 'عرّفنا بنفسك' استخدم الحاضر والماضي والمستقبل في حوالي 30 ثانية: إنت مين دلوقتي، وإثبات حقيقي واحد من ماضيك، وليه الوظيفة دي خطوتك الجاية. استخدم تفاصيلك الحقيقية، واختم بسؤال، واتمرّن بصوت عالي. فيه هياكل أكتر في كروت تحضير المقابلة في تبويب المدارات والفضاء."},
+ en:"UAE space background: the UAE Space Agency was founded in 2014. MBRSC in Dubai built Nayif-1 (2017, CubeSat) and KhalifaSat (2018), and the Hope probe entered Mars orbit in February 2021. For details, also read the agency's own site and latest news, since this is only general background.",
+ ar:"خلفية عن الإمارات في الفضاء: وكالة الإمارات للفضاء اتأسست سنة 2014. مركز محمد بن راشد للفضاء في دبي بنى نايف-1 (2017، كيوبسات) وخليفة سات (2018)، ومسبار الأمل دخل مدار المريخ في فبراير 2021. للتفاصيل اقرا كمان موقع الجهة وآخر أخبارها لأن ده خلفية عامة بس."},
 {keys:["why satellites don't fall","why dont satellites fall","free fall","weightless","ليه القمر مبيقعش","ليه الاقمار مبتقعش","انعدام الوزن"],boost:4,
  en:"Satellites do fall, they just keep missing the ground. Sideways speed makes the Earth curve away as fast as they drop. Astronauts float because they and the station fall together, not because gravity is gone. At 400 km gravity is still about 90 percent of its value at the surface.",
  ar:"الأقمار بتقع فعلًا، بس بتغلط الأرض. السرعة الجانبية بتخلّي الأرض تتحني بنفس سرعة نزولها. رواد الفضاء بيعوموا لأنهم والمحطة بيقعوا مع بعض، مش لأن الجاذبية اختفت. على 400 كم الجاذبية لسه حوالي 90 في المية من قيمتها على السطح."}
 );
 CHIPSX.space={
- en:["What is an orbit?","Why is GEO 35,786 km?","How does GPS work?","Why 4 satellites?","Explain Kepler's laws","What is a CubeSat?","Tell me about yourself tips","How is orbital speed calculated?"],
- ar:["يعني إيه مدار؟","ليه الـGEO على 35,786 كم؟","الـGPS بيشتغل إزاي؟","ليه محتاجين 4 أقمار؟","اشرحلي قوانين كبلر","ما هو الكيوبسات؟","نصايح لسؤال عرّفنا بنفسك","إزاي نحسب السرعة المدارية؟"]};
+ en:["What is an orbit?","Why is GEO 35,786 km?","How does GPS work?","Why 4 satellites?","Explain Kepler's laws","What is a CubeSat?","How is orbital speed calculated?"],
+ ar:["يعني إيه مدار؟","ليه الـGEO على 35,786 كم؟","الـGPS بيشتغل إزاي؟","ليه محتاجين 4 أقمار؟","اشرحلي قوانين كبلر","ما هو الكيوبسات؟","إزاي نحسب السرعة المدارية؟"]};
