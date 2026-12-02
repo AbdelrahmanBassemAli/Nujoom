@@ -60,7 +60,7 @@ function decorateHero(){
 
 /* ---------- enrichment ("go deeper") ---------- */
 const LBL={
- why:{i:"💡",en:"Why it matters",ar:"ليه ده مهم"},
+ why:{i:"💡",en:"Why it matters",ar:"لماذا هذا مهم"},
  mist:{i:"⚠️",en:"Common mistake",ar:"غلطة شائعة"},
  tryit:{i:"🧪",en:"Try it",ar:"جرّبها"},
  fun:{i:"✨",en:"Pro tip",ar:"نصيحة محترف"}};

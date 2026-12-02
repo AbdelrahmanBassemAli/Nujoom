@@ -99,9 +99,9 @@ if(typeof STR!=="undefined"){
     certLatin:"The PDF supports Latin letters only for now."});
   Object.assign(STR.ar,{
     certTitle:"شهادة إتمام المسار",certNamePh:"اسمك (حروف لاتينية)",
-    certBtn:"حمّل الشهادة (PDF)",certLocked:"كمّل كل الدروس ({n}) عشان تفتح الشهادة (خلصت {d})",
+    certBtn:"حمّل الشهادة (PDF)",certLocked:"أكمل كل الدروس ({n}) لتفتح الشهادة (أنجزتَ {d})",
     certReady:"المسار خلص! اكتب اسمك وحمّل شهادتك.",
-    certLatin:"الـPDF بيدعم الحروف اللاتينية بس لحد دلوقتي."});
+    certLatin:"ملف PDF يدعم الحروف اللاتينية فقط حتى الآن."});
 }
 
 function stats(a){

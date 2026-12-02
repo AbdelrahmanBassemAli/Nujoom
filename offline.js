@@ -16,9 +16,9 @@ if(typeof STR!=="undefined"){
     dlProgress:"Downloading… {n}/{t}",dlDone:"Downloaded ({s}). Videos now play offline.",
     dlSize:"~{s}",dlErr:"Download failed. Check the connection and try again."});
   Object.assign(STR.ar,{
-    dlTitle:"فيديوهات أوفلاين",dlHint:"حمّل فيديوهات المسار بالشرح الصوتي عشان تشتغل من غير إنترنت.",
+    dlTitle:"فيديوهات أوفلاين",dlHint:"حمّل فيديوهات المسار بالشرح الصوتي لتعمل دون إنترنت.",
     dlBtn:"حمّل الفيديوهات",dlCancel:"إلغاء",dlRemove:"امسح",
-    dlProgress:"بيحمّل… {n}/{t}",dlDone:"اتحمّل ({s}). الفيديوهات دلوقتي شغالة أوفلاين.",
+    dlProgress:"جارٍ التحميل… {n}/{t}",dlDone:"تم التحميل ({s}). الفيديوهات تعمل الآن دون إنترنت.",
     dlSize:"~{s}",dlErr:"التحميل فشل. اتأكد من النت وجرب تاني."});
 }
 

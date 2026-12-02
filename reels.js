@@ -9,9 +9,9 @@ Object.assign(STR.en,{
  rlNoVoiceEn:"No voice on this device: captions only"});
 Object.assign(STR.ar,{
  rlOpen:"ريلز",rlWatch:"▶ اتفرّج على الريلز",rlSwipe:"اسحب لفوق · دوس للإيقاف",
- rlReplay:"↻ اتفرّج تاني",rlClose:"قفل الريلز",rlNext:"الريل اللي بعده",rlPrev:"الريل اللي قبله",
- rlDone:"خلصت كل الريلز. افتح أي درس وتعمّق أكتر!",rlSnd:"الصوت شغال أو مقفول",rlNoVoice:"مفيش صوت عربي على الجهاز ده: الكلام مكتوب بس",
- rlNoVoiceEn:"مفيش صوت على الجهاز ده: الكلام مكتوب بس"});
+ rlReplay:"↻ اتفرّج تاني",rlClose:"قفل الريلز",rlNext:"الريل التالي",rlPrev:"الريل السابق",
+ rlDone:"خلصت كل الريلز. افتح أي درس وتعمّق أكتر!",rlSnd:"الصوت شغال أو مقفول",rlNoVoice:"لا يوجد صوت عربي على هذا الجهاز: الكلام مكتوب فقط",
+ rlNoVoiceEn:"لا يوجد صوت على هذا الجهاز: الكلام مكتوب فقط"});
 
 const RL_RM=matchMedia("(prefers-reduced-motion: reduce)");
 const rlT=k=>STR[LANG][k]||k;
