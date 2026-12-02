@@ -34,3 +34,7 @@
 .dl-bar b{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .2s}
 html[data-theme="light"] .dl-bar{background:#0888b81f}
 .cs-status{margin:12px 0 4px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:.95rem}
+.lv{font-style:normal;font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+.lv-b{background:#5ef0b82e}.lv-i{background:#ffd4792e}.lv-a{background:#ff9aa82e}
+.lv-lab{font-size:.85rem;opacity:.75;align-self:center;margin-inline-end:2px}
+.lv-bar{margin:2px 0 12px}

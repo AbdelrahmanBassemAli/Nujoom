@@ -18,6 +18,12 @@ const WORLDS={
   move:{en:["🚀","Mission challenge","Guess the answer in your head first. Then open the simulator or reels and check how close you were."],ar:["🚀","تحدي المهمة","خمّن الإجابة في دماغك الأول. وبعدين افتح المحاكي أو الريلز وشوف قربت قد إيه."]},
   rail:{en:["Big picture","The story","The numbers","Fly it"],ar:["الصورة الكبيرة","الحكاية","الأرقام","طيّرها"]},
   lbl:{why:["🌍","The big picture","الصورة الكبيرة"],mist:["🛰","Space myth","خرافة فضائية"],tryit:["🚀","Fly it yourself","طيّرها بنفسك"],fun:["✨","Astro fact","معلومة فلكية"]}},
+ cubesat:{i:"📡",en:["The Cleanroom","Design it, budget it, fly it"],ar:["غرفة التجميع","صمّمه، زوّنه، طيّره"],
+  teachEn:["Learn like a satellite designer","Every choice costs mass, power or data. Make the trade, then check the budget closes."],
+  teachAr:["اتعلم زي مصمم أقمار","كل اختيار ليه تكلفة كتلة أو طاقة أو بيانات. اعمل المقايضة، وبعدين اتأكد إن الميزانية قفلت."],
+  move:{en:["📡","Budget challenge","Break the power budget on purpose: raise the payload until it goes red, then bring it back to green by changing one thing at a time."],ar:["📡","تحدي الميزانية","اكسر ميزانية الطاقة عمدًا: زوّد الحمولة لحد ما تبقى حمرا، وبعدين رجّعها خضرا بتغيير حاجة واحدة كل مرة."]},
+  rail:{en:["Size","Orbit","Payload","Budget"],ar:["الحجم","المدار","الحمولة","الميزانية"]},
+  lbl:{why:["🛰","Mission reason","سبب المهمة"],mist:["⚠️","Design trap","فخ التصميم"],tryit:["📡","Try in the sim","جرّب في المحاكي"],fun:["✨","CubeSat fact","معلومة كيوبسات"]}},
  ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
   teachAr:["اتعلم زي عالم بيانات","اقرا الفكرة، خمّن الناتج، شغّل الخلية، وبعدين اتأكد إنت صح ولا لأ."],
@@ -36,6 +42,7 @@ function fit(){const d=1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;i
 
 /* ---------- scenes ---------- */
 function build(w){
+  if(w==="cubesat")w="space"; /* the CubeSat world flies the deep-space scene */
   const n=lite?.5:1,m=mobile()?.6:1,k=n*m;scene={w,parts:[]};
   if(w==="robotics"){
     const g=44,cols=Math.ceil(W/g),rows=Math.ceil(H/g),N=Math.round(16*k+4);
