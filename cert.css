@@ -1,0 +1,7 @@
+/* Track completion certificates */
+.cert-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cert-name{flex:1;min-width:200px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#071026;color:var(--ink);font:15px inherit}
+.cert-name:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.cert-go:disabled{opacity:.45;cursor:not-allowed}
+.cert-latin{margin:10px 0 0;font-size:12.5px}
+html[data-theme="light"] .cert-name{background:#f6f9ff;color:#16213c}
