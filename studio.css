@@ -5,7 +5,6 @@
 body[data-area="robotics"]{--acc:#ffb54d;--acc2:#ff8e5c}
 body[data-area="space"]{--acc:#56e4ff;--acc2:#3aa6ff}
 body[data-area="ai"]{--acc:#ac8bff;--acc2:#ff7ab6}
-body[data-area="ow"]{--acc:#ffd479;--acc2:#5ef0b8}
 .areas button.on{background:linear-gradient(135deg,var(--acc),var(--acc2))}
 .panel>h2::after,.g-title::after{background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .subnav button:hover{border-color:var(--acc);color:var(--acc)}

@@ -89,7 +89,7 @@ const LS={open:false,on:false,rec:null,active:false,state:"off",lang:"",picked:f
  committed:"",interim:"",dirty:false,seen:[],sentNorms:[],lastQ:"",lastQNorm:"",lastQAt:0,
  timer:null,busy:false,queue:null,wl:null,wlOn:false,err:"",netTries:0,hist:[],hotT:null,dbg:[],sentLog:[]};
 const SILENCE=1200; /* ms of quiet before auto-send */
-const COACH=`You are NOVA, a calm assistant that whispers suggested answers to the user during a live conversation such as a call or an interview. The user's own background (if they chose to save it on this device) is given at the end under PROFILE.
+const COACH=`You are NOVA, a calm assistant that whispers suggested answers to the user during a live conversation such as a call or a meeting. The user's own background (if they chose to save it on this device) is given at the end under PROFILE.
 RULES
 - You receive what the other person just said (speech-to-text, may contain errors). If it is a question or request, write the answer the candidate can say, in first person, natural spoken style.
 - Answer in the SAME language as the heard text (English, Arabic or Egyptian Arabic).

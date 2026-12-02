@@ -6,12 +6,6 @@ const RMq=matchMedia("(prefers-reduced-motion: reduce)");
 const L=()=>((typeof LANG!=="undefined"&&LANG)||document.documentElement.lang||"en")==="ar"?"ar":"en";
 const WORLDS={
  home:{},
- ow:{i:"📡",en:["Mission Control","Practice like an interview"],ar:["مركز التحكم","تدرّب كأنها مقابلة"],
-  teachEn:["Interview coach","Say it out loud in 60 seconds: answer, example, result. Use your own real experience."],
-  teachAr:["مدرب المقابلات","قولها بصوت عالي في ٦٠ ثانية: الإجابة، مثال، النتيجة. استخدم خبرتك الحقيقية."],
-  move:{en:["🎤","60-second drill","Say this lesson out loud like you are answering the interviewer: answer first, one example, then the result."],ar:["🎤","تمرين ٦٠ ثانية","قول الدرس ده بصوت عالي كأنك بترد على المحاور: الإجابة الأول، مثال واحد، وبعدين النتيجة."]},
-  rail:{en:["Answer first","One example","Result","Stop at 60s"],ar:["الإجابة الأول","مثال واحد","النتيجة","وقف عند ٦٠ ثانية"]},
-  lbl:{why:["🎯","Why they ask","ليه بيسألوا"],mist:["🚫","Red flag answer","إجابة تقلق"],tryit:["🎤","Say it aloud","قولها بصوت عالي"],fun:["💬","Power phrase","جملة قوية"]}},
  robotics:{i:"🛠",en:["The Workshop","Build it, wire it, test it"],ar:["الورشة","ابنيه، وصّله، جرّبه"],
   teachEn:["Learn by building","Every idea is a bench job: parts, wire, code, test. If it does not work, check the wiring first."],
   teachAr:["اتعلم بالبناء","كل فكرة شغلانة على الورشة: قطع، توصيل، كود، اختبار. لو مشتغلش راجع التوصيل الأول."],
@@ -63,9 +57,6 @@ function build(w){
   if(w==="space"){
     scene.sh=[];scene.sat={a:0};scene.stars=Array.from({length:Math.round(70*k)},()=>({x:rnd(0,W),y:rnd(0,H*.8),r:rnd(.4,1.6),p:rnd(0,6),s:rnd(.6,2)}));
   }
-  if(w==="ow"){
-    scene.blips=Array.from({length:Math.round(7*k)+2},()=>({a:rnd(0,6.28),r:rnd(.15,.95),ph:0}));scene.ang=0;
-  }
 }
 function drawScene(dt,t,still){
   ctx.clearRect(0,0,W,H);if(!scene)return;const s=scene;
@@ -89,12 +80,7 @@ function drawScene(dt,t,still){
     ctx.strokeStyle="rgba(127,212,255,.22)";ctx.setLineDash([3,9]);ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(cx,H*.82,Math.min(W*.46,rx),H*.11,-.08,0,7);ctx.stroke();ctx.setLineDash([]);
     const sx=cx+Math.cos(s.sat.a)*Math.min(W*.46,rx),sy=H*.82+Math.sin(s.sat.a)*H*.11;ctx.save();ctx.translate(sx,sy);ctx.fillStyle="#ffd479";ctx.fillRect(-4,-2.5,8,5);ctx.fillStyle="#7fd4ff";ctx.fillRect(-12,-1.5,7,3);ctx.fillRect(5,-1.5,7,3);ctx.restore();
     if(!still){if(Math.random()<dt*.35)s.sh.push({x:rnd(0,W*.8),y:rnd(0,H*.35),l:0});for(const m of s.sh){m.l+=dt*1.3;const x=m.x+m.l*260,y=m.y+m.l*130,a=Math.max(0,1-m.l);const g=ctx.createLinearGradient(x,y,x-90,y-45);g.addColorStop(0,"rgba(255,255,255,"+a+")");g.addColorStop(1,"rgba(255,255,255,0)");ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-90,y-45);ctx.stroke()}s.sh=s.sh.filter(m=>m.l<1)}
-  }else if(s.w==="ow"){
-    const cx=W*(mobile()?.5:.72),cy=H*.5,R=Math.max(W,H)*.62;if(!still)s.ang+=dt*.9;
-    ctx.lineWidth=1;ctx.strokeStyle="rgba(79,243,200,.12)";for(let i=1;i<=5;i++){ctx.beginPath();ctx.arc(cx,cy,R*i/5,0,7);ctx.stroke()}
-    ctx.beginPath();ctx.moveTo(cx-R,cy);ctx.lineTo(cx+R,cy);ctx.moveTo(cx,cy-R);ctx.lineTo(cx,cy+R);ctx.stroke();
-    for(let i=0;i<40;i++){const a=s.ang-i*.03;ctx.strokeStyle="rgba(79,243,200,"+(.22*(1-i/40))+")";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.stroke()}
-    for(const b of s.blips){const d=((s.ang-b.a)%6.2832+6.2832)%6.2832;const al=still?.6:Math.max(0,1-d/3.2);if(al<=0)continue;ctx.fillStyle="rgba(255,157,92,"+al+")";ctx.beginPath();ctx.arc(cx+Math.cos(b.a)*R*b.r,cy+Math.sin(b.a)*R*b.r,4,0,7);ctx.fill();ctx.strokeStyle="rgba(255,157,92,"+al*.5+")";ctx.beginPath();ctx.arc(cx+Math.cos(b.a)*R*b.r,cy+Math.sin(b.a)*R*b.r,9,0,7);ctx.stroke()}
+
   }
 }
 function loop(ts){
@@ -139,7 +125,7 @@ function announce(w){
 function setWorld(w,first){
   if(!(w in WORLDS))w="home";const changed=w!==world;world=w;document.body.dataset.world=w;
   cv.classList.remove("on");
-  const has=["robotics","ai","space","ow"].includes(w);
+  const has=["robotics","ai","space"].includes(w);
   setTimeout(()=>{if(world!==w)return;if(has){build(w);cv.classList.add("on");start()}else{scene=null;cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H)}},first?0:180);
   document.documentElement.style.setProperty("--world-accent","var(--cyan)");
   if(!first&&changed)announce(w);

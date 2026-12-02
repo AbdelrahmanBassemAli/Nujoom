@@ -45,7 +45,6 @@ const B=[
  ["owl","🦉","Night Owl","بومة الليل","Learn after 10 PM","ذاكر بعد ١٠ بالليل"],
  ["poly","🌍","Bilingual","ثنائي اللغة","Use both English and Arabic","استخدم الإنجليزي والعربي"],
  ["curious","💬","Curious Mind","عقل فضولي","Ask NOVA a question","اسأل NOVA سؤال"],
- ["mock","🎤","Interview Ready","جاهز للمقابلة","Finish a mock interview","خلّص مقابلة تجريبية"],
  ["explore","🧭","Explorer","مستكشف","Visit all four areas","زور الأقسام الأربعة"],
  ["lvl5","👑","Commander","القائد","Reach level 5","وصّل لمستوى ٥"],
  ["lucky","🍀","Star Catcher","صائد النجوم","Catch a lucky star","امسك نجمة الحظ"],
@@ -260,14 +259,11 @@ document.addEventListener("submit",e=>{
 /* areas explored */
 addEventListener("areachange",()=>{
  const a=typeof curArea!=="undefined"?curArea:"";
- if(a&&a!=="home"){S.areas[a]=1;save();if(["robotics","space","ai","ow"].every(x=>S.areas[x])){unlock("explore")}}
+ if(a&&a!=="home"){S.areas[a]=1;save();if(["robotics","space","ai"].every(x=>S.areas[x])){unlock("explore")}}
  setTimeout(mountHome,0);
 });
-/* mock interview summary + reels poll + level queue */
-let mockSeen=false;
+/* reels poll + level queue */
 setInterval(()=>{
- const sum=$("#mqSum");
- if(sum){if(!sum.hidden&&!mockSeen){mockSeen=true;add(40,"mock",sum);unlock("mock");sfx("level")}else if(sum.hidden)mockSeen=false}
  if(rlOpen()&&RL.finished&&!S.reels[RL.idx]){
   S.reels[RL.idx]=1;save();
   add(3,"reel");qprog("r");
@@ -368,7 +364,7 @@ function openChest(){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function lightning(){
  if(typeof QUIZ==="undefined")return;
- const P=[];["robotics","space","ai","ow"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
+ const P=[];["robotics","space","ai"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
  if(P.length<4)return;
  const Q=shuffle(P).slice(0,10),DUR=9000;
  let i=0,score=0,run=0,best=0,locked=false,t0=0,raf=0;

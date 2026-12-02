@@ -47,7 +47,6 @@ html[dir=rtl] .brand::after{left:auto;right:-6px}
 @keyframes g-pop{0%{transform:scale(.4) rotate(-30deg)}70%{transform:scale(1.25)}100%{transform:none}}
 .areas .nav-nova{color:var(--violet)}
 .areas .nav-nova:hover{box-shadow:0 0 22px -6px var(--violet)}
-.areas .nav-ow{color:var(--gold)}
 .lang{box-shadow:0 0 0 1px #56e4ff22,0 8px 24px -12px #000}
 .lang button.on{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06102a}
 .subnav{border-radius:0 0 16px 16px}

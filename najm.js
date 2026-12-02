@@ -16,9 +16,7 @@ function $(s,r){return (r||document).querySelector(s)}
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
  home:{i:"🧭",ar:"إزاي تذاكر هنا؟",en:"How to use Mission Lab",
-  steps:[["1","اختار مسار","Pick a track"],["2","اتعلم درس درس وعلّم اللي خلصته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك ثم Mock interview","Quiz yourself, then a mock interview"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
- ow:{i:"🚀",ar:"التحضير للمقابلة",en:"Interview prep",
-  steps:[["1","افهم المراحل","Know the stages"],["2","جهّز نقاط الكلام","Prepare your talking points"],["3","جرّب Mock interview","Rehearse with a mock interview"]]},
+  steps:[["1","اختار مسار","Pick a track"],["2","اتعلم درس درس وعلّم اللي خلصته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
  robotics:{i:"🤖",ar:"مسار الروبوتات",en:"Robotics track",
   steps:[["1","دوس على أجزاء البورد","Tap the parts of the board"],["2","دروس بايثون واحد واحد","Python lesson by lesson"],["3","اختبار ٥ أسئلة","A 5-question quiz"]]},
  space:{i:"🛰",ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
@@ -29,8 +27,7 @@ var INTRO={
 var NEXT={
  robotics:{go:"space",ar:"التالي: المدارات والفضاء",en:"Next: Orbits & Space"},
  space:{go:"ai",ar:"التالي: الذكاء الاصطناعي",en:"Next: AI in Python"},
- ai:{mock:1,ar:"جاهز؟ جرّب Mock interview",en:"Ready? Try a mock interview"},
- ow:{mock:1,ar:"تدرّب: Mock interview",en:"Practise: mock interview"}
+ ai:{go:"home",ar:"رجوع للرئيسية",en:"Back to home"}
 };
 function decorate(){
  var area=null;try{area=curArea}catch(e){}
@@ -51,8 +48,7 @@ function decorate(){
   var b=el("button","nj-next");b.type="button";b.setAttribute("data-nj","1");
   b.innerHTML='<span>'+(isAr()?n.ar:n.en)+'</span><i aria-hidden="true">'+(isAr()?"←":"→")+'</i>';
   b.addEventListener("click",function(){
-   if(n.mock){var m=document.getElementById("mockOpen");if(m)m.click();}
-   else{setArea(n.go);scrollTo({top:0,behavior:REDUCE?"auto":"smooth"})}
+   setArea(n.go);scrollTo({top:0,behavior:REDUCE?"auto":"smooth"});
   });
   root.appendChild(b);
  }
@@ -124,14 +120,12 @@ var SVG=''
 var STEPS=[
  ["home",".hero","أهلاً في Mission Lab! هنا بتتعلم روبوتات وفضاء وذكاء اصطناعي من غير ما تحس إنك بتذاكر… تقريباً 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
  ["home",".area-cards","ثلاث مسارات: روبوتات، مدارات، ذكاء اصطناعي. اختار اللي نفسك فيه، وكل مسار عليه عداد بيوريك خلصت كام.","Three tracks, each with a progress bar so you can watch yourself win."],
- ["home",".quick","دي اختصارات سريعة: Mock interview، NOVA، وضع الاستماع، واختبار. زي زرار الطوارئ بس للمذاكرة.","Shortcuts to mock interview, NOVA, listen mode and the quiz. The emergency buttons of studying."],
- ["ow","#owRoot","تحضير المقابلة: المراحل، نقاط الكلام، وإيه المتوقع. اقراه مرة وانت مرتاح وهتحس إنك ماسك الخريطة.","Interview prep: the stages, talking points and what to expect. Read it once and you'll hold the map."],
+ ["home",".quick","دي اختصارات سريعة: NOVA، وضع الاستماع، واختبار. زي زرار الطوارئ بس للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
  ["robotics","#boards","هنا بقا الأردوينو والراسبيري باي بجد. دوس على أي رقم وهيقولك الجزء ده بيعمل إيه. مفيش خطر الكهربا 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
  ["robotics","#quiz-robotics","بعد الدروس جرّب الكويز. خمس أسئلة، وأنا هشجعك لو غلطت… وهشجعك أكتر لو صح.","After the lessons, take the quiz. Five questions. I cheer for wrong answers too."],
  ["space","#orbits","محاكي المدارات: غيّر الارتفاع واتفرج الستالايت بيعمل إيه. جرّب تخليه يقع… بس لعبة طبعاً.","The orbit simulator: change the altitude and watch the satellite react. Try to crash it. It's only a game."],
  ["ai","#aiLessons","الذكاء الاصطناعي في بايثون: ديموهات حية تشوف فيها الموديل بيتعلم قدامك.","AI in Python: live demos where you watch a model learn in front of you."],
  ["ai","#teacher","ودي NOVA، المدرّسة بتاعتنا. اسألها أي حاجة بالعربي أو الإنجليزي، ومش هتزهق منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
- ["ai",".areas .mock-open","وده Mock interview: بتتكلم وبتاخد تقييم وملخص بنقاط القوة والضعف. أحسن تمرين قبل أي مقابلة.","Mock interview: speak your answers, get scored feedback and a summary. The best rehearsal there is."]
 ];
 var JOKES=[
  ["ليه الروبوت ما بيخافش من الامتحان؟ لأنه عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],
@@ -276,7 +270,6 @@ function confetti(){
 
 /* ---------------- playful reactions to what the visitor does ---------------- */
 var AREA_LINES={
- ow:["هنا التحضير. خد نفس عميق… إنت جاهز أكتر مما تتخيل 💪","Prep zone. Deep breath. You're readier than you think."],
  robotics:["الروبوتات! أحلى قسم… رأيي أنا طبعاً 🤖","Robotics! Best section. Totally unbiased opinion."],
  space:["مدارات! اربط الحزام 🛰","Orbits! Buckle up."],
  ai:["الذكاء الاصطناعي… يعني هعلّمك تعلّم الآلة تتعلم 🧠","AI: teaching machines to learn. Meta, I know."]
@@ -316,22 +309,8 @@ function watch(){
    toast(r[0][0],r[0][1],true);
   })});
  }).observe(document.body,{childList:true,subtree:true});
- /* mock interview summary */
- var sum=document.getElementById("mqSum");
- if(sum)new MutationObserver(function(){
-  if(sum.hidden)return;
-  setTimeout(function(){
-   var v=parseFloat((document.getElementById("mqSumScore")||{}).textContent);
-   var line=isNaN(v)?[["خلصت الجلسة! عاش على المجهود 👏","Session done. Well played."]]
-    :v>=8?[["أداء قوي جداً! 🔥 كده المقابلة في الجيب","Very strong! Interview-ready."]]
-    :v>=6?[["كويس جداً. صلّح النقاط اللي فوق وهتبقى ممتاز 💪","Good. Fix the pointers above and you're excellent."]]
-    :[["البداية دايماً أصعب حاجة. اقرا الملخص وجرّب تاني، هتفرق جداً 🌱","The start is always hardest. Read the summary and go again."]];
-   var z=line[0];if(!isNaN(v)&&v>=8){wave();confetti()}
-   toast(z[0],z[1],true);
-  },1500);
- }).observe(sum,{attributes:true,attributeFilter:["hidden"]});
- /* NOVA / mock / listen openers get a quick wink */
- var ps={navNova:["هتلاقيها تحت! NOVA مستنياك ✦","NOVA is waiting below."],mockOpen:["بالتوفيق! اتكلم براحة وبثقة 🎙","Good luck! Speak calmly and clearly."]};
+ /* NOVA opener get a quick wink */
+ var ps={navNova:["هتلاقيها تحت! NOVA مستنياك ✦","NOVA is waiting below."]};
  Object.keys(ps).forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){react([ps[id]],3000)},700)})});
 }
 
