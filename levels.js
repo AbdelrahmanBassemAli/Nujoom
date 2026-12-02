@@ -40,16 +40,23 @@ cubesat:[
  ar:{title:"تصميم لوب التحكم في الاتجاه ADCS",tag:"تصميم متقدم",body:"لوب التوجيه بيحس بالاتجاه ويقدّر الخطأ ويدي أوامر للمشغّلات، عادة كام هرتز. الـmagnetorquers بتقدر تعمل عزم عمودي بس على المجال المغناطيسي المحلي، فبعض المحاور مش قابلة للتحكم أوقات معينة والتصميم بيستنى المجال يلف مع المدار. العجلات بتتشبع وهي بتمتص العزم الزاوي، فالميزانية بتشمل تفريغ العزم عن طريق الـmagnetorquers."}},
 {en:{title:"CubeSat link budget by the numbers",tag:"advanced design",body:"A 1 W UHF transmitter with a simple monopole, 400 km up, delivers a signal tens of decibels above noise at a good ground station, enough for a few kilobits per second. Moving to S-band raises data rate a hundredfold but demands pointing and eats power. The exercise: write every gain and loss in dB, find the weakest term, and fix that one first."},
  ar:{title:"ميزانية وصلة الكيوبسات بالأرقام",tag:"تصميم متقدم",body:"مرسل UHF بقدرة 1 واط بهوائي بسيط، على ارتفاع 400 كم، بيوصّل إشارة أعلى من الضوضاء بعشرات الديسيبل لمحطة أرضية كويسة، وده يكفي كام كيلوبت في الثانية. الانتقال لـS-band بيزود معدل البيانات مئة ضعف بس بيطلب توجيه دقيق وبياكل طاقة. التمرين: اكتب كل كسب وفقد بالديسيبل، لاقي أضعف حلقة، وابدأ بيها."}}
+],
+rover:[
+{en:{title:"Visual odometry, under the hood",tag:"estimation on Mars",body:"Visual odometry picks strong features in a stereo pair, corners and rock edges, matches them to the next pair, and solves for the camera motion that explains how every feature moved. Scale comes from the known stereo baseline, so drift drops to about one percent of distance. Feature-poor ground, dunes or shadow, starves the matcher, which is why it always runs fused with wheel odometry and the IMU."},
+ ar:{title:"الملاحة البصرية من جوّه",tag:"التقدير على المريخ",body:"الملاحة البصرية بتختار معالم قوية في صورتي الستيريو، حروف وزوايا الصخور، وتطابقها مع الصورة اللي بعدها، وتحل لحركة الكاميرا اللي تفسّر إزاي كل معلم اتحرك. المقياس بييجي من قاعدة الستيريو المعروفة، فالانحراف بينزل لحوالي واحد في المية من المسافة. الأرض الفقيرة في المعالم، كثبان أو ظل، بتجوّع المطابق، وعشان كده بتشتغل دايمًا مدمجة بعدّاد العجلات والـIMU."}},
+{en:{title:"Path planning with cost maps",tag:"autonomy internals",body:"AutoNav turns stereo images into a cost map: every cell gets a price from slope, roughness and step height, and some cells are simply forbidden. A search like A* then finds the cheapest path to the goal, trading distance against danger. Because the rover reimages as it drives, the map and the plan are rebuilt on board, so it reacts to rocks Earth never saw."},
+ ar:{title:"تخطيط المسار بخرايط التكلفة",tag:"مكونات القيادة الذاتية",body:"AutoNav بيحوّل صور الستيريو لخريطة تكلفة: كل خلية ليها سعر من الميل والخشونة وارتفاع الدرجة، وبعض الخلايا ممنوعة خالص. بحث زي A* بيلاقي أرخص طريق للهدف، موازن المسافة ضد الخطر. ولأن الروفر بيعيد التصوير وهو ماشي، الخريطة والخطة بيتبنوا من جديد على المركبة، فبيتفاعل مع صخور الأرض مخططينهاش."}}
 ]};
 try{if(typeof LESSONS!=="undefined")ADV.robotics.forEach(l=>LESSONS.push(l))}catch(e){}
 try{if(typeof CONCEPTS!=="undefined")ADV.space.forEach(l=>CONCEPTS.push(l))}catch(e){}
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
 try{if(typeof CSL!=="undefined")ADV.cubesat.forEach(l=>CSL.push(l))}catch(e){}
+try{if(typeof RVL!=="undefined")ADV.rover.forEach(l=>RVL.push(l))}catch(e){}
 const ADV_KEYS={};Object.values(ADV).flat().forEach(l=>ADV_KEYS[l.en.title]=1);
 
 /* ---------- quiz: tag levels, add advanced questions ---------- */
 if(typeof QUIZ!=="undefined"){
-  ["robotics","space","ai","cubesat"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
+  ["robotics","space","ai","cubesat","rover"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
   const AQ={
   robotics:[
   {l:"a",en:{q:"Why keep interrupt service routines short?",o:["To avoid missing the next event","To save battery only","Shorter code compiles","No reason"]},ar:{q:"ليه كود المقاطعة (ISR) لازم يبقى قصير؟",o:["عشان منفوّتش الحدث الجاي","عشان نوفر بطارية بس","الكود القصير بيترجم","مفيش سبب"]},a:0},
@@ -66,12 +73,16 @@ if(typeof QUIZ!=="undefined"){
   cubesat:[
   {l:"a",en:{q:"Reaction wheels desaturate over time, so CubeSats…",o:["Replace them in orbit","Dump momentum through magnetorquers","Spin the payload","Turn off pointing"]},ar:{q:"عجلات رد الفعل بتتشبع مع الوقت، فالكيوبسات…",o:["بيغيّرها في المدار","بيفرّغ العزم عن طريق الـmagnetorquers","بيلف الحمولة","بيقفل التوجيه"]},a:1},
   {l:"a",en:{q:"B-dot detumbling needs which measurement?",o:["Sun angle","Magnetic field change rate","Star positions","Temperature"]},ar:{q:"إيقاف اللفة بـB-dot محتاج أنهي قياس؟",o:["زاوية الشمس","معدل تغير المجال المغناطيسي","مواقع النجوم","الحرارة"]},a:1},
-  {l:"a",en:{q:"Free-space path loss grows with…",o:["Distance only","Distance squared","The square root of distance","Nothing"]},ar:{q:"فقد المسار الحر بيكبر مع…",o:["المسافة بس","مربع المسافة","جذر المسافة","ولا حاجة"]},a:1}]};
+  {l:"a",en:{q:"Free-space path loss grows with…",o:["Distance only","Distance squared","The square root of distance","Nothing"]},ar:{q:"فقد المسار الحر بيكبر مع…",o:["المسافة بس","مربع المسافة","جذر المسافة","ولا حاجة"]},a:1}],
+  rover:[
+  {l:"a",en:{q:"Why fuse wheel odometry, IMU and visual odometry?",o:["Redundancy looks cool","Each drifts or fails alone; fusion corrects them","It saves power","NASA requires three sensors"]},ar:{q:"ليه دمج عدّاد العجلات والـIMU والملاحة البصرية؟",o:["التكرار شكله حلو","كل واحد بينحرف أو يفشل لوحده؛ الدمج بيصححهم","بيوفر طاقة","ناسا بتشترط 3 حساسات"]},a:1},
+  {l:"a",en:{q:"In a cost map, a steep rocky cell gets…",o:["A low cost","A high or forbidden cost","Deleted","A bonus"]},ar:{q:"في خريطة التكلفة، الخلية المايلة المليانة صخور بتاخد…",o:["تكلفة قليلة","تكلفة عالية أو ممنوعة","بتتمسح","مكافأة"]},a:1},
+  {l:"a",en:{q:"An RTG's main advantage over solar is…",o:["It is lighter","Steady power day and night, immune to dust","It is cheaper","It needs no shielding"]},ar:{q:"ميزة الـRTG الأساسية عن الشمسي هي…",o:["أخف","طاقة ثابتة ليل نهار ومش متأثرة بالتراب","أرخص","مش محتاج تدريع"]},a:1}]};
   Object.keys(AQ).forEach(a=>{if(QUIZ[a])AQ[a].forEach(q=>QUIZ[a].push(q))});
 }
 
 /* ---------- level picking ---------- */
-const TRACKS=["robotics","space","ai","cubesat"];
+const TRACKS=["robotics","space","ai","cubesat","rover"];
 const current=()=>{try{return localStorage.getItem("lab-level")||"all"}catch(e){return "all"}};
 window.LEVELS={
   current,

@@ -81,11 +81,12 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat"];
+const AREAS=["home","robotics","space","ai","cubesat","rover"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
  space:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>',
+ rover:'<path d="M4 9h11l4 5v3h-3M4 9v8h3"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M12 9V5M12 5h4"/>',
  ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/>',
  nova:'<path d="M12 2c.6 6 3.4 8.4 10 10-6.600 1.600-9.400 4-10 10-.6-6-3.400-8.400-10-10 6.600-1.600 9.400-4 10-10z"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -160,14 +161,16 @@ ${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,
 <g stroke="url(#nn)" stroke-width="1.2" opacity=".5">${(()=>{const L=[[[50,40],[50,90],[50,140]],[[130,25],[130,70],[130,110],[130,155]],[[210,55],[210,105],[210,150]],[[285,90]]];let s="";for(let i=0;i<3;i++)for(const a of L[i])for(const b of L[i+1])s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;return s})()}</g>
 <g fill="#ffd479">${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,105],[210,150]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8"/>`).join("")}</g><circle cx="285" cy="90" r="11" fill="#5ef0b8"/></svg>`;
 
+const ROVER_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="rvs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0e2e"/><stop offset=".55" stop-color="#5b2a1e"/><stop offset="1" stop-color="#a4552f"/></linearGradient></defs><rect width="320" height="180" fill="url(#rvs)"/><circle cx="262" cy="42" r="16" fill="#ffd479" opacity=".9"/><ellipse cx="80" cy="150" rx="120" ry="26" fill="#7c3f27"/><ellipse cx="250" cy="165" rx="140" ry="24" fill="#8f4a2c"/><g stroke="#e8edf5" stroke-width="4" fill="none" stroke-linecap="round"><path d="M120 128h52l14 12"/><path d="M126 128l-8 14M166 128l10 14"/><rect x="126" y="112" width="42" height="18" rx="3" fill="#e8edf5"/><path d="M162 112l8-14M170 98h12"/><circle cx="184" cy="98" r="4" fill="#56e4ff"/></g><circle cx="124" cy="148" r="9" fill="#22262e"/><circle cx="146" cy="152" r="9" fill="#22262e"/><circle cx="176" cy="148" r="9" fill="#22262e"/></svg>`;
+
 function renderHome(){
   const fact=FACTS[(new Date().getDate())%FACTS.length];
   const last=store.get("lab-last",null);
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
-  const cards=["robotics","space","ai","cubesat"].map(a=>{
-    const key=a==="robotics"?"Robotics":a==="space"?"Space":a==="ai"?"Ai":"Cubesat";
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:NEURAL;
+  const cards=["robotics","space","ai","cubesat","rover"].map(a=>{
+    const key=a[0].toUpperCase()+a.slice(1);
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:NEURAL;
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
       <div class="ac-media">${media}</div>
@@ -176,7 +179,7 @@ function renderHome(){
       ${q!=null?`<small class="qbest">${t("bestQuiz")}: ${q}/5</small>`:""}
       <span class="ac-go">${t("startArea")} →</span></div></article>`}).join("");
   const nReels=typeof REELS!=="undefined"?REELS.length:89;
-  const nLess=[typeof LESSONS!=="undefined"?LESSONS:0,typeof ELEC!=="undefined"?ELEC:0,typeof PROJECTS!=="undefined"?PROJECTS:0,typeof ORBTYPES!=="undefined"?ORBTYPES:0,typeof CONCEPTS!=="undefined"?CONCEPTS:0,typeof SPACE_MORE!=="undefined"?SPACE_MORE:0,typeof AI_MORE!=="undefined"?AI_MORE:0,typeof AILESS!=="undefined"?AILESS:0].reduce((s,a)=>s+(a&&a.length?a.length:0),0);
+  const nLess=[typeof LESSONS!=="undefined"?LESSONS:0,typeof ELEC!=="undefined"?ELEC:0,typeof PROJECTS!=="undefined"?PROJECTS:0,typeof ORBTYPES!=="undefined"?ORBTYPES:0,typeof CONCEPTS!=="undefined"?CONCEPTS:0,typeof SPACE_MORE!=="undefined"?SPACE_MORE:0,typeof AI_MORE!=="undefined"?AI_MORE:0,typeof AILESS!=="undefined"?AILESS:0,typeof RVL!=="undefined"?RVL:0].reduce((s,a)=>s+(a&&a.length?a.length:0),0);
   $("#homeRoot").innerHTML=`
   <section class="hero">
     <canvas class="hero-cv" aria-hidden="true"></canvas>
@@ -186,7 +189,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="4">0</b><span>${t("hsTracks")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
@@ -209,7 +212,7 @@ function renderHome(){
   renderHomeProgress();
 }
 function renderHomeProgress(){
-  ["robotics","space","ai","cubesat"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover"].forEach(a=>{
     const s=areaStats(a),b=$("#pb-"+a),tx=$("#pt-"+a);if(!b)return;
     b.style.width=(s.total?Math.round(s.done/s.total*100):0)+"%";tx.textContent=`${s.done}/${s.total} ${t("learnedOf")}`;
   });
@@ -282,7 +285,8 @@ const SUB={
  robotics:[["#boards","subBoards"],["#python","subPython"],["#elec","subElec"],["#projects","subProjects"],["#quiz-robotics","subQuiz"]],
  space:[["#orbits","subSim"],["#orbTypes","subTypes",1],["#gnss","subGnss"],["#gallery","subGallery"],["#spConcepts","subConcepts",1],["#quiz-space","subQuiz"]],
  ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]],
- cubesat:[["#csSim","subSim"],["#csLessons","subLessons",1],["#quiz-cubesat","subQuiz"]]
+ cubesat:[["#csSim","subSim"],["#csLessons","subLessons",1],["#quiz-cubesat","subQuiz"]],
+ rover:[["#rvSim","subSim"],["#rvLessons","subLessons",1],["#quiz-rover","subQuiz"]]
 };
 function renderSubnav(){
   const nav=$("#subnav"),a=curArea;
@@ -297,7 +301,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }

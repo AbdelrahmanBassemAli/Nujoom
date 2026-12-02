@@ -24,13 +24,16 @@ var INTRO={
  ai:{i:"🧠",ar:"مسار الذكاء الاصطناعي",en:"AI in Python track",
   steps:[["1","جرّب الديموهات الحية","Try the live demos"],["2","دروس خطوة خطوة","Lessons step by step"],["3","اختبار","Quiz"]]},
  cubesat:{i:"📡",ar:"مسار تصميم الكيوبسات",en:"CubeSat Design track",
-  steps:[["1","صمّم قمرك في المحاكي","Design your satellite in the sim"],["2","دروس من الهيكل للإطلاق","Lessons from frame to launch"],["3","اختبار","Quiz"]]}
+  steps:[["1","صمّم قمرك في المحاكي","Design your satellite in the sim"],["2","دروس من الهيكل للإطلاق","Lessons from frame to launch"],["3","اختبار","Quiz"]]},
+ rover:{i:"🚙",ar:"مسار عربات الكواكب",en:"Planetary Rovers track",
+  steps:[["1","سوق الروفر في المحاكي","Drive the rover in the sim"],["2","دروس من العجلات للقيادة الذاتية","Lessons from wheels to autonomy"],["3","اختبار","Quiz"]]}
 };
 var NEXT={
  robotics:{go:"space",ar:"التالي: المدارات والفضاء",en:"Next: Orbits & Space"},
  space:{go:"ai",ar:"التالي: الذكاء الاصطناعي",en:"Next: AI in Python"},
  ai:{go:"cubesat",ar:"التالي: تصميم الكيوبسات",en:"Next: CubeSat Design"},
- cubesat:{go:"home",ar:"رجوع للرئيسية",en:"Back to home"}
+ cubesat:{go:"rover",ar:"التالي: عربات الكواكب",en:"Next: Planetary Rovers"},
+ rover:{go:"home",ar:"رجوع للرئيسية",en:"Back to home"}
 };
 function decorate(){
  var area=null;try{area=curArea}catch(e){}
@@ -276,7 +279,8 @@ var AREA_LINES={
  robotics:["الروبوتات! أحلى قسم… رأيي أنا طبعاً 🤖","Robotics! Best section. Totally unbiased opinion."],
  space:["مدارات! اربط الحزام 🛰","Orbits! Buckle up."],
  ai:["الذكاء الاصطناعي… يعني هعلّمك تعلّم الآلة تتعلم 🧠","AI: teaching machines to learn. Meta, I know."],
- cubesat:["كيوبسات! قمر صناعي في علبة جزمة 📡","CubeSats! A satellite in a shoebox."]
+ cubesat:["كيوبسات! قمر صناعي في علبة جزمة 📡","CubeSats! A satellite in a shoebox."],
+ rover:["روفرز! يلا نسوق على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
 };
 function reactArea(a){
  if(AREA_LINES[a]&&Math.random()<.45)react([AREA_LINES[a]],9000);
