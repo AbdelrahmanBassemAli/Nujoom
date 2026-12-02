@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V="5";
+const VIDEO_V="6";
 const VIDEOS=[
  {id:"orbvideo",area:"space",before:"orbits",sub:"subVideo",land:1,
   src:{en:"media/s06-msa-en.mp4",ar:"media/s06-msa-ar.mp4"},
@@ -95,11 +95,11 @@ const VIDEOS=[
   title:{en:"Watch: navigation for robots and spacecraft",ar:"شاهد: الملاحة للروبوتات والفضاء"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."},
   credit:{en:"Earth texture: Solar System Scope.",ar:"نسيج الأرض: Solar System Scope."}},
- {id:"vid-deb",area:"space",before:"orbits",sub:"subVidDeb",
-  src:{en:"media/deb-en.mp4",ar:"media/deb-ar.mp4"},
-  poster:{en:"media/deb-en.jpg",ar:"media/deb-ar.jpg"},
+ {id:"vid-deb",area:"space",before:"orbits",sub:"subVidDeb",land:1,
+  src:{en:"media/s16-msa-en.mp4",ar:"media/s16-msa-ar.mp4"},
+  poster:{en:"media/s16-msa-en.jpg",ar:"media/s16-msa-ar.jpg"},
   title:{en:"Watch: space debris and safety",ar:"شاهد: حطام الفضاء والأمان"},
-  hint:{en:"Narrated lesson: junk at 8 km/s, tracking and dodging, end-of-life rules, and the Kessler syndrome.",ar:"درس بالشرح الصوتي: حطام بسرعة 8 كم/ث، التتبع والتفادي، قواعد نهاية العمر، ومتلازمة كيسلر."},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."},
   credit:{en:"Earth texture: Solar System Scope.",ar:"نسيج الأرض: Solar System Scope."}},
  {id:"vid-ohm",area:"robotics",before:"elec",sub:"subVidOhm",land:1,
   src:{en:"media/ohm-msa-en.mp4",ar:"media/ohm-msa-ar.mp4"},
