@@ -55,25 +55,29 @@ function buildCertPDF(o){
   cx(262,"F3",12,lessons+" lessons, English and Arabic","0.298 0.361 0.522");
   /* footer: date + signature */
   T("BT /F2 12 Tf 0.298 0.361 0.522 rg 1 0 0 1 70 90 Tm ("+pdfEsc(date)+") Tj ET");
+  /* signature block: script-style rendering until a scanned signature image replaces the Tj below */
+  T("BT /F4 20 Tf 0.086 0.129 0.235 rg 1 0 0 1 622 110 Tm ("+pdfEsc("Abdelrahman Bassem")+") Tj ET"); /* swap for an image XObject when the signature image arrives */
   T("0.086 0.129 0.235 RG 1 w 620 100 m 772 100 l S");
-  T("BT /F3 11 Tf 0.298 0.361 0.522 rg 1 0 0 1 640 84 Tm (Nujoom Space Engineers) Tj ET");
+  T("BT /F2 11 Tf 0.086 0.129 0.235 rg 1 0 0 1 640 84 Tm (Abdelrahman Bassem) Tj ET");
+  T("BT /F3 10 Tf 0.298 0.361 0.522 rg 1 0 0 1 640 70 Tm (Founder, Nujoom Space Engineers) Tj ET");
   cx(58,"F2",9,"abdelrahmanbassemali.github.io/Nujoom","0.604 0.42 0.063");
 
   const objs=[];
   objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
   objs[2]="<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
-  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> /Contents 4 0 R >>";
+  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 4 0 R >>";
   objs[4]="<< /Length "+c.length+" >>\nstream\n"+c+"endstream";
   objs[5]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
   objs[6]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[7]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
+  objs[8]="<< /Type /Font /Subtype /Type1 /BaseFont /ZapfChancery /Encoding /WinAnsiEncoding >>";
   let out="%PDF-1.4\n";
   const off=[0];
-  for(let i=1;i<=7;i++){off[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
+  for(let i=1;i<=8;i++){off[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
   const xref=out.length;
-  out+="xref\n0 8\n0000000000 65535 f \n";
-  for(let i=1;i<=7;i++)out+=String(off[i]).padStart(10,"0")+" 00000 n \n";
-  out+="trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  out+="xref\n0 9\n0000000000 65535 f \n";
+  for(let i=1;i<=8;i++)out+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  out+="trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
   const bytes=new Uint8Array(out.length);
   for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&0xff;
   return bytes;
