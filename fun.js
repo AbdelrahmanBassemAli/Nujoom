@@ -38,8 +38,8 @@ const B=[
  ["quiz1","🎯","Quiz Rookie","مبتدئ الكويز","Finish a quiz","خلّص كويز"],
  ["perfect","🏆","Flawless","علامة كاملة","Score full marks on a quiz","هات الدرجة النهائية في كويز"],
  ["combo","🔥","On Fire","نار","Answer 5 in a row correctly","جاوب ٥ صح ورا بعض"],
- ["reel3","🎬","Reel Fan","محب الريلز","Watch 3 reels to the end","شوف ٣ ريلز لحد الآخر"],
- ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شوف ٢٠ ريل"],
+ ["reel3","🎬","Reel Fan","محب الريلز","Watch 3 reels to the end","شاهد ٣ ريلز حتى النهاية"],
+ ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شاهد ٢٠ ريلًا"],
  ["st3","📅","3-Day Streak","٣ أيام ورا بعض","Learn 3 days in a row","ذاكر ٣ أيام ورا بعض"],
  ["st7","🌟","Weekly Legend","أسطورة الأسبوع","Learn 7 days in a row","ذاكر ٧ أيام ورا بعض"],
  ["owl","🦉","Night Owl","بومة الليل","Learn after 10 PM","ذاكر بعد العاشرة ليلًا"],
@@ -58,7 +58,7 @@ const bdef=id=>B.find(b=>b[0]===id);
 const bname=b=>isAr()?b[3]:b[2];
 
 /* ---------- daily missions ---------- */
-const QDEF=[["l",2,"📖","Finish 2 lessons","خلّص درسين"],["c",5,"✅","Get 5 quiz answers right","جاوب ٥ إجابات صح"],["r",3,"🎬","Watch 3 reels","شوف ٣ ريلز"]];
+const QDEF=[["l",2,"📖","Finish 2 lessons","خلّص درسين"],["c",5,"✅","Get 5 quiz answers right","جاوب ٥ إجابات صح"],["r",3,"🎬","Watch 3 reels","شاهد ٣ ريلز"]];
 function dayRoll(){
  const t=today();
  if(S.q.d!==t)S.q={d:t,l:0,c:0,r:0,done:{},chest:0};
@@ -427,7 +427,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".fun-modal"))clo
 function levelModal(l){
  sfx("level");buzz([40,50,40,50,80]);
  const nj=typeof NJ_SVG!=="undefined"?'<div class="lv-nj">'+NJ_SVG+'</div>':'<div class="lv-nj">⭐</div>';
- modal(nj+'<p class="lv-k">'+esc(T("LEVEL UP","مستوى جديد"))+'</p><div class="lv-n">'+l+'</div><h3>'+esc(lvName(l))+'</h3><p class="lv-s">'+esc(T("Najm is proud of you. Keep the streak going!","نجم فخور بك. واصل بالحماس نفسه!"))+'</p><button type="button" class="primary fm-ok">'+esc(T("Let's go","يلا نكمّل"))+'</button>',"lvl");
+ modal(nj+'<p class="lv-k">'+esc(T("LEVEL UP","مستوى جديد"))+'</p><div class="lv-n">'+l+'</div><h3>'+esc(lvName(l))+'</h3><p class="lv-s">'+esc(T("Najm is proud of you. Keep the streak going!","نجم فخور بك. واصل بالحماس نفسه!"))+'</p><button type="button" class="primary fm-ok">'+esc(T("Let's go","هيا نكمل"))+'</button>',"lvl");
  setTimeout(()=>confetti(innerWidth/2,innerHeight*.35,52,320),150);
  setTimeout(()=>confetti(innerWidth*.25,innerHeight*.5,24,200),450);
  setTimeout(()=>confetti(innerWidth*.75,innerHeight*.5,24,200),650);
@@ -504,7 +504,7 @@ function openPanel(){
  m.addEventListener("click",e=>{
   const bd=e.target.closest&&e.target.closest("[data-bd]");
   if(bd){const b=bdef(bd.dataset.bd),on=!!S.badges[b[0]],hid=SECRET[b[0]]&&!on;
-   $("#fpHint",m).textContent=hid?T("A secret badge. Try odd things: a famous cheat code, a name, a tap spree...","شارة سرية. جرّب حاجات غريبة: كود مشهور، اسم، ضغطات كتير..."):bname(b)+" — "+(isAr()?b[5]:b[4]);sfx("pop")}
+   $("#fpHint",m).textContent=hid?T("A secret badge. Try odd things: a famous cheat code, a name, a tap spree...","شارة سرية. جرّب أشياء غريبة: كودًا مشهورًا، اسمًا، ضغطات كثيرة..."):bname(b)+" — "+(isAr()?b[5]:b[4]);sfx("pop")}
   const cb=e.target.closest&&e.target.closest("[data-chest]");if(cb&&!cb.disabled){closeModals();setTimeout(openChest,60)}
  });
 }

@@ -121,8 +121,8 @@ SC.rocket=S=>{const c=S.c,t=S.t,st=S.st,stg=!!S.p.side,cyc=10,u=t%cyc,al=M.min(1
   CN.txt(S,"m0",bx,-56,{sz:12,col:"yl"});CN.txt(S,"mf",bx,72,{sz:12,col:"yl"});
   const dv=M.log(1/fuel)*3.1;CN.txt(S,"\u0394v = "+dv.toFixed(1)+" km/s",-70,-62,{sz:15,col:"cy",a:al})}
  else{const v=M.min(9.4,u*1.55);CN.txt(S,v.toFixed(1)+" km/s",-70,-62,{sz:16,col:"cy",a:al});
-  if(sep)CN.callout(S,rx-8,ry+lowY,rl(["stage 1 drops","المرحلة ١ بتسقط"]),-24,10,"or",M.min(1,(u-sepAt)*2));
-  if(u>sepAt+.5)CN.callout(S,rx,ry-30+upperY,rl(["stage 2 burns on","المرحلة ٢ بتكمل"]),26,-14,"cy",1)}
+  if(sep)CN.callout(S,rx-8,ry+lowY,rl(["stage 1 drops","المرحلة ١ تسقط"]),-24,10,"or",M.min(1,(u-sepAt)*2));
+  if(u>sepAt+.5)CN.callout(S,rx,ry-30+upperY,rl(["stage 2 burns on","المرحلة ٢ تكمل"]),26,-14,"cy",1)}
  S.camT=S.b===1?{z:1.9,x:0,y:10}:S.b===2?{z:1.15,x:0,y:0}:{z:1.4,x:0,y:0};cp(S,S.p.tag)};
 
 /* ============ machine: a function that takes input and returns output ============ */

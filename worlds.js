@@ -32,7 +32,7 @@ const WORLDS={
   lbl:{why:["🌍","Why it matters on Mars","أهميتها على المريخ"],mist:["🪨","Driving trap","فخ السواقة"],tryit:["🚙","Try in the sim","جرّب في المحاكي"],fun:["✨","Rover fact","معلومة روفر"]}},
  ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
-  teachAr:["تعلّم كعالم بيانات","اقرا الفكرة، خمّن الناتج، شغّل الخلية، وبعدين اتأكد إنت صح ولا لأ."],
+  teachAr:["تعلّم كعالم بيانات","اقرأ الفكرة، وخمّن الناتج، وشغّل الخلية، ثم تأكد هل أصبت أم لا."],
   move:{en:["▶","Predict, then run","Write down what you expect the output to be. Run the code. If it differs, find out why. That gap is the lesson."],ar:["▶","توقّع وبعدين شغّل","اكتب الناتج الذي تتوقعه. شغّل الشيفرة. إن اختلف، ابحث عن السبب. هذا الفرق هو الدرس."]},
   rail:{en:["Idea","Predict","Run","Check"],ar:["الفكرة","توقّع","شغّل","اتأكد"]},
   lbl:{why:["💡","Idea","الفكرة"],mist:["🐛","Bug hunt","صيد الأخطاء"],tryit:["▶","Run the cell","شغّل الخلية"],fun:["📊","Output","الناتج"]}}

@@ -258,7 +258,7 @@ print(confusion_matrix(truth, pred))
 print("precision", precision_score(truth, pred))   # 2 of 3 alarms were real
 print("recall   ", recall_score(truth, pred))      # caught 2 of 3 real faults`},
 {en:{title:"Cleaning data with pandas",tag:"real data is messy",body:"Most of an AI project is data work. pandas gives you tables (DataFrames). Typical steps: load a CSV, look at it (head, describe), handle missing values (drop or fill), fix types, remove obvious errors, and scale numbers so one big feature does not dominate. Good data beats a fancier model.",cap:"Garbage in, garbage out. Always plot the data before you trust it."},
- ar:{title:"تنضيف البيانات بـpandas",tag:"البيانات الحقيقية ليست نظيفة",body:"أغلب مشروع الذكاء الاصطناعي عمل على البيانات. مكتبة pandas تعطيك جداول (DataFrames). الخطوات المعتادة: حمّل ملف CSV، وانظر فيه (head وdescribe)، وتعامل مع القيم الناقصة (احذف أو عوّض)، وصحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد لئلا تسيطر خاصية كبيرة. البيانات الجيدة أفضل من نموذج أعقد.",cap:"مدخلات وحشة = مخرجات وحشة. ارسم البيانات دايمًا قبل ما تثق فيها."},
+ ar:{title:"تنضيف البيانات بـpandas",tag:"البيانات الحقيقية ليست نظيفة",body:"أغلب مشروع الذكاء الاصطناعي عمل على البيانات. مكتبة pandas تعطيك جداول (DataFrames). الخطوات المعتادة: حمّل ملف CSV، وانظر فيه (head وdescribe)، وتعامل مع القيم الناقصة (احذف أو عوّض)، وصحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد لئلا تسيطر خاصية كبيرة. البيانات الجيدة أفضل من نموذج أعقد.",cap:"مدخلات سيئة = مخرجات سيئة. ارسم البيانات دائمًا قبل أن تثق بها."},
  code:`import pandas as pd
 
 df = pd.read_csv("log.csv", names=["time", "temp", "humidity"])
@@ -278,13 +278,13 @@ robotics:[
 {en:{q:"Which Arduino Uno pins can do PWM?",o:["Pins marked with ~","Only A0 to A5","Only pin 13","All pins"]},ar:{q:"أي الأطراف في الأردوينو أونو تعمل بـ PWM؟",o:["الأطراف التي عليها ~","A0 إلى A5 فقط","الطرف 13 فقط","كل الأطراف"]},a:0},
 {en:{q:"What does the Raspberry Pi GPIO tolerate?",o:["5 V","3.3 V only","12 V","Any voltage"]},ar:{q:"ماذا تتحمل أطراف GPIO في الراسبيري باي؟",o:["5 فولت","3.3 فولت فقط","12 فولت","أي فولت"]},a:1},
 {en:{q:"A 5 V pin, an LED dropping 2 V, 15 mA. What resistor?",o:["20 Ω","200 Ω","2 kΩ","1 MΩ"]},ar:{q:"طرف 5 فولت وLED يفقد 2 فولت و15 مللي أمبير. أي مقاومة مناسبة؟",o:["20 أوم","200 أوم","2 كيلو أوم","1 ميجا أوم"]},a:1},
-{en:{q:"Why not drive a motor directly from a GPIO pin?",o:["Pins give only about 20 mA","Motors need data not power","It is illegal","Pins are always HIGH"]},ar:{q:"لماذا لا نشغّل محركًا مباشرة من طرف GPIO؟",o:["الطرف يعطي نحو 20 مللي أمبير فقط","المحرك يحتاج بيانات لا كهرباء","ممنوع قانونًا","الأطراف دايمًا HIGH"]},a:0},
+{en:{q:"Why not drive a motor directly from a GPIO pin?",o:["Pins give only about 20 mA","Motors need data not power","It is illegal","Pins are always HIGH"]},ar:{q:"لماذا لا نشغّل محركًا مباشرة من طرف GPIO؟",o:["الطرف يعطي نحو 20 مللي أمبير فقط","المحرك يحتاج بيانات لا كهرباء","ممنوع قانونًا","الأطراف دائمًا HIGH"]},a:0},
 {en:{q:"What does INPUT_PULLUP do?",o:["Makes a pin an output","Keeps an open pin HIGH so a button press reads LOW","Doubles the voltage","Disables the pin"]},ar:{q:"ماذا تفعل INPUT_PULLUP؟",o:["تجعل الطرف خرجًا","تترك الطرف المفتوح HIGH وضغطة الزر تُقرأ LOW","تضاعف الجهد","تعطّل الطرف"]},a:1}],
 space:[
 {en:{q:"At what altitude is a geostationary orbit?",o:["400 km","20,200 km","35,786 km","384,000 km"]},ar:{q:"ارتفاع المدار الثابت بالنسبة للأرض (GEO)؟",o:["400 كم","20,200 كم","35,786 كم","384,000 كم"]},a:2},
 {en:{q:"Why does GNSS need at least four satellites?",o:["Three for position, one to fix the receiver clock error","Four antennas","For redundancy only","To see the Sun"]},ar:{q:"لماذا يحتاج الـGNSS إلى 4 أقمار على الأقل؟",o:["تلاتة للموقع وواحد لتصحيح خطأ ساعة المستقبل","أربع هوائيات","للاحتياط فقط","ليرى الشمس"]},a:0},
 {en:{q:"Kepler's second law says a satellite moves fastest at…",o:["Apogee","Perigee","The equator","Noon"]},ar:{q:"قانون كبلر الثاني: يكون القمر أسرع ما يمكن عند…",o:["الأوج","الحضيض","خط الاستواء","الظهر"]},a:1},
-{en:{q:"What is a Sun-synchronous orbit good for?",o:["Seeing the same place at the same local solar time","Staying over one spot","Cheaper fuel","Talking to the Moon"]},ar:{q:"فيمَ يفيد المدار المتزامن مع الشمس؟",o:["شوف نفس المكان في نفس التوقيت الشمسي المحلي","الثبات فوق نقطة واحدة","وقود أرخص","الكلام مع القمر"]},a:0},
+{en:{q:"What is a Sun-synchronous orbit good for?",o:["Seeing the same place at the same local solar time","Staying over one spot","Cheaper fuel","Talking to the Moon"]},ar:{q:"فيمَ يفيد المدار المتزامن مع الشمس؟",o:["يرى المكان نفسه في التوقيت الشمسي المحلي نفسه","الثبات فوق نقطة واحدة","وقود أرخص","الكلام مع القمر"]},a:0},
 {en:{q:"Which sensor combination do rovers use where there is no GNSS?",o:["Only a compass","Visual odometry, IMU and SLAM","Only a clock","Radio stations"]},ar:{q:"ماذا تستخدم مركبات الاستكشاف عندما لا يتوفر GNSS؟",o:["بوصلة فقط","Visual odometry وIMU وSLAM","ساعة فقط","محطات راديو"]},a:1}],
 ai:[
 {en:{q:"What does supervised learning need?",o:["Labelled examples","A robot","No data","Only a GPU"]},ar:{q:"ماذا يحتاج التعلم المُشرَف عليه؟",o:["أمثلة معنونة (labels)","روبوت","لا بيانات","بطاقة رسوميات فقط"]},a:0},
@@ -298,7 +298,7 @@ ai:[
 const FACTS=[
 {en:"The ISS circles the Earth about every 92 minutes, so its crew sees around 16 sunrises a day.",ar:"تدور محطة الفضاء حول الأرض كل 92 دقيقة تقريبًا، فيرى طاقمها نحو 16 شروقًا في اليوم."},
 {en:"An Arduino Uno's ATmega328P chip runs at 16 MHz and has only 2 KB of RAM, yet it can run a robot.",ar:"تعمل شريحة ATmega328P في الأردوينو أونو على 16 ميغاهرتز وفيها 2 كيلوبايت رام فقط، ومع ذلك تشغّل روبوتًا."},
-{en:"GPS satellites carry atomic clocks. Without relativity corrections, positions would drift by about 10 km every day.",ar:"أقمار الـGPS فيها ساعات ذرية. ولولا تصحيحات النسبية كانت المواقع هتنحرف حوالي 10 كم كل يوم."},
+{en:"GPS satellites carry atomic clocks. Without relativity corrections, positions would drift by about 10 km every day.",ar:"أقمار الـGPS فيها ساعات ذرية. ولولا تصحيحات النسبية كانت المواقع ستنحرف نحو 10 كم كل يوم."},
 {en:"The UAE's Hope probe reached Mars orbit in February 2021, the first Arab interplanetary mission.",ar:"وصل مسبار الأمل الإماراتي إلى مدار المريخ في فبراير 2021، وهو أول مهمة عربية بين الكواكب."},
 {en:"The Raspberry Pi 4 is a full computer with up to 8 GB of RAM, in a board the size of a credit card.",ar:"الراسبيري باي 4 كمبيوتر كامل بذاكرة لحد 8 جيجا في لوحة بحجم كارت الائتمان."},
 {en:"Sputnik 1, launched in 1957, weighed about 83 kg and beeped on two radio frequencies for around three weeks.",ar:"سبوتنيك 1 اتطلق سنة 1957 ووزنه حوالي 83 كجم وفضل يطلق نبضات راديو لحوالي تلات أسابيع."}
