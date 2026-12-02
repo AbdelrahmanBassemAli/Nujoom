@@ -144,8 +144,12 @@ function draw(cv){
   x.restore();
 }
 function loop(now){
+  /* idle gate: only simulate and draw while the Rover tab is on screen (was burning CPU on every page) */
+  const cvEl=document.getElementById("rvCv");
+  if(document.hidden||typeof curArea==="undefined"||curArea!=="rover"||!cvEl||!cvEl.getClientRects().length){last=now;raf=requestAnimationFrame(loop);return}
+  if(now-last<33){raf=requestAnimationFrame(loop);return} /* ~30 fps is plenty */
   const dt=Math.min(0.05,(now-last)/1000||0.016);last=now;
-  step(dt,now);draw(document.getElementById("rvCv"));
+  step(dt,now);draw(cvEl);
   paintHud();
   raf=requestAnimationFrame(loop);
 }
