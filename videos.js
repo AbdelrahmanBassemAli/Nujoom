@@ -423,8 +423,17 @@ function mount(v){
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="hint">${v.hint[l]}</p>
-  <div class="vid-wrap"><video controls playsinline preload="metadata" poster="${v.poster[l]}${q}" src="${v.src[l]}${q}"></video></div>
+  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${v.poster[l]}${q}" data-src="${v.src[l]}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
+ lazyVid(sec);
+}
+/* load poster + source only when the panel is near the screen; preload none = no video bytes until Play */
+let IO=null;
+function lazyVid(sec){const vid=sec.querySelector("video");if(!vid)return;
+ const go=()=>{vid.poster=vid.dataset.poster;vid.src=vid.dataset.src;vid.preload="none"};
+ if(!("IntersectionObserver"in window)){go();return}
+ IO=IO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);e.target._go()}}),{rootMargin:"400px 0px"});
+ vid._go=go;IO.observe(vid);
 }
 window.NJVIDEOS=VIDEOS;
 function run(){addSub();VIDEOS.forEach(mount)}
