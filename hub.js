@@ -81,7 +81,7 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai"];
+const AREAS=["home","robotics","space","ai","cubesat"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
@@ -154,7 +154,7 @@ function areaStats(a){
 }
 
 /* ---------- home ---------- */
-const AREA_PHOTO={robotics:"uno",space:"iss"};
+const AREA_PHOTO={robotics:"uno",space:"iss",cubesat:"cubesat"};
 const NEURAL=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="nn" x1="0" x2="1"><stop offset="0" stop-color="#56e4ff"/><stop offset="1" stop-color="#ac8bff"/></linearGradient></defs><rect width="320" height="180" fill="#0a1230"/>
 ${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,105],[210,150],[285,90]].map(()=>"").join("")}
 <g stroke="url(#nn)" stroke-width="1.2" opacity=".5">${(()=>{const L=[[[50,40],[50,90],[50,140]],[[130,25],[130,70],[130,110],[130,155]],[[210,55],[210,105],[210,150]],[[285,90]]];let s="";for(let i=0;i<3;i++)for(const a of L[i])for(const b of L[i+1])s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;return s})()}</g>
@@ -165,9 +165,9 @@ function renderHome(){
   const last=store.get("lab-last",null);
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
-  const cards=["robotics","space","ai"].map(a=>{
-    const key=a==="robotics"?"Robotics":a==="space"?"Space":"Ai";
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]==="uno"?"uno":"iss"].src}" alt="" loading="lazy">`:NEURAL;
+  const cards=["robotics","space","ai","cubesat"].map(a=>{
+    const key=a==="robotics"?"Robotics":a==="space"?"Space":a==="ai"?"Ai":"Cubesat";
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:NEURAL;
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
       <div class="ac-media">${media}</div>
@@ -209,7 +209,7 @@ function renderHome(){
   renderHomeProgress();
 }
 function renderHomeProgress(){
-  ["robotics","space","ai"].forEach(a=>{
+  ["robotics","space","ai","cubesat"].forEach(a=>{
     const s=areaStats(a),b=$("#pb-"+a),tx=$("#pt-"+a);if(!b)return;
     b.style.width=(s.total?Math.round(s.done/s.total*100):0)+"%";tx.textContent=`${s.done}/${s.total} ${t("learnedOf")}`;
   });
@@ -281,7 +281,8 @@ function renderQuizzes(){$$(".quiz").forEach(renderQuiz)}
 const SUB={
  robotics:[["#boards","subBoards"],["#python","subPython"],["#elec","subElec"],["#projects","subProjects"],["#quiz-robotics","subQuiz"]],
  space:[["#orbits","subSim"],["#orbTypes","subTypes",1],["#gnss","subGnss"],["#gallery","subGallery"],["#spConcepts","subConcepts",1],["#quiz-space","subQuiz"]],
- ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]]
+ ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]],
+ cubesat:[["#csSim","subSim"],["#csLessons","subLessons",1],["#quiz-cubesat","subQuiz"]]
 };
 function renderSubnav(){
   const nav=$("#subnav"),a=curArea;
@@ -296,7 +297,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }
