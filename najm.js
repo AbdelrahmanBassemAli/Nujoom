@@ -214,7 +214,7 @@ function show(ar,en,list){
  if(A){pAr.style.cssText="";}else{pEn.style.cssText="color:#e6eeff;font-size:14px;font-weight:700;margin:0";}
  var nmEl=bub.querySelector(".name");if(nmEl)nmEl.textContent=A?NAME_AR:NAME_EN;
  btns.innerHTML="";
- list.forEach(function(b){var x=el("button",b[2]?"ghost":"");x.type="button";x.textContent=lbl(b[0]);x.addEventListener("click",b[1]);btns.appendChild(x)});
+ list.forEach(function(b){var x=el("button",b[2]?"ghost":"");x.type="button";x.textContent=lbl(b[0]).replace(/[\u2190-\u2BFF\u{1F000}-\u{1FAFF}\uFE0F\u200D]/gu,"").replace(/\s+$/,"");x.addEventListener("click",b[1]);btns.appendChild(x)});
  bub.classList.add("on");
 }
 /* short, self-dismissing reaction (never interrupts a tour or an open menu) */
