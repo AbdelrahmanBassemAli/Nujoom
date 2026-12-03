@@ -29,7 +29,7 @@ const NJ_SVG='<svg viewBox="0 -14 120 154" xmlns="http://www.w3.org/2000/svg" ar
 +'<ellipse cx="60" cy="52" rx="7" ry="3" fill="#8ef3ff" class="nj-mouth"/><circle cx="37" cy="58" r="4.5" fill="#ff7ab6" opacity=".65"/><circle cx="83" cy="58" r="4.5" fill="#ff7ab6" opacity=".65"/></g></g></svg>';
 
 /* ---------- Audio: WebAudio SFX + light music, all synthesized ---------- */
-const AU={ctx:null,on:(()=>{try{const v=localStorage.getItem("lab-reel-snd");return v===null?!RL_RM.matches:v==="1"}catch(e){return true}})(),mus:null,track:null,step:0,gMus:null};
+const AU={ctx:null,on:(()=>{try{const v=localStorage.getItem("lab-reel-snd");return v===null?true:v==="1"}catch(e){return true}})(),mus:null,track:null,step:0,gMus:null};
 function auInit(){
  try{
   if(!AU.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;AU.ctx=new AC();
@@ -167,7 +167,7 @@ function rlKeys(e){
 }
 function rlSoundToggle(){
  AU.on=!AU.on;try{localStorage.setItem("lab-reel-snd",AU.on?"1":"0")}catch(e){}
- if(AU.on){auInit();spPrime();rlBeat(RL.beat)}else{spCancel();auMusicStop();AU.track=null;RL.speech=false;RL.els.najm.classList.remove("talk")}
+ if(AU.on){auInit();spPrime();if(RL.open){if(RL_RM.matches)rlStatic();else rlBeat(RL.beat)}}else{spCancel();auMusicStop();AU.track=null;RL.speech=false;RL.els.najm.classList.remove("talk")}
  rlTexts();
 }
 function rlScenes(i){
@@ -247,11 +247,17 @@ function rlGo(i){
  RL.playing=true;RL.raf=requestAnimationFrame(rlTick);
 }
 function rlStatic(){
- /* reduced motion: no autoplay, no timers, all beats shown as static text, scenes frozen */
+ /* reduced motion: no autoplay, no timers, all beats shown as static text, scenes frozen.
+    Sound is not motion: narration and music still play when sound is on. */
  const r=REELS[RL.idx];RL.playing=false;spCancel();auMusicStop();
  RL.els.cap.innerHTML=r.beats.map(b=>`<span class="rl-line" dir="${LANG==="ar"?"rtl":"ltr"}">${rlText(b)}</span>`).join("");
  RL.els.say.dir=LANG==="ar"?"rtl":"ltr";rlSetPose("happy");
  RL.els.segs.forEach(g=>g.firstElementChild.style.width="100%");
+ if(AU.on){
+  const ar=LANG==="ar",txt=r.beats.map(rlText).join(" "),tok=++RL.tok;
+  const ok=spSay(txt,ar,()=>{if(tok===RL.tok){RL.speech=true;RL.els.najm.classList.add("talk")}},()=>{if(tok===RL.tok){RL.speech=false;RL.els.najm.classList.remove("talk")}});
+  RL.speech=ok;auMusic(r.track);
+ }
 }
 function rlTogglePause(){
  if(RL_RM.matches||RL.finished)return;
