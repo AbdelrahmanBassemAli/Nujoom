@@ -28,8 +28,8 @@ Object.assign(STR.en,{mcEntry:"Najm's Mission: build and launch your own satelli
 Object.assign(STR.ar,{mcEntry:"مهمة نجم: ابنِ قمرك الصناعي وأطلقه",mcGo:"ابدأ"});
 Object.assign(STR.en,{audKidT:"KIDS GATE",audKid:"Play with Najm",audKidS:"Easy lessons, big fun",audAdT:"ADULTS GATE",audAd:"Full Mission Lab",audAdS:"Every track in depth, with references"});
 Object.assign(STR.ar,{audKidT:"بوابة الأطفال",audKid:"العب مع نجم",audAdT:"بوابة الكبار",audAd:"المعمل كاملًا",audKidS:"دروس سهلة ومرح كبير",audAdS:"كل مسار بعمق ومع المراجع"});
-Object.assign(STR.en,{mapTitle:"Najm's Journey",mapStars:"stars",mapStart:"Start here!"});
-Object.assign(STR.ar,{mapTitle:"رحلة نجم",mapStars:"نجوم",mapStart:"ابدأ من هنا!"});
+Object.assign(STR.en,{mapPhotos:"Photos",mapTitle:"Najm's Journey",mapStars:"stars",mapStart:"Start here!"});
+Object.assign(STR.ar,{mapPhotos:"الصور",mapTitle:"رحلة نجم",mapStars:"نجوم",mapStart:"ابدأ من هنا!"});
 const STOPS=[["robotics","robot",13,82],["space","planet",33,57],["ai","chip",51,73],["cubesat","sat",66,40],["rover","rover",82,62],["books","books",88,18]];
 function stopDone(a){
   const ds=new Set(store.get("lab-done",[]));
@@ -58,9 +58,9 @@ function mapHTML(){
    '</svg>'+
    STOPS.map((g,i)=>{const[area,emo,x,y]=g,st=states[i];
     return '<button type="button" class="map-stop '+st+(i===next?" next":"")+'" style="left:'+x+'%;top:'+y+'%;--c:'+(GATES.find(z=>z[0]===area)||["","#ffd479"])[1]+'" data-g="'+area+'" aria-label="'+name(area)+'">'+
-     '<i aria-hidden="true">'+ICON(emo)+'</i><span>'+name(area)+'</span>'+(st==="done"?'<b class="map-star" aria-hidden="true">'+ICON("star")+'</b>':st==="visited"?'<b class="map-dot" aria-hidden="true"></b>':"")+'</button>'}).join("")+
+     '<i class="ph" aria-hidden="true"><img src="assets/img/stop-'+area+'.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></i><span>'+name(area)+'</span>'+(st==="done"?'<b class="map-star" aria-hidden="true">'+ICON("star")+'</b>':st==="visited"?'<b class="map-dot" aria-hidden="true"></b>':"")+'</button>'}).join("")+
    '<span class="map-najm-w'+(njm[3]<40?' flip':'')+'" style="left:'+njm[2]+'%;top:'+njm[3]+'%"><img class="map-najm" src="assets/najm-mascot.svg" alt="">'+
-   (next>=0?'<span class="map-hint">'+t("mapStart")+"</span>":"")+"</span></div></div>";
+   (next>=0?'<span class="map-hint">'+t("mapStart")+"</span>":"")+"</span></div>"+'<p class="map-credit">'+t("mapPhotos")+': <a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_006.jpg" target="_blank" rel="noopener">Arduino Uno (oomlout, CC BY-SA 2.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:ISS-56_International_Space_Station_fly-around_(05).jpg" target="_blank" rel="noopener">ISS (NASA/Roscosmos)</a> · <a href="https://commons.wikimedia.org/wiki/File:ISS-29_second_onboard_tests_of_Robonaut_2.jpg" target="_blank" rel="noopener">Robonaut 2 (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:ISS-45_Cubesats_deployed_from_the_ISS.jpg" target="_blank" rel="noopener">CubeSats (NASA)</a> · <a href="https://commons.wikimedia.org/wiki/File:PIA16149_MSL_Curiosity_Rover_Self_Portrait_colour_correction.jpg" target="_blank" rel="noopener">Curiosity (NASA/JPL-Caltech/MSSS)</a> · <a href="https://commons.wikimedia.org/wiki/File:Simon_Room_mezzanine_bookshelves.jpg" target="_blank" rel="noopener">Library (MSwierenga, CC0)</a></p>'+"</div>";
 }
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const name=a=>a==="books"?t("navBooks"):t("area"+a[0].toUpperCase()+a.slice(1));
