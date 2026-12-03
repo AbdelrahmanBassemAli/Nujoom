@@ -46,8 +46,8 @@ function mapHTML(){
    STOPS.map((g,i)=>{const[area,emo,x,y]=g,st=states[i];
     return '<button type="button" class="map-stop '+st+(i===next?" next":"")+'" style="left:'+x+'%;top:'+y+'%;--c:'+(GATES.find(z=>z[0]===area)||["","#ffd479"])[1]+'" data-g="'+area+'" aria-label="'+name(area)+'">'+
      '<i aria-hidden="true">'+emo+'</i><span>'+name(area)+'</span>'+(st==="done"?'<b class="map-star" aria-hidden="true">⭐</b>':st==="visited"?'<b class="map-dot" aria-hidden="true"></b>':"")+'</button>'}).join("")+
-   '<img class="map-najm" src="assets/najm-mascot.svg" alt="" style="left:'+njm[2]+'%;top:'+njm[3]+'%">'+
-   (next>=0?'<span class="map-hint" style="left:'+njm[2]+'%;top:'+njm[3]+'%">'+t("mapStart")+"</span>":"")+"</div></div>";
+   '<span class="map-najm-w'+(njm[3]<40?' flip':'')+'" style="left:'+njm[2]+'%;top:'+njm[3]+'%"><img class="map-najm" src="assets/najm-mascot.svg" alt="">'+
+   (next>=0?'<span class="map-hint">'+t("mapStart")+"</span>":"")+"</span></div></div>";
 }
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const name=a=>a==="books"?t("navBooks"):t("area"+a[0].toUpperCase()+a.slice(1));
