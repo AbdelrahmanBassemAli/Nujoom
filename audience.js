@@ -26,7 +26,9 @@ function mount(){
   const l=document.querySelector("header .lang");
   if(!l||document.getElementById("lvlKid")){paint();return}
   const w=document.createElement("div");w.className="lvl-sw";w.setAttribute("role","group");w.setAttribute("aria-label","Kids or adults");
-  w.innerHTML='<button type="button" id="lvlKid">🧒 <span></span></button><button type="button" id="lvlFull">🎓 <span></span></button>';
+  const KID_IC='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>';
+  const AD_IC='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v5"/></svg>';
+  w.innerHTML='<button type="button" id="lvlKid">'+KID_IC+' <span></span></button><button type="button" id="lvlFull">'+AD_IC+' <span></span></button>';
   l.after(w);
   document.getElementById("lvlKid").addEventListener("click",()=>setAudience("kid"));
   document.getElementById("lvlFull").addEventListener("click",()=>setAudience("adult"));
