@@ -94,3 +94,15 @@ body.kid-on .lesson.kid>button{padding:14px 12px}
 body.kid-on .lesson.kid>button .l-num{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#ffd479;color:#3a2c00;font-weight:800;font-size:16px;flex:none}
 body.kid-on .lesson.kid .l-title{font-size:17.5px}
 body.kid-on .lesson.kid.open{border-color:#ffd47988}
+
+/* Kids mode mission cards: cards are always dark navy, so text inside must be
+   explicitly light in BOTH themes (light theme's --ink is dark navy). */
+body.kid-on .lesson.kid>button{color:#f0f4ff}
+body.kid-on .lesson.kid .l-title{color:#f4f7ff}
+body.kid-on .lesson.kid .l-tag{color:#ffe9bd}
+body.kid-on .lesson.kid .lv{color:#eaf0ff}
+body.kid-on .lesson.kid .lv-b{background:#5ef0b840;color:#c8ffe9}
+body.kid-on .lesson.kid .lv-i{background:#ffd47940;color:#ffedc4}
+body.kid-on .lesson.kid .lv-a{background:#ff9aa840;color:#ffd9de}
+body.kid-on .lesson.kid .l-cap{color:#aebbd9}
+body.kid-on .lesson.kid .l-src{color:#9fb0d4}

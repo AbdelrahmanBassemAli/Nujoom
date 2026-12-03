@@ -123,7 +123,7 @@ function apply(){
       const lv=el.dataset.level||levelOf(a,i,ls.length,el);
       el.dataset.level=lv;
       const holder=el.querySelector(".l-tag");
-      if(holder&&!holder.querySelector(".lv"))holder.insertAdjacentHTML("afterend",` <em class="lv lv-${lv}">${t("lv"+lv.toUpperCase())}</em>`);
+      if(holder&&!el.querySelector(".lv"))holder.insertAdjacentHTML("afterend",` <em class="lv lv-${lv}">${t("lv"+lv.toUpperCase())}</em>`);
       const chip=el.querySelector(".lv");if(chip){chip.className="lv lv-"+lv;chip.textContent=t("lv"+lv.toUpperCase())}
       el.style.display=(f==="all"||lv===f)?"":"none";
     });
