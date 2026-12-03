@@ -107,3 +107,27 @@ html.lite .gt-reveal{display:none}
 @media (prefers-reduced-motion: reduce){
  .aud-door .aud-art img,.aud-scan,.aud-stars i{animation:none!important}
 }
+
+/* ---- kids journey map ---- */
+.gt-map{position:relative;margin:0 2px}
+.gt-map-head{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;
+ font:600 12px/1.5 var(--mono,ui-monospace,monospace);letter-spacing:.14em;color:#ffe9bd}
+.gt-map-head b{color:#ffd479}
+.gt-map-stage{position:relative}
+.gt-map-svg{display:block;width:100%;height:auto;border-radius:18px}
+.mg-tw{animation:mg-tw 3.4s ease-in-out infinite}
+@keyframes mg-tw{50%{opacity:.25}}
+.map-stop{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);cursor:pointer;
+ display:grid;justify-items:center;gap:2px;width:86px;padding:8px 4px 6px;border-radius:16px;text-align:center;
+ background:#0d1634ee;border:2px solid #3a4a7e;color:#f0f4ff;transition:transform .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.map-stop i{font-style:normal;font-size:26px;line-height:1}
+.map-stop span{font-size:11.5px;font-weight:700;line-height:1.2}
+.map-stop:hover,.map-stop:focus-visible{transform:translate(-50%,-50%) translateY(-4px) scale(1.06);border-color:var(--c);box-shadow:0 0 22px -4px var(--c);outline:none}
+.map-stop.next{border-color:var(--c);box-shadow:0 0 18px -4px var(--c)}
+.map-stop.done{border-color:#ffd479;background:#141a30f2}
+.map-star{position:absolute;top:-12px;right:-8px;font-size:20px;filter:drop-shadow(0 0 6px #ffd479)}
+.map-dot{position:absolute;top:-4px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.map-najm{position:absolute;width:44px;transform:translate(34%,-118%);pointer-events:none;filter:drop-shadow(0 0 10px #ffd479aa);animation:aud-bounce 2.6s ease-in-out infinite}
+.map-hint{position:absolute;transform:translate(-50%,40%);font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;color:#ffd479;pointer-events:none;text-shadow:0 0 8px #000}
+@media (max-width:640px){.map-stop{width:64px;padding:6px 2px 5px}.map-stop i{font-size:20px}.map-stop span{font-size:9.5px}.map-najm{width:32px}}
+@media (prefers-reduced-motion: reduce){.mg-tw,.map-najm{animation:none!important}.map-stop{transition:none!important}}
