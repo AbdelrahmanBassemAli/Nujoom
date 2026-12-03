@@ -77,3 +77,20 @@ body.kid-on .lesson.kid>button .l-num{background:#ffd479;color:#3a2c00}
 
 /* Kids mode: advanced lessons without a kid version stay in the Adults track */
 body.kid-on .lesson[data-level="a"]:not(.kid){display:none}
+
+/* --- Kids mode: big-button quiz skin --- */
+body.kid-on .quiz-panel .q-text{font-size:21px;line-height:1.5}
+body.kid-on .q-opts{gap:12px}
+body.kid-on .q-opts button{min-height:64px;padding:16px 18px;font-size:18px;border-radius:18px;border-width:2px;background:#101c44}
+body.kid-on .q-opts button.right{border-color:#5ef0b8;background:#5ef0b833;box-shadow:0 0 16px #5ef0b844}
+body.kid-on .q-opts button.wrong{border-color:#ff7a8a;background:#ff7a8a2e}
+body.kid-on .q-fb{font-size:17px}
+body.kid-on .q-score{font-size:72px}
+body.kid-on .q-nav .primary{min-height:56px;font-size:17px;border-radius:16px}
+
+/* --- Kids mode: numbered mission cards for kid lessons --- */
+body.kid-on .lesson.kid{border:2px solid #3a4a7e;border-radius:18px;background:#0d1634cc;margin:10px 0;overflow:hidden}
+body.kid-on .lesson.kid>button{padding:14px 12px}
+body.kid-on .lesson.kid>button .l-num{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#ffd479;color:#3a2c00;font-weight:800;font-size:16px;flex:none}
+body.kid-on .lesson.kid .l-title{font-size:17.5px}
+body.kid-on .lesson.kid.open{border-color:#ffd47988}

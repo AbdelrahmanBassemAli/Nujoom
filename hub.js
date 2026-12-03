@@ -255,7 +255,7 @@ const QS={};
 function renderQuiz(root){
   const a=root.dataset.area,Q=(typeof LEVELS!=="undefined"&&LEVELS.pool?LEVELS.pool(a):QUIZ[a]),st=QS[a]||(QS[a]={i:0,score:0,done:false,picked:null});
   if(st.done){
-    root.innerHTML=`<div class="q-end"><div class="q-score">${st.score}<small>/${Q.length}</small></div><p>${t("quizScore")}</p><div class="q-end-btns"><button type="button" class="primary" id="qa-${a}">${t("quizAgain")}</button><button type="button" class="primary q-share" data-area="${a}" data-score="${st.score}" data-total="${Q.length}">📤 ${t("shareScore")}</button></div>`;
+    root.innerHTML=`<div class="q-end"><div class="q-score">${st.score}<small>/${Q.length}</small></div><p>${t("quizScore")}</p><div class="q-end-btns"><button type="button" class="primary" id="qa-${a}">${t("quizAgain")}</button><button type="button" class="primary q-share" data-area="${a}" data-score="${st.score}" data-total="${Q.length}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4"/><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg> ${t("shareScore")}</button></div>`;
     $("#qa-"+a,root).addEventListener("click",()=>{QS[a]=null;renderQuiz(root)});return;
   }
   const q=Q[st.i][LANG];

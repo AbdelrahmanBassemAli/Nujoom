@@ -8,6 +8,13 @@ var NAME_EN="Najm";
 
 var LS_HELLO="najm-lab-hello-v1",LS_VISITS="najm-lab-visits",SS_HIDE="najm-lab-hidden";
 var REDUCE=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function NIC(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var IC_HOME=NIC('<circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/>');
+var IC_BOT=NIC('<rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="10" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 8V5M12 5l2-2M9 19v2M15 19v2"/>');
+var IC_SAT=NIC('<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 12H4M4 9v6M15 12h5M20 9v6M12 9V5M12 5l2-2M12 15v4M12 19l-2 2"/>');
+var IC_CHIP=NIC('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4M12 10v4M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/>');
+var IC_DISH=NIC('<path d="M4 14a9 9 0 009 9"/><path d="M4 10a13 13 0 0113 13"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>');
+var IC_ROVER=NIC('<rect x="4" y="9" width="13" height="5" rx="1.5"/><path d="M17 9l3-4M20 5l1-1M6 14l-1 1.5M18 14l1 1.5"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/>');
 function isAr(){try{return LANG==="ar"}catch(e){return false}}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
@@ -15,17 +22,17 @@ function $(s,r){return (r||document).querySelector(s)}
 
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
- home:{i:"🧭",ar:"كيف تذاكر هنا؟",en:"How to use Mission Lab",
+ home:{i:IC_HOME,ar:"كيف تذاكر هنا؟",en:"How to use Mission Lab",
   steps:[["1","اختار مسار","Pick a track"],["2","تعلّم درسًا درسًا وعلّم ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
- robotics:{i:"🤖",ar:"مسار الروبوتات",en:"Robotics track",
+ robotics:{i:IC_BOT,ar:"مسار الروبوتات",en:"Robotics track",
   steps:[["1","دوس على أجزاء البورد","Tap the parts of the board"],["2","دروس بايثون واحد واحد","Python lesson by lesson"],["3","اختبار ٥ أسئلة","A 5-question quiz"]]},
- space:{i:"🛰",ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
+ space:{i:IC_SAT,ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
   steps:[["1","العب بالمحاكي","Play with the simulators"],["2","اقرا المفاهيم","Read the concepts"],["3","اختبار سريع","Quick quiz"]]},
- ai:{i:"🧠",ar:"مسار الذكاء الاصطناعي",en:"AI in Python track",
+ ai:{i:IC_CHIP,ar:"مسار الذكاء الاصطناعي",en:"AI in Python track",
   steps:[["1","جرّب الديموهات الحية","Try the live demos"],["2","دروس خطوة خطوة","Lessons step by step"],["3","اختبار","Quiz"]]},
- cubesat:{i:"📡",ar:"مسار تصميم الكيوبسات",en:"CubeSat Design track",
+ cubesat:{i:IC_DISH,ar:"مسار تصميم الكيوبسات",en:"CubeSat Design track",
   steps:[["1","صمّم قمرك في المحاكي","Design your satellite in the sim"],["2","دروس من الهيكل للإطلاق","Lessons from frame to launch"],["3","اختبار","Quiz"]]},
- rover:{i:"🚙",ar:"مسار عربات الكواكب",en:"Planetary Rovers track",
+ rover:{i:IC_ROVER,ar:"مسار عربات الكواكب",en:"Planetary Rovers track",
   steps:[["1","سوق الروفر في المحاكي","Drive the rover in the sim"],["2","دروس من العجلات للقيادة الذاتية","Lessons from wheels to autonomy"],["3","اختبار","Quiz"]]}
 };
 var NEXT={
@@ -135,8 +142,8 @@ var STEPS=[
 ];
 var JOKES=[
  ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],
- ["القمر الصناعي يدور طوال اليوم ولا يملّ. وأنت مللت بعد ربع ساعة؟ 🛰","A satellite orbits all day and never complains. You've been here fifteen minutes."],
- ["هل يتخاصم الأردوينو والراسبيري؟ لا، واحد يفكّر والآخر يتذكّر 🤓","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
+ ["القمر الصناعي يدور طوال اليوم ولا يملّ. وأنت مللت بعد ربع ساعة؟","A satellite orbits all day and never complains. You've been here fifteen minutes."],
+ ["هل يتخاصم الأردوينو والراسبيري؟ لا، واحد يفكّر والآخر يتذكّر 😎","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
  ["خطأ في الشيفرة؟ هذا ليس bug، هذه feature لم تُتعلَّم بعد 🐛","A bug in your code? It's a feature that hasn't finished learning."],
  ["قهوة ☕ + درس واحد + نجم يشجعك = معادلة النجاح","Coffee + one lesson + a cheering robot = the success formula."],
  ["أنا لا أنام، لكن تعال نذاكر قبل أن تنتهي البطارية 🔋","I never sleep. Let's study before my battery dies."],
@@ -144,7 +151,7 @@ var JOKES=[
 ];
 var CHEER_DONE=[
  ["انتهى درس آخر! أنت تمضي كالصاروخ 🚀","Another lesson down. You're moving like a rocket."],
- ["أحسنت! واصل هكذا وستصبح أستاذ المدارات 🛰","Nice! Keep going and you'll be the orbit professor."],
+ ["أحسنت! واصل هكذا وستصبح أستاذ المدارات 🚀","Nice! Keep going and you'll be the orbit professor."],
  ["ممتاز! هذا هو التقدم 📈","That's what progress looks like."],
  ["ممتاز! ريّح دقيقتين وبعدين كمّل 😄","Great. Rest two minutes, then continue."]
 ];
@@ -191,7 +198,7 @@ function wave(){wrap.dataset.wave="1";setTimeout(function(){delete wrap.dataset.
 function dizzy(){
  if(touring)return;
  bud.classList.add("nj-spin");setTimeout(function(){bud.classList.remove("nj-spin")},1300);
- toast(pick([["أنا دايخ! بالراحة عليّا 🥴","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
+ toast(pick([["أنا دايخ! بالراحة عليّا 😵","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
 function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
 var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","كفاية 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","خلصت ✨":"Done ✨","بطل جولة":"Stop tour","تمام 👌":"OK 👌"};
@@ -226,6 +233,7 @@ function greet(){
   "Welcome to Mission Lab! I'm "+NAME_EN+". One-minute tour of how everything works, then you study knowing where things are. Ready?",
   [["هيا بنا 🚀",startTour],["بعدين / Later",function(){hideBubble();idleNudge()},true]]);
 }
+window.najmToast=function(ar,en){try{toast(ar,en)}catch(e){}};
 function menu(){
  show("ماذا تحب أن أفعل لك؟","What can I do for you?",
   [["جولة سريعة 🚀",startTour],["نكتة 😄",joke,true],["من أنت؟",who,true],["اختفي 👋",bye,true]]);
@@ -322,7 +330,7 @@ function watch(){
    var r=s>=tot?[["علامة كاملة! 🏆 وبهذا تستطيع أن تعلّمني أنا","Perfect score! You could teach me."],true]
     :s>=4?[["تقريباً كاملة! شغل عالي 👏","Almost perfect! Strong work."],true]
     :s>=3?[["جيد! جولة أخرى وتصبح 5 من 5 💪","Solid! One more round for a perfect score."],false]
-    :[["لا مشكلة! ارجع إلى الدروس وجرّب مرة أخرى، أنا أصدّقك 🤝","No problem. Revisit the lessons and retry. I believe in you."],false];
+    :[["لا مشكلة! ارجع إلى الدروس وجرّب مرة أخرى، أنا أصدّقك 👍","No problem. Revisit the lessons and retry. I believe in you."],false];
    if(r[1]){wave();confetti()}
    toast(r[0][0],r[0][1],true);
   })});

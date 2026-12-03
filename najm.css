@@ -76,6 +76,7 @@
 .nj-ih{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .nj-ih b{font-size:16px;color:var(--ink,#eaf3ff)}
 .nj-ii{font-size:22px}
+.nj-ii svg{width:22px;height:22px;display:block}
 .nj-intro ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .nj-intro li{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:#ffffff0d;border:1px solid #56e4ff33;font-size:13.5px;color:var(--ink,#eaf3ff)}
 .nj-intro li em{font-style:normal;font-weight:800;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#56e4ff,#ac8bff);color:#04121f;font-size:12px}
