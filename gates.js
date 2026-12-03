@@ -116,6 +116,16 @@ function mount(){
   }));
   $$(".aud-door",h).forEach(btn=>btn.addEventListener("click",()=>{try{window.setAudience&&setAudience(btn.dataset.aud)}catch(e){}}));
   $$(".gate-door",h).forEach(btn=>btn.addEventListener("click",()=>{const g=GATES.find(x=>x[0]===btn.dataset.g);openGate(btn,g[0],g[1])}));
+  /* kid moment: Najm celebrates a newly earned journey star (MSA) */
+  if(kid){
+   const nd=STOPS.filter(g=>stopDone(g[0])).length;
+   let prev=-1;try{prev=parseInt(localStorage.getItem("nj-map-stars")||"-1",10)}catch(e){}
+   if(prev>=0&&nd>prev&&typeof window.najmToast==="function"){
+    if(nd>=STOPS.length)najmToast("مذهل! أكملت كل المسارات! أنت بطل الفضاء!","Amazing! You finished every track! You are a space hero!");
+    else najmToast("رائع! نجمة جديدة في رحلتك! تبقّى "+(STOPS.length-nd)+"!","A new star on your journey! "+(STOPS.length-nd)+" to go!");
+   }
+   try{localStorage.setItem("nj-map-stars",String(nd))}catch(e){}
+  }
 }
 /* visiting a track any other way (nav, search) also opens its gate; hub
    rebuilds the home DOM on every return, so re-mount the hangar there */

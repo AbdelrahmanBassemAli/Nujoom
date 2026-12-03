@@ -6,6 +6,7 @@
 (function(){
 const LS="lab-fun-v1";
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const FLAME='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2.5 4.5-2.5 8a4.5 4.5 0 009 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C15 6.5 13.8 4.5 12 3z"/></svg>';
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const isAr=()=>typeof LANG!=="undefined"&&LANG==="ar";
 const T=(e,a)=>isAr()?a:e;
@@ -73,7 +74,7 @@ function touchDay(){
   S.streak=S.last===ago(1)?S.streak+1:1;
   S.last=t;S.days=S.days.filter(d=>d!==t).concat(t).slice(-14);
   S.best=Math.max(S.best,S.streak);save();
-  if(S.streak>=2)setTimeout(()=>note("🔥",T("Streak: "+S.streak+" days!","سلسلة: "+S.streak+" أيام!"),T("Come back tomorrow to keep it alive","عُد غدًا لتكملها"),"gold"),900);
+  if(S.streak>=2)setTimeout(()=>note(FLAME,T("Streak: "+S.streak+" days!","سلسلة: "+S.streak+" أيام!"),T("Come back tomorrow to keep it alive","عُد غدًا لتكملها"),"gold"),900);
   if(S.streak>=3)unlock("st3");if(S.streak>=7)unlock("st7");
  }
  const h=new Date().getHours();if(h>=22||h<5)unlock("owl");
@@ -246,7 +247,7 @@ document.addEventListener("click",e=>{
 let logoT=[];
 function comboPill(n){
  let p=$("#funCombo");if(!p){p=document.createElement("div");p.id="funCombo";document.body.appendChild(p)}
- p.innerHTML='<b>🔥 x'+n+'</b><span>'+T("combo","كومبو")+'</span>';
+ p.innerHTML='<b>'+FLAME+' x'+n+'</b><span>'+T("combo","كومبو")+'</span>';
  p.classList.remove("on");void p.offsetWidth;p.classList.add("on");
  clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove("on"),1500);
 }
@@ -384,7 +385,7 @@ function lightning(){
   if(!m.isConnected)return;
   if(i>=Q.length){done();return}
   const q=Q[i][isAr()?"ar":"en"],a=Q[i].a;locked=false;
-  box.innerHTML='<div class="ln-top"><span>'+(i+1)+'/10</span><span class="ln-sc">⚡ '+score+'</span><span class="ln-cb">'+(run>=2?"🔥 x"+run:"")+'</span></div><div class="ln-t"><b></b></div><h3 class="q-text" dir="auto">'+q.q+'</h3><div class="q-opts">'+q.o.map((o,k)=>'<button type="button" data-i="'+k+'" dir="auto">'+o+'</button>').join("")+'</div>';
+  box.innerHTML='<div class="ln-top"><span>'+(i+1)+'/10</span><span class="ln-sc">⚡ '+score+'</span><span class="ln-cb">'+(run>=2?FLAME+" x"+run:"")+'</span></div><div class="ln-t"><b></b></div><h3 class="q-text" dir="auto">'+q.q+'</h3><div class="q-opts">'+q.o.map((o,k)=>'<button type="button" data-i="'+k+'" dir="auto">'+o+'</button>').join("")+'</div>';
   $$(".q-opts button",box).forEach(b=>b.addEventListener("click",()=>pick(+b.dataset.i,b)));
   t0=performance.now();
   (function tick(ts){
@@ -437,7 +438,7 @@ function levelModal(l){
 /* ---------- HUD ---------- */
 function hudHTML(){
  const i=lvInfo(),st=streakNow();
- return '<span class="fh-ring" style="--p:'+i.p+'"><b>'+i.l+'</b></span><span class="fh-xp">'+S.xp+'<small>XP</small></span><span class="fh-fire'+(st?" on":"")+'">🔥'+st+'</span>';
+ return '<span class="fh-ring" style="--p:'+i.p+'"><b>'+i.l+'</b></span><span class="fh-xp">'+S.xp+'<small>XP</small></span><span class="fh-fire'+(st?" on":"")+'">'+FLAME+st+'</span>';
 }
 function mountHud(){
  const tools=$(".top-tools");if(!tools)return;
@@ -461,7 +462,7 @@ function chestBtn(cls){
 }
 function homeHTML(){
  const i=lvInfo(),st=streakNow();
- return '<div class="fh-top"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div class="fh-info"><small>'+esc(T("Your rank","رتبتك"))+'</small><h2>'+esc(lvName(i.l))+'</h2><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"فاضل "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div><div class="fh-stat"><b>🔥 '+st+'</b><small>'+esc(T("day streak","يوم ورا بعض"))+'</small></div></div>'
+ return '<div class="fh-top"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div class="fh-info"><small>'+esc(T("Your rank","رتبتك"))+'</small><h2>'+esc(lvName(i.l))+'</h2><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"فاضل "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div><div class="fh-stat"><b>'+FLAME+' '+st+'</b><small>'+esc(T("day streak","يوم ورا بعض"))+'</small></div></div>'
  +'<h3 class="fh-h">'+esc(T("Today's missions","مهام النهارده"))+'</h3><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثواني لكل سؤال · اكسر رقمك"))+'</small></span></button>'
  +'<button type="button" class="fun-trophy-btn" data-trophy="1">🏆 '+esc(T("Trophy room","غرفة الجوائز"))+' <small>'+Object.keys(S.badges).length+'/'+B.length+'</small></button>';
 }
@@ -483,7 +484,7 @@ function weekDots(){
  let h="";
  for(let n=6;n>=0;n--){const d=ago(n),on=S.days.includes(d),dt=new Date();dt.setDate(dt.getDate()-n);
   const lbl=dt.toLocaleDateString(isAr()?"ar":"en",{weekday:"short"});
-  h+='<span class="wd'+(on?" on":"")+(n===0?" now":"")+'"><i>'+(on?"🔥":"")+'</i><small>'+esc(lbl)+'</small></span>';
+  h+='<span class="wd'+(on?" on":"")+(n===0?" now":"")+'"><i>'+(on?FLAME:"")+'</i><small>'+esc(lbl)+'</small></span>';
  }
  return h;
 }
@@ -491,7 +492,7 @@ function panelHTML(){
  const i=lvInfo(),st=streakNow(),have=Object.keys(S.badges).length;
  return '<button type="button" class="fm-x" aria-label="'+esc(T("Close","إغلاق"))+'">✕</button>'
  +'<div class="fp-head"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div><h3>'+esc(lvName(i.l))+'</h3><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"فاضل "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div></div>'
- +'<div class="fp-streak"><div><b>🔥 '+st+'</b><small>'+esc(T("current streak","السلسلة الحالية"))+'</small></div><div class="wk">'+weekDots()+'</div><div><b>'+S.best+'</b><small>'+esc(T("best","أفضل"))+'</small></div></div>'
+ +'<div class="fp-streak"><div><b>'+FLAME+' '+st+'</b><small>'+esc(T("current streak","السلسلة الحالية"))+'</small></div><div class="wk">'+weekDots()+'</div><div><b>'+S.best+'</b><small>'+esc(T("best","أفضل"))+'</small></div></div>'
  +'<h4>'+esc(T("Today's missions","مهام النهارده"))+'</h4><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("in-panel")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثواني لكل سؤال · اكسر رقمك"))+'</small></span></button>'
  +'<h4>'+esc(T("Badges","الشارات"))+' <small>'+have+'/'+B.length+'</small></h4><div class="fp-badges">'
  +B.map(b=>{const on=!!S.badges[b[0]],hid=SECRET[b[0]]&&!on;
