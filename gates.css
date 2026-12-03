@@ -74,3 +74,36 @@
 }
 html.lite .gd-lamp{animation:none}
 html.lite .gt-reveal{display:none}
+
+/* ---- audience gates (Kids / Adults) ---- */
+.gt-aud{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 2px 20px}
+.aud-door{all:unset;box-sizing:border-box;display:block;cursor:pointer;color:#f0f4ff;text-align:center;-webkit-tap-highlight-color:transparent}
+.aud-door .gd-frame{aspect-ratio:16/9;border-radius:18px}
+.aud-door .gd-leaf.l{border-radius:14px 0 0 14px}
+.aud-door .gd-leaf.r{border-radius:0 14px 14px 0}
+.aud-door .aud-art{display:grid;place-items:center}
+.aud-door .aud-art img{width:34%;filter:drop-shadow(0 0 12px #ffd47988);animation:aud-bounce 2.6s ease-in-out infinite}
+@keyframes aud-bounce{50%{transform:translateY(-8%) rotate(-3deg)}}
+.aud-door .aud-blue{background:
+ repeating-linear-gradient(0deg,#56e4ff14 0 1px,transparent 1px 22px),
+ repeating-linear-gradient(90deg,#56e4ff14 0 1px,transparent 1px 22px),
+ radial-gradient(60% 80% at 50% 60%,#56e4ff1e,transparent)}
+.aud-door .aud-blue:after{content:">_";position:absolute;inset:0;display:grid;place-items:center;
+ font:700 26px/1 var(--mono,ui-monospace,monospace);color:#56e4ff;text-shadow:0 0 16px #56e4ff}
+.aud-scan{position:absolute;left:0;right:0;top:0;height:22%;z-index:2;pointer-events:none;opacity:.5;
+ background:linear-gradient(180deg,transparent,#56e4ff33,transparent);animation:aud-scan 3.2s linear infinite}
+@keyframes aud-scan{0%{transform:translateY(-110%)}100%{transform:translateY(560%)}}
+.aud-stars i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffd479;box-shadow:0 0 8px #ffd479;z-index:2;animation:aud-star 3s ease-in-out infinite}
+.aud-stars i:nth-child(1){left:16%;top:26%}
+.aud-stars i:nth-child(2){left:80%;top:20%;animation-delay:1s}
+.aud-stars i:nth-child(3){left:70%;top:66%;animation-delay:2s}
+@keyframes aud-star{50%{transform:translateY(-10px) scale(1.5);opacity:.5}}
+.aud-door.chosen .gd-leaf.l,.aud-door:hover .gd-leaf.l,.aud-door:focus-visible .gd-leaf.l{transform:translateX(-101%)}
+.aud-door.chosen .gd-leaf.r,.aud-door:hover .gd-leaf.r,.aud-door:focus-visible .gd-leaf.r{transform:translateX(101%)}
+.aud-door.chosen .gd-frame{border-color:var(--c);box-shadow:0 0 0 1px #000,0 0 30px -6px var(--c),inset 0 0 24px #000}
+.aud-door.chosen .gd-state{color:var(--c)}
+.aud-door .gd-id{margin-top:8px}
+.aud-door .gd-name{font-size:14.5px}
+@media (prefers-reduced-motion: reduce){
+ .aud-door .aud-art img,.aud-scan,.aud-stars i{animation:none!important}
+}
