@@ -209,7 +209,7 @@ function rlTick(ts){
  const r=REELS[RL.idx];
  if(!RL.paused){
   RL.t+=dt;
-  const seg=RL.els.segs[RL.beat];if(seg)seg.firstElementChild.style.width=Math.min(RL.t/RL.dur*100,98)+"%";
+  const seg=RL.els.segs[RL.beat];if(seg){const w=Math.min(RL.t/RL.dur*100,98);if(RL._lw===undefined||Math.abs(w-RL._lw)>1.5){seg.firstElementChild.style.width=w+"%";RL._lw=w}}
   let next=false;
   if(RL.usingSpeech){if(RL.spDone){RL.tail+=dt;if(RL.tail>.65)next=true}}
   else if(RL.t>=RL.dur){RL.els.najm.classList.remove("talk");RL.tail+=dt;if(RL.tail>.35)next=true}
@@ -296,6 +296,13 @@ function rlClose(){
  const btn=document.getElementById("reelsOpen");if(btn)btn.setAttribute("aria-expanded","false");
 }
 window.openReels=openReels;
+
+/* pause narration and music while the tab is hidden; resume when back */
+document.addEventListener("visibilitychange",()=>{
+ if(!RL.open)return;
+ if(document.hidden){spCancel();auMusicStop();AU.track=null;RL.speech=false;if(RL.els)RL.els.najm.classList.remove("talk")}
+ else if(AU.on){if(RL_RM.matches)rlStatic();else if(!RL.paused&&!RL.finished){RL.lastTs=0;rlBeat(RL.beat)}}
+});
 
 /* every lesson that has reels gets a "watch the reels" button that opens at its first reel */
 function rlInjectHooks(){

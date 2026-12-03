@@ -30,7 +30,7 @@ function show(onYes){
   document.body.appendChild(wrap);open=wrap;
   const first=wrap.querySelector(".aic-ok");first&&first.focus();
   function done(a){wrap.remove();open=null;document.removeEventListener("keydown",key,true);
-    if(a==="yes"){setOk(true);onYes&&setTimeout(onYes,0)}else if(a==="withdraw")setOk(false)}
+    if(a==="yes"){setOk(true);onYes&&setTimeout(onYes,0)}else if(a==="withdraw"){setOk(false);try{window.lsStop&&window.lsStop();window.aiCancelAll&&window.aiCancelAll()}catch(e){}}}
   function key(e){if(e.key==="Escape"){e.stopPropagation();done("no")}}
   document.addEventListener("keydown",key,true);
   wrap.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)done(b.dataset.a)});

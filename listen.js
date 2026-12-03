@@ -276,6 +276,7 @@ function lsStart(){
 }
 function lsStop(){
   LS.on=false;LS.state=LS.open?"ready":"off";clearTimeout(LS.timer);
+  LS.queue=null; /* cancel any queued fallback answer too */
   LS.committed="";LS.interim="";LS.dirty=false;renderHeard();
   try{LS.rec&&LS.rec.abort()}catch(e){}
   LS.rec=null;LS.active=false;lsRenderState();
@@ -288,6 +289,8 @@ function restartRec(){
 }
 function startRec(){
   if(!LS.on||LS.active||!SRCX)return;
+  /* consent can be revoked mid-session: never (re)start recognition without it */
+  try{if(localStorage.getItem("lab-ai-ok")!=="1"){LS.on=false;LS.state=LS.open?"ready":"off";lsRenderState();return}}catch(e){}
   let r;try{r=new SRCX()}catch(e){LS.on=false;LS.state="ready";lsRenderState();return}
   LS.rec=r;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;r.lang=curRecLang();
   /* Per-session state is fresh here: a new recognition object starts its
@@ -365,6 +368,7 @@ async function lsAnswer(q){
   if(!forceOffline){
     const msgs=[{role:"system",content:COACH+"\nPROFILE: "+(localStorage.getItem("lab-profile")||"(none saved)")},...LS.hist.slice(-6),{role:"user",content:"Heard: "+q}];
     ans=await askRemote(msgs);online=!!ans;
+    if(localStorage.getItem("lab-ai-ok")!=="1"||!LS.open){LS.busy=false;LS.queue=null;return} /* revoked or closed meanwhile: drop the result */
   }
   if(!ans){
     ans=kbAnswer(q);
@@ -385,5 +389,6 @@ document.addEventListener("visibilitychange",()=>{
   else{try{LS.rec&&LS.rec.abort()}catch(e){}LS.active=false}
 });
 buildListen();
+window.lsStop=lsStop;
 if(DEMO)window.addEventListener("load",()=>setTimeout(lsOpen,500));
 EXT_RENDER.push(lsLabels);

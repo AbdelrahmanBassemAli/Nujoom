@@ -400,18 +400,21 @@ function addMsg(cls,text,who){
   log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
 }
 function clean(s){return String(s||"").replace(/\s+\n/g,"\n").replace(/[*#`]+/g,"").trim()}
-let LAST_AI="";
+let LAST_AI="";const AI_PEND=new Set(),AI_TMRS=new Set();
+window.aiCancelAll=function(){AI_TMRS.forEach(clearTimeout);AI_TMRS.clear();AI_PEND.forEach(c=>{try{c.abort()}catch(e){}});AI_PEND.clear()};
 function askRemote(msgs){
   /* race the keyless providers; the 2nd one only starts if the 1st has not answered after a short head start */
   const one=(ep,delay)=>new Promise((res,rej)=>{
-    setTimeout(()=>{
-      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),28000);
+    const tm=setTimeout(()=>{
+      /* consent can be withdrawn while a fallback is still waiting its turn */
+      try{if(localStorage.getItem("lab-ai-ok")!=="1"){rej(new Error("consent"));return}}catch(e){}
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),28000);AI_PEND.add(ctl);
       fetch(ep.url,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({...ep.body,messages:msgs})})
-        .then(r=>{if(!r.ok)throw new Error("http");return r.json()})
+        .then(r=>{AI_PEND.delete(ctl);if(!r.ok)throw new Error("http");return r.json()})
         .then(j=>{clearTimeout(to);const out=clean(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content);
           if(out&&out.length>1){LAST_AI=ep.name;res(out)}else rej(new Error("empty"))})
-        .catch(e=>{clearTimeout(to);rej(e)});
-    },delay);
+        .catch(e=>{AI_PEND.delete(ctl);clearTimeout(to);rej(e)});
+    },delay);AI_TMRS.add(tm);
   });
   return Promise.any(ENDPOINTS.map((ep,i)=>one(ep,i*4000))).catch(()=>null);
 }
