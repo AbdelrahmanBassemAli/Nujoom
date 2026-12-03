@@ -51,7 +51,8 @@ const B=[
  ["najm","✨","Najm's Friend","صديق نجم","Secret","سر"],
  ["konami","🕹","Hyperdrive","السرعة الفائقة","Secret","سر"],
  ["rocket","🛸","Liftoff!","انطلاق!","Secret","سر"],
- ["speed","⚡","Speed Demon","شيطان السرعة","Score 8+ in the Lightning Round","جيب ٨+ في الجولة السريعة"]
+ ["speed","⚡","Speed Demon","شيطان السرعة","Score 8+ in the Lightning Round","جيب ٨+ في الجولة السريعة"],
+ ["camp","🛰","Mission Commander","قائد المهمة","Finish Najm's mission","أكمل مهمة نجم"]
 ];
 const SECRET={najm:1,konami:1,rocket:1};
 const bdef=id=>B.find(b=>b[0]===id);
