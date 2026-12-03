@@ -6,6 +6,7 @@
  .hero .orb,.brand::after,.hero-logo,.nova-head img,.brand img,.hero h2,.bar b,.nj-float{animation:none!important}
  .primary::before,.chat-form button::before{display:none!important}
  .vid-panel,.panel{content-visibility:auto;contain-intrinsic-size:auto 420px}
+ .stars{animation:none!important} /* near-invisible 90s drift: not worth fullscreen compositing on phones */
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 

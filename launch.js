@@ -48,7 +48,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".la
 /* stellar nursery: drifting nebula clouds, protostars that ignite into giant stars, faint constellation lines */
 (function(){
   const cv=document.createElement("canvas");cv.className="nj-const";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
-  const x=cv.getContext("2d");const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const x=cv.getContext("2d");const RM=matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(max-width:900px)").matches||matchMedia("(pointer:coarse)").matches; /* phones get one rich static frame: fullscreen canvas2d is the costliest decor */
   let W,H,D,small,clouds=[],stars=[],giants=[],last=0,t0=performance.now(),acc=0;
   const MOBILE=()=>innerWidth<700;
   function sprite(r,g,b){const s=64,c=document.createElement("canvas");c.width=c.height=s;const q=c.getContext("2d");

@@ -26,15 +26,30 @@
 <meta name="twitter:description" content="70 written articles and 66 narrated video lessons in English and Arabic. The first product of Nujoom Space Engineers.">
 <meta name="twitter:image" content="https://abdelrahmanbassemali.github.io/Nujoom/assets/og-card.jpg?v=4">
 <script>(function(){try{var m=window.matchMedia.bind(window),ls=null;try{ls=localStorage.getItem("nj-motion")}catch(e){}
+var qv=(location.search.match(/[?&]motion=(full|lite)/)||[])[1];if(qv)ls=qv==="lite"?"0":"1"; /* override, for testing */
 var ph=m("(max-width:900px)").matches||m("(pointer:coarse)").matches||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||"")));
-if(!ph||ls==="1")return;document.documentElement.classList.add("lite");
-window.matchMedia=function(q){var r=m(q);if(/prefers-reduced-motion:\s*reduce/.test(q)){return{matches:true,media:q,onchange:null,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}}}return r}}catch(e){}})()</script>
+if(!ph||ls==="1")return;
+/* Start lite, then upgrade capable phones to full motion. The reduced-motion
+   override is a live getter, so scripts re-read it after an upgrade. */
+var RM={media:"(prefers-reduced-motion: reduce)",onchange:null,
+ get matches(){return window.__njLite!==false},
+ addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}};
+window.__njLite=true;document.documentElement.classList.add("lite");
+window.matchMedia=function(qq){if(/prefers-reduced-motion:\s*reduce/.test(qq))return RM;return m(qq)};
+function full(){if(window.__njLite===false)return;window.__njLite=false;var c=document.documentElement.classList;c.remove("lite");c.add("motion-full")}
+if(ls==="0")return; /* forced lite */
+var mem=navigator.deviceMemory||0,cores=navigator.hardwareConcurrency||0;
+if((mem&&mem<=3)||(cores&&cores<=4))return; /* weak phone: stay lite */
+if(mem>=6&&cores>=6){full();return} /* clearly capable: full motion */
+/* borderline: upgrade only if a quick probe runs smoothly */
+var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requestAnimationFrame(tick);return}n++;if(ts-t0<700)requestAnimationFrame(tick);else if(n/((ts-t0)/1000)>=45)full()});
+}catch(e){}})()</script>
 <link rel="canonical" href="https://abdelrahmanbassemali.github.io/Nujoom/">
 <link rel="icon" type="image/svg+xml" href="assets/nova.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="lab.css?v=55">
+<link rel="stylesheet" href="lab.css?v=56">
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="polish.css?v=52">
 <link rel="stylesheet" href="najm.css">
@@ -49,7 +64,7 @@ window.matchMedia=function(q){var r=m(q);if(/prefers-reduced-motion:\s*reduce/.t
 <link rel="stylesheet" href="theme.css?v=44">
 <link rel="stylesheet" href="cert.css?v=45">
 <link rel="stylesheet" href="class.css?v=48">
-<link rel="stylesheet" href="perf.css?v=2">
+<link rel="stylesheet" href="perf.css?v=3">
 <link rel="stylesheet" href="kids.css?v=1">
 </head>
 <body>
@@ -175,11 +190,11 @@ window.matchMedia=function(q){var r=m(q);if(/prefers-reduced-motion:\s*reduce/.t
 <script src="reels-scenes.js?v=22" defer></script>
 <script src="reels-data.js?v=24" defer></script>
 <script src="reels-copy.js?v=24" defer></script>
-<script src="reels.js?v=25" defer></script>
+<script src="reels.js?v=26" defer></script>
 <script src="reels4.js?v=27" defer></script>
 <script src="videos.js?v=52" defer></script>
-<script src="launch.js?v=41" defer></script>
-<script src="consent.js?v=41" defer></script>
+<script src="launch.js?v=42" defer></script>
+<script src="consent.js?v=42" defer></script>
 <script src="theme.js?v=44" defer></script>
 <script src="cert.js?v=54" defer></script>
 <script src="share.js?v=53" defer></script>
