@@ -1,0 +1,57 @@
+/* Station header: logo + settings + profile; the old tool row lives in a settings sheet. */
+(function(){
+"use strict";
+var D=document,top=D.querySelector("header.top .top-row"),tools=D.querySelector(".top-tools");
+if(!top||!tools)return;
+var ar=function(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return false}};
+var G='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+var U='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>';
+function mk(cls,svg,label){var b=D.createElement("button");b.type="button";b.className="st-hbtn "+cls;b.innerHTML=svg;b.setAttribute("aria-label",label);return b}
+var sheet=D.createElement("div");sheet.id="stSheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Settings");
+var inner=D.createElement("div");inner.className="st-sheet-in";sheet.appendChild(inner);
+var h=D.createElement("div");h.className="st-sheet-h";var hb=D.createElement("b");h.appendChild(hb);
+var x=D.createElement("button");x.type="button";x.className="st-x";x.textContent="\u00d7";x.setAttribute("aria-label","Close");h.appendChild(x);
+inner.appendChild(h);
+var row=D.createElement("div");row.className="st-sheet-row";inner.appendChild(row);
+row.appendChild(tools);
+["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)row.appendChild(b)});
+D.body.appendChild(sheet);
+var gear=mk("st-gear",G,"Settings"),prof=mk("st-prof",U,"Profile");
+var wrap=D.createElement("div");wrap.className="st-hbtns";wrap.appendChild(gear);wrap.appendChild(prof);top.appendChild(wrap);
+function lab(){hb.textContent=ar()?"\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a":"Settings";gear.setAttribute("aria-label",hb.textContent);prof.setAttribute("aria-label",ar()?"\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a":"Profile")}
+lab();
+function open(){lab();sheet.classList.add("on")}function close(){sheet.classList.remove("on")}
+gear.addEventListener("click",open);x.addEventListener("click",close);
+sheet.addEventListener("click",function(e){if(e.target===sheet)close()});
+D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)b.addEventListener("click",close)});
+D.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(lab,80)})});
+prof.addEventListener("click",function(){
+ var home=D.querySelector('.areas [data-area="home"]');if(home)home.click();
+ setTimeout(function(){var t=D.querySelector(".fh-top");if(t)t.scrollIntoView({behavior:"smooth",block:"center"});else window.scrollTo({top:D.body.scrollHeight,behavior:"smooth"})},120);
+});
+})();
+/* 4-item bottom nav: Home / Labs / My Learning / Profile (all eight sections stay reachable via Labs and Home) */
+(function(){
+"use strict";
+var D=document,nav=D.getElementById("bnav");if(!nav)return;
+var S=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
+var IC={home:S('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'),labs:S('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'),learn:S('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'),prof:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')};
+var L={en:{home:"Home",labs:"Labs",learn:"My Learning",prof:"Profile"},ar:{home:"\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629",labs:"\u0627\u0644\u0645\u0639\u0627\u0645\u0644",learn:"\u062a\u0642\u062f\u0645\u064a",prof:"\u062d\u0633\u0627\u0628\u064a"}};
+function lang(){try{return localStorage.getItem("lab-lang")==="ar"?"ar":"en"}catch(e){return"en"}}
+function onHome(){var t=D.querySelector('.areas [data-area="home"]');return t&&t.classList.contains("on")}
+function goHome(then){var t=D.querySelector('.areas [data-area="home"]');if(t&&!onHome())t.click();setTimeout(then,onHome()?0:160)}
+function scrollTo(sel,block){var e=D.querySelector(sel);if(e)e.scrollIntoView({behavior:"smooth",block:block||"start"});else window.scrollTo({top:0,behavior:"smooth"})}
+var act={home:function(){goHome(function(){window.scrollTo({top:0,behavior:"smooth"})})},labs:function(){goHome(function(){scrollTo(".st-head","start")})},learn:function(){goHome(function(){scrollTo(".st-prog","center")})},prof:function(){var p=D.querySelector(".st-prof");if(p)p.click()}};
+var mo;
+function render(){
+ var l=L[lang()],on=onHome()?"home":"labs";
+ if(mo)mo.disconnect();
+ nav.innerHTML=["home","labs","learn","prof"].map(function(k){return '<button type="button" class="st-n'+(k===on?" on":"")+'" data-n="'+k+'"><i>'+IC[k]+'</i><span>'+l[k]+'</span></button>'}).join("");
+ nav.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){act[b.dataset.n]()})});
+ mo=new MutationObserver(function(){if(!nav.querySelector(".st-n"))render()});mo.observe(nav,{childList:true});
+}
+render();
+D.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(render,100)})});
+D.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".areas button, .st-lab, .st-cont, .map-stop"))setTimeout(render,250)});
+})();

@@ -22,12 +22,44 @@ const ICONS={
  star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9L6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor" stroke="none"/>',
  lock:'<rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>'};
 function ICON(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||'')+'</svg>'}
+ICONS.go='<circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/>';
 Object.assign(STR.en,{gtTitle:"MISSION GATES",gtHint:"Tap a gate to open it",gtOpen:"OPEN",gtEnter:"ENTER",gtTap:"TAP TO OPEN",gtGate:"GATE",gtOpening:"OPENING"});
 Object.assign(STR.ar,{gtTitle:"بوابات المهمة",gtHint:"اضغط على بوابة لفتحها",gtOpen:"افتح",gtEnter:"ادخل",gtTap:"اضغط للفتح",gtGate:"بوابة",gtOpening:"تُفتَح"});
 Object.assign(STR.en,{mcEntry:"Najm's Mission: build and launch your own satellite",mcGo:"START"});
 Object.assign(STR.ar,{mcEntry:"مهمة نجم: ابنِ قمرك الصناعي وأطلقه",mcGo:"ابدأ"});
 Object.assign(STR.en,{audKidT:"KIDS GATE",audKid:"Play with Najm",audKidS:"Easy lessons, big fun",audAdT:"ADULTS GATE",audAd:"Full Mission Lab",audAdS:"Every track in depth, with references"});
 Object.assign(STR.ar,{audKidT:"بوابة الأطفال",audKid:"العب مع نجم",audAdT:"بوابة الكبار",audAd:"المعمل كاملًا",audKidS:"دروس سهلة ومرح كبير",audAdS:"كل مسار بعمق ومع المراجع"});
+Object.assign(STR.en,{stDock:"DOCKING",stTitle:"Mission Lab HQ",stTag:"Learn \u2022 Build \u2022 Explore",stToday:"TODAY'S MISSION",stProg:"Your Progress",stCont:"Continue Learning",stHead:"Labs",stHi:"Hey Explorer! Choose your mission...",stLabs:"labs"});
+Object.assign(STR.ar,{stDock:"إرساء",stTitle:"مقر معمل المهمات",stTag:"تعلّم \u2022 ابنِ \u2022 استكشف",stToday:"مهمة اليوم",stProg:"تقدّمك",stCont:"تابع التعلّم",stHead:"المعامل",stHi:"أهلًا أيها المستكشف! اختر مهمتك...",stLabs:"معامل"});
+const KN={robotics:["Robot Workshop","ورشة الروبوت"],space:["Planet Lab","معمل الكواكب"],ai:["Smart Brain Lab","معمل العقل الذكي"],cubesat:["Mini Satellite Lab","معمل القمر الصغير"],rover:["Rover Garage","مرآب المركبات"],books:["Story Library","مكتبة القصص"]};
+const LN={robotics:["Robotics Lab","معمل الروبوتات"],space:["Space & Orbits Lab","معمل الفضاء والمدارات"],ai:["AI Lab","معمل الذكاء الاصطناعي"],cubesat:["CubeSat Lab","معمل الأقمار الصغيرة"],rover:["Rover Lab","معمل المركبات الجوالة"],books:["Library","المكتبة"]};
+function labName(a,kid){const L=document.documentElement.lang==="ar"||(localStorage.getItem("lab-lang")==="ar")?1:0;return (kid?KN:LN)[a][L]}
+function labProg(a){
+  const ds=new Set(store.get("lab-done",[]));let ls=$$("#area-"+a+" .lesson");
+  const kid=typeof window.kidMode==="function"&&kidMode();
+  if(kid)ls=ls.filter(l=>!(l.dataset.level==="a"&&!l.classList.contains("kid")));
+  if(!ls.length)return stopDone(a)==="done"?5:0;
+  const n=ls.filter(l=>{const k=$(".l-done",l);return k&&ds.has(k.dataset.k)}).length;
+  return Math.round(5*n/ls.length);
+}
+function L2(){return document.documentElement.lang==="ar"||(localStorage.getItem("lab-lang")==="ar")}
+const TIPS={robotics:["ابدأ بتوصيل دائرة بسيطة، ثم أضف الكود خطوة خطوة.","Start with a simple circuit, then add code one step at a time."],space:["جرّب المحاكي أولًا، ثم اقرأ الأرقام.","Try the simulator first, then read the numbers."],ai:["شغّل المثال، توقّع الناتج، ثم تحقق من إجابتك.","Run the example, guess the output, then check your answer."],cubesat:["كل اختيار يكلّف كتلة أو طاقة. وازن بينها.","Every choice costs mass or power. Balance them."],rover:["خطّط الحركة أولًا، ثم دع المركبة تتحقق من الأرض.","Plan the move first, then let the rover check the ground."],books:["اختر كتابًا واحدًا وابدأ بفصله الأول.","Pick one book and start with its first chapter."]};
+function labTip(a){try{if(localStorage.getItem("nj-tip-"+a))return;localStorage.setItem("nj-tip-"+a,"1")}catch(e){return}
+ if(typeof window.najmToast==="function"&&TIPS[a])setTimeout(function(){najmToast(TIPS[a][0],TIPS[a][1])},1400)}
+const ART={
+robotics:'<ellipse cx="14" cy="42" rx="10" ry="3.5" fill="#56e4ff" fill-opacity=".25" stroke="#56e4ff" stroke-width="2"/><path d="M14 39V30" stroke="#56e4ff" stroke-width="4" stroke-linecap="round"/><path d="M14 30L26 16" stroke="#56e4ff" stroke-width="4.5" stroke-linecap="round"/><path d="M26 16L38 22" stroke="#9ff3ff" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="30" r="3.2" fill="#0b1530" stroke="#56e4ff" stroke-width="2"/><circle cx="26" cy="16" r="3.2" fill="#0b1530" stroke="#56e4ff" stroke-width="2"/><path d="M38 22l5-3M38 22l5 5" stroke="#9ff3ff" stroke-width="3" stroke-linecap="round"/>',
+space:'<circle cx="24" cy="24" r="11" fill="#ac8bff" fill-opacity=".35" stroke="#ac8bff" stroke-width="2"/><path d="M16 20c5-3 11-3 16 0M15 26c6 3 12 3 18 0" stroke="#d8c8ff" stroke-width="1.6" fill="none" opacity=".8"/><ellipse cx="24" cy="24" rx="21" ry="7" transform="rotate(-22 24 24)" fill="none" stroke="#ac8bff" stroke-width="2.5"/><circle cx="43" cy="14" r="2.6" fill="#ffd479"/>',
+ai:'<rect x="11" y="11" width="26" height="26" rx="5" fill="#ffb23d" fill-opacity=".22" stroke="#ffb23d" stroke-width="2.5"/><path d="M17 11V5M24 11V5M31 11V5M17 43v-6M24 43v-6M31 43v-6M11 17H5M11 24H5M11 31H5M43 17h-6M43 24h-6M43 31h-6" stroke="#ffb23d" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="29.5" text-anchor="middle" font-size="14" font-weight="800" fill="#ffe2a8" font-family="system-ui,sans-serif">AI</text>',
+cubesat:'<rect x="17" y="17" width="14" height="14" rx="2" fill="#5ef0b8" fill-opacity=".3" stroke="#5ef0b8" stroke-width="2.4"/><path d="M17 17l5-4h14l-5 4M31 17l5-4v14l-5 4" fill="#5ef0b8" fill-opacity=".15" stroke="#5ef0b8" stroke-width="2"/><rect x="2" y="21" width="12" height="7" rx="1" fill="#5ef0b8" fill-opacity=".25" stroke="#9ff7d6" stroke-width="2"/><rect x="34" y="21" width="12" height="7" rx="1" fill="#5ef0b8" fill-opacity=".25" stroke="#9ff7d6" stroke-width="2"/><path d="M14 24.5h3M31 24.5h3" stroke="#9ff7d6" stroke-width="2"/>',
+rover:'<rect x="11" y="20" width="26" height="10" rx="3" fill="#ff7a5c" fill-opacity=".3" stroke="#ff7a5c" stroke-width="2.4"/><path d="M30 20l4-9M30 11h8" stroke="#ffb199" stroke-width="2.4" stroke-linecap="round"/><path d="M12 30l-3 5M24 30v5M36 30l3 5" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><circle cx="24" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><circle cx="39" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><rect x="15" y="23" width="8" height="4" rx="1" fill="#ffb199"/>',
+books:'<path d="M24 14c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V12c-6-2-13-2-18 2z" fill="#c28bff" fill-opacity=".25" stroke="#c28bff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 14v26" stroke="#c28bff" stroke-width="2.4"/><path d="M11 20c3-1 6-1 9 0M11 26c3-1 6-1 9 0M28 20c3-1 6-1 9 0M28 26c3-1 6-1 9 0" stroke="#e1c7ff" stroke-width="1.8" stroke-linecap="round"/>'};
+function labArt(a){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+ART[a]+'</svg>'}
+function hubHTML(kid){
+  const rows=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff"};let tot=0,nxt=null;
+  const li=rows.map(a=>{const c=HC[a],p=labProg(a),st=stopDone(a);tot+=p;if(!nxt&&p<5)nxt=a;
+   return '<li><button type="button" class="st-lab '+st+'" style="--c:'+c+'" data-g="'+a+'" aria-label="'+labName(a,kid)+'"><i class="st-ic" aria-hidden="true">'+labArt(a)+'</i><span class="st-tx"><b>'+labName(a,kid)+'</b><s aria-hidden="true">'+[0,1,2,3,4].map(k=>'<u class="'+(k<p?"on":"")+'">'+ICON("star")+'</u>').join("")+'</s></span><em class="st-go" aria-hidden="true">'+ICON("go")+'</em></button></li>'}).join("");
+  return '<div class="st-hub"><div class="st-view"><img src="assets/img/hub-bg.webp" alt="" width="480" height="731" decoding="async"><div class="st-ttl"><b>'+t("stTitle")+'</b><span>'+t("stTag")+'</span></div><div class="st-bub">'+t("stHi")+'</div></div><div class="st-head"><span>'+t("stHead")+'</span><span class="st-aud"><button type="button" class="aud-door st-a'+(kid?" on":"")+'" data-aud="kid">'+(L2()?"أطفال":"Kids")+'</button><button type="button" class="aud-door st-a'+(kid?"":" on")+'" data-aud="adult">'+(L2()?"كبار":"Adults")+'</button></span><b>'+ICON("star")+' '+tot+'/'+(rows.length*5)+'</b></div><div class="st-grid"><ul class="st-labs">'+li+'</ul></div><div class="st-prog"><div class="st-ring" style="--p:'+Math.round(100*tot/(rows.length*5))+'"><b>'+Math.round(100*tot/(rows.length*5))+'%</b></div><div class="st-pt"><small>'+t("stProg")+'</small></div><button type="button" class="st-cont" data-g="'+(nxt||'robotics')+'"><span><b>'+t("stCont")+'</b><small>'+labName(nxt||'robotics',kid)+'</small></span><em aria-hidden="true">'+ICON("go")+'</em></button></div></div>';
+}
 Object.assign(STR.en,{mapPhotos:"Photos",mapTitle:"Najm's Journey",mapStars:"stars",mapStart:"Start here!"});
 Object.assign(STR.ar,{mapPhotos:"الصور",mapTitle:"رحلة نجم",mapStars:"نجوم",mapStart:"ابدأ من هنا!"});
 const STOPS=[["robotics","robot",13,82],["space","planet",33,57],["ai","chip",51,73],["cubesat","sat",66,40],["rover","rover",82,62],["books","books",88,18]];
@@ -65,11 +97,12 @@ function mapHTML(){
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const name=a=>a==="books"?t("navBooks"):t("area"+a[0].toUpperCase()+a.slice(1));
 const icon=a=>a==="cubesat"?SAT:ic(a);
+window.njAreaIcon=icon;
 const state=()=>store.get(KEY,{});
 function reveal(area,color){
   if(RM.matches)return;
   const r=document.createElement("div");r.className="gt-reveal";r.style.setProperty("--c",color);r.setAttribute("aria-hidden","true");
-  r.innerHTML='<span class="gt-door l"></span><span class="gt-door r"></span><span class="gt-mid">'+icon(area)+"<b>"+name(area).toUpperCase()+"</b><span>"+t("gtGate")+" "+String(GATES.findIndex(g=>g[0]===area)+1).padStart(2,"0")+"</span></span>";
+  r.innerHTML='<span class="gt-door l"></span><span class="gt-door r"></span><span class="gt-mid">'+icon(area)+"<b>"+name(area).toUpperCase()+"</b><span>"+t("stDock")+"</span></span>";
   document.body.appendChild(r);setTimeout(()=>r.remove(),1500);
 }
 function openGate(btn,area,color){
@@ -98,7 +131,7 @@ function mount(){
     '<span class="gd-id">'+t("audAdT")+'</span><span class="gd-name">'+t("audAd")+'</span><span class="gd-state">'+t("audAdS")+"</span></button></div>";
   const kid=typeof window.kidMode==="function"&&kidMode();
   h.innerHTML='<div class="gt-intro"><span>'+t("gtTitle")+'</span><span class="gt-hint">'+t("gtHint")+"</span></div>"+audRow+
-   (kid?mapHTML():
+   (true?hubHTML(kid):
    '<ul class="gt-doors">'+GATES.map((g,i)=>{
     const[area,c]=g,open=!!st[area];
     return '<li><button type="button" class="gate-door'+(open?" gt-open":"")+'" style="--c:'+c+'" data-g="'+area+'" aria-label="'+t("gtGate")+" "+(i+1)+": "+name(area)+'">'+
@@ -106,13 +139,13 @@ function mount(){
      '<span class="gd-seal">'+(open?"✓":ICON("lock"))+"<b>"+(open?t("gtEnter"):t("gtOpen"))+'</b></span><span class="gd-lamp"></span></span>'+
      '<span class="gd-id">'+t("gtGate")+" "+String(i+1).padStart(2,"0")+'</span><span class="gd-name">'+name(area)+'</span>'+
      '<span class="gd-state">'+(open?t("gtEnter"):t("gtTap"))+"</span></button></li>"}).join("")+"</ul>")+
-   '<button type="button" class="gt-mission" id="njMissionBtn"><i aria-hidden="true">'+ICON("sat")+'</i><span>'+t("mcEntry")+'</span><b>'+t("mcGo")+"</b></button>";
-  const hero=root.querySelector(".hero");hero.after(h);
+   '<button type="button" class="gt-mission" id="njMissionBtn"><i aria-hidden="true">'+ICON("sat")+'</i><span><small>'+t("stToday")+'</small>'+t("mcEntry")+'</span><b>'+t("mcGo")+"</b></button>";
+  root.insertBefore(h,root.firstChild);
   $("#njMissionBtn",h).addEventListener("click",()=>{try{window.njMission&&window.njMission()}catch(e){}});
-  $$(".map-stop",h).forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".map-stop,.st-lab,.st-cont",h).forEach(btn=>btn.addEventListener("click",()=>{
     const st=state();
     if(!st[btn.dataset.g]){st[btn.dataset.g]=Date.now();store.set(KEY,st);try{window.__fun&&__fun.add(3)}catch(e){}}
-    setArea(btn.dataset.g);window.scrollTo({top:0});reveal(btn.dataset.g,btn.style.getPropertyValue("--c")||"#ffd479");
+    setArea(btn.dataset.g);window.scrollTo({top:0});reveal(btn.dataset.g,btn.style.getPropertyValue("--c")||"#ffd479");labTip(btn.dataset.g);
   }));
   $$(".aud-door",h).forEach(btn=>btn.addEventListener("click",()=>{try{window.setAudience&&setAudience(btn.dataset.aud)}catch(e){}}));
   $$(".gate-door",h).forEach(btn=>btn.addEventListener("click",()=>{const g=GATES.find(x=>x[0]===btn.dataset.g);openGate(btn,g[0],g[1])}));

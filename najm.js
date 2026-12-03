@@ -54,7 +54,7 @@ function decorate(){
   c.setAttribute("dir",ar?"rtl":"ltr");
   c.innerHTML='<div class="nj-ih"><span class="nj-ii" aria-hidden="true">'+d.i+'</span><b>'+(ar?d.ar:d.en)+'</b></div><ol>'
    +d.steps.map(function(s){return '<li><em>'+s[0]+'</em><span>'+(ar?s[1]:s[2])+'</span></li>'}).join("")+'</ol>';
-  root.insertBefore(c,root.firstChild);
+  if(area==="home")root.appendChild(c);else root.insertBefore(c,root.firstChild);
  }
  var n=NEXT[area];
  if(n){
