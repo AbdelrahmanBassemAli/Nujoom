@@ -12,7 +12,7 @@ const WORLDS={
   move:{en:["🛠","Bench challenge","Change one number or pin in the code, run it, and see what moves. Then break it on purpose and fix it. That is how it sticks."],ar:["🛠","تحدي الورشة","غيّر رقمًا أو طرفًا واحدًا في الشيفرة وشغّلها وانظر ماذا تغيّر. ثم اكسرها عمدًا وأصلحها. هكذا ترسخ."]},
   rail:{en:["Parts","Wire","Code","Test"],ar:["القطع","التوصيل","الكود","الاختبار"]},
   lbl:{why:["🔧","What it does on the bench","ماذا تفعل في الورشة"],mist:["⚡","Smoke test: what breaks","اختبار الدخان: ما الذي يتعطل"],tryit:["🛠","Build step","خطوة البناء"],fun:["💡","Workshop tip","نصيحة الورشة"]}},
- space:{i:"🪐",en:["Deep Space","Picture first, then the numbers"],ar:["الفضاء العميق","الصورة أولا، وبعدين الأرقام"],
+ space:{i:"🌍",en:["Deep Space","Picture first, then the numbers"],ar:["الفضاء العميق","الصورة أولا، وبعدين الأرقام"],
   teachEn:["Learn like a mission","Start with the big picture and a story, then the numbers, then fly it yourself in the simulator."],
   teachAr:["تعلّم كمهمة فضائية","ابدأ بالصورة الكبيرة وحكاية، بعدين الأرقام، وبعدين طيّرها بنفسك في المحاكي."],
   move:{en:["🚀","Mission challenge","Guess the answer in your head first. Then open the simulator or reels and check how close you were."],ar:["🚀","تحدي المهمة","خمّن الإجابة في ذهنك أولًا. ثم افتح المحاكي أو الريلز وانظر كم اقتربت."]},
@@ -29,7 +29,7 @@ const WORLDS={
   teachAr:["تعلّم كسائق روفر","كل حركة تُخطَّط أولًا، ثم يتأكد الروفر من الأرض بنفسه. ومن يسير بهدوء يصل أسرع."],
   move:{en:["🚙","Driver challenge","Set the signal delay to 6 seconds and still reach the flag. That is what Earth operators live with. Then flip AutoNav and feel the difference."],ar:["🚙","تحدي السواقة","اجعل تأخير الإشارة 6 ثوانٍ وحاول الوصول إلى العلَم. هذا ما يعيشه مشغّلو الأرض. ثم شغّل AutoNav واشعر بالفرق."]},
   rail:{en:["Plan","Drive","Sense","Arrive"],ar:["خطط","سوق","احس","اوصل"]},
-  lbl:{why:["🌍","Why it matters on Mars","أهميتها على المريخ"],mist:["🪨","Driving trap","فخ السواقة"],tryit:["🚙","Try in the sim","جرّب في المحاكي"],fun:["✨","Rover fact","معلومة روفر"]}},
+  lbl:{why:["🌍","Why it matters on Mars","أهميتها على المريخ"],mist:["⛰️","Driving trap","فخ السواقة"],tryit:["🚙","Try in the sim","جرّب في المحاكي"],fun:["✨","Rover fact","معلومة روفر"]}},
  ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
   teachAr:["تعلّم كعالم بيانات","اقرأ الفكرة، وخمّن الناتج، وشغّل الخلية، ثم تأكد هل أصبت أم لا."],
@@ -114,7 +114,7 @@ function applyTeach(){
   const area=$("#area-"+world);
   if(wd.teachEn&&area){
     const t=lang==="ar"?wd.teachAr:wd.teachEn;
-    const el=document.createElement("div");el.className="ts-banner";el.innerHTML='<i aria-hidden="true">'+wd.i+'</i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';
+    const el=document.createElement("div");el.className="ts-banner";el.innerHTML='<i aria-hidden="true">'+(window.njAreaIcon?njAreaIcon(world):wd.i)+'</i><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';
     area.insertBefore(el,area.firstChild);
   }
   // per lesson: step rail + relabelled rows
@@ -131,7 +131,7 @@ function applyTeach(){
 let enterT=0;
 function announce(w){
   const wd=WORLDS[w];if(!wd||!wd.en)return;let el=$("#worldEnter");if(!el){el=document.createElement("div");el.id="worldEnter";el.setAttribute("role","status");document.body.appendChild(el)}
-  const lang=L();el.innerHTML="<i aria-hidden='true'>"+wd.i+"</i><div>"+wd[lang][0]+"<small>"+wd[lang][1]+"</small></div>";
+  const lang=L();el.innerHTML="<i aria-hidden='true'>"+(window.njAreaIcon?njAreaIcon(w):wd.i)+"</i><div>"+wd[lang][0]+"<small>"+wd[lang][1]+"</small></div>";
   el.classList.remove("go");void el.offsetWidth;el.classList.add("go");
   let fl=$("#worldFlash");if(!fl){fl=document.createElement("div");fl.id="worldFlash";document.body.appendChild(fl)}fl.classList.remove("go");void fl.offsetWidth;if(!RMq.matches)fl.classList.add("go");
 }

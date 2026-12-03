@@ -66,10 +66,40 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <link rel="stylesheet" href="class.css?v=48">
 <link rel="stylesheet" href="perf.css?v=3">
 <link rel="stylesheet" href="kids.css?v=5">
+<link rel="stylesheet" href="station.css?v=1">
 <link rel="stylesheet" href="gates.css?v=6">
+<link rel="stylesheet" href="opening.css?v=1">
 <link rel="stylesheet" href="mission.css?v=1">
 </head>
 <body>
+<script>try{if(!localStorage.getItem("nj-open")&&!localStorage.getItem("nj-aud")&&!/[?&]noopen=1/.test(location.search))document.documentElement.classList.add("open-on")}catch(e){}</script>
+<div id="njOpen" role="dialog" aria-modal="true" aria-label="Mission Lab"><div class="op-sky"><i class="op-st1"></i><i class="op-st2"></i></div><div class="op-orbit"></div><div class="op-dock" aria-hidden="true"><img src="assets/img/open-dock.webp" alt="" width="480" height="478"></div>
+ <div class="op-lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ar">عربي</button></div>
+ <button type="button" class="op-skip"></button>
+<div class="op-start">
+ <div class="os-scene" aria-hidden="true">
+  <div class="os-earth"></div>
+  <svg class="os-sat" viewBox="0 0 48 48"><rect x="18" y="18" width="12" height="12" rx="2" fill="#dfe8ff"/><rect x="2" y="21" width="13" height="6" fill="#3a7bd5"/><rect x="33" y="21" width="13" height="6" fill="#3a7bd5"/><path d="M24 18v-6M22 10h4" stroke="#8fb4ff" stroke-width="2"/></svg>
+  <div class="os-card c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="10" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 8V5M12 5l2-2M9 19v2M15 19v2M5 12H3M21 12h-2"/></svg><span class="os-l1"></span></div>
+  <div class="os-card c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4M12 10v4M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg><span class="os-l2"></span></div>
+  <div class="os-card c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-18 12 12)"/></svg><span class="os-l3"></span></div>
+  <div class="os-glow"></div>
+  <img class="os-najm" src="assets/najm-mascot.svg" alt="" width="150" height="150">
+  <svg class="os-moon" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 90V40Q200-10 400 40V90z" fill="#1a2f6a"/><path d="M0 40Q200-10 400 40" fill="none" stroke="#56a8ff" stroke-width="2" opacity=".8"/><ellipse cx="90" cy="62" rx="14" ry="4" fill="#142457"/><ellipse cx="300" cy="70" rx="18" ry="5" fill="#142457"/></svg>
+  <svg class="os-rover" viewBox="0 0 60 36"><rect x="12" y="10" width="30" height="12" rx="3" fill="#dfe8ff"/><rect x="38" y="4" width="10" height="8" rx="2" fill="#9db6e8"/><path d="M42 4l6-3" stroke="#9db6e8" stroke-width="2"/><circle cx="16" cy="28" r="6" fill="#2a3a66" stroke="#9db6e8" stroke-width="2"/><circle cx="30" cy="28" r="6" fill="#2a3a66" stroke="#9db6e8" stroke-width="2"/><circle cx="44" cy="28" r="6" fill="#2a3a66" stroke="#9db6e8" stroke-width="2"/></svg>
+  <div class="os-books"><b class="b3"></b><b class="b2"></b><b class="b1"></b></div>
+  <svg class="os-rk" viewBox="0 0 60 150"><path d="M24 104c-2 14 2 30 6 38 4-8 8-24 6-38z" fill="#ffb23d"/><path d="M30 20C42 38 44 70 42 106H18C16 70 18 38 30 20z" fill="#f2f6ff"/><path d="M30 20C36 28 40 38 41 50H19c1-12 5-22 11-30z" fill="#ff6e9c"/><circle cx="30" cy="68" r="8" fill="#0b1b3a" stroke="#56e4ff" stroke-width="2.5"/><path d="M18 88L4 118l14-6zM42 88l14 30-14-6z" fill="#ff6e9c"/></svg>
+ </div>
+ <div class="os-kick"></div><h1 class="os-title"></h1><p class="os-tag"></p><p class="os-tag2"></p>
+ <div class="os-tiles"><div class="t1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><circle cx="10" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 8V5M12 5l2-2M9 19v2M15 19v2M5 12H3M21 12h-2"/></svg><b></b></div><div class="t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4M12 10v4M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg><b></b></div><div class="t3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="10" ry="3.4" transform="rotate(-18 12 12)"/></svg><b></b></div></div>
+ <button type="button" class="os-btn"><span></span><i aria-hidden="true">&#8250;</i></button>
+</div>
+ <div class="op-brief"><img class="op-najm" src="assets/najm-mascot.svg" alt="" width="96" height="96"><p class="op-say"></p></div>
+ <svg class="op-ground" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70c40-12 80-8 120-2l40-4V38h8v26l60 6c50-8 110-14 172 2V120z" fill="#14214a" stroke="#3a5aa8" stroke-width="1.5"/><path d="M168 38h8v-14h-8zM160 64l8-14M184 64l-8-14" stroke="#6f8fd8" stroke-width="2" fill="none"/></svg>
+ <div class="op-rocket"><svg viewBox="0 0 60 150" aria-hidden="true"><path class="op-flame" d="M24 104c-2 14 2 30 6 38 4-8 8-24 6-38z" fill="#ffb23d"/><path d="M30 20C42 38 44 70 42 106H18C16 70 18 38 30 20z" fill="#f2f6ff"/><path d="M30 20C36 28 40 38 41 50H19c1-12 5-22 11-30z" fill="#ff6e9c"/><circle cx="30" cy="68" r="8" fill="#0b1b3a" stroke="#56e4ff" stroke-width="2.5"/><path d="M18 88L4 118l14-6zM42 88l14 30-14-6z" fill="#ff6e9c"/><path d="M18 106h24l-3 8H21z" fill="#8aa0cf"/></svg></div>
+ <div class="op-count" aria-live="polite"></div>
+ <div class="op-go"><button type="button" class="op-kid"><b></b><span></span></button><button type="button" class="op-adult"><b></b><span></span></button><p class="op-note"></p></div></div>
+
 <div class="stars" aria-hidden="true"></div>
 <div class="stars stars-2" aria-hidden="true"></div>
 
@@ -183,15 +213,15 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <script src="hub.js?v=59" defer></script>
 <script src="motion.js" defer></script>
 <script src="bootcall.js" defer></script>
-<script src="najm.js?v=58" defer></script>
+<script src="najm.js?v=59" defer></script>
 <script src="glow-content.js" defer></script>
 <script src="nova-plus.js" defer></script>
 <script src="glow.js" defer></script>
 <script src="studio.js?v=22" defer></script>
 <script src="fun.js?v=57" defer></script>
-<script src="worlds.js?v=55" defer></script>
+<script src="worlds.js?v=56" defer></script>
 <script src="reels-scenes.js?v=22" defer></script>
-<script src="reels-data.js?v=24" defer></script>
+<script src="reels-data.js?v=25" defer></script>
 <script src="reels-copy.js?v=24" defer></script>
 <script src="reels.js?v=26" defer></script>
 <script src="reels4.js?v=27" defer></script>
@@ -208,7 +238,9 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <script src="elements.js?v=1" defer></script>
 <script src="levels.js?v=56" defer></script>
 <script src="audience.js?v=2" defer></script>
-<script src="gates.js?v=8" defer></script>
+<script src="opening.js?v=1" defer></script>
+<script src="station.js?v=1" defer></script>
+<script src="gates.js?v=9" defer></script>
 <script src="mission.js?v=1" defer></script>
 </body>
 </html>

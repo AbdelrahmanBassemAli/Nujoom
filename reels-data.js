@@ -214,7 +214,7 @@ R("Anatomy of a satellite","space","Payload and bus","الحمولة والـbus
  ["The payload, a camera, a radio or a navigation signal, is the reason for the mission.","الحمولة، كاميرا أو راديو أو إشارة ملاحة، هي سبب المهمة.","point"],
  ["The bus keeps it alive: power from solar panels and a battery, the on-board computer, and communications.","الـbus يُبقيها عاملة: طاقة من ألواح شمسية وبطارية، والحاسوب على المتن، والاتصالات.","happy"],
  ["Also attitude control, thermal control, structure, and sometimes propulsion. A satellite is a tiny flying team.","وكذلك التحكم في الاتجاه والحرارة والهيكل، وأحيانًا الدفع. القمر فريق صغير طائر.","laugh"]]);
-R("Anatomy of a satellite","space","CubeSat: 10 cm units","كيوبسات: وحدات 10 سم",{k:"duel",a:["🧊","1U",.3],b:["🧊🧊🧊","3U",.7],tag:["standard 10 cm cubes","مكعبات قياسية 10 سم"]},[
+R("Anatomy of a satellite","space","CubeSat: 10 cm units","كيوبسات: وحدات 10 سم",{k:"duel",a:["❄️","1U",.3],b:["❄️❄️❄️","3U",.7],tag:["standard 10 cm cubes","مكعبات قياسية 10 سم"]},[
  ["A CubeSat is a standard small satellite built from 10 centimetre cubes called units.","الكيوبسات قمر صغير قياسي مبني من مكعبات 10 سم اسمها وحدات.","point"],
  ["1U, 3U, 6U. Stack more units, get more room for payload and batteries.","1U و3U و6U. زوّد وحدات تاخد مساحة أكبر للحمولة والبطاريات.","happy"],
  ["Space Lego, basically. Universities love it.","ليغو فضائي بالضبط. والجامعات تعشقه.","laugh"]]);
@@ -278,7 +278,7 @@ R("Space debris and safety","space","Tracking and avoiding","التتبع وتج
  ["Thousands of dead satellites and fragments circle Earth at 7 to 8 kilometres a second.","آلاف الأقمار الميتة والشظايا تدور حول الأرض بسرعة 7 إلى 8 كم في الثانية.","wow"],
  ["Even a small piece hits with huge energy. Operators track objects and plan avoidance manoeuvres.","حتى قطعة صغيرة تصطدم بطاقة هائلة. ويتتبع المشغّلون ويخططون لمناورات تجنب.","point"],
  ["And satellites must de-orbit at the end of their life. Clean up your mess!","ويجب أن تنزل الأقمار من المدار في نهاية عمرها. نظّف خلفك!","laugh"]]);
-R("Space debris and safety","space","Kessler syndrome","متلازمة كيسلر",{k:"chain",nodes:[["💥","Crash",C.pk],["🪨","Debris",C.or],["💥","More crashes",C.pk],["🚫","Orbit lost",C.vi]],tag:"chain reaction"},[
+R("Space debris and safety","space","Kessler syndrome","متلازمة كيسلر",{k:"chain",nodes:[["💥","Crash",C.pk],["⛰️","Debris",C.or],["💥","More crashes",C.pk],["🚫","Orbit lost",C.vi]],tag:"chain reaction"},[
  ["Kessler syndrome is the fear of a chain reaction of collisions.","متلازمة كيسلر هي الخوف من تفاعل متسلسل من التصادمات.","point"],
  ["Each crash makes more debris, which causes more crashes, until an orbit becomes unusable.","كل تصادم يصنع حطامًا أكثر، والحطام يصنع تصادمات أكثر، حتى يصبح المدار غير صالح.","wow"],
  ["Space sustainability is a hot topic.","استدامة الفضاء موضوع ساخن.","happy"]]);

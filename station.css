@@ -1,0 +1,110 @@
+/* Space Station hub: Home = station, tracks = labs (transform/opacity only) */
+.st-view{position:relative;height:300px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 80% at 50% 20%,#17357a,#050b1b)}
+.st-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.st-view::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#050b1b)}
+.st-bub{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;background:#0b1530e6;border:1.5px solid #56a8ff;border-radius:16px;padding:10px 14px;color:#fff;font-weight:700;font-size:14px;line-height:1.4}
+.st-head{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;color:#9fd0ff;font:700 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+.st-head b{color:#ffd479;display:flex;gap:4px;align-items:center}.st-head svg{width:14px;height:14px}
+.st-labs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-lab{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:14px 6px 10px;border-radius:18px;border:2px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,#0b1530),#0b1530 70%);box-shadow:0 0 16px color-mix(in srgb,var(--c) 38%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.st-lab:active{transform:scale(.96)}
+.st-lab .st-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);background:#050b1b99}
+.st-lab .st-ic svg{width:28px;height:28px}
+.st-lab b{color:#fff;font-size:14px;text-align:center;line-height:1.25;min-height:2.5em;display:grid;align-items:center}
+.st-lab s{display:flex;gap:2px;text-decoration:none}
+.st-lab u{text-decoration:none;color:#35446d;display:block;width:14px;height:14px}
+.st-lab u svg{width:14px;height:14px;fill:currentColor}
+.st-lab u.on{color:var(--c)}
+.st-lab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* lab entrance: dock banner per area */
+.area[id^=area-]:not(#area-home)::before{content:"";display:block;height:84px;border-radius:18px;margin:0 0 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc,#56e4ff) 55%,#050b1b),#050b1b);border:1.5px solid var(--lc,#56e4ff);box-shadow:0 0 18px color-mix(in srgb,var(--lc,#56e4ff) 40%,transparent);background-size:cover;background-position:center}
+#area-robotics{--lc:#5ef0b8}#area-space{--lc:#56e4ff}#area-ai{--lc:#ac8bff}#area-cubesat{--lc:#ffd479}#area-rover{--lc:#ff9d5c}#area-books{--lc:#ff6e9c}
+#area-robotics::before{background-image:linear-gradient(#050b1b66,#050b1b99),url(assets/img/lab-robotics.webp)}
+#area-ai::before{background-image:linear-gradient(#050b1b44,#050b1b88),url(assets/img/lab-ai.webp)}
+#homeRoot{display:flex;flex-direction:column}
+#homeRoot>.gt-hangar{order:-1}
+.gt-hangar .gt-intro,.gt-hangar .gt-aud{display:none}
+.st-head{gap:8px}
+.st-aud{display:flex;gap:4px;margin-inline:auto}
+.st-a{all:unset;cursor:pointer;padding:5px 10px;border-radius:999px;border:1.5px solid #56a8ff88;color:#9fd0ff;font:700 11px/1 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.st-a.on{background:#56e4ff;color:#04122b;border-color:#56e4ff}
+.st-ttl{position:absolute;z-index:2;top:46px;right:14px;text-align:right;color:#fff;max-width:48%}
+.st-ttl b{display:block;font-size:26px;line-height:1.1;font-weight:800;text-shadow:0 0 16px #56a8ffcc}
+.st-ttl span{display:block;margin-top:4px;font-size:11.5px;color:#9fd0ff;font-weight:700}
+.st-bub{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);font-size:13px;padding:8px 14px;bottom:10px}
+.st-grid{position:relative}
+.st-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-lines line{stroke:#56a8ff;stroke-width:2;vector-effect:non-scaling-stroke;opacity:.55}
+.st-grid .st-labs{position:relative;column-gap:74px;row-gap:14px;padding:0 2px}
+.st-core{position:absolute;z-index:2;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#17357a,#0b1530);border:3px solid #56a8ff;box-shadow:0 0 18px #3b8dffaa;font-style:normal;color:#fff}
+.st-core b{font-size:15px;line-height:1}.st-core small{font-size:10px;color:#56e4ff;font-weight:700}
+.st-lab{padding:12px 4px 8px}.st-lab .st-ic{width:42px;height:42px}.st-lab .st-ic svg{width:24px;height:24px}
+.st-lab b{font-size:12.5px}
+/* fixes: nav overlap, install button contrast, compact header, mission card */
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.install-btn{background:#0b3a2c;color:#eafff6;border:1.5px solid #5ef0b8;padding:7px 11px;font-size:12px;min-width:0}
+.brand small{display:none}
+.top-tools{gap:6px;flex-wrap:nowrap}
+.ts-banner>i svg,#worldEnter i svg{width:30px;height:30px;display:block;color:var(--cyan)}
+#worldEnter i{font-style:normal}
+.gt-mission{border:2px solid #ffb23d!important;background:linear-gradient(135deg,#1b2350,#0b1530)!important;color:#fff!important;border-radius:20px!important;box-shadow:0 0 16px #ffb23d44}
+.gt-mission small{display:block;color:#ffb23d;font:800 11px/1 ui-monospace,monospace;letter-spacing:.12em;margin-bottom:4px}
+.gt-mission b{background:linear-gradient(90deg,#ffd479,#ffb23d)!important;color:#1b1200!important;border:0!important;border-radius:999px!important;padding:10px 18px!important;font-size:13px!important}
+.gt-mission i svg{color:#ffb23d}
+/* fixes: nav overlap, install button contrast, compact header, mission card */
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.install-btn{background:#0b3a2c;color:#eafff6;border:1.5px solid #5ef0b8;padding:7px 11px;font-size:12px;min-width:0}
+.brand small{display:none}
+.top-tools{gap:6px;flex-wrap:nowrap}
+.ts-banner>i svg,#worldEnter i svg{width:30px;height:30px;display:block;color:var(--cyan)}
+#worldEnter i{font-style:normal}
+.gt-mission{border:2px solid #ffb23d!important;background:linear-gradient(135deg,#1b2350,#0b1530)!important;color:#fff!important;border-radius:20px!important;box-shadow:0 0 16px #ffb23d44}
+.gt-mission small{display:block;color:#ffb23d;font:800 11px/1 ui-monospace,monospace;letter-spacing:.12em;margin-bottom:4px}
+.gt-mission b{background:linear-gradient(90deg,#ffd479,#ffb23d)!important;color:#1b1200!important;border:0!important;border-radius:999px!important;padding:10px 18px!important;font-size:13px!important}
+.gt-mission i svg{color:#ffb23d}
+#njOpen .op-dock img{-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 70%);mask-image:radial-gradient(circle,#000 52%,transparent 70%)}
+/* v4: clean 2-col grid like Abdo's refined mockup, progress bar, no HQ circle */
+.st-grid .st-labs{column-gap:10px;row-gap:12px;padding:0}
+.st-lab{grid-template-columns:auto 1fr auto;align-items:center;justify-items:start;text-align:start;gap:8px;padding:12px 10px;border-radius:20px;min-height:92px}
+.st-lab .st-ic{width:48px;height:48px}
+.st-tx{display:grid;gap:5px;min-width:0}
+.st-lab b{min-height:0;text-align:start;display:block;font-size:13px}
+.st-lab s{gap:1px}.st-lab u,.st-lab u svg{width:12px;height:12px}
+.st-go{font-style:normal;color:var(--c);width:24px;height:24px;align-self:end}
+.st-go svg{width:24px;height:24px;display:block}
+html[dir=rtl] .st-go svg{transform:scaleX(-1)}
+.gt-mission{display:none!important}
+.st-prog{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:22px;border:2px solid #56a8ff;background:linear-gradient(135deg,#10244f,#0b1530);box-shadow:0 0 16px #3b8dff55;color:#fff}
+.st-ring{--p:0;width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#ffb23d calc(var(--p)*1%),#26345f 0)}
+.st-ring b{width:42px;height:42px;border-radius:50%;background:#0b1530;display:grid;place-items:center;font-size:13px}
+.st-pt small{font-size:12px;color:#9fd0ff;font-weight:700}
+.st-cont{all:unset;box-sizing:border-box;cursor:pointer;margin-inline-start:auto;display:flex;align-items:center;gap:8px;padding-inline-start:12px;border-inline-start:1px solid #ffffff22;color:#fff;min-height:44px}
+.st-cont span{display:grid;gap:3px}.st-cont b{color:#56e4ff;font-size:13px}.st-cont small{font-size:11.5px;color:#cfe0ff}
+.st-cont em{font-style:normal;color:#56e4ff}.st-cont em svg{width:26px;height:26px;display:block}
+html[dir=rtl] .st-cont em svg{transform:scaleX(-1)}
+/* compact header + settings sheet */
+.top .top-row{display:flex;align-items:center;justify-content:space-between}
+.st-hbtns{display:flex;gap:8px}
+.st-hbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #56a8ff;background:#0b1530;color:#56e4ff;cursor:pointer;padding:0}
+.st-hbtn svg{width:22px;height:22px}
+.top .listen-open,.top .reels-open{display:none}
+#stSheet{position:fixed;inset:0;z-index:9000;background:#050b1b99;display:none;align-items:flex-end;justify-content:center}
+#stSheet.on{display:flex}
+.st-sheet-in{width:100%;max-width:520px;background:#0b1530;color:#fff;border:1.5px solid #56a8ff;border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.st-sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:17px}
+.st-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:28px;color:#9fd0ff}
+.st-sheet-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.st-sheet-row .top-tools{flex-wrap:wrap}
+#stSheet .listen-open,#stSheet .reels-open{display:inline-flex!important;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1.5px solid #56a8ff;background:#10244f;color:#fff;font:700 13px/1 inherit;cursor:pointer}
+.st-view img{top:-50px;height:calc(100% + 50px)}
+/* lab art */
+.st-lab .st-ic{width:58px;height:58px;border:0;background:radial-gradient(circle,color-mix(in srgb,var(--c) 28%,transparent),transparent 70%);border-radius:16px}
+.st-lab .st-ic svg{width:56px;height:56px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent))}
+.st-lab:active .st-ic svg{animation:st-pop .45s ease-out}
+@keyframes st-pop{40%{transform:scale(1.18)}}
+html.lite .st-lab:active .st-ic svg,html.lite .st-lab:active .st-ic{animation:none}
+@media (prefers-reduced-motion:reduce){.st-lab:active .st-ic svg{animation:none}}
+@media (max-width:900px){.bnav{grid-template-columns:repeat(4,1fr)!important}}
+.bnav .st-n i svg{width:22px;height:22px;display:block}
+.bnav .st-n span{font-size:11.5px}
+.st-ttl span{text-shadow:0 1px 6px #000,0 0 10px #050b1b;color:#d6ebff}.st-ttl b{text-shadow:0 2px 8px #000,0 0 16px #56a8ffcc}
