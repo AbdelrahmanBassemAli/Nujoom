@@ -1,0 +1,67 @@
+/* Kids usability pass — many Mission Lab visitors are children.
+   Additive only, loaded last: bigger tap targets, a floor under tiny text,
+   and a hard stop on decorative layers widening the page on phones. */
+
+/* Decorative layers (planet, stars, constellation canvas) must never widen
+   the page: on phones they pushed the layout viewport from 390px to 465px,
+   which made the whole site render zoomed out. */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+
+/* --- text floor: nothing a child needs to read under 12px --- */
+.brand small{font-size:13px}
+.vid-credit{font-size:13px!important;opacity:.78}
+.bk-lv,.bk-tr{font-size:12px!important}
+.g-item span{font-size:13.5px}
+.fp-streak small{font-size:11.5px}
+#gRead{font-size:13px}
+.fh-fire{font-size:13px}
+
+/* --- tap targets: 44px where there is room, 40px in dense chip rows --- */
+.theme-btn,.install-btn{min-width:44px;min-height:44px}
+.lang button{min-height:44px;padding:8px 20px}
+.listen-open,.reels-open{min-height:44px}
+.l-done{min-height:44px;padding:12px 18px}
+.rl-watch{min-height:44px;padding:12px 16px}
+.cert-go{min-height:44px}
+.primary{min-height:44px}
+.board-switch button{min-height:44px}
+.subnav button,.bk-chip,.presets button,.quick button,.view-sw button,.parts-chips button,.cont-btn,.chat-chips button{min-height:40px}
+.chat-chips button{font-size:13px;padding:8px 14px}
+.cl-tabs button{min-height:44px}
+.gd-q button{min-height:40px;font-size:13px;padding:8px 16px}
+.linkish{display:inline-block;padding:8px 6px;min-height:36px;font-size:13px}
+.g-top{width:44px;height:44px}
+#funHud{min-height:44px}
+.g-top{min-width:44px;min-height:44px}
+.code-copy{min-height:36px;padding:9px 13px;font-size:12.5px}
+.bk-link{display:inline-block;padding:10px 0}
+
+/* text inputs: real height, and 16px so iOS does not auto-zoom on focus */
+#chatInput,.cert-name,#clJoinIn{min-height:44px;font-size:16px}
+#fpSnd{min-width:22px;min-height:22px}
+
+/* source and credit lines stay identical, just readable */
+.l-src{font-size:13px}
+.l-src a{padding:5px 0}
+.credit{font-size:12.5px}
+.lv{font-size:12px}
+.hero-kicker{font-size:12px}
+.nj-pill{font-size:13.5px}
+.foot .nj-credit{font-size:12.5px}
+.readouts i{font-size:13px}
+.fun-quests li em{font-size:13px}
+.ts-rail li{font-size:13px;padding:8px 12px 8px 7px}
+.ts-rail li::before{width:24px;height:24px;font-size:12px}
+.l-fig figcaption{font-size:13px;line-height:1.6}
+.l-fig figcaption a{display:inline-block;padding:4px 0}
+
+@media(max-width:780px){
+  /* simulator sliders: thumbs and tracks get a real hit area */
+  input[type="range"]{min-height:32px}
+  /* keep Najm's bubble fully inside the true viewport */
+  .najm-bubble{max-width:min(310px,calc(100vw - 24px));max-height:62vh;overflow:auto}
+  .najm-btns button{min-height:44px;padding:10px 16px;font-size:14px}
+  /* bottom-nav cells: taller touch row */
+  .bnav button{min-height:48px}
+}
