@@ -1,0 +1,96 @@
+/* Najm's Mission: 5-step CubeSat campaign overlay. Transform/opacity only, static under reduced motion. */
+.mc-overlay{position:fixed;inset:0;z-index:420;display:grid;place-items:center;padding:14px;background:#020510b3;backdrop-filter:blur(6px)}
+.mc-card{position:relative;width:min(560px,100%);max-height:calc(100dvh - 28px);overflow:auto;border-radius:24px;color:#f0f4ff;
+ background:radial-gradient(420px 240px at 80% -10%,#ac8bff33,transparent 70%),linear-gradient(180deg,#0c1738,#070d24);
+ border:1px solid #ac8bff55;box-shadow:0 40px 100px -20px #000,0 0 60px -20px #ac8bff;padding:18px 20px 22px}
+.mc-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.mc-top h2{margin:0;font-size:19px;flex:1}
+.mc-dots{display:flex;gap:6px}
+.mc-dots i{width:9px;height:9px;border-radius:50%;background:#2c3d6e;transition:background .3s,transform .3s}
+.mc-dots i.on{background:#ffd479;transform:scale(1.25)}
+.mc-dots i.done{background:#5ef0b8}
+.mc-x{all:unset;cursor:pointer;font-size:17px;padding:8px 10px;border-radius:10px;border:1px solid #3a4a7e;min-height:20px}
+.mc-najm{display:flex;gap:12px;align-items:flex-start;margin:8px 0 16px}
+.mc-najm img{width:54px;height:54px;flex:none;filter:drop-shadow(0 0 10px #ffd47966)}
+.mc-najm p{margin:0;background:#101c42;border:1px solid #2c3d6e;border-radius:14px;padding:11px 14px;font-size:15.5px;line-height:1.55}
+[dir=rtl] .mc-najm{flex-direction:row-reverse}
+.mc-stage{min-height:230px;display:grid;place-items:center}
+.mc-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;min-height:44px}
+.mc-btn{all:unset;cursor:pointer;padding:12px 22px;border-radius:14px;font-weight:700;font-size:15px;text-align:center;
+ background:#56e4ff;color:#04122b;box-shadow:0 8px 24px -8px #56e4ff}
+.mc-btn.ghost{background:transparent;color:#dfe9ff;border:1px solid #3a4a7e}
+.mc-btn[disabled]{opacity:.4;pointer-events:none}
+/* build step */
+.mc-build{display:grid;gap:16px;justify-items:center}
+.mc-sat{width:190px;height:190px;position:relative}
+.mc-sat svg{position:absolute;inset:0;width:100%;height:100%}
+.mc-part{opacity:0;transform:scale(.3);transition:opacity .45s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.mc-part.on{opacity:1;transform:scale(1)}
+.mc-parts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.mc-chip{all:unset;cursor:pointer;display:grid;gap:4px;justify-items:center;padding:10px 12px;border-radius:14px;background:#101c42;border:1px solid #3a4a7e;font-size:13px;min-width:64px;transition:transform .2s,border-color .2s}
+.mc-chip i{font-size:24px;font-style:normal}
+.mc-chip:hover{border-color:#56e4ff;transform:translateY(-3px)}
+.mc-chip.used{opacity:.25;pointer-events:none}
+.mc-chip.err{animation:mc-shake .4s}
+@keyframes mc-shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+/* code step */
+.mc-code{display:grid;gap:14px;width:100%}
+.mc-editor{background:#04122b;border:1px solid #22325f;border-radius:14px;padding:14px 16px;font:14px/1.9 var(--mono,ui-monospace,monospace);color:#5ef0b8;min-height:110px;direction:ltr;text-align:left}
+.mc-editor div{opacity:0;transform:translateY(6px);animation:mc-line .3s forwards}
+@keyframes mc-line{to{opacity:1;transform:none}}
+.mc-editor .ln{color:#4c63b0;margin-right:10px}
+.mc-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.mc-cchip{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;background:#101c42;border:1px solid #3a4a7e;font:13.5px var(--mono,ui-monospace,monospace);color:#dfe9ff;direction:ltr}
+.mc-cchip:hover{border-color:#5ef0b8}
+.mc-cchip.used{opacity:.25;pointer-events:none}
+.mc-cchip.err{animation:mc-shake .4s}
+/* launch step */
+.mc-launch{display:grid;gap:18px;justify-items:center}
+.mc-sky{width:min(300px,80vw);height:220px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#02050f,#0a1230 60%,#16224a);border:1px solid #22325f}
+.mc-rocket{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:52px;transition:transform 1.6s cubic-bezier(.5,0,.8,.4)}
+.mc-sky.go .mc-rocket{transform:translate(-50%,-260px)}
+.mc-flame{position:absolute;left:50%;bottom:0;transform:translateX(-50%) scaleY(0);transform-origin:top;font-size:26px;transition:transform .3s}
+.mc-sky.go .mc-flame{transform:translateX(-50%) scaleY(1)}
+.mc-count{font:700 44px/1 var(--mono,ui-monospace,monospace);color:#ffd479;min-height:52px;text-shadow:0 0 24px #ffd47988}
+.mc-big{all:unset;cursor:pointer;padding:16px 34px;border-radius:999px;font:800 18px/1 var(--mono,ui-monospace,monospace);letter-spacing:.14em;color:#fff;background:radial-gradient(circle at 35% 30%,#ff8a8a,#e23b3b 60%,#a11);border:3px solid #ffb1b1;box-shadow:0 10px 30px -8px #e23b3b}
+.mc-big:active{transform:scale(.95)}
+/* orbit step */
+.mc-orbit{display:grid;gap:12px;justify-items:center}
+.mc-space{width:min(340px,86vw);height:230px;position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(300px 160px at 50% 120%,#56e4ff22,transparent),linear-gradient(180deg,#02050f,#0a1230);border:1px solid #22325f}
+.mc-orbitsat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:44px;animation:mc-float 3.4s ease-in-out infinite}
+@keyframes mc-float{50%{transform:translate(-50%,-58%)}}
+.mc-pkt{all:unset;cursor:pointer;position:absolute;font-size:24px;animation:mc-pop .35s cubic-bezier(.3,1.6,.5,1);transition:transform .5s,opacity .5s}
+@keyframes mc-pop{0%{transform:scale(.2);opacity:0}}
+.mc-pkt.got{transform:translate(var(--dx),var(--dy)) scale(.2)!important;opacity:0;pointer-events:none}
+.mc-fact{min-height:24px;font-size:14px;color:#cfe0ff;text-align:center}
+.mc-count2{font:600 13px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;color:#56e4ff}
+/* certificate */
+.mc-cert{background:linear-gradient(180deg,#fffdf4,#fdf6df);color:#16213c;border:2px solid #9a6b10;border-radius:16px;padding:22px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
+.mc-cert .mc-cin{border:1px solid #c9a227;border-radius:10px;padding:14px 12px;display:grid;gap:8px;justify-items:center;width:100%}
+.mc-cert h3{margin:0;font-size:20px;letter-spacing:.04em;color:#9a6b10}
+.mc-cert .mc-cname{font-size:24px;font-weight:800}
+.mc-cert p{margin:0;font-size:14.5px;line-height:1.6}
+.mc-cert .mc-cbadges{font-size:26px;letter-spacing:8px}
+.mc-cert img{width:56px;height:56px}
+.mc-cert small{color:#4d5d85}
+.mc-cnamein{all:unset;border-bottom:2px dashed #9a6b10;font-size:22px;font-weight:800;text-align:center;min-width:180px;color:#16213c}
+@media print{
+ body *{visibility:hidden!important}
+ .mc-overlay,.mc-overlay *{visibility:visible!important}
+ .mc-overlay{position:absolute;inset:0;background:#fff;backdrop-filter:none;padding:0;display:block}
+ .mc-card{border:none;box-shadow:none;background:#fff;max-height:none}
+ .mc-top,.mc-foot,.mc-najm,.mc-stage{display:none!important}
+ .mc-cert{display:grid!important}
+}
+/* entry strip inside the gates hangar */
+.gt-mission{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;margin:18px 4px 4px;padding:14px 18px;border-radius:16px;width:calc(100% - 8px);
+ background:linear-gradient(90deg,#ffd47922,#ff9d5c11);border:1px solid #ffd47966;color:#ffe9bd;font-size:15px;font-weight:600;transition:transform .25s,box-shadow .25s}
+.gt-mission:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px #ffd47988}
+.gt-mission i{font-size:24px;font-style:normal}
+.gt-mission span{flex:1}
+.gt-mission b{font:700 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.18em;color:#ffd479;border:1px solid #ffd47988;border-radius:999px;padding:8px 14px}
+@media (prefers-reduced-motion: reduce){
+ .mc-part,.mc-chip,.mc-dots i{transition:none!important}
+ .mc-orbitsat,.mc-pkt{animation:none!important}
+ .mc-rocket{transition:none!important}
+}
