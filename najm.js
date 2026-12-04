@@ -22,18 +22,18 @@ function $(s,r){return (r||document).querySelector(s)}
 
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
- home:{i:IC_HOME,ar:"كيف تذاكر هنا؟",en:"How to use Mission Lab",
-  steps:[["1","اختار مسار","Pick a track"],["2","تعلّم درسًا درسًا وعلّم ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","علقت؟ اسأل NOVA","Stuck? Ask NOVA"]]},
+ home:{i:IC_HOME,ar:"كيف تستخدم المختبر؟",en:"How to use Mission Lab",
+  steps:[["1","اختر مسارًا","Pick a track"],["2","تعلّم درسًا بعد درس وضع علامة على ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","واجهتك صعوبة؟ اسأل NOVA","Stuck? Ask NOVA"]]},
  robotics:{i:IC_BOT,ar:"مسار الروبوتات",en:"Robotics track",
-  steps:[["1","دوس على أجزاء البورد","Tap the parts of the board"],["2","دروس بايثون واحد واحد","Python lesson by lesson"],["3","اختبار قصير","A short quiz"]]},
+  steps:[["1","اضغط على أجزاء اللوحة","Tap the parts of the board"],["2","دروس بايثون درسًا بعد درس","Python lesson by lesson"],["3","اختبار قصير","A short quiz"]]},
  space:{i:IC_SAT,ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
-  steps:[["1","العب بالمحاكي","Play with the simulators"],["2","اقرا المفاهيم","Read the concepts"],["3","اختبار سريع","Quick quiz"]]},
+  steps:[["1","جرّب المحاكي","Play with the simulators"],["2","اقرأ المفاهيم","Read the concepts"],["3","اختبار سريع","Quick quiz"]]},
  ai:{i:IC_CHIP,ar:"مسار الذكاء الاصطناعي",en:"AI in Python track",
   steps:[["1","جرّب الديموهات الحية","Try the live demos"],["2","دروس خطوة خطوة","Lessons step by step"],["3","اختبار","Quiz"]]},
  cubesat:{i:IC_DISH,ar:"مسار تصميم الكيوبسات",en:"CubeSat Design track",
   steps:[["1","صمّم قمرك في المحاكي","Design your satellite in the sim"],["2","دروس من الهيكل للإطلاق","Lessons from frame to launch"],["3","اختبار","Quiz"]]},
  rover:{i:IC_ROVER,ar:"مسار عربات الكواكب",en:"Planetary Rovers track",
-  steps:[["1","سوق الروفر في المحاكي","Drive the rover in the sim"],["2","دروس من العجلات للقيادة الذاتية","Lessons from wheels to autonomy"],["3","اختبار","Quiz"]]}
+  steps:[["1","قُد المركبة في المحاكي","Drive the rover in the sim"],["2","دروس من العجلات للقيادة الذاتية","Lessons from wheels to autonomy"],["3","اختبار","Quiz"]]}
 };
 var NEXT={
  robotics:{go:"space",ar:"التالي: المدارات والفضاء",en:"Next: Orbits & Space"},
@@ -153,10 +153,10 @@ var CHEER_DONE=[
  ["انتهى درس آخر! أنت تمضي كالصاروخ 🚀","Another lesson down. You're moving like a rocket."],
  ["أحسنت! واصل هكذا وستصبح أستاذ المدارات 🚀","Nice! Keep going and you'll be the orbit professor."],
  ["ممتاز! هذا هو التقدم 📈","That's what progress looks like."],
- ["ممتاز! ريّح دقيقتين وبعدين كمّل 😄","Great. Rest two minutes, then continue."]
+ ["ممتاز! استرح دقيقتين ثم أكمل 😄","Great. Rest two minutes, then continue."]
 ];
-var CHEER_RIGHT=[["صح! 👏","Correct!"],["ضربة معلم 🎯","Right on target."],["إجابة نظيفة ✨","Clean answer."]];
-var CONSOLE_WRONG=[["لا يهم، الخطأ يعلّم أكثر من الصواب 🙂","No stress, mistakes teach more than hits."],["قريبة! الإجابة الصح متظللة، خدها تمرين 💪","Close! The right one is highlighted. Free practice."]];
+var CHEER_RIGHT=[["صح! 👏","Correct!"],["إصابة دقيقة 🎯","Right on target."],["إجابة نظيفة ✨","Clean answer."]];
+var CONSOLE_WRONG=[["لا يهم، الخطأ يعلّم أكثر من الصواب 🙂","No stress, mistakes teach more than hits."],["قريبة! الإجابة الصحيحة مظلّلة، اعتبرها تمرينًا 💪","Close! The right one is highlighted. Free practice."]];
 
 var wrap,bud,bub,pAr,pEn,btns,tourIdx=-1,touring=false,spotEl=null,idleT=null,hideT=null,ready=false,clicks=[],doneCount=0,lastToast=0;
 
@@ -189,7 +189,7 @@ function build(){
  var buf="";
  document.addEventListener("keydown",function(e){
   var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
-  if(e.key&&e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-4);if(buf==="najm"){buf="";wave();confetti();toast("نجم نادوه؟ أنا هنا! 😄","Someone called?")}}
+  if(e.key&&e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-4);if(buf==="najm"){buf="";wave();confetti();toast("هل ناديتني؟ أنا هنا! 😄","Someone called?")}}
  });
  setTimeout(wave,600);
  watch();
@@ -198,10 +198,10 @@ function wave(){wrap.dataset.wave="1";setTimeout(function(){delete wrap.dataset.
 function dizzy(){
  if(touring)return;
  bud.classList.add("nj-spin");setTimeout(function(){bud.classList.remove("nj-spin")},1300);
- toast(pick([["أنا دايخ! بالراحة عليّا 😵","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
+ toast(pick([["أشعر بالدوار! رفقًا بي 😵","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
 function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
-var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","كفاية 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","خلصت ✨":"Done ✨","بطل جولة":"Stop tour","تمام 👌":"OK 👌"};
+var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","يكفي 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","تمّ ✨":"Done ✨","إنهاء الجولة":"Stop tour","تمام 👌":"OK 👌"};
 function lbl(t){
  if(t.indexOf(" / ")>0){var p=t.split(" / ");return isAr()?p[0]:p[p.length-1]}
  return isAr()?t:(BTN_EN[t]||t);
@@ -231,14 +231,14 @@ function react(list,gap){
 function greet(){
  show("أهلًا بك في Mission Lab! أنا "+NAME_AR+"، دليلك هنا. أشرح لك الأقسام في دقيقة ثم تذاكر وأنت فاهم كل شيء. هيا؟",
   "Welcome to Mission Lab! I'm "+NAME_EN+". One-minute tour of how everything works, then you study knowing where things are. Ready?",
-  [["هيا بنا 🚀",startTour],["بعدين / Later",function(){hideBubble();idleNudge()},true]]);
+  [["هيا بنا 🚀",startTour],["لاحقًا / Later",function(){hideBubble();idleNudge()},true]]);
 }
 window.najmToast=function(ar,en){try{toast(ar,en)}catch(e){}};
 function menu(){
  show("ماذا تحب أن أفعل لك؟","What can I do for you?",
   [["جولة سريعة 🚀",startTour],["نكتة 😄",joke,true],["من أنت؟",who,true],["اختفي 👋",bye,true]]);
 }
-function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة أخرى 😄",joke],["كفاية 👍",hideBubble,true]])}
+function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة أخرى 😄",joke],["يكفي 👍",hideBubble,true]])}
 function who(){
  show("أنا "+NAME_AR+"، روبوت صغير يسكن في Mission Lab. أشرح لك الأقسام وأشجعك وأنت تذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
   [["جولة 🚀",startTour],["تمام 👍",hideBubble,true]]);
@@ -262,10 +262,10 @@ function step(i){
  spot(s[0],s[1]);
  setTimeout(function(){
   var last=i===STEPS.length-1;
-  var back=i>0?[["← ارجع",function(){step(i-1)},true]]:[];
+  var back=i>0?[["← عُد",function(){step(i-1)},true]]:[];
   show(s[2],s[3],last
-   ?[["خلصت ✨",endTour]].concat(back)
-   :[["التالي ("+(i+1)+"/"+STEPS.length+")",function(){step(i+1)}]].concat(back,[["بطل جولة",endTour,true]]));
+   ?[["تمّ ✨",endTour]].concat(back)
+   :[["التالي ("+(i+1)+"/"+STEPS.length+")",function(){step(i+1)}]].concat(back,[["إنهاء الجولة",endTour,true]]));
  },REDUCE?80:820);
 }
 function startTour(){touring=true;step(0)}
@@ -294,10 +294,10 @@ function confetti(){
 
 /* ---------------- playful reactions to what the visitor does ---------------- */
 var AREA_LINES={
- robotics:["الروبوتات! أحلى قسم… رأيي أنا طبعاً 🤖","Robotics! Best section. Totally unbiased opinion."],
- space:["مدارات! اربط الحزام 🛰","Orbits! Buckle up."],
+ robotics:["الروبوتات! أجمل قسم… رأيي أنا طبعاً 🤖","Robotics! Best section. Totally unbiased opinion."],
+ space:["مدارات! اربط الحزام جيدًا 🛰","Orbits! Buckle up."],
  ai:["الذكاء الاصطناعي… أي سأعلّمك كيف تتعلم الآلة 🧠","AI: teaching machines to learn. Meta, I know."],
- cubesat:["كيوبسات! قمر صناعي في علبة جزمة 📡","CubeSats! A satellite in a shoebox."],
+ cubesat:["كيوبسات! قمر صناعي في علبة أحذية 📡","CubeSats! A satellite in a shoebox."],
  rover:["روفرز! هيا نقود على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
 };
 function reactArea(a){
@@ -328,7 +328,7 @@ function watch(){
    var s=parseInt((q.querySelector(".q-score")||{}).textContent,10),tot=5;
    if(isNaN(s))return;
    var r=s>=tot?[["علامة كاملة! 🏆 وبهذا تستطيع أن تعلّمني أنا","Perfect score! You could teach me."],true]
-    :s>=4?[["تقريباً كاملة! شغل عالي 👏","Almost perfect! Strong work."],true]
+    :s>=4?[["تقريباً كاملة! عمل رائع 👏","Almost perfect! Strong work."],true]
     :s>=3?[["جيد! جولة أخرى وتصبح 5 من 5 💪","Solid! One more round for a perfect score."],false]
     :[["لا مشكلة! ارجع إلى الدروس وجرّب مرة أخرى، أنا أصدّقك 👍","No problem. Revisit the lessons and retry. I believe in you."],false];
    if(r[1]){wave();confetti()}

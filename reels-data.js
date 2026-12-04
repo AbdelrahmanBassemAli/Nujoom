@@ -34,7 +34,7 @@ R("Loops — do it again","python","range(5) starts at zero","range(5) يبدأ 
  ["range(5) gives you 0, 1, 2, 3, 4. Counting starts at zero.","range(5) تعطيك 0 و1 و2 و3 و4. العد يبدأ من صفر.","point"],
  ["Five numbers, but the number five itself never shows up.","خمسة أرقام، لكن الرقم خمسة نفسه لا يظهر أبدًا.","think"],
  ["Programmers start counting at zero. Do not ask us why.","المبرمجون يعدّون من الصفر. لا تسأل لماذا.","laugh"]]);
-R("Loops — do it again","python","while: keep going while it is true","while: كمّل طول ما الشرط صح",{k:"code",lines:['count = 3','while count > 0:','    print(count)','    count = count - 1','print("Liftoff!")'],out:"3 · 2 · 1 · Liftoff!",hi:1},[
+R("Loops — do it again","python","while: keep going while it is true","while: واصل ما دام الشرط صحيحًا",{k:"code",lines:['count = 3','while count > 0:','    print(count)','    count = count - 1','print("Liftoff!")'],out:"3 · 2 · 1 · Liftoff!",hi:1},[
  ["while keeps looping as long as its condition is true.","while تستمر في الدوران ما دام الشرط صحيحًا.","point"],
  ["Each lap the count goes down by one. At zero the condition turns false, and the loop stops.","في كل دورة ينقص العداد واحدًا. وعند الصفر يصبح الشرط خطأ، فتتوقف الحلقة.","happy"],
  ["Forget to lower the count and it loops forever. Ask me how I know.","انسَ إنقاص العداد وستدور إلى الأبد. اسألني كيف عرفت.","laugh"]]);
@@ -71,14 +71,14 @@ R("Button input — reading the world","python","when_pressed: events","when_pre
 R("Ohm's law and resistors","robotics","Ohm's law: V = I × R","قانون أوم: V = I × R",{k:"flow",r:2,v:"5V",rl:"R",i:"I →"},[
  ["Voltage pushes current through resistance. Ohm's law links them: V equals I times R.","الجهد يدفع التيار في مقاومة. ويربط بينهما قانون أوم: V تساوي I في R.","point"],
  ["Same push, more resistance, and less current gets through.","الدفعة نفسها مع مقاومة أكبر يعني تيارًا أقل يمر.","think"],
- ["Three letters holding up all of electronics. No pressure.","تلات حروف شايلين الإلكترونيات كلها. من غير ضغط.","laugh"]]);
+ ["Three letters holding up all of electronics. No pressure.","ثلاثة حروف تحمل الإلكترونيات كلها. دون ضغط.","laugh"]]);
 R("Ohm's law and resistors","robotics","Why an LED needs a resistor","لماذا يحتاج الـLED إلى مقاومة",{k:"flow",r:2,v:"5V",rl:"220Ω",i:"≈ 14 mA"},[
  ["An LED has almost no resistance once it lights, so it would draw too much current and burn out.","مقاومة الـLED شبه صفر بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
  ["With 5 volts and an LED that drops 2, you need 200 ohms. Use 220.","مع 5 فولت وLED يفقد 2، تحتاج 200 أوم. استخدم 220.","point"],
  ["Higher value, dimmer LED, safer circuit. When unsure, start at 330.","قيمة أكبر، إضاءة أخفت، ودائرة أكثر أمانًا. وإن لم تكن متأكدًا فابدأ بـ 330.","laugh"]]);
-R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: ٥ فتحات متوصلين",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من ٥ فتحات متوصل"]},[
+R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: ٥ فتحات موصولة",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من ٥ فتحات موصول"]},[
  ["A breadboard has holes connected by hidden metal strips.","لوحة التجارب فيها فتحات موصولة بشرائح معدنية مخفية.","point"],
- ["In the middle, each short column of five holes is connected together.","في النص، كل عمود قصير من خمس فتحات متوصل ببعضه.","happy"],
+ ["In the middle, each short column of five holes is connected together.","في المنتصف، كل عمود قصير من خمس فتحات موصول ببعضه.","happy"],
  ["No soldering, no tears. Breadboards are the best invention ever.","من غير لحام ومن غير عياط. البريدبورد أحسن اختراع.","laugh"]]);
 R("Breadboard basics","robotics","Power rails and common ground","قضبان الطاقة والأرضي المشترك",{k:"bread",mode:"rails",tag:"+  /  −"},[
  ["The two long rails on the sides are for power plus, and ground minus.","القضيبين الطويلين على الجنب للطاقة زائد، والأرضي ناقص.","point"],
@@ -128,7 +128,7 @@ R("Power and safety rules","robotics","3.3V Pi vs 5V Uno","باي 3.3 فولت �
  ["The Arduino Uno works at 5 volts. The Raspberry Pi GPIO works at 3.3 volts.","يعمل الأردوينو أونو بـ 5 فولت. وGPIO الراسبيري باي يعمل بـ 3.3 فولت.","point"],
  ["The Pi is not 5-volt tolerant. A 5-volt signal can destroy it. Use a level shifter or a voltage divider.","الباي لا يتحمل 5 فولت. إشارة 5 فولت قد تحرقه. استخدم level shifter أو مقسّم جهد.","wow"],
  ["Most dead boards come from wrong voltage or a short. Not from code.","أغلب اللوحات الميتة سببها جهد خاطئ أو ماس كهربائي. لا الشيفرة.","laugh"]]);
-R("Power and safety rules","robotics","Polarity, shorts and clean power","القطبية والشورت والطاقة النظيفة",{k:"chain",nodes:[["➕➖","Polarity",C.cy],["⚡","No short",C.pk],["🔌","Power off",C.yl],["🔋","5V / 3A",C.gr]],tag:["check, then power","اتأكد وبعدين شغّل"]},[
+R("Power and safety rules","robotics","Polarity, shorts and clean power","القطبية والشورت والطاقة النظيفة",{k:"chain",nodes:[["➕➖","Polarity",C.cy],["⚡","No short",C.pk],["🔌","Power off",C.yl],["🔋","5V / 3A",C.gr]],tag:["check, then power","تأكد ثم شغّل"]},[
  ["Check polarity before powering on. Never short 5 volts to ground.","تأكد من القطبية قبل التشغيل. ولا تصنع ماسًا بين 5 فولت والأرضي أبدًا.","point"],
  ["Disconnect power before changing wires. Feed the Pi a proper 5 volt, 3 amp supply.","افصل الطاقة قبل ما تغيّر الأسلاك. وادّي الباي شاحن 5 فولت 3 أمبير مظبوط.","think"],
  ["A weak supply gives random reboots and a lightning bolt. Dramatic.","شاحن ضعيف يعني إعادة تشغيل عشوائية وصاعقة. دراما.","laugh"]]);
@@ -150,13 +150,13 @@ R("Parking sensor with ultrasonic distance","robotics","Parking sensor: sound ti
  ["The HC-SR04 sends a 40 kilohertz ping and times the echo.","الحساس HC-SR04 يرسل نبضة 40 كيلوهرتز ويقيس زمن الصدى.","point"],
  ["Distance is time times the speed of sound, divided by two, because the ping goes there and back.","المسافة هي الزمن في سرعة الصوت، على اتنين، لأن النبضة رايحة وراجعة.","think"],
  ["The closer the wall, the faster the beeps. Same idea as radar and lidar.","كلما اقترب الجدار أسرع الصافرة. الفكرة نفسها في الرادار والليدار.","laugh"]]);
-R("Line-following robot","robotics","Line follower: two IR eyes","روبوت يتبع خطًا: عينان IR",{k:"bot",mode:"line",tag:["left → turn left, right → turn right","يسار → لف يسار، يمين → لف يمين"]},[
+R("Line-following robot","robotics","Line follower: two IR eyes","روبوت يتبع خطًا: عينان IR",{k:"bot",mode:"line",tag:["left → turn left, right → turn right","يسار → انعطف يسارًا، يمين → انعطف يمينًا"]},[
  ["Two IR sensors look at the dark line. Left sees it, turn left. Right sees it, turn right.","حساسا IR ينظران إلى الخط الغامق. الأيسر رآه، انعطف يسارًا. الأيمن رآه، انعطف يمينًا.","point"],
- ["Both on the line? Go straight. Start slow, then add a proportional correction, the P in PID.","الاتنين على الخط؟ امشي عدل. ابدأ بطيء، وبعدين زوّد تصحيح تناسبي، الـP في PID.","think"],
+ ["Both on the line? Go straight. Start slow, then add a proportional correction, the P in PID.","الاثنان على الخط؟ سر مستقيمًا. ابدأ ببطء، ثم زِد تصحيح تناسبي، الـP في PID.","think"],
  ["Power the motors from the battery pack, not from the Arduino 5 volt pin.","شغّل المحركات من بطارية، لا من طرف الـ5 فولت في الأردوينو.","wow"]]);
 R("Pi temperature and humidity logger","robotics","Logger: sense, stamp, store","لوجر: حس، وقّت، خزّن",{k:"chain",nodes:[["🌡️","Sense",C.or],["🕒","Timestamp",C.cy],["📄","CSV file",C.gr],["📈","Plot",C.vi]],tag:"DHT22 → CSV"},[
  ["Read the DHT22 sensor every minute, and add a line with the time to a CSV file.","اقرأ حساس DHT22 كل دقيقة، وأضف سطرًا فيه الوقت في ملف CSV.","point"],
- ["Later, plot it with Python. Sense, timestamp, store, analyse.","بعدين ارسمه ببايثون. حس، وقّت، خزّن، حلّل.","happy"],
+ ["Later, plot it with Python. Sense, timestamp, store, analyse.","ثم ارسمه ببايثون. حس، وقّت، خزّن، حلّل.","happy"],
  ["This is the seed of every telemetry system. Even NASA started small.","هذه بذرة أي نظام قياس عن بُعد. حتى ناسا بدأت صغيرة.","laugh"]]);
 R("Pi camera motion alarm","robotics","Motion alarm: frame differencing","إنذار حركة: طرح الفريمات",{k:"bot",mode:"motion",tag:["changed pixels = motion","بكسلات اتغيّرت = حركة"]},[
  ["Grab frames with OpenCV, subtract the previous frame, and count the pixels that changed.","خذ إطارات بـOpenCV، واطرح الإطار السابق، وعدّ البكسلات التي تغيّرت.","point"],
@@ -228,7 +228,7 @@ R("Attitude control (ADCS)","space","Actuators: wheels and magnets","المنف�
  ["Spin the wheel one way, the satellite goes the other. Newton is always watching.","أدر العجلة يمينًا فيدور القمر يسارًا. نيوتن يراقب دائمًا.","laugh"]]);
 R("Attitude control (ADCS)","space","Kalman filter: one best guess","فلتر كالمان: أحسن تقدير واحد",{k:"net",v:"kalman",layers:[3,1],tag:["noisy sensors → 1 estimate","حساسات مزعجة → تقدير واحد"]},[
  ["Every sensor is noisy. A Kalman filter blends them all into one best estimate.","كل حساس فيه تشويش. ومرشح كالمان يدمجها في تقدير واحد هو الأفضل.","point"],
- ["Trust each sensor by how reliable it is, then predict, then correct, again and again.","ثق في كل حساس بقد مصداقيته، وبعدين توقّع، وبعدين صحّح، مرة ورا مرة.","think"],
+ ["Trust each sensor by how reliable it is, then predict, then correct, again and again.","ثق في كل حساس بقدر مصداقيته، ثم توقّع، ثم صحّح، مرة بعد مرة.","think"],
  ["Same ideas as robot localisation. Robots and satellites are cousins.","نفس أفكار تحديد موقع الروبوت. الروبوتات والأقمار أولاد عم.","laugh"]]);
 R("Hohmann transfer and delta-v","space","Hohmann: two burns","هومان: حرقتين",{k:"orbit",v:"hoh",rx:104,ry:62,e:.45,n:1,dur:9,er:16,labels:[[40,176,"burn 1",12,C.pk],[260,176,"burn 2",12,C.pk]]},[
  ["To go to a higher orbit, you do two burns.","للذهاب إلى مدار أعلى، تُجري حرقتين.","point"],
@@ -317,7 +317,7 @@ R("Space weather and radiation","space","Solar wind, flares and CMEs","الري�
  ["Charged particles can flip bits in memory, damage solar cells, and charge a satellite's surface.","الجسيمات المشحونة قد تقلب بتات في الذاكرة، وتتلف الخلايا الشمسية، وتشحن سطح القمر.","wow"],
  ["The Sun is basically a moody neighbour with a very big speaker.","الشمس جار متقلب المزاج ومعاه سماعة كبيرة.","laugh"]]);
 R("Space weather and radiation","space","Van Allen belts and protection","أحزمة فان ألين والحماية",{k:"sun",v:"belts",tag:["shield: ECC · watchdog","حماية: ECC · watchdog"]},[
- ["Earth's radiation belts, the Van Allen belts, are dangerous for electronics, so orbits and shielding are chosen carefully.","أحزمة الإشعاع حوالين الأرض، فان ألين، خطر على الإلكترونيات، فبنختار المدارات والتدريع بحذر.","point"],
+ ["Earth's radiation belts, the Van Allen belts, are dangerous for electronics, so orbits and shielding are chosen carefully.","أحزمة الإشعاع حول الأرض، فان ألين، خطر على الإلكترونيات، فبنختار المدارات والتدريع بحذر.","point"],
  ["Spacecraft use error-correcting memory, watchdog timers and radiation-tolerant parts.","تستخدم المركبات ذاكرة بتصحيح الأخطاء، ومؤقتات watchdog، وقطعًا تتحمل الإشعاع.","think"],
  ["A watchdog resets the computer if the software freezes. Add one to your own robots too.","الـwatchdog يعيد تشغيل الحاسوب إن توقف البرنامج. ضع واحدًا في روبوتاتك أيضًا.","happy"]]);
 
@@ -346,7 +346,7 @@ R("A tiny neural network","ai","Neuron: weights, bias, activation","النيور
  ["An artificial neuron multiplies each input by a weight, adds them up with a bias, then applies an activation.","النيورون الصناعي يضرب كل مدخل في وزن، ويجمعها مع bias، ثم يطبّق activation.","point"],
  ["ReLU keeps positives and turns negatives into zero. Super simple, super useful.","ReLU تُبقي الموجب وتجعل السالب صفرًا. بسيطة جدًا ومفيدة جدًا.","happy"],
  ["One neuron is a tiny calculator with opinions.","النيورون الواحد آلة حاسبة صغيرة لها رأي.","laugh"]]);
-R("A tiny neural network","ai","Layers and training","الطبقات والتدريب",{k:"net",v:"train",layers:[3,4,4,2],tag:["gradient descent: step downhill","gradient descent: خطوة لتحت"]},[
+R("A tiny neural network","ai","Layers and training","الطبقات والتدريب",{k:"net",v:"train",layers:[3,4,4,2],tag:["gradient descent: step downhill","gradient descent: خطوة نحو الأسفل"]},[
  ["A layer is many neurons side by side. A network stacks layers.","الطبقة نيورونات كثيرة متجاورة. والشبكة تكدّس طبقات.","point"],
  ["Training adjusts all the weights to reduce the error, using gradient descent: small steps downhill, many times.","التدريب يضبط كل الأوزان ليقلل الخطأ، بـgradient descent: خطوات صغيرة إلى الأسفل، مرات كثيرة.","think"],
  ["Deep learning is just many layers. The idea per neuron stays this simple.","الـdeep learning مجرد طبقات كثيرة. وفكرة كل نيورون تبقى بسيطة هكذا.","laugh"]]);
@@ -366,9 +366,9 @@ R("Cleaning data with pandas","ai","Garbage in, garbage out","Garbage in, garbag
  ["Garbage in, garbage out. Always plot the data before you trust it.","Garbage in, garbage out. ارسم البيانات دائمًا قبل أن تثق بها.","point"],
  ["A weird spike or a missing block shows up in one plot, and saves you hours.","قيمة شاذة أو جزء ناقص يظهر في رسمة واحدة، ويوفر عليك ساعات.","wow"],
  ["I plotted my lunch budget once. Never again.","رسمت ميزانية الغداء مرة. لن أفعلها ثانية.","laugh"]]);
-R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: كيف يرى الروبوت",{k:"chain",nodes:[["📷","Frame",C.cy],["⬜","Grey",C.vi],["🌫️","Blur",C.gr],["✏️","Edges",C.pk]],tag:["then shapes","وبعدين الأشكال"]},[
+R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: كيف يرى الروبوت",{k:"chain",nodes:[["📷","Frame",C.cy],["⬜","Grey",C.vi],["🌫️","Blur",C.gr],["✏️","Edges",C.pk]],tag:["then shapes","ثم الأشكال"]},[
  ["OpenCV reads camera frames as NumPy arrays, so everything you learned still applies.","OpenCV تقرأ إطارات الكاميرا كمصفوفات NumPy، فكل ما تعلمته ما زال ينفع.","point"],
- ["Classic steps: convert to grey, blur, find edges, then find shapes.","الخطوات الكلاسيكية: حوّل لرمادي، بلّر، دوّر على الحواف، وبعدين الأشكال.","think"],
+ ["Classic steps: convert to grey, blur, find edges, then find shapes.","الخطوات الكلاسيكية: حوّل لرمادي، بلّر، دوّر على الحواف، ثم الأشكال.","think"],
  ["Deep-learning detection runs on a Pi with TensorFlow Lite. This is how a robot sees.","الكشف بالـdeep learning يعمل على الباي بـTensorFlow Lite. وهكذا يرى الروبوت.","wow"]]);
 R("Space project: spot a bad sensor reading","ai","z-score: spot a bad reading","z-score: اكتشف القراءة الغلط",{k:"bars",bars:[["t1",.4,C.cy,""],["t2",.45,C.cy,""],["t3",.42,C.cy,""],["t4",.95,C.pk,"z>3"],["t5",.44,C.cy,""]],line:.7,tag:"anomaly"},[
  ["Satellites send telemetry: temperatures, voltages, currents. How do you spot a bad reading?","ترسل الأقمار قياسات عن بُعد: حرارة وجهد وتيار. كيف تكتشف قراءة خاطئة؟","point"],

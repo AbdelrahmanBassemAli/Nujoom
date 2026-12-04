@@ -8,9 +8,9 @@ Object.assign(STR.en,{
  rlDone:"That's every reel. Pick any lesson to go deeper!",rlSnd:"Sound on or off",rlNoVoice:"No Arabic voice on this device: captions only",
  rlNoVoiceEn:"No voice on this device: captions only"});
 Object.assign(STR.ar,{
- rlOpen:"ريلز",rlWatch:"▶ اتفرّج على الريلز",rlSwipe:"اسحب لفوق · دوس للإيقاف",
+ rlOpen:"ريلز",rlWatch:"▶ شاهد الريلز",rlSwipe:"اسحب للأعلى · اضغط للإيقاف",
  rlReplay:"↻ شاهد مجددًا",rlClose:"قفل الريلز",rlNext:"الريل التالي",rlPrev:"الريل السابق",
- rlDone:"خلصت كل الريلز. افتح أي درس وتعمّق أكتر!",rlSnd:"الصوت شغال أو مقفول",rlNoVoice:"لا يوجد صوت عربي على هذا الجهاز: الكلام مكتوب فقط",
+ rlDone:"انتهت كل الريلز. افتح أي درس وتعمّق أكثر!",rlSnd:"الصوت يعمل أو متوقف",rlNoVoice:"لا يوجد صوت عربي على هذا الجهاز: الكلام مكتوب فقط",
  rlNoVoiceEn:"لا يوجد صوت على هذا الجهاز: الكلام مكتوب فقط"});
 
 const RL_RM=matchMedia("(prefers-reduced-motion: reduce)");

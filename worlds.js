@@ -12,9 +12,9 @@ const WORLDS={
   move:{en:["🛠","Bench challenge","Change one number or pin in the code, run it, and see what moves. Then break it on purpose and fix it. That is how it sticks."],ar:["🛠","تحدي الورشة","غيّر رقمًا أو طرفًا واحدًا في الشيفرة وشغّلها وانظر ماذا تغيّر. ثم اكسرها عمدًا وأصلحها. هكذا ترسخ."]},
   rail:{en:["Parts","Wire","Code","Test"],ar:["القطع","التوصيل","الكود","الاختبار"]},
   lbl:{why:["🔧","What it does on the bench","ماذا تفعل في الورشة"],mist:["⚡","Smoke test: what breaks","اختبار الدخان: ما الذي يتعطل"],tryit:["🛠","Build step","خطوة البناء"],fun:["💡","Workshop tip","نصيحة الورشة"]}},
- space:{i:"🌍",en:["Deep Space","Picture first, then the numbers"],ar:["الفضاء العميق","الصورة أولا، وبعدين الأرقام"],
+ space:{i:"🌍",en:["Deep Space","Picture first, then the numbers"],ar:["الفضاء العميق","الصورة أولًا، ثم الأرقام"],
   teachEn:["Learn like a mission","Start with the big picture and a story, then the numbers, then fly it yourself in the simulator."],
-  teachAr:["تعلّم كمهمة فضائية","ابدأ بالصورة الكبيرة وحكاية، بعدين الأرقام، وبعدين طيّرها بنفسك في المحاكي."],
+  teachAr:["تعلّم كمهمة فضائية","ابدأ بالصورة الكبيرة وحكاية، ثم الأرقام، ثم حلّق بها بنفسك في المحاكي."],
   move:{en:["🚀","Mission challenge","Guess the answer in your head first. Then open the simulator or reels and check how close you were."],ar:["🚀","تحدي المهمة","خمّن الإجابة في ذهنك أولًا. ثم افتح المحاكي أو الريلز وانظر كم اقتربت."]},
   rail:{en:["Big picture","The story","The numbers","Fly it"],ar:["الصورة الكبيرة","الحكاية","الأرقام","طيّرها"]},
   lbl:{why:["🌍","The big picture","الصورة الكبيرة"],mist:["🛰","Space myth","خرافة فضائية"],tryit:["🚀","Fly it yourself","طيّرها بنفسك"],fun:["✨","Astro fact","معلومة فلكية"]}},
@@ -33,7 +33,7 @@ const WORLDS={
  ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
   teachAr:["تعلّم كعالم بيانات","اقرأ الفكرة، وخمّن الناتج، وشغّل الخلية، ثم تأكد هل أصبت أم لا."],
-  move:{en:["▶","Predict, then run","Write down what you expect the output to be. Run the code. If it differs, find out why. That gap is the lesson."],ar:["▶","توقّع وبعدين شغّل","اكتب الناتج الذي تتوقعه. شغّل الشيفرة. إن اختلف، ابحث عن السبب. هذا الفرق هو الدرس."]},
+  move:{en:["▶","Predict, then run","Write down what you expect the output to be. Run the code. If it differs, find out why. That gap is the lesson."],ar:["▶","توقّع ثم شغّل","اكتب الناتج الذي تتوقعه. شغّل الشيفرة. إن اختلف، ابحث عن السبب. هذا الفرق هو الدرس."]},
   rail:{en:["Idea","Predict","Run","Check"],ar:["الفكرة","توقّع","شغّل","اتأكد"]},
   lbl:{why:["💡","Idea","الفكرة"],mist:["🐛","Bug hunt","صيد الأخطاء"],tryit:["▶","Run the cell","شغّل الخلية"],fun:["📊","Output","الناتج"]}}
 };

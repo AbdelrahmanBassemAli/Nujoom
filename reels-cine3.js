@@ -83,7 +83,7 @@ SC.spin=S=>{const c=S.c,t=S.t,wheel=/wheel/.test(rl(S.p.tag));
   const wa=(1-cos(t*.9))*5;for(let k=0;k<6;k++){const a=wa+k*TAU/6;CN.dline(c,wx,wy,wx+cos(a)*R,wy+sin(a)*R,10,1.1,PAL.or,.8,0)}
   CN.glow(c,wx,wy,6,PAL.yl,.9);
   CN.txt(S,w>0?"\u21BB":"\u21BA",wx,wy-R-14,{sz:20,col:"or"});CN.txt(S,rl(["reaction wheel","عجلة رد الفعل"]),wx,wy+R+16,{sz:12,col:"or"});
-  const bx=satBox(S,64,4,17,.35,.6,-ang*2.2,PAL.cy,1);CN.txt(S,w>0?"\u21BA":"\u21BB",64,-48,{sz:20,col:"cy"});CN.txt(S,rl(["satellite turns the other way","القمر بيلف عكسها"]),64,56,{sz:11,col:"cy"});
+  const bx=satBox(S,64,4,17,.35,.6,-ang*2.2,PAL.cy,1);CN.txt(S,w>0?"\u21BA":"\u21BB",64,-48,{sz:20,col:"cy"});CN.txt(S,rl(["satellite turns the other way","القمر يدور عكسها"]),64,56,{sz:11,col:"cy"});
   /* magnetorquer: field loop lights up on later beats */
   const on=S.b>=1;if(on){c.globalAlpha=.6+.3*sin(t*4);c.strokeStyle="rgb(172,139,255)";c.lineWidth=1.2;for(let k=0;k<3;k++){c.beginPath();c.ellipse(64,4,36+k*9,22+k*7,0,0,TAU);c.stroke()}CN.txt(S,rl(["magnetorquer","ملف مغناطيسي"]),64,-68,{sz:11,col:"vi"})}
   S.camT=S.b===1?{z:1.2,x:50,y:0}:S.b===2?{z:1.35,x:-60,y:0}:{z:1,x:0,y:0}}

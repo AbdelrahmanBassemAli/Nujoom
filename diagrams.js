@@ -95,7 +95,7 @@ const DIAG={
  ${[0,1,2,3,4,5,6,7].map(r=>[0,1,2,3,4,5,6,7,8,9,10,11].map(c=>`<circle cx="${60+c*18}" cy="${82+r*9.5}" r="1.7" fill="${DG_M}88"/>`).join("")).join("")}
  <rect x="52" y="77.5" width="90" height="42" rx="4" fill="${DG_G}14" stroke="${DG_G}"/>
  <rect x="154" y="112" width="18" height="36" rx="3" fill="${DG_V}22" stroke="${DG_V}"/>
- ${dgT(97,132,l==="ar"?"صفوف متوصلة":"connected rows",DG_G,9.5)}
+ ${dgT(97,132,l==="ar"?"صفوف موصولة":"connected rows",DG_G,9.5)}
  ${dgT(163,164,l==="ar"?"الفاصل يعزل النصفين":"the gap isolates the halves",DG_M,10)}
  ${dgT(268,48,"+",DG_R,11)}${dgT(268,66,"−",DG_C,11)}`),
 "dig-analog":l=>dgWrap(`
