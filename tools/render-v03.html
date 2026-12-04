@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf-8>
+<style>
+html,body{margin:0;background:#070d24;width:960px;height:540px;overflow:hidden;font-family:"DejaVu Sans","Noto Sans Arabic","Noto Sans",sans-serif;font-weight:700}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#2a1a30 0,#140f2a 28%,#0b1030 55%,#070d24 100%)}
+canvas#st{position:absolute;inset:0}
+.sc{position:absolute;inset:0;opacity:0}
+.title{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.card{position:absolute;left:337px;top:58px;width:286px;height:240px;border:1.5px solid #6b4a58;border-radius:20px;background:#0c1228;box-shadow:0 10px 40px #0008}
+.card svg{position:absolute;left:0;top:18px;width:286px;height:130px}
+.card .lab{position:absolute;left:14px;right:14px;top:150px;text-align:center;font-size:25px;line-height:1.25;color:#fff}
+.cap{position:absolute;left:127px;top:314px;width:706px;height:76px;border:1.5px solid #6b4a58;border-radius:16px;background:#060a1a;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center}
+#nj{position:absolute;width:62px;height:70px}
+.note{position:absolute;font-size:34px}
+</style>
+<div id=bg></div><canvas id=st width=960 height=540></canvas>
+<div id=root></div><img id=nj src=../assets/najm-mascot.svg>
+<script>
+const Q=new URLSearchParams(location.search),LANG=Q.get('lang')||'en',AR=LANG==='ar';
+const T=AR?{
+ title:["مسار الروفر","نظام التعليق روكر بوجي"],
+ c1:["ست عجلات على ذراعين","تدور بحرية"],c2:["الجسم مستوٍ دائمًا","كل عجلة تتسلق صخرة بحجمها"],
+ c3:["بلا نوابض ولا محاور","","هندسة سلبية من مختبر الدفع النفاث"],fin:"ست عجلات تلمس الأرض!",end:["جرّب الدرس!","نجوم · هندسة الفضاء بالتجربة","المصادر: ويكيبيديا، نظام روكر بوجي · نجوم"]
+}:{
+ title:["Rover Track","The Rocker-Bogie Suspension"],
+ c1:["Six wheels on two arms","Pivoting freely"],c2:["The body stays level","Each wheel climbs its own height"],
+ c3:["No springs, no axles","","Passive geometry from JPL"],fin:"Six wheels, all touching!",end:["Try the lesson!","Nujoom - Space Engineering, learned by doing","Sources: Wikipedia, Rocker-bogie suspension - Nujoom"]
+};
+const TL=AR?{dur:38.4,title:[0,5.5],c1:[5.5,10.8],c2:[10.8,15.4],c3:[15.4,33.5],cap3:20.3,fin:[33.5,36.9],end:[36.9,38.4]}
+ :{dur:30,title:[0,4.9],c1:[4.9,10.6],c2:[10.6,16.1],c3:[16.1,25.7],cap3:19.0,fin:[25.7,28.55],end:[28.55,30]};
+window.DUR=TL.dur;if(AR){document.documentElement.dir='rtl';document.documentElement.lang='ar'}
+const C="#ff9a7a",root=document.getElementById('root'),nj=document.getElementById('nj');
+function mk(h){const d=document.createElement('div');d.className='sc';d.innerHTML=h;root.appendChild(d);return d}
+const sparkle=(x,y,s)=>`<svg style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px" viewBox="-10 -10 20 20"><path d="M0 -10 Q1.5 -1.5 10 0 Q1.5 1.5 0 10 Q-1.5 1.5 -10 0 Q-1.5 -1.5 0 -10Z" fill="${C}"/></svg>`;
+const st=`stroke="${C}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+const S={};
+S.title=mk(sparkle(448,108,64)+`<div class=title style="top:222px;font-size:30px;color:${C}">${T.title[0]}</div><div class=title style="top:318px;font-size:28px;transform:translateX(-30px)">${T.title[1]}</div>`);
+S.c1=mk(`<div class=card><svg viewBox="0 0 286 130"><g id=a1><rect x="106" y="42" width="62" height="56" rx="12" ${st}/><path d="M122 42 v-14 M138 42 v-14" ${st}/><g id=arm><circle cx="0" cy="0" r="7" ${st} stroke-width="4"/><path d="M0 7 L0 40" ${st} stroke-width="4"/></g></g></svg><div class=lab>${T.c1[0]}</div></div><div class=cap>${T.c1[1]}</div>`);
+S.c2=mk(`<div class=card><svg viewBox="0 0 286 130"><path d="M96 100 A47 47 0 0 1 190 100" ${st}/><g id=needle><circle cx="143" cy="100" r="6" fill="${C}"/><path d="M143 100 L100 100" ${st} stroke-width="4"/></g></svg><div class=lab>${T.c2[0]}</div></div><div class=cap>${T.c2[1]}</div>`);
+S.c3=mk(`<div class=card><svg viewBox="0 0 286 130"><g id=spr><path id=coil d="" ${st} stroke-width="4"/></g><path d="M190 70 H226" ${st}/><circle cx="238" cy="70" r="14" ${st} stroke-width="4"/><circle cx="238" cy="70" r="3" fill="${C}"/><g id=no><circle cx="143" cy="70" r="52" stroke="#ff6f6f" stroke-width="5" fill="none" opacity=".85"/><path d="M106 107 L180 33" stroke="#ff6f6f" stroke-width="5" opacity=".85" stroke-linecap="round"/></g></svg><div class=lab>${T.c3[0]}</div></div><div class=cap id=cap3>${T.c3[2]}</div>`);
+S.fin=mk(`<div class=cap>${T.fin}</div><div id=notes></div>`);
+S.end=mk(sparkle(448,150,64)+`<div class=title style="top:238px;font-size:34px">${T.end[0]}</div><div class=title style="top:330px;font-size:12px;color:#8f9bc0;font-weight:400">${T.end[1]}</div><div class=title style="top:350px;font-size:12px;color:#c58a78;font-weight:400">${T.end[2]}</div>`);
+const nd=document.getElementById('notes');
+(function(){let d='';for(let i=0;i<=120;i++){const u=i/120,th=u*Math.PI*2*5.5;const x=64+126*u+11*Math.sin(th),y=70-16*Math.cos(th)*1+0;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}document.getElementById('coil').setAttribute('d',d)})();
+const NT=[[258,150,"#ff9a7a"],[372,100,"#ffd36b"],[484,92,"#ff9a7a"],[596,148,"#ffd36b"],[708,98,"#ff9a7a"]];
+NT.forEach(n=>{const e=document.createElement('div');e.className='note';e.style.cssText=`left:${n[0]}px;top:${n[1]}px;color:${n[2]}`;e.textContent="♪";nd.appendChild(e)});
+const notes=[...nd.children];
+function sr(i){let x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)}
+const cv=document.getElementById('st').getContext('2d');
+const stars=[...Array(70)].map((_,i)=>[sr(i)*960,sr(i+99)*540,0.6+sr(i+7)*1.2,sr(i+5)*6.28]);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x);
+function vis(t,[a,b],f=.4){return ease(clamp((t-a)/f,0,1))*ease(clamp((b-t)/f,0,1))}
+window.draw=function(t){
+ cv.clearRect(0,0,960,540);
+ stars.forEach(s=>{cv.globalAlpha=.35+.4*Math.sin(t*1.6+s[3])**2;cv.fillStyle="#cfd8ff";cv.fillRect(s[0],s[1],s[2],s[2])});cv.globalAlpha=1;
+ for(const k of ['title','c1','c2','c3','fin','end']){const o=vis(t,TL[k],k==='title'?.5:.4);S[k].style.opacity=o;S[k].style.transform=`translateY(${(1-o)*10}px)`}
+ const L=t-TL.c1[0];
+ const arm=document.getElementById('arm');
+ arm.setAttribute('transform',`translate(168 70) rotate(${Math.sin(t*3.2)*38+10})`);
+ const p=clamp((t-TL.c2[0]-.5)/2.2,0,1);
+ document.getElementById('needle').setAttribute('transform',`rotate(${90*ease(p)+(p<1?0:Math.sin(t*4)*3)} 143 100)`);
+ const c3=t-TL.c3[0],sq=1-0.18*Math.max(0,Math.sin(c3*5));
+ document.getElementById('spr').setAttribute('transform',`translate(${190*(1-sq)} 0) scale(${sq} 1)`);
+ document.getElementById('no').style.opacity=clamp((c3-.5)/.5,0,1)*.9;
+ document.getElementById('cap3').style.opacity=clamp((t-TL.cap3)/.4,0,1);
+ notes.forEach((n,i)=>{const y=Math.sin(t*3+i*1.3)*8;n.style.transform=`translateY(${y}px) rotate(${Math.sin(t*2+i)*8}deg)`});
+ // mascot
+ let x=700,y=300,sc=1;
+ if(t>=TL.fin[0]&&t<TL.end[0]){x=450;y=235}
+ else if(t<TL.title[1]-.3||t>=TL.end[0]-.2){x=700;y=270}
+ else {x=690;y=220}
+ nj.style.left=(x+ (t>=TL.fin[0]&&t<TL.end[0]?Math.sin(t*4)*6:0))+"px";nj.style.top=(y+Math.sin(t*2.2)*4)+"px";nj.style.opacity=1;
+};
+draw(0);
+</script>
