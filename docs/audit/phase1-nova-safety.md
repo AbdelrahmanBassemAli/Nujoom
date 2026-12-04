@@ -28,3 +28,8 @@ RISK (not a leak): keyless third-party endpoints have no SLA, can change terms o
 2. Kids-mode "ask a grown-up" gate before AI consent, and no notes sent in Kids mode.
 3. Meta CSP, tested at 412x915.
 Needs an account or service (list for Abdo): our own AI proxy with key and rate limits; any login or teacher dashboard.
+
+## Fixes shipped (v131)
+- safety.js: input blocklist (self-harm gets a kind message that points to a trusted grown-up; adult content, weapons and drugs get a redirect; phone, email and password patterns are not sent). Reply check: an unsafe reply is dropped and the offline answer is used. Kids mode: "Ask a grown-up first" step before the AI privacy notice, and "My notes" is never sent. Tested headless at 412x915 in kids and adult mode (tools/tests/chat.js).
+- index.html: meta Content-Security-Policy (self, inline scripts still allowed because the page has three small inline scripts, connect only to the two AI providers, no plugins). No violations on load at 412x915 and 820x1180.
+- Limits: the blocklist is a keyword list, not a full moderation model. Reply check only catches the same keywords. A proxy with our own moderation needs a backend account (note for Abdo).
