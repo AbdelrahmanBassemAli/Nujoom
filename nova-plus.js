@@ -26,8 +26,8 @@ try{ENDPOINTS.forEach(e=>{e.body.max_tokens=650;e.body.temperature=.55})}catch(e
 /* ---------- 2. offline knowledge bank ---------- */
 const add=(keys,boost,en,ar)=>KB.push({keys,boost,en,ar});
 add(["ohms law","ohm's law","v=ir","قانون اوم","قانون أوم"],3,
-"Ohm's law is V = I x R: voltage pushes, resistance resists, current is what flows. Picture water in a pipe: voltage is the pressure, resistance is how narrow the pipe is. Example: a 5 V pin and a 220 ohm resistor give about 23 mA, so a small LED stays alive. Quick check: what current do 10 V and 1000 ohms give? (10 mA.)",
-"قانون أوم: V = I x R. الفولت يدفع، والمقاومة تقاوم، والتيار هو الذي يجري. تخيّل الماء في أنبوب: الفولت هو الضغط والمقاومة هي ضيق الأنبوب. مثال: طرف 5 فولت ومقاومة 220 أوم يعطيان نحو 23 ملي أمبير، فيعيش الـLED الصغير. اختبار سريع: 10 فولت و1000 أوم يعطيان كم من التيار؟ (10 ملي أمبير.)");
+"Ohm's law is V = I x R: voltage pushes, resistance resists, current is what flows. Picture water in a pipe: voltage is the pressure, resistance is how narrow the pipe is. Example: a 5 V pin and a 220 ohm resistor give about 14 mA (the LED drops about 2 V, so (5 - 2) / 220 = 13.6 mA), so a small LED stays alive. Quick check: what current do 10 V and 1000 ohms give? (10 mA.)",
+"قانون أوم: V = I x R. الفولت يدفع، والمقاومة تقاوم، والتيار هو الذي يجري. تخيّل الماء في أنبوب: الفولت هو الضغط والمقاومة هي ضيق الأنبوب. مثال: طرف 5 فولت ومقاومة 220 أوم يعطيان نحو 14 ملي أمبير (بعد طرح نحو 2 فولت يفقدها الـLED: (5 - 2) ÷ 220 ≈ 13.6)، فيعيش الـLED الصغير. اختبار سريع: 10 فولت و1000 أوم يعطيان كم من التيار؟ (10 ملي أمبير.)");
 add(["capacitor","capacitors","مكثف","مكثفات","كاباسيتور"],2,
 "A capacitor is a tiny rechargeable bucket for electricity: it fills up, then gives the charge back fast. Engineers use it to smooth noisy power and to give a motor a quick gulp when it starts. Rule of thumb: put a small 0.1 uF one right next to every chip's power pin.",
 "المكثف مثل دلو صغير يمتلئ بالكهرباء ويعيدها بسرعة. يستخدمه المهندسون لتنعيم الكهرباء المشوشة، ولإعطاء المحرك دفعة سريعة عند بدء التشغيل. قاعدة سريعة: ضع مكثفًا صغيرًا 0.1 ميكروفاراد بجانب طرف الكهرباء لكل شريحة.");

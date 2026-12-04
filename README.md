@@ -3,8 +3,8 @@
 
 The first product of **Nujoom Space Engineers**: a bilingual (English and Arabic) learning lab for robotics, space and AI in Python.
 
-- 58 written articles that explain each topic simply, in English and Arabic
-- 39 narrated video lessons, each in English and Arabic (78 videos)
+- 70 written articles that explain each topic simply, in English and Arabic
+- 66 narrated video lessons, each in English and Arabic (132 videos)
 - Four tracks: Orbits and Space, Robotics, Python, AI in Python
 - Interactive orbit and GNSS simulators, real Arduino and Raspberry Pi boards, quizzes
 - NOVA, an AI teacher that answers in English and Arabic
