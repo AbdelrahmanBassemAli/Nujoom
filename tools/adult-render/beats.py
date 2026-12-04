@@ -3,7 +3,7 @@ def sents(md):
     out={};cur=None
     for line in open(md,encoding='utf-8'):
         line=line.strip()
-        m=re.match(r'^([a-z]\d\d) \(',line)
+        m=re.match(r'^([a-z][a-z0-9]{2}) \(',line)
         if m: cur=m.group(1);continue
         if cur and line and not line.startswith('#'):
             out[cur]=[s for s in re.split(r'(?<=[.?!؟])\s+',line) if s];cur=None
@@ -60,5 +60,5 @@ def run(lab,lang):
 if __name__=='__main__':
     lab=sys.argv[1];lang=sys.argv[2]
     import glob as g,os as o
-    import json as j;BR.update(j.load(open('/tmp/fx/'+{'space':'out','cubesat':'cs','ai':'ai'}[lab]+'.bridges.json')))
+    import json as j;BR.update(j.load(open('/tmp/fx/'+{'space':'out','cubesat':'cs','ai':'ai','robotics':'rb'}[lab]+'.bridges.json')))
     json.dump(run(lab,lang),open(f'/tmp/ad/beats{"-ar" if lang=="ar" else ""}.json','w'),ensure_ascii=False)

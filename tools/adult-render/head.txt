@@ -9,7 +9,7 @@ svg#w{position:absolute;inset:0;width:960px;height:540px}
 <script>
 const NS='http://www.w3.org/2000/svg',Q=new URLSearchParams(location.search),V=Q.get('v'),AR=Q.get('l')==='ar';
 const TR={};
-const tx=s=>AR&&TR[s]?TR[s]:s;
+window.MISS=new Set();const tx=s=>AR&&TR[s]?TR[s]:(AR&&s&&MISS.add(s),s);
 const W=document.getElementById('w'),bar=document.getElementById('bar'),nj=document.getElementById('nj');
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
 const sr=i=>{let x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
