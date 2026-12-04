@@ -298,7 +298,7 @@ ai:[
 const FACTS=[
 {en:"The ISS circles the Earth about every 92 minutes, so its crew sees around 16 sunrises a day.",ar:"تدور محطة الفضاء حول الأرض كل 92 دقيقة تقريبًا، فيرى طاقمها نحو 16 شروقًا في اليوم."},
 {en:"An Arduino Uno's ATmega328P chip runs at 16 MHz and has only 2 KB of RAM, yet it can run a robot.",ar:"تعمل شريحة ATmega328P في الأردوينو أونو على 16 ميغاهرتز وفيها 2 كيلوبايت رام فقط، ومع ذلك تشغّل روبوتًا."},
-{en:"GPS satellites carry atomic clocks. Without relativity corrections, positions would drift by about 10 km every day.",ar:"أقمار الـGPS فيها ساعات ذرية. ولولا تصحيحات النسبية كانت المواقع ستنحرف نحو 10 كم كل يوم."},
+{en:"GPS satellites carry atomic clocks. Without relativity corrections, positions would drift by about 11 km every day.",ar:"أقمار الـGPS فيها ساعات ذرية. ولولا تصحيحات النسبية كانت المواقع ستنحرف نحو 11 كم كل يوم."},
 {en:"The UAE's Hope probe reached Mars orbit in February 2021, the first Arab interplanetary mission.",ar:"وصل مسبار الأمل الإماراتي إلى مدار المريخ في فبراير 2021، وهو أول مهمة عربية بين الكواكب."},
 {en:"The Raspberry Pi 4 is a full computer with up to 8 GB of RAM, in a board the size of a credit card.",ar:"الراسبيري باي 4 كمبيوتر كامل بذاكرة لحد 8 جيجا في لوحة بحجم كارت الائتمان."},
 {en:"Sputnik 1, launched in 1957, weighed about 83 kg and beeped on two radio frequencies for around three weeks.",ar:"سبوتنيك 1 اتطلق سنة 1957 ووزنه حوالي 83 كجم وفضل يطلق نبضات راديو لحوالي تلات أسابيع."}
