@@ -17,7 +17,7 @@
 .st-lab u.on{color:var(--c)}
 .st-lab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* lab entrance: dock banner per area */
-.area[id^=area-]:not(#area-home)::before{content:"";display:block;height:84px;border-radius:18px;margin:0 0 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc,#56e4ff) 55%,#050b1b),#050b1b);border:1.5px solid var(--lc,#56e4ff);box-shadow:0 0 18px color-mix(in srgb,var(--lc,#56e4ff) 40%,transparent);background-size:cover;background-position:center}
+.area[id^=area-]:not(#area-home)::before{content:"";display:none;height:84px;border-radius:18px;margin:0 0 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc,#56e4ff) 55%,#050b1b),#050b1b);border:1.5px solid var(--lc,#56e4ff);box-shadow:0 0 18px color-mix(in srgb,var(--lc,#56e4ff) 40%,transparent);background-size:cover;background-position:center}
 #area-robotics{--lc:#5ef0b8}#area-space{--lc:#56e4ff}#area-ai{--lc:#ac8bff}#area-cubesat{--lc:#ffd479}#area-rover{--lc:#ff9d5c}#area-books{--lc:#ff6e9c}
 #area-robotics::before{background-image:linear-gradient(#050b1b66,#050b1b99),url(assets/img/lab-robotics.webp)}
 #area-ai::before{background-image:linear-gradient(#050b1b44,#050b1b88),url(assets/img/lab-ai.webp)}

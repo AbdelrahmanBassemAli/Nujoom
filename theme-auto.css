@@ -387,3 +387,8 @@ html[data-theme="light"] .aic-btns button:focus-visible{outline:2px solid #0888b
 html[data-theme="light"] .ach-f{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;background:#9a6b100f;border:1px solid #9a6b1033;position:relative}
 html[data-theme="light"] .ach-f i{font-style:normal;color:#9a6b10;font-size:20px;line-height:1.2}
 html[data-theme="light"] .ach-f small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9a6b10}
+
+/* v149: privacy dialog text must stay readable on the light card (was the dark-theme pale blue) */
+html[data-theme="light"] .aic-card p{color:#1f2d4d}
+html[data-theme="light"] .aic-card .aic-on{color:#0a7a52}
+html[data-theme="light"] .aic-foot,html[data-theme="light"] .foot .aic-foot{color:#4d5d85}

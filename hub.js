@@ -3,7 +3,7 @@
 
 Object.assign(STR.en,{
  tagline:"Robotics · Space · AI",navHome:"Home",navNova:"Ask NOVA",navBooks:"Library",install:"Install app",
- heroKicker:"Learn by building",hsReels:"cinematic reels",hsTracks:"tracks",hsLessons:"written articles",hsLangs:"languages",
+ heroKicker:"Learn by building",hsVids:"narrated video lessons",hsReels:"short reels",hsTracks:"tracks",hsLessons:"written articles",hsLangs:"languages",
  homeTitle:"Your learning hub for robotics, space and AI",
  homeSub:"Real boards, live simulators, Python lessons and NOVA, an AI teacher that answers in English and Arabic.",
  searchPh:"Search lessons, parts and topics…",noRes:"Nothing found. Try another word, or ask NOVA.",
@@ -24,14 +24,14 @@ Object.assign(STR.en,{
  elecTitle:"Electronics essentials",elecHint:"The short theory behind every circuit, from Ohm's law to safe power.",
  projTitle:"Build projects",projHint:"Six projects from a night light to a CanSat-style probe. Each lists parts, the idea, and starter code.",
  galTitle:"Real satellites and missions",galHint:"Photographs of real spacecraft and ground stations. Tap a photo to enlarge it.",
- quizTitle:"Check yourself",quizHint:"Five quick questions. Your best score is saved on this device.",
+ quizTitle:"Check yourself",quizHint:"Quick questions at your level. Your best score is saved on this device.",
  quizCorrect:"Correct!",quizWrong:"Not quite. The right answer is highlighted.",quizNext:"Next",quizFinish:"See score",quizAgain:"Try again",quizScore:"Your score",shareScore:"Share my score",
  credTitle:"Photo credits and licences",credBody:"Photographs come from Wikimedia Commons and are shown under their original licences. Tap a photo name to open its source page. The NOVA icon and the diagrams are original to Mission Lab.",
  close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They are saved on this device. If you use Listen mode, they are sent with your request to a third-party AI service to personalise suggestions, so never include secrets or personal details.",profileSave:"Save",
  openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
 Object.assign(STR.ar,{
  tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",navBooks:"المكتبة",install:"ثبّت التطبيق",
- heroKicker:"تعلّم وأنت تبني",hsReels:"ريل سينمائي",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتين",
+ heroKicker:"تعلّم وأنت تبني",hsVids:"درس بالفيديو",hsReels:"ريل قصير",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتين",
  homeTitle:"مركز تعلّمك للروبوتكس والفضاء والذكاء الاصطناعي",
  homeSub:"لوحات حقيقية ومحاكيات حية ودروس بايثون ونوفا، معلّم ذكي يردّ بالعربية والإنجليزية.",
  searchPh:"ابحث في الدروس والأجزاء والمواضيع…",noRes:"لا توجد نتيجة. جرّب كلمة أخرى أو اسأل نوفا.",
@@ -52,7 +52,7 @@ Object.assign(STR.ar,{
  elecTitle:"أساسيات الإلكترونيات",elecHint:"النظرية المختصرة ورا كل دايرة، من قانون أوم لحد الكهربا الآمنة.",
  projTitle:"ابني مشاريع",projHint:"ستة مشاريع، من مصباح مكتبي إلى مجسّ على طريقة CanSat. في كل مشروع القطع والفكرة وشيفرة البداية.",
  galTitle:"أقمار ومهمات حقيقية",galHint:"صور حقيقية لمركبات فضائية ومحطات أرضية. دوس على الصورة لتكبيرها.",
- quizTitle:"اختبر نفسك",quizHint:"خمسة أسئلة سريعة. تُحفظ أفضل نتيجة على جهازك.",
+ quizTitle:"اختبر نفسك",quizHint:"أسئلة سريعة بحسب مستواك. تُحفظ أفضل نتيجة على جهازك.",
  quizCorrect:"صح!",quizWrong:"ليس بالضبط. الإجابة الصحيحة مظلّلة.",quizNext:"التالي",quizFinish:"شاهد النتيجة",quizAgain:"حاول مرة أخرى",quizScore:"نتيجتك",shareScore:"شارك نتيجتك",
  credTitle:"حقوق الصور والتراخيص",credBody:"الصور من ويكيميديا كومنز وتظهر بتراخيصها الأصلية. اضغط على اسم الصورة لفتح صفحة المصدر. أيقونة نوفا والرسوم التوضيحية أصلية لمعمل المهام.",
  close:"إغلاق",profileBtn:"ملاحظاتي",profileTitle:"ملاحظاتي لنوفا",profileHint:"اختياري. اكتب بعض المعلومات عنك (عملك ومهاراتك ومشاريعك). تُحفظ على جهازك. وإذا استخدمت وضع الاستماع فإنها تُرسل مع طلبك إلى خدمة ذكاء اصطناعي تابعة لجهة أخرى لتخصيص الاقتراحات، فلا تكتب أسرارًا ولا بيانات شخصية.",profileSave:"حفظ",
@@ -177,9 +177,9 @@ function renderHome(){
       <div class="ac-media">${media}</div>
       <div class="ac-body"><h3><i>${ICON[a]}</i>${t("area"+key)}</h3><p>${t("areaDesc"+key)}</p>
       <div class="prog"><div class="bar"><b id="pb-${a}"></b></div><small id="pt-${a}"></small></div>
-      ${q!=null?`<small class="qbest">${t("bestQuiz")}: ${q}/5</small>`:""}
+      ${q!=null?`<small class="qbest">${t("bestQuiz")}: ${q}${store.get("lab-quiz-n",{})[a]?"/"+store.get("lab-quiz-n",{})[a]:""}</small>`:""}
       <span class="ac-go">${t("startArea")} →</span></div></article>`}).join("");
-  const nReels=typeof REELS!=="undefined"?REELS.length:89;
+  let nReels=89;try{nReels=REELS.length}catch(e){/* reels data not ready yet (declared later in the bundle) */}
   const nLess=[typeof LESSONS!=="undefined"?LESSONS:0,typeof ELEC!=="undefined"?ELEC:0,typeof PROJECTS!=="undefined"?PROJECTS:0,typeof ORBTYPES!=="undefined"?ORBTYPES:0,typeof CONCEPTS!=="undefined"?CONCEPTS:0,typeof SPACE_MORE!=="undefined"?SPACE_MORE:0,typeof AI_MORE!=="undefined"?AI_MORE:0,typeof AILESS!=="undefined"?AILESS:0,typeof RVL!=="undefined"?RVL:0].reduce((s,a)=>s+(a&&a.length?a.length:0),0);
   $("#homeRoot").innerHTML=`
   <section class="hero">
@@ -190,7 +190,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="66">0</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
@@ -272,7 +272,7 @@ function renderQuiz(root){
     $(".q-nav",root).innerHTML=`<button type="button" class="primary">${last?t("quizFinish"):t("quizNext")}</button>`;
     $(".q-nav button",root).addEventListener("click",()=>{
       st.picked=null;
-      if(last){st.done=true;const best=store.get("lab-quiz",{});if((best[a]||0)<st.score)best[a]=st.score;store.set("lab-quiz",best);renderHome()}else st.i++;
+      if(last){st.done=true;const best=store.get("lab-quiz",{});const bn=store.get("lab-quiz-n",{});if((best[a]||0)<st.score||bn[a]==null){best[a]=Math.max(best[a]||0,st.score);bn[a]=Q.length}store.set("lab-quiz",best);store.set("lab-quiz-n",bn);renderHome()}else st.i++;
       renderQuiz(root);
     });
   };
