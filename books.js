@@ -20,7 +20,7 @@ const BOOKS=[
   who:{en:"A first book for anyone who loves space, no math needed.",ar:"أول كتاب لكل من يحب الفضاء، دون أي رياضيات."}},
  /* ----- robotics ----- */
  {id:"monk",ti:"Programming the Raspberry Pi: Getting Started with Python",au:"Simon Monk",ed:"3rd ed., 2021 · McGraw-Hill",lv:"starter",tracks:["robotics"],url:"https://www.mhprofessional.com/programming-the-raspberry-pi-third-edition-9781264257355",
-  use:{en:"The friendly path from your first Python line to reading buttons and driving LEDs and motors on real pins - exactly our first robotics lessons.",ar:"الطريق اللطيف من أول سطر بايثون إلى قراءة الأزرار وتشغيل الـLED والمحركات على أطراف حقيقية، وهو بالضبط موضوع أولى دروسنا في الروبوتات."},
+  use:{en:"The friendly path from your first Python line to reading buttons and driving LEDs and motors on real pins - exactly our first robotics lessons.",ar:"الطريق اللطيف من أول سطر بايثون إلى قراءة الأزر وتشغيل الـLED والمحركات على أطراف حقيقية، وهو بالضبط موضوع أولى دروسنا في الروبوتات."},
   who:{en:"Total beginners with a Pi in hand.",ar:"للمبتدئين تمامًا ومعهم راسبيري باي."}},
  {id:"craig",ti:"Introduction to Robotics: Mechanics and Control",au:"John J. Craig",ed:"4th ed., 2018 · Pearson",lv:"advanced",tracks:["robotics"],url:"https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304/9780137848744",
   use:{en:"The standard university text on robot arms: kinematics, dynamics and control - the math behind how arms and joints move.",ar:"الكتاب الجامعي المعتمد في أذرع الروبوت: الكينماتيكا والديناميكا والتحكم، أي الرياضيات الكامنة وراء حركة الأذرع والمفاصل."},

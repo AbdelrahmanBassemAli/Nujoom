@@ -37,7 +37,7 @@ add(["transistor","transistors","ترانزستور"],2,
 add(["pull up","pull-up","pull down","pull-down","floating","بول اب","بول داون"],3,
 "A button pin that is not connected to anything 'floats' and reads random noise. A pull-up resistor gently ties the pin to 3.3 V or 5 V, so it reads HIGH until the button connects it to ground. On Arduino use INPUT_PULLUP; in gpiozero Button() does it for you.",
 "طرف الزر إن لم يكن متصلًا بشيء يصبح عائمًا ويقرأ ضجيجًا عشوائيًا. مقاومة pull-up تربطه بلطف على 3.3 أو 5 فولت، فيقرأ HIGH حتى يوصله الزر بالأرضي. في الأردوينو استخدم INPUT_PULLUP، وفي gpiozero يفعل Button() ذلك تلقائيًا.");
-add(["debounce","debouncing","ارتداد الزرار"],3,
+add(["debounce","debouncing","ارتداد الزر"],3,
 "A real button does not switch cleanly: for a few milliseconds it chatters on and off, and your code may count one press as five. Debouncing means ignoring changes for about 20-50 ms after the first one. In gpiozero, Button(pin, bounce_time=0.05) handles it.",
 "الزر الحقيقي لا ينقلب نظيفًا: لبضعة أجزاء من الثانية يرتعش بين التشغيل والإطفاء، وقد يعدّ الكود الضغطة الواحدة خمسًا. الـdebouncing يعني أن تتجاهل التغييرات نحو 20-50 ملي ثانية بعد أول تغيير. في gpiozero اكتب Button(pin, bounce_time=0.05).");
 add(["python list","lists","array","arrays","قائمة","قوائم","ليست"],2,
@@ -150,7 +150,7 @@ const T={
  joke:/(joke|funny|make me laugh|نكتة|نكته|هزار|اضحكني|ضحكني)/i,
  tired:/(i'?m tired|so tired|bored|exhausted|give up|too hard|i can'?t|مش قادر|تعبت|زهقت|صعب اوي|صعب أوي|هسيب|ممل)/i,
  stuck:/(stuck|i don'?t understand|dont understand|confused|مش فاهم|مش فاهمه|محتار|تايه)/i,
- quiz:/(quiz me|test me|ask me a question|اختبرني|امتحني|اسألني|كويز)/i,
+ quiz:/(quiz me|test me|ask me a question|اختبرني|امتحني|اسألني|اختبار)/i,
  reveal:/^(answer|show answer|reveal|الاجابة|الإجابة|الاجابه|الجواب|قولي الاجابة)\b/i,
  hello:null};
 function small(q){

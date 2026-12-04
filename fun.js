@@ -33,11 +33,11 @@ function lvInfo(){const l=lvOf(S.xp),lo=40*(l-1)*(l-1),hi=40*l*l;return{l,lo,hi,
 
 /* ---------- badges ---------- */
 const B=[
- ["first","🚀","First Launch","أول انطلاقة","Finish your first lesson","خلّص أول درس"],
- ["hunter","📚","Lesson Hunter","صيّاد الدروس","Finish 10 lessons","خلّص ١٠ دروس"],
- ["machine","🧠","Knowledge Machine","ماكينة المعرفة","Finish 25 lessons","خلّص ٢٥ درس"],
- ["quiz1","🎯","Quiz Rookie","مبتدئ الكويز","Finish a quiz","خلّص كويز"],
- ["perfect","🏆","Flawless","علامة كاملة","Score full marks on a quiz","هات الدرجة النهائية في كويز"],
+ ["first","🚀","First Launch","أول انطلاقة","Finish your first lesson","أكمل أول درس"],
+ ["hunter","📚","Lesson Hunter","صيّاد الدروس","Finish 10 lessons","أكمل ١٠ دروس"],
+ ["machine","🧠","Knowledge Machine","ماكينة المعرفة","Finish 25 lessons","أكمل ٢٥ درس"],
+ ["quiz1","🎯","Quiz Rookie","مبتدئ الاختبار","Finish a quiz","أكمل اختبار"],
+ ["perfect","🏆","Flawless","علامة كاملة","Score full marks on a quiz","هات الدرجة النهائية في اختبار"],
  ["combo","🔥","On Fire","نار","Answer 5 in a row correctly","أجب عن ٥ أسئلة متتالية بشكل صحيح"],
  ["reel3","🎬","Reel Fan","محب الريلز","Watch 3 reels to the end","شاهد ٣ ريلز حتى النهاية"],
  ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شاهد ٢٠ ريلًا"],
@@ -60,7 +60,7 @@ const bdef=id=>B.find(b=>b[0]===id);
 const bname=b=>isAr()?b[3]:b[2];
 
 /* ---------- daily missions ---------- */
-const QDEF=[["l",2,"📖","Finish 2 lessons","خلّص درسين"],["c",5,"✅","Get 5 quiz answers right","أجب عن ٥ أسئلة بشكل صحيح"],["r",3,"🎬","Watch 3 reels","شاهد ٣ ريلز"]];
+const QDEF=[["l",2,"📖","Finish 2 lessons","أكمل درسين"],["c",5,"✅","Get 5 quiz answers right","أجب عن ٥ أسئلة بشكل صحيح"],["r",3,"🎬","Watch 3 reels","شاهد ٣ ريلز"]];
 function dayRoll(){
  const t=today();
  if(S.q.d!==t)S.q={d:t,l:0,c:0,r:0,done:{},chest:0};
@@ -341,7 +341,7 @@ const FACTS=[
  ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى ٤ أقمار على الأقل ليحدد مكانك والوقت."],
  ["Python is named after Monty Python, not the snake.","جاء اسم بايثون من فرقة Monty Python لا من الثعبان."],
  ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان فراشة حقيقية عالقة في مرحّل سنة ١٩٤٧."],
- ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك ١ اتطلق سنة ١٩٥٧ وفضل يصفّر حوالي ٣ أسابيع."],
+ ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك ١ أُطلق عام ١٩٥٧ وظل يصفّر حوالي ٣ أسابيع."],
  ["Sunlight takes about 8 minutes to reach Earth.","يستغرق ضوء الشمس نحو ٨ دقائق ليصل إلى الأرض."],
  ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب طول ضلعه ١٠ سم فقط."],
  ["A Raspberry Pi can run a full Linux desktop for the price of a snack dinner.","يشغّل الراسبيري باي سطح مكتب لينكس كاملًا بسعر رخيص جدًا."],
@@ -458,12 +458,12 @@ function questRows(){
 }
 function chestBtn(cls){
  const ready=QDEF.every(q=>S.q.done[q[0]]),got=!!S.q.chest;
- return '<button type="button" class="fun-chestbtn '+cls+(ready&&!got?" ready":"")+'" '+(ready&&!got?"":"disabled")+' data-chest="1"><i>'+(got?"✨":"🎁")+'</i><span>'+esc(got?T("Chest opened today","فتحت صندوق النهارده"):ready?T("Open today's chest!","افتح صندوق اليوم!"):T("Finish all 3 missions to unlock the chest","خلّص المهام التلاتة وافتح الصندوق"))+'</span></button>';
+ return '<button type="button" class="fun-chestbtn '+cls+(ready&&!got?" ready":"")+'" '+(ready&&!got?"":"disabled")+' data-chest="1"><i>'+(got?"✨":"🎁")+'</i><span>'+esc(got?T("Chest opened today","فتحت صندوق اليوم"):ready?T("Open today's chest!","افتح صندوق اليوم!"):T("Finish all 3 missions to unlock the chest","أكمل المهام الثلاثة وافتح الصندوق"))+'</span></button>';
 }
 function homeHTML(){
  const i=lvInfo(),st=streakNow();
- return '<div class="fh-top"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div class="fh-info"><small>'+esc(T("Your rank","رتبتك"))+'</small><h2>'+esc(lvName(i.l))+'</h2><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"متبقٍ "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div><div class="fh-stat"><b>'+FLAME+' '+st+'</b><small>'+esc(T("day streak","يوم متتالية"))+'</small></div></div>'
- +'<h3 class="fh-h">'+esc(T("Today's missions","مهام النهارده"))+'</h3><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثواني لكل سؤال · اكسر رقمك"))+'</small></span></button>'
+ return '<div class="fh-top"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div class="fh-info"><small>'+esc(T("Your rank","رتبتك"))+'</small><h2>'+esc(lvName(i.l))+'</h2><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"متبقٍ "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div><div class="fh-stat"><b>'+FLAME+' '+st+'</b><small>'+esc(T("day streak","أيام متتالية"))+'</small></div></div>'
+ +'<h3 class="fh-h">'+esc(T("Today's missions","مهام اليوم"))+'</h3><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
  +'<button type="button" class="fun-trophy-btn" data-trophy="1">🏆 '+esc(T("Trophy room","غرفة الجوائز"))+' <small>'+Object.keys(S.badges).length+'/'+B.length+'</small></button>';
 }
 function mountHome(){
@@ -493,7 +493,7 @@ function panelHTML(){
  return '<button type="button" class="fm-x" aria-label="'+esc(T("Close","إغلاق"))+'">✕</button>'
  +'<div class="fp-head"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div><h3>'+esc(lvName(i.l))+'</h3><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"متبقٍ "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div></div>'
  +'<div class="fp-streak"><div><b>'+FLAME+' '+st+'</b><small>'+esc(T("current streak","السلسلة الحالية"))+'</small></div><div class="wk">'+weekDots()+'</div><div><b>'+S.best+'</b><small>'+esc(T("best","أفضل"))+'</small></div></div>'
- +'<h4>'+esc(T("Today's missions","مهام النهارده"))+'</h4><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("in-panel")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثواني لكل سؤال · اكسر رقمك"))+'</small></span></button>'
+ +'<h4>'+esc(T("Today's missions","مهام اليوم"))+'</h4><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("in-panel")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
  +'<h4>'+esc(T("Badges","الشارات"))+' <small>'+have+'/'+B.length+'</small></h4><div class="fp-badges">'
  +B.map(b=>{const on=!!S.badges[b[0]],hid=SECRET[b[0]]&&!on;
   return '<button type="button" class="bd'+(on?" on":"")+'" data-bd="'+b[0]+'" aria-label="'+esc(hid?T("Secret badge","شارة سرية"):bname(b)+": "+(isAr()?b[5]:b[4]))+'"><i>'+(hid?"❔":b[1])+'</i><span>'+esc(hid?"???":bname(b))+'</span></button>'}).join("")

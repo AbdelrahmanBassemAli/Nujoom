@@ -28,13 +28,13 @@ const WORLDS={
   teachEn:["Learn like a rover driver","Every move is planned first, then the rover checks the ground itself. Slow is smooth, smooth is fast."],
   teachAr:["تعلّم كسائق روفر","كل حركة تُخطَّط أولًا، ثم يتأكد الروفر من الأرض بنفسه. ومن يسير بهدوء يصل أسرع."],
   move:{en:["🚙","Driver challenge","Set the signal delay to 6 seconds and still reach the flag. That is what Earth operators live with. Then flip AutoNav and feel the difference."],ar:["🚙","تحدي السواقة","اجعل تأخير الإشارة 6 ثوانٍ وحاول الوصول إلى العلَم. هذا ما يعيشه مشغّلو الأرض. ثم شغّل AutoNav واشعر بالفرق."]},
-  rail:{en:["Plan","Drive","Sense","Arrive"],ar:["خطط","سوق","احس","اوصل"]},
+  rail:{en:["Plan","Drive","Sense","Arrive"],ar:["خطّط","قُد","استشعر","صِل"]},
   lbl:{why:["🌍","Why it matters on Mars","أهميتها على المريخ"],mist:["⛰️","Driving trap","فخ السواقة"],tryit:["🚙","Try in the sim","جرّب في المحاكي"],fun:["✨","Rover fact","معلومة روفر"]}},
- ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، اتأكد"],
+ ai:{i:"🧠",en:["The Notebook","Idea, predict, run, check"],ar:["الدفتر","فكرة، توقّع، شغّل، تحقّق"],
   teachEn:["Learn like a data scientist","Read the idea, guess the output, run the cell, then check if you were right."],
   teachAr:["تعلّم كعالم بيانات","اقرأ الفكرة، وخمّن الناتج، وشغّل الخلية، ثم تأكد هل أصبت أم لا."],
   move:{en:["▶","Predict, then run","Write down what you expect the output to be. Run the code. If it differs, find out why. That gap is the lesson."],ar:["▶","توقّع ثم شغّل","اكتب الناتج الذي تتوقعه. شغّل الشيفرة. إن اختلف، ابحث عن السبب. هذا الفرق هو الدرس."]},
-  rail:{en:["Idea","Predict","Run","Check"],ar:["الفكرة","توقّع","شغّل","اتأكد"]},
+  rail:{en:["Idea","Predict","Run","Check"],ar:["الفكرة","توقّع","شغّل","تحقّق"]},
   lbl:{why:["💡","Idea","الفكرة"],mist:["🐛","Bug hunt","صيد الأخطاء"],tryit:["▶","Run the cell","شغّل الخلية"],fun:["📊","Output","الناتج"]}}
 };
 const $=(s,r=document)=>r.querySelector(s);const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));

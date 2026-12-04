@@ -33,7 +33,7 @@ if(typeof STR!=="undefined"){
     clNamePh:"اسم الفصل (مثال: تالتة إعدادي – روبوتات)",clPick:"اختار الدروس:",
     clGen:"أنشئ رمز الفصل",clNeedOne:"اكتب اسم الفصل واختار درس واحد على الأقل.",
     clReady:"أرسل هذا الرمز إلى طلابك:",clCopy:"انسخ",
-    clCheckPh:"الصق كود تقدم الطالب (NJP1…)",clCheck:"اتأكد من التقدم",clChecked:"خلص {d} من {n} درس",
+    clCheckPh:"الصق كود تقدم الطالب (NJP1…)",clCheck:"تحقق من التقدم",clChecked:"أنهيت {d} من {n} درس",
     clFrom:"كود التقدم",clOpen:"افتح"});
 }
 

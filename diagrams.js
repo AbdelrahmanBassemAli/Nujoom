@@ -76,7 +76,7 @@ const DIAG={
  <path d="M60 128v-22h48M60 128h24" stroke="${DG_M}" stroke-width="2" fill="none"/>
  <circle cx="60" cy="128" r="3.5" fill="none" stroke="${DG_M}" stroke-width="2"/>
  <path d="M63 121l21-10" stroke="${DG_M}" stroke-width="2.4"/>
- ${dgT(48,148,l==="ar"?"زرار":"button",DG_M,10)}
+ ${dgT(48,148,l==="ar"?"زر":"button",DG_M,10)}
  <path d="M52 132h16M55 136h10M58 140h4" stroke="${DG_M}" stroke-width="1.8"/>
  ${dgT(160,168,l==="ar"?"Pull-up: غير مضغوط = HIGH، مضغوط = LOW":"pull-up: released = HIGH, pressed = LOW",DG_M,11)}`),
 /* --- electronics --- */
@@ -166,7 +166,7 @@ const DIAG={
  <path d="M164 118l22-12" stroke="${DG_M}" stroke-width="2.4"/>
  <path d="M160 128v12" stroke="${DG_M}" stroke-width="2"/>
  <path d="M148 140h24M153 144h14M157 148h6" stroke="${DG_M}" stroke-width="1.8"/>
- ${dgT(96,70,"pull-up",DG_G,9.5)}${dgT(96,124,l==="ar"?"زرار":"button",DG_M,9.5)}
+ ${dgT(96,70,"pull-up",DG_G,9.5)}${dgT(96,124,l==="ar"?"زر":"button",DG_M,9.5)}
  ${dgT(160,168,l==="ar"?"من دون مقاومة يصبح الطرف عائمًا":"without it the pin floats and reads noise",DG_M,11)}`),
 "vdivider":l=>dgWrap(`
  <path d="M120 24v20" stroke="${DG_G}" stroke-width="2"/>${dgT(120,18,"5V",DG_G,10)}

@@ -12,7 +12,7 @@ Object.assign(STR.ar,{
  regTitle:"عرض 1: الانحدار الخطي",regHint:"اضغط على الرسم لتضيف نقاطًا. الخط هو أفضل خط مستقيم يناسب النقاط (المربعات الصغرى) ويُحسب فورًا. وهذا ما يفعله LinearRegression().fit().",
  regSample:"بيانات تجريبية",regClear:"مسح",regEq:"الخط",regErr:"متوسط الخطأ",regPred:"التوقع عند x = 10",regNeed:"ضيف نقطتين على الأقل",
  knnTitle:"عرض 2: أقرب الجيران k-NN",knnHint:"اختر فئة واضغط لتضيف نقاطًا. تبيّن الألوان كيف سيصنّف النموذج كل مكان بالتصويت بين أقرب k نقطة. غيّر k وشاهد الحد يتحرك.",
- knnA:"الفئة A",knnB:"الفئة B",knnK:"k (الجيران)",knnReset:"إعادة",knnPts:"النقط",
+ knnA:"الفئة A",knnB:"الفئة B",knnK:"k (الجيران)",knnReset:"إعادة",knnPts:"النقاط",
  aiLessonsTitle:"دروس بايثون للذكاء الاصطناعي"});
 
 const AILESS=[
@@ -38,7 +38,7 @@ const AILESS=[
  ar:{title:"الرؤية بـOpenCV",tag:"رؤية حاسوبية على راسبيري باي",body:"OpenCV تقرأ إطارات الكاميرا كمصفوفات NumPy، فكل ما تعلمته ما زال ينفع. الخطوات الكلاسيكية: التحويل إلى الرمادي، والتغبيش، وإيجاد الحواف، ثم إيجاد الأشكال. وكشف الأجسام بالتعلّم العميق (أشخاص، أجسام، خطوط الطريق) يعمل على الباي بـTensorFlow Lite. وهكذا يرى الروبوت.",cap:"الشيفرة نفسها تعمل على كاميرا الحاسوب المحمول وكاميرا الباي."},
  code:'import cv2\n\ncap = cv2.VideoCapture(0)        # camera 0\nok, frame = cap.read()\ngray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)\nedges = cv2.Canny(gray, 100, 200)\ncv2.imwrite("edges.png", edges)\ncap.release()'},
 {en:{title:"Space project: spot a bad sensor reading",tag:"anomaly detection",body:"Satellites send telemetry: temperatures, voltages, currents. An easy anomaly detector uses the z-score: how many standard deviations a reading is from the average. Anything beyond 2 or 3 deserves a look. Real systems use richer models, but the idea is the same.",cap:"Here the 35.2 reading is flagged, the normal ones are not."},
- ar:{title:"مشروع فضاء: اكتشف قراءة حساس غلط",tag:"اكتشاف الشذوذ",body:"ترسل الأقمار قياسات عن بُعد: درجات حرارة وجهودًا وتيارات. وأسهل كاشف للشذوذ يستخدم الـz-score: كم انحرافًا معياريًا تبعد القراءة عن المتوسط. وأي قيمة فوق 2 أو 3 تستحق نظرة. تستخدم الأنظمة الحقيقية نماذج أغنى، لكن الفكرة واحدة.",cap:"هنا قراءة 35.2 اتعلّمت والعادية لأ."},
+ ar:{title:"مشروع فضاء: اكتشف قراءة حساس غلط",tag:"اكتشاف الشذوذ",body:"ترسل الأقمار قياسات عن بُعد: درجات حرارة وجهودًا وتيارات. وأسهل كاشف للشذوذ يستخدم الـz-score: كم انحرافًا معياريًا تبعد القراءة عن المتوسط. وأي قيمة فوق 2 أو 3 تستحق نظرة. تستخدم الأنظمة الحقيقية نماذج أغنى، لكن الفكرة واحدة.",cap:"هنا القراءة 35.2 شاذة، وليست القراءات العادية."},
  code:'import numpy as np\n\ntemps = np.array([21.0, 21.4, 20.8, 21.1, 35.2, 21.3])  # battery, deg C\nz = (temps - temps.mean()) / temps.std()\nprint(temps[abs(z) > 2])        # [35.2]'}];
 
 const RW=640,RH=340,KW=640,KH=340;

@@ -126,7 +126,7 @@ const VIDEOS=[
  {id:"vid-btn",area:"robotics",before:"elec",sub:"subVidBtn",land:1,
   src:{en:"media/btn-msa-en.mp4",ar:"media/btn-msa-ar.mp4"},
   poster:{en:"media/btn-msa-en.jpg",ar:"media/btn-msa-ar.jpg"},
-  title:{en:"Watch: buttons, pull-ups and debounce",ar:"شاهد: الزراير والـpull-up والـdebounce"},
+  title:{en:"Watch: buttons, pull-ups and debounce",ar:"شاهد: الأزر والـpull-up والـdebounce"},
   hint:{en:"Narrated lesson: floating pins, pull-up resistors, why pressed reads low, and debouncing the bounce.",ar:"درس بالشرح الصوتي: الطرف العائم، ومقاومة الـpull-up، ولماذا يعني المضغوط قيمة منخفضة، وكيف تعالج الارتداد debounce."}},
  {id:"vid-nlt",area:"robotics",before:"elec",sub:"subVidNlt",land:1,
   src:{en:"media/nlt-msa-en.mp4",ar:"media/nlt-msa-ar.mp4"},
@@ -161,7 +161,7 @@ const VIDEOS=[
  {id:"vid-inp",area:"robotics",before:"python",sub:"subVidInp",land:1,
   src:{en:"media/inp-msa-en.mp4",ar:"media/inp-msa-ar.mp4"},
   poster:{en:"media/inp-msa-en.jpg",ar:"media/inp-msa-ar.jpg"},
-  title:{en:"Watch: button input, reading the world",ar:"شاهد: مدخل الزرار، قراءة العالم"},
+  title:{en:"Watch: button input, reading the world",ar:"شاهد: مدخل الزر، قراءة العالم"},
   hint:{en:"Narrated lesson: a Button object reads a pin and runs your function when pressed, no loop needed.",ar:"درس بالشرح الصوتي: كائن Button يقرأ الطرف وينفّذ الدالة عند الضغط، دون حلقة."}},
  {id:"vid-mlw",area:"ai",before:"aiLessonsPanel",sub:"subVidMlw",land:1,
   src:{en:"media/a01-msa-en.mp4",ar:"media/a01-msa-ar.mp4"},
@@ -365,14 +365,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidBus="Video: buses";STR.ar.subVidBus="فيديو: الناقلات";
  STR.en.subVidMot="Video: motors";STR.ar.subVidMot="فيديو: الموتورات";
  STR.en.subVidPwr="Video: power rules";STR.ar.subVidPwr="فيديو: قواعد الكهرباء";
- STR.en.subVidBtn="Video: buttons";STR.ar.subVidBtn="فيديو: الزراير";
- STR.en.subVidNlt="Video: night light";STR.ar.subVidNlt="فيديو: الأباجورة";
+ STR.en.subVidBtn="Video: buttons";STR.ar.subVidBtn="فيديو: الأزر";
+ STR.en.subVidNlt="Video: night light";STR.ar.subVidNlt="فيديو: المصباح الليلي";
  STR.en.subVidPrn="Video: first program";STR.ar.subVidPrn="فيديو: أول برنامج";
  STR.en.subVidVar="Video: variables";STR.ar.subVidVar="فيديو: المتغيرات";
  STR.en.subVidLoo="Video: loops";STR.ar.subVidLoo="فيديو: الحلقات";
  STR.en.subVidFun="Video: functions";STR.ar.subVidFun="فيديو: الدوال";
  STR.en.subVidGio="Video: GPIO";STR.ar.subVidGio="فيديو: GPIO";
- STR.en.subVidInp="Video: button input";STR.ar.subVidInp="فيديو: الزرار";
+ STR.en.subVidInp="Video: button input";STR.ar.subVidInp="فيديو: الزر";
  STR.en.subVidMlw="Video: what is ML";STR.ar.subVidMlw="فيديو: ما هو ML";
  STR.en.subVidNpy="Video: NumPy";STR.ar.subVidNpy="فيديو: NumPy";
  STR.en.subVidReg="Video: regression";STR.ar.subVidReg="فيديو: الانحدار";

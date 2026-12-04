@@ -4,7 +4,7 @@
 (function(){if(typeof REELS==="undefined")return;
 const T=[
 [["print makes the computer talk.","print تجعل الحاسوب يتكلم."],["Write it in quotes. It appears on screen.","اكتبها بين علامتي تنصيص. تظهر على الشاشة."],["One line, and you're a programmer.","سطر واحد، وبقيت مبرمج."]],
-[["A comment is a note for humans.","التعليق ملاحظة للبشر."],["Start it with #. Python walks right past it.","ابدأه بـ#. بايثون يعدّي من جنبه."],["Like a sticky note your computer ignores.","مثل ورقة لاصقة لا يراها الحاسوب."]],
+[["A comment is a note for humans.","التعليق ملاحظة للبشر."],["Start it with #. Python walks right past it.","ابدأه بـ#. بايثون يتجاوزه."],["Like a sticky note your computer ignores.","مثل ورقة لاصقة لا يراها الحاسوب."]],
 [["Python reads top to bottom, like a story.","بايثون تقرأ من أعلى إلى أسفل، مثل حكاية."],["Spaces at the start show what belongs together.","المسافات في البداية تبيّن من يتبع من."],["One wrong space equals instant drama.","مسافة خاطئة واحدة تساوي دراما فورية."]],
 [["A variable is a box with a name.","المتغير علبة عليها اسم."],["Put a value in. Ask for it by name.","ضع قيمة بداخله. واطلبها بالاسم."],["Name it well, or future-you gets lost.","سمّها جيدًا، وإلا ضعت لاحقًا."]],
 [["Text, whole numbers, decimals, yes-or-no.","نص، أرقام صحيحة، كسور، صح-أو-غلط."],["Four types. Python guesses which one.","أربعة أنواع. بايثون تخمّن أيها هو."],["Like sorting socks, but automatic.","مثل ترتيب الحلويات، لكن تلقائيًا."]],
@@ -23,7 +23,7 @@ const T=[
 [["Under the holes, metal strips connect them.","تحت الفتحات شرائح معدنية توصلها."],["Five holes in a column act as one.","خمس فتحات في العمود تعمل كواحدة."],["Lego for circuits. No glue needed.","ليغو للدوائر. دون صمغ."]],
 [["The side rails carry power and ground.","القضبان الجانبية تحمل الطاقة والأرضي."],["Everything shares the same ground.","كل شيء يشترك في الأرضي نفسه."],["Like one big family group chat.","مثل مجموعة عائلية واحدة كبيرة."]],
 [["The middle gap splits the board in two.","الفجوة تقسم اللوحة نصفين."],["A chip across it keeps its legs apart.","الشريحة فوقها تكون أرجلها منفصلة."],["Otherwise its pins would hold hands.","وإلا تلامست أرجلها."]],
-[["Digital knows only ON and OFF.","الرقمي يعرف ON وOFF فقط."],["Buttons, switches, alarms: all digital.","أزرار وسويتشات وإنذارات: كلها رقمية."],["No maybe. Very decisive.","لا يوجد \"ربما\". حاسم جدًا."]],
+[["Digital knows only ON and OFF.","الرقمي يعرف ON وOFF فقط."],["Buttons, switches, alarms: all digital.","أزر وسويتشات وإنذارات: كلها رقمية."],["No maybe. Very decisive.","لا يوجد \"ربما\". حاسم جدًا."]],
 [["Analog is every shade between off and on.","التماثلي كل درجة بين الإغلاق والفتح."],["The Uno reads it as 0 to 1023.","الأونو يقرؤه من 0 إلى 1023."],["Like a volume knob, not a switch.","مثل مفتاح الصوت، لا زر الإنارة."]],
 [["PWM blinks a pin super fast.","الـPWM يومّض الطرف بسرعة كبيرة."],["More ON-time means brighter light.","وقت ON أطول يعني ضوءًا أعلى."],["Your eyes see smooth dimming. Fooled!","عينك ترى تعتيمًا ناعمًا. لقد خُدعت!"]],
 [["analogWrite takes 0 to 255.","analogWrite تأخذ من 0 إلى 255."],["A servo reads pulses and turns to an angle.","السيرفو يقرأ النبضات ويدور إلى زاوية."],["255 shades of almost-analog.","255 درجة من شبه-التماثلي."]],
@@ -35,7 +35,7 @@ const T=[
 [["The Uno speaks 5 volts. The Pi speaks 3.3.","الأونو يعمل بـ5 فولت. والباي بـ3.3."],["5V into a Pi is a very bad day.","5 فولت في الباي يوم أسود."],["Use a level shifter as translator.","استخدم level shifter كمترجم."]],
 [["Check plus and minus before powering up.","تأكد من القطب الموجب والسالب قبل التشغيل."],["Never let 5V touch ground directly.","لا تدع 5 فولت يلامس الأرضي مباشرة."],["Clean power, happy boards.","طاقة نظيفة، ولوحات مرتاحة."]],
 [["A loose pin hears noise and guesses.","الطرف المعلّق يسمع ضجيجًا ويخمّن."],["A pull-up gives it a steady answer.","الـpull-up يعطيه إجابة ثابتة."],["No more ghost button presses.","كفى ضغطات الأشباح."]],
-[["Real buttons stutter for a split second.","الأزرار الحقيقية ترتعش لحظة."],["Ignore presses for 20 milliseconds.","تجاهل الضغط 20 مللي ثانية."],["One press, one count. Peace restored.","ضغطة واحدة، عدّة واحدة. وعاد السلام."]],
+[["Real buttons stutter for a split second.","الأزر الحقيقية ترتعش لحظة."],["Ignore presses for 20 milliseconds.","تجاهل الضغط 20 مللي ثانية."],["One press, one count. Peace restored.","ضغطة واحدة، عدّة واحدة. وعاد السلام."]],
 [["An LDR measures how dark it is.","الـLDR يقيس مدى ظلمة المكان."],["Darker room, brighter LED. Automatic.","غرفة أشد ظلمة، وLED أشد سطوعًا. تلقائيًا."],["A night light with a diploma.","ضوء ليلي معه دبلوم."]],
 [["It shouts and times the echo.","يصدر صوتًا ويقيس زمن الصدى."],["Distance is time times speed of sound, halved.","المسافة هي الزمن في سرعة الصوت ÷ 2."],["Closer wall, faster beeps. Beep beep!","جدار أقرب، صفير أسرع. بيب بيب!"]],
 [["Two IR eyes watch the line.","عينان IR تراقبان الخط."],["Line on the left? Steer left.","الخط على اليسار؟ انعطف يسارًا."],["A robot playing follow-the-leader.","روبوت يلعب اتبع القائد."]],
