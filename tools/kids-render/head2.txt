@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8>
+<style>
+html,body{margin:0;width:960px;height:540px;overflow:hidden;background:#120c2a;font-family:"DejaVu Sans",sans-serif;font-weight:700}
+svg#w{position:absolute;inset:0;width:960px;height:540px}
+#cap{position:absolute;left:110px;top:22px;width:740px;min-height:62px;border:2px solid #ffb48f;border-radius:20px;background:#1a1236;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 18px;box-sizing:border-box;box-shadow:0 6px 0 #0006}
+#nj{position:absolute;width:112px;height:126px;z-index:5}
+</style>
+<svg id=w viewBox="0 0 960 540"></svg><div id=cap></div><img id=nj src=najm-mascot.svg>
+<script>
+const NS='http://www.w3.org/2000/svg',Q=new URLSearchParams(location.search),V=Q.get('v');
+const W=document.getElementById('w'),cap=document.getElementById('cap'),nj=document.getElementById('nj');
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),lerp=(a,b,t)=>a+(b-a)*t;
+const sr=i=>{let x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)};
+function E(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||W).appendChild(e);return e}
+function T(txt,a,p){const e=E('text',Object.assign({'text-anchor':'middle','font-family':'DejaVu Sans','font-weight':700},a),p);e.textContent=(window.AR&&window.TRK&&TRK[txt])||txt;return e}
+function G(id,tf,p){const e=E('g',{},p);if(tf)e.setAttribute('transform',tf);return e}
+const tr=(g,x,y,s=1,r=0)=>g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${s})`);
+const AR=Q.get('l')==='ar';window.AR=AR;const TRK={};window.TRK=TRK;
+const BE=JSON.parse(document.getElementById('bj')?.textContent||'null');
+let CFG=null;
+window.setBeats=j=>{CFG=j[V];window.DUR=CFG.dur};
