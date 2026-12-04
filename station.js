@@ -27,6 +27,7 @@ D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 ["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)b.addEventListener("click",close)});
 D.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(lab,80)})});
 prof.addEventListener("click",function(){
+ if(window.njProfileOpen){njProfileOpen();return}
  var home=D.querySelector('.areas [data-area="home"]');if(home)home.click();
  setTimeout(function(){var t=D.querySelector(".fh-top");if(t)t.scrollIntoView({behavior:"smooth",block:"center"});else window.scrollTo({top:D.body.scrollHeight,behavior:"smooth"})},120);
 });
