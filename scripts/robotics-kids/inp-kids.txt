@@ -1,0 +1,1 @@
+Hi, I'm Najm! Before, we sent signals out. Now let's listen! A button can say yes, I am pressed, or no, I am not! Tell the code to wait for a press, then light the LED! Press, and the light turns on! You made a switch with code! The world talks, the robot listens! Try the lesson!

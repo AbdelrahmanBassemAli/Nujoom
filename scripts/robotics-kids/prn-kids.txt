@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's make the computer talk! In Python, you type print, then parentheses, then your words in quotes! Run it, and the computer says them! You just wrote your first program! The computer follows every step exactly, so be careful with each letter! First line, first hello! Try the lesson!

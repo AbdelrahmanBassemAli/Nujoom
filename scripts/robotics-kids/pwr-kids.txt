@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's keep our boards safe with four rules! A Raspberry Pi pin only likes 3.3 volts, not 5! Check plus and minus before you switch on! Never connect plus straight to minus, that is a short circuit! And unplug the power before you move any wire! Four rules, a happy board! Try the lesson!

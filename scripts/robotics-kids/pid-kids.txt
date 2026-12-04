@@ -1,0 +1,1 @@
+Hi, I'm Najm! How does a robot reach a target smoothly? The farther away it is, the harder it pushes! But then it zooms past and wobbles! So we add two helpers! One calms the wobble, and one fixes the last tiny gap! Push, calm, fix! Try the lesson!

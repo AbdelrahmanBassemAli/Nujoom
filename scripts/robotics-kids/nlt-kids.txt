@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's build a light that wakes up in the dark, like a cat's eyes! A light sensor feels how bright the room is. Bright room, big number. Dark room, small number! When the number gets small, the LED slowly glows! A light that thinks for itself! Try the lesson!

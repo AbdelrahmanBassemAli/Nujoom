@@ -1,0 +1,1 @@
+Hi, I'm Najm! Why does an LED need a helper? Because an LED is greedy! It drinks too much electricity and burns out. A little part called a resistor holds the electricity back. Voltage pushes, resistance holds, and current flows. With a small resistor, the LED stays safe and shines! Small helper, big protection! Try the lesson!

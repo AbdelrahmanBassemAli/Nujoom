@@ -1,0 +1,1 @@
+Hi, I'm Najm! A variable is a box with a name! Put a number inside, like speed equals 100! Now the computer remembers it! Change the number, and it remembers the new one! Robots use boxes for speed, sensors and battery! Clear names make clear code! Try the lesson!

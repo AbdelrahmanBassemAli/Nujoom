@@ -1,0 +1,1 @@
+Hi, I'm Najm! Python can touch the real world! The pins on the Raspberry Pi can light an LED! Tell the LED which pin it is on, then say on, and it lights! Say off, and it goes dark! Put them in a loop, and it blinks! Two lines, one real light! Try the lesson!
