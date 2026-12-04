@@ -524,5 +524,5 @@ S.langs[isAr()?"ar":"en"]=1;
 mountHud();mountHome();
 {const hr=$("#homeRoot");if(hr)new MutationObserver(()=>{if($(".hero",hr)&&!$("#funHome",hr))mountHome()}).observe(hr,{childList:true})}
 luckyLoop();
-window.__fun={add,unlock,state:()=>S,reset:()=>{S=fresh();save();refresh()}};
+window.__fun={add,unlock,state:()=>S,info:()=>Object.assign({name:lvName(lvInfo().l),streakNow:streakNow()},lvInfo()),panel:()=>openPanel(),reset:()=>{S=fresh();save();refresh()}};
 })();
