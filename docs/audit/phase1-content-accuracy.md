@@ -10,5 +10,8 @@ GEO 35,786 km and one sidereal day; GPS 20,200 km, 55 degrees, 11 h 58 min; Gali
 - LEO speed was "roughly 7.5 km/s" while other lines say 7.7. Now "roughly 7.5 to 7.8 km/s" (EN and AR).
 - Mars sunlight "half as strong" is slightly high (about 43 percent). Now "less than half as strong" (EN and AR).
 
-## Not yet checked
-Articles in kid-content.js, glow-content.js, books and sources lists, the AI track (ai.js) quizzes, Rover simulation maths, video narration scripts (scripts/ folders are the spoken text). The "80%" string seen earlier is the CubeSat battery depth of discharge (80 percent DoD), which is correct and is not the stale "80%" claim; no "Naif" spelling remains (the code uses Nayif).
+## Also checked (no change needed)
+Transfer orbit example in elements.js (e = 0.73 for rp 6,578 km and ra 42,164 km), escape speed 11.2 km/s, vis-viva, the AI track text (k-NN, train/test split, overfitting, z-score), kid-content ISS 90 minutes and CubeSat decay lines. Simulation constants: MU 398,600.4418 and Earth radius 6,378.137 km in space.js; CubeSat designer uses correct eclipse geometry (asin(R/a)/pi), solar constant 1361 W/m2, 80 percent depth of discharge. The CubeSat power and lifetime numbers are a simplified teaching model (fixed 30 percent cell efficiency, 35 percent average illumination, a lifetime table interpolated between 300 and 800 km), not a mission-grade tool.
+
+## Not checked
+Every article body line by line (about 70 articles in two languages), the books list details and source links (links were not opened), the Rover sim maths, and the video narration beyond the numbers above. The "80%" seen earlier is the CubeSat battery depth of discharge, which is correct; no "Naif" spelling remains (the code uses Nayif).
