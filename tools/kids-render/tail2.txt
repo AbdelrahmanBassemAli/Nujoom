@@ -1,0 +1,12 @@
+let upd=null,lastCap=-1;
+window.load=async()=>{const j=await (await fetch(AR?'beats-ar.json':'beats.json')).json();setBeats(j);upd=S[V]();};
+window.draw=function(t){
+ [...stars.children].forEach(s=>s.setAttribute('opacity',.35+.5*Math.sin(t*1.8+ +s.dataset.p)**2));
+ let idx=CFG.caps.findIndex(c=>t>=c[0]&&t<c[1]);if(idx<0)idx=CFG.caps.length-1;
+ if(idx!==lastCap){cap.textContent=CFG.caps[idx][2];cap.dir=AR?'rtl':'ltr';lastCap=idx}
+ const cc=CFG.caps[idx];cap.style.transform=`scale(${.92+.08*ease(clamp((t-cc[0])/.25,0,1))})`;
+ BG.style.display='';SUN.style.opacity=1;NIGHT.setAttribute('opacity',0);
+ upd(t);
+ const bob=Math.abs(Math.sin(t*5))*10;nj.style.left='24px';nj.style.top=(104-bob)+'px';nj.style.transform=`rotate(${Math.sin(t*6)*(t<1.6||t>CFG.dur-1.7?10:4)}deg)`;
+};
+</script>
