@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V="24";
+const VIDEO_V="25";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -409,6 +409,20 @@ if(typeof STR!=="undefined"){
  STR.en.subVidV09="Video: drive";STR.ar.subVidV09="فيديو: المشوار";
  STR.en.subVidV10="Video: science";STR.ar.subVidV10="فيديو: العلم";
 }
+/* Teaching order (v119). Videos mount in array order; this reorders each (area, anchor) group. */
+const ORD={
+ space:["vid-orb","vid-kep","orbvideo","vid-leo","vid-meo","vid-geo","vid-sso","vid-heo","vid-sat","vid-adc","vid-hoh","vid-dop","vid-gns","vid-rel","vid-nav","vid-deb"],
+ cubesat:["vid-c01","vid-c02","vid-c05","vid-c03","vid-c04","vid-c08","vid-c06","vid-c07","vid-c09"],
+ ai:["vid-mlw","vid-npy","vid-reg","vid-knn","vid-ovr","vid-ano","vid-ocv","vid-net"],
+ elec:["vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"]
+};
+(function(){const key=v=>v.area==="space"||v.area==="cubesat"||v.area==="ai"?v.area:v.before;
+ for(const k in ORD){const idx=[];VIDEOS.forEach((v,i)=>{if(key(v)===k)idx.push(i)});
+  const items=ORD[k].map(id=>VIDEOS.find(v=>v.id===id)).filter(Boolean);
+  if(items.length!==idx.length)continue;idx.forEach((i,n)=>{VIDEOS[i]=items[n]})}})();
+function seqInfo(v){const g=VIDEOS.filter(x=>x.area===v.area&&x.before===v.before);const i=g.indexOf(v);return{n:i+1,N:g.length,next:g[i+1]||null}}
+const clean=t=>t.replace(/^(Watch|Video):\s*/i,"").replace(/^(شاهد|فيديو):\s*/,"");
+(function(){const st=document.createElement("style");st.textContent=".vid-seq{margin:2px 0 8px;font-size:.85em;opacity:.8;font-weight:700}";document.head.appendChild(st)})();
 function addSub(){try{
  if(typeof SUB==="undefined")return;
  for(let i=VIDEOS.length-1;i>=0;i--){const v=VIDEOS[i];const s=SUB[v.area];
@@ -425,7 +439,8 @@ function mount(v){
  const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
- sec.innerHTML=`<h2>${v.title[l]}</h2><p class="hint">${v.hint[l]}</p>
+ const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
+ sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
   <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l]}${q}" data-src="${kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l]}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  lazyVid(sec);
