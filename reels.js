@@ -273,7 +273,7 @@ function rlTexts(){
  RL.els.count.textContent=`${RL.idx+1} / ${REELS.length}`;
  RL.els.chip.textContent=rlLessonName(r.lesson);
  RL.els.part.textContent=`${p.n}/${p.m}`;
- RL.els.reels[RL.idx].querySelector(".rl-title").textContent=LANG==="ar"?r.title.ar:r.title.en;
+ {const T=RL.els.reels[RL.idx].querySelector(".rl-title");if(LANG==="ar"){T.dir="rtl";T.innerHTML=String(r.title.ar).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/[A-Za-z][A-Za-z0-9_+#.]*(?:\(\))?/g,m=>'<bdi dir="ltr">'+m+"</bdi>")}else{T.dir="ltr";T.textContent=r.title.en}}
  RL.els.hintTxt.textContent=rlT("rlSwipe");
  RL.els.replay.textContent=rlT("rlReplay");
  RL.els.x.setAttribute("aria-label",rlT("rlClose"));
