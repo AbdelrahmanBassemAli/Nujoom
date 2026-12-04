@@ -55,7 +55,7 @@ cubesat:'<rect x="17" y="17" width="14" height="14" rx="2" fill="#5ef0b8" fill-o
 rover:'<rect x="11" y="20" width="26" height="10" rx="3" fill="#ff7a5c" fill-opacity=".3" stroke="#ff7a5c" stroke-width="2.4"/><path d="M30 20l4-9M30 11h8" stroke="#ffb199" stroke-width="2.4" stroke-linecap="round"/><path d="M12 30l-3 5M24 30v5M36 30l3 5" stroke="#ff7a5c" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><circle cx="24" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><circle cx="39" cy="39" r="4.5" fill="#0b1530" stroke="#ff7a5c" stroke-width="2.4"/><rect x="15" y="23" width="8" height="4" rx="1" fill="#ffb199"/>',
 books:'<path d="M24 14c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V12c-6-2-13-2-18 2z" fill="#c28bff" fill-opacity=".25" stroke="#c28bff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 14v26" stroke="#c28bff" stroke-width="2.4"/><path d="M11 20c3-1 6-1 9 0M11 26c3-1 6-1 9 0M28 20c3-1 6-1 9 0M28 26c3-1 6-1 9 0" stroke="#e1c7ff" stroke-width="1.8" stroke-linecap="round"/>'};
 function labArt(a){return '<svg viewBox="0 0 48 48" aria-hidden="true">'+ART[a]+'</svg>'}
-window.njLabArt=labArt;
+window.njLabArt=labArt;window.njLabProg=labProg;window.njLabName=labName;
 function hubHTML(kid){
   const rows=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff"};let tot=0,nxt=null;
   const li=rows.map(a=>{const c=HC[a],p=labProg(a),st=stopDone(a);tot+=p;if(!nxt&&p<5)nxt=a;

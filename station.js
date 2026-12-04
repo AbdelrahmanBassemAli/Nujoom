@@ -43,7 +43,7 @@ function lang(){try{return localStorage.getItem("lab-lang")==="ar"?"ar":"en"}cat
 function onHome(){var t=D.querySelector('.areas [data-area="home"]');return t&&t.classList.contains("on")}
 function goHome(then){var t=D.querySelector('.areas [data-area="home"]');if(t&&!onHome())t.click();setTimeout(then,onHome()?0:160)}
 function scrollTo(sel,block){var e=D.querySelector(sel);if(e)e.scrollIntoView({behavior:"smooth",block:block||"start"});else window.scrollTo({top:0,behavior:"smooth"})}
-var act={home:function(){goHome(function(){window.scrollTo({top:0,behavior:"smooth"})})},labs:function(){goHome(function(){scrollTo(".st-head","start")})},learn:function(){goHome(function(){scrollTo(".st-prog","center")})},prof:function(){var p=D.querySelector(".st-prof");if(p)p.click()}};
+var act={home:function(){goHome(function(){window.scrollTo({top:0,behavior:"smooth"})})},labs:function(){goHome(function(){scrollTo(".st-head","start")})},learn:function(){if(window.njLearnOpen)njLearnOpen();else goHome(function(){scrollTo(".st-prog","center")})},prof:function(){var p=D.querySelector(".st-prof");if(p)p.click()}};
 var mo;
 function render(){
  var l=L[lang()],on=onHome()?"home":"labs";
