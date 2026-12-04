@@ -39,6 +39,7 @@ def run(lab,lang):
     pat='/downloads/{v}-adult-*.wav' if lang=='en' else '/downloads/{v}-adultar-*.wav'
     out={}
     for v,ch in CH.items():
+        if len(sys.argv)>3 and v not in sys.argv[3:]: continue
         fs=glob.glob(pat.format(v=v))
         if not fs: continue
         f=fs[0]
