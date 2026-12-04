@@ -31,6 +31,7 @@ D={
  [('square','ON ALL THE TIME','دائمًا'),('led','BRIGHT','ساطع')],
  [('eye','YOUR EYES','عيناك'),('mix','AVERAGE','المتوسط')]]),
 }
+exec(open('/tmp/cs/rbk_data2.py').read())
 only=sys.argv[1:]
 js=["const S={};const bnc=(t,k=6,a=8)=>Math.abs(Math.sin(t*k))*a;"]
 tr={'TRY THE LESSON':'جرّب الدرس'}
