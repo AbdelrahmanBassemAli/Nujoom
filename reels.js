@@ -96,6 +96,7 @@ function spSay(text,ar,onStart,onEnd){
  if(!SP.ok||!AU.on)return false;
  const v=spVoice(ar);if(v===null||v===undefined)return false;
  spCancel();
+ if(!ar)text=String(text).replace(/\bNajm(['\u2019]s)?\b/g,function(m,p){return 'Nudjum'+(p||'')});/* speech-only respelling; screen text keeps Najm */
  let u;try{u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=ar?.95:1.02;u.pitch=1.18;u.volume=1}catch(e){return false}
  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(SP.wd);if(SP.cur===u)SP.cur=null;onEnd()};
  u.onstart=()=>{onStart&&onStart()};u.onend=fin;u.onerror=fin;SP.cur=u;
