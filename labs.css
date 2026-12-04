@@ -1,0 +1,8 @@
+#njLabs{position:fixed;inset:0;z-index:9300;background:#050b1be6;display:none;align-items:flex-end;justify-content:center}
+#njLabs.on{display:flex}
+.lb-in{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#0b1530;color:#fff;border:1.5px solid #56a8ff;border-radius:22px 22px 0 0;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.lb-card{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 12px;border:1.8px solid var(--c);border-radius:20px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 22%,#10244f),#0b1530);box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent);text-align:center}
+.lb-card i{width:72px;height:72px;display:block}.lb-card i svg{width:72px;height:72px}
+.lb-card b{font-size:15px;line-height:1.25;min-height:2.5em;display:grid;place-items:center}
+.lb-card .ln-st{display:flex;gap:3px;color:#35446d}.lb-card .ln-st svg{width:16px;height:16px}.lb-card .ln-st .on{color:#ffd479}
