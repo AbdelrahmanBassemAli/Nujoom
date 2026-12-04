@@ -24,14 +24,14 @@ if(typeof STR!=="undefined"){
     clCheckPh:"Paste a student's progress code (NJP1…)",clCheck:"Check progress",clChecked:"{d} of {n} lessons done",
     clFrom:"Progress code",clOpen:"Open"});
   Object.assign(STR.ar,{
-    clTitle:"وضع الفصل",clSub:"ادخل بكود من المعلم، أو اعمل كود لطلبك.",
+    clTitle:"وضع الفصل",clSub:"ادخل برمز من المعلم، أو أنشئ رمزًا لطلابك.",
     clPrivacy:"دون حسابات ولا خادم: الرمز يحمل كل شيء، ولا يخرج شيء من الجهاز إلا إذا شاركتَ الرمز بنفسك.",
     clTabS:"طالب",clTabT:"معلم",
     clJoinPh:"الصق كود الفصل (NJC1…)",clJoin:"ادخل الفصل",clBad:"هذا الرمز غير صحيح. تأكد منه وجرّب مرة أخرى.",
     clMyClass:"فصلي",clLeave:"اخرج من الفصل",clProg:"انسخ كود التقدم",clCopied:"اتنسخ!",
     clDoneOf:"خلصت {d} من {n} درس",clProgHint:"أرسل هذا الرمز إلى معلمك. هو يبيّن فقط أي الدروس أُنجزت من الفصل.",
     clNamePh:"اسم الفصل (مثال: تالتة إعدادي – روبوتات)",clPick:"اختار الدروس:",
-    clGen:"اعمل كود الفصل",clNeedOne:"اكتب اسم الفصل واختار درس واحد على الأقل.",
+    clGen:"أنشئ رمز الفصل",clNeedOne:"اكتب اسم الفصل واختار درس واحد على الأقل.",
     clReady:"أرسل هذا الرمز إلى طلابك:",clCopy:"انسخ",
     clCheckPh:"الصق كود تقدم الطالب (NJP1…)",clCheck:"اتأكد من التقدم",clChecked:"خلص {d} من {n} درس",
     clFrom:"كود التقدم",clOpen:"افتح"});

@@ -121,7 +121,7 @@ const VIDEOS=[
  {id:"vid-pwr",area:"robotics",before:"elec",sub:"subVidPwr",land:1,
   src:{en:"media/pwr-msa-en.mp4",ar:"media/pwr-msa-ar.mp4"},
   poster:{en:"media/pwr-msa-en.jpg",ar:"media/pwr-msa-ar.jpg"},
-  title:{en:"Watch: power and safety rules",ar:"شاهد: قواعد الكهربا والأمان"},
+  title:{en:"Watch: power and safety rules",ar:"شاهد: قواعد الكهرباء والأمان"},
   hint:{en:"Narrated lesson: five small rules before power-up, right voltage, right polarity, no shorts, power off to rewire, and a solid supply.",ar:"درس بالشرح الصوتي: خمس قواعد صغيرة قبل التشغيل: فولت صح، قطبية صح، ممنوع الماس، افصل قبل التغيير، وشاحن محترم."}},
  {id:"vid-btn",area:"robotics",before:"elec",sub:"subVidBtn",land:1,
   src:{en:"media/btn-msa-en.mp4",ar:"media/btn-msa-ar.mp4"},
@@ -136,7 +136,7 @@ const VIDEOS=[
  {id:"vid-prn",area:"robotics",before:"python",sub:"subVidPrn",land:1,
   src:{en:"media/prn-msa-en.mp4",ar:"media/prn-msa-ar.mp4"},
   poster:{en:"media/prn-msa-en.jpg",ar:"media/prn-msa-ar.jpg"},
-  title:{en:"Watch: your first Python program",ar:"شاهد: أول برنامج بايثون ليك"},
+  title:{en:"Watch: your first Python program",ar:"شاهد: أول برنامج بايثون لك"},
   hint:{en:"Narrated lesson: what a program is, the print function, strings in quotes, and running your first line.",ar:"درس بالشرح الصوتي: ما هو البرنامج، ودالة print، والنصوص بين علامات التنصيص، وتشغيل أول سطر."}},
  {id:"vid-var",area:"robotics",before:"python",sub:"subVidVar",land:1,
   src:{en:"media/var-msa-en.mp4",ar:"media/var-msa-ar.mp4"},
@@ -364,7 +364,7 @@ if(typeof STR!=="undefined"){
  STR.en.subVidPwm="Video: PWM";STR.ar.subVidPwm="فيديو: PWM";
  STR.en.subVidBus="Video: buses";STR.ar.subVidBus="فيديو: الناقلات";
  STR.en.subVidMot="Video: motors";STR.ar.subVidMot="فيديو: الموتورات";
- STR.en.subVidPwr="Video: power rules";STR.ar.subVidPwr="فيديو: قواعد الكهربا";
+ STR.en.subVidPwr="Video: power rules";STR.ar.subVidPwr="فيديو: قواعد الكهرباء";
  STR.en.subVidBtn="Video: buttons";STR.ar.subVidBtn="فيديو: الزراير";
  STR.en.subVidNlt="Video: night light";STR.ar.subVidNlt="فيديو: الأباجورة";
  STR.en.subVidPrn="Video: first program";STR.ar.subVidPrn="فيديو: أول برنامج";
