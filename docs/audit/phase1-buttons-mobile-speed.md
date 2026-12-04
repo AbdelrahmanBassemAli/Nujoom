@@ -17,3 +17,8 @@ Method: headless Chrome driven over the DevTools protocol (scripts in tools/test
 - Desktop: first contentful paint 0.28 s, largest 0.78 s, load 0.5 s.
 - Biggest files: uno.jpg 77 KB, iss.jpg 66 KB, cubesat.jpg 50 KB, hub-bg.webp 30 KB, reels-data.js 28 KB, icon-192.png 28 KB. Videos are not loaded until played.
 - Suggestions (not done): merge or lazy load the 47 scripts that are not needed on first screen, and give the first hero image a preload. Expected gain: LCP under 3 s on the slow profile.
+
+## Fixes shipped (v132)
+- touch.css (loaded last): at least 40px tap targets on phones and tablets for code copy buttons, text link buttons, source and credit links and range sliders. Diagram hotspots are sized by the photo and were not changed.
+- One script instead of 44: tools/build-bundle.sh builds bundle.js from index.src.html (same order, whitespace minified only, no renaming). EDIT index.src.html and the source .js files, then run `bash tools/build-bundle.sh N` with a new N, and bump sw.js. index.html is generated.
+- Checked after the change: same results as before (290 controls clicked, 0 exceptions; NOVA kids test identical).

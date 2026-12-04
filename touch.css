@@ -1,0 +1,8 @@
+/* Touch targets: at least 40px on phones and tablets (audit v131). Loaded last. */
+@media (pointer:coarse),(max-width:820px){
+ html body .code-copy{min-height:40px;min-width:44px}
+ html body .linkish{display:inline-block;min-height:40px;padding:10px 8px}
+ html body .g-top{min-width:44px;min-height:44px}
+ html body .l-src a,html body .credit a,html body figcaption a{display:inline-block;min-height:40px;padding:9px 0;box-sizing:border-box}
+ html body input[type=range]{min-height:40px}
+}
