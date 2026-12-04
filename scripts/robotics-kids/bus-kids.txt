@@ -1,0 +1,1 @@
+Hi, I'm Najm! How do chips talk to each other? With three languages! UART is a phone call between two chips. I2C is a meeting where every chip has its own name, so many sensors share two wires! SPI is the fast one, for screens and memory cards! One chip, UART. Many sensors, I2C. Very fast, SPI! Try the lesson!

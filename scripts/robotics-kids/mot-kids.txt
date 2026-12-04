@@ -1,0 +1,1 @@
+Hi, I'm Najm! Can a pin run a motor? No! A pin is too weak, and the board could burn! We use a helper called a motor driver! It is like a strong muscle that takes orders from the pin. Give the motor its own battery, and connect the grounds together! Weak pin, strong driver! Try the lesson!

@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's build a beeping parking sensor! A sensor shouts a sound we cannot hear, then listens for the echo! A long wait means far away. A short wait means close! The closer the wall, the faster the beeps! Listen to the echo, measure the world! Try the lesson!

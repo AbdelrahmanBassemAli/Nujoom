@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's build a camera that guards your room! It takes a picture, then another, and compares them! If lots of dots changed, something moved! Then it saves a photo and lights an LED! This is how robots begin to see! Compare, count, alert! Try the lesson!

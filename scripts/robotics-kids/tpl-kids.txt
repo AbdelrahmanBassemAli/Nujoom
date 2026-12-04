@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's build a robot notebook! A sensor feels the temperature and the air. Every minute, the Raspberry Pi writes it down with the time! After some days, we draw a picture and see when it is hot or cold! Satellites do this too! Measure, write, learn! Try the lesson!

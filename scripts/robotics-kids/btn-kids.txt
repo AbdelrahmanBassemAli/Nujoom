@@ -1,0 +1,1 @@
+Hi, I'm Najm! A button has two tricks! First, a button with nothing connected gets confused and reads random things! A pull-up resistor tells it what to do, and the board has one inside! Second, a button bounces, so one press can look like ten! So we wait a tiny moment! One button, two big lessons! Try the lesson!

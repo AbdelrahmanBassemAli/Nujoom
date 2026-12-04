@@ -1,0 +1,1 @@
+Hi, I'm Najm! Checking a sensor again and again is tiring, and you might miss something! An interrupt is like a doorbell! The code can rest, and the bell wakes it the moment something happens! A timer is a clock that rings on time! Keep the doorbell work very short! Never miss a moment! Try the lesson!

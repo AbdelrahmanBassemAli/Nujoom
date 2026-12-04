@@ -1,0 +1,1 @@
+Hi, I'm Najm! Want to print a star a hundred times? Don't write a hundred lines! Use a loop! A for loop repeats a set number of times. A while loop keeps going until something changes! Robots live inside loops, again and again! But careful, a loop that never stops is a trap! Repeat with a loop! Try the lesson!

@@ -1,0 +1,1 @@
+Hi, I'm Najm! A function is your own magic command! Give a group of steps one name, like dance! Then just say dance, and the robot does all the steps! Functions can also take inputs and give back answers! Teach it once, use it forever! Try the lesson!

@@ -1,0 +1,1 @@
+Hi, I'm Najm! Let's build a robot that follows a line! Two eyes look at the floor. If the left eye sees the line, turn left! If the right eye sees it, turn right! If both see it, go straight! It decides again and again, super fast! Look, think, move! Try the lesson!
