@@ -1,0 +1,24 @@
+/* Reels v5: Space Station look (neon lab-colored frame, Najm speech bubble, animated entrance). transform/opacity only; frozen in lite and reduced motion. */
+html:root:root .rl-wrap{--r5p:#0b1530e8;--r5t:#fff;--r5m:#10244f;--r5s:linear-gradient(180deg,#0e1b40cc,#070d22cc);background-image:radial-gradient(640px 460px at 50% 14%,color-mix(in srgb,var(--ac,#56e4ff) 22%,#0b1634) 0%,#060b1c 72%)}
+html[data-theme=light]:root:root .rl-wrap{--r5p:#ffffffee;--r5t:#16213c;--r5m:#e8f2ff;--r5s:linear-gradient(180deg,#ffffffd9,#eef3fbd9)}
+html[data-theme=light]:root:root .rl-wrap .rl-say{color:#16213c}
+html:root:root .rl-wrap .rl-title{position:static;text-transform:none;line-height:1.25;height:auto;width:auto;max-width:92%;margin:0;display:inline-block;align-self:center;font-size:clamp(20px,5.6vw,26px);padding:8px 16px;border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);border-radius:99px;background:var(--r5p);color:var(--r5t);-webkit-text-fill-color:var(--r5t);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 35%,transparent)}
+html:root:root .rl-wrap .rl-title::after{display:none}
+html:root:root .rl-wrap .rl-scene{margin:14px 0 0;padding:14px 10px;box-sizing:border-box;border:1.8px solid var(--ac);border-radius:24px;background:var(--r5s);box-shadow:0 0 22px color-mix(in srgb,var(--ac) 38%,transparent),inset 0 0 28px color-mix(in srgb,var(--ac) 12%,transparent);overflow:hidden}
+html:root:root .rl-wrap .rl-scene::before{display:block;content:"";position:absolute;inset:6px;border-radius:18px;pointer-events:none;background:
+ linear-gradient(var(--ac),var(--ac)) left top/16px 2px no-repeat,linear-gradient(var(--ac),var(--ac)) left top/2px 16px no-repeat,
+ linear-gradient(var(--ac),var(--ac)) right top/16px 2px no-repeat,linear-gradient(var(--ac),var(--ac)) right top/2px 16px no-repeat,
+ linear-gradient(var(--ac),var(--ac)) left bottom/16px 2px no-repeat,linear-gradient(var(--ac),var(--ac)) left bottom/2px 16px no-repeat,
+ linear-gradient(var(--ac),var(--ac)) right bottom/16px 2px no-repeat,linear-gradient(var(--ac),var(--ac)) right bottom/2px 16px no-repeat;opacity:.7}
+html:root:root .rl-wrap .rl-scene::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 28%,transparent),transparent);opacity:0;transform:translateX(-120%)}
+html:root:root .rl-wrap .rl-scene.r4-enter{animation:r5Dock .55s cubic-bezier(.2,.9,.3,1) both}
+html:root:root .rl-wrap .rl-scene.r4-enter::after{animation:r5Sweep .9s ease-out .15s both}
+@keyframes r5Dock{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes r5Sweep{0%{opacity:.9;transform:translateX(-120%)}100%{opacity:0;transform:translateX(320%)}}
+/* Najm speech bubble */
+html:root:root .rl-wrap .rl-narr{padding:0 14px calc(env(safe-area-inset-bottom,0px) + 18px)}
+html:root:root .rl-wrap .rl-say{position:relative;display:flex;align-items:center;gap:10px;max-width:460px;text-align:start;border:1.5px solid color-mix(in srgb,var(--ac) 80%,transparent);border-radius:20px;background:var(--r5p);padding:10px 14px 10px 10px;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 30%,transparent)}
+html:root:root .rl-wrap .rl-say::before{position:static;display:block;transform:none;opacity:1;margin:0;content:"";flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ac);background:var(--r5m) url(assets/najm-mascot.svg) center/78% no-repeat}
+html:root:root .rl-wrap .rl-say .rl-cap{flex:1;min-width:0}
+html.lite:root:root .rl-wrap .rl-scene.r4-enter,html.lite:root:root .rl-wrap .rl-scene.r4-enter::after{animation:none}
+@media (prefers-reduced-motion:reduce){html:root:root .rl-wrap .rl-scene.r4-enter,html:root:root .rl-wrap .rl-scene.r4-enter::after{animation:none}}
