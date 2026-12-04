@@ -1,0 +1,52 @@
+// ---------- s07 what is an orbit
+SC.s07=[
+[1,4,g=>{const e=earthC(g,480,560,300);const cn=Gp(g);Ci(cn,0,0,9,{fill:C.am});const tr1=Pa(g,'M0 0',{stroke:C.am,'stroke-dasharray':'6 6','stroke-width':2.5});const sp=lab(g,'7.7 km/s SIDEWAYS',700,120,22,C.cy);const fl=lab(g,'FALLING AND MISSING THE GROUND',480,90,22,C.am);
+ return(t,lt)=>{const u=(lt*.3)%1;const x=lerp(220,740,u);const ys=560-Math.sqrt(Math.max(0,90000-(x-480)*(x-480)));tr(cn,x,ys-50);setO(fl,rv(t,2));setO(sp,rv(t,3))}}],
+[4,7,g=>{const e=earthC(g,300,280,90);const ast=Gp(g);Ci(ast,0,-14,10,{fill:'#fff'});R(ast,-10,-4,20,30,{rx:6,fill:C.am});const ar=arrow(g,0,0,-60,0,C.rd);const q=lab(g,'?',560,150,70,C.am);const gv=lab(g,'GRAVITY IS STILL STRONG',640,380,22,C.rd);const f400=lab(g,'AT 400 km, ~90% OF SURFACE GRAVITY',640,415,16,C.dm);
+ return(t,lt)=>{pop(ast,560,260+Math.sin(t*2)*10,rv(t,4));setO(q,P(t,B(4),.4)*(1-P(t,B(5),.3)));tr(q,560,150);tr(ar,520,300);setO(ar,rv(t,5));setO(gv,rv(t,5));setO(f400,rv(t,6))}}],
+[7,10,g=>{const iss=Gp(g);R(iss,-70,-10,140,20,{rx:3,fill:'#1b3f8a',stroke:C.cy});R(iss,-20,-30,40,60,{rx:6,fill:C.pn,stroke:C.cy,'stroke-width':2});const ast=Gp(g);Ci(ast,0,-14,10,{fill:'#fff'});R(ast,-10,-4,20,30,{rx:6,fill:C.am});const ar=[...Array(5)].map(()=>arrow(g,0,0,0,40,C.rd));const ff=lab(g,'FREE FALL, TOGETHER',480,90,26,C.gr);const nz=lab(g,'NOT ZERO GRAVITY',480,140,22,C.rd);const lg=lab(g,'THE LONGEST FALL, NO LANDING',480,440,24,C.am);
+ return(t,lt)=>{pop(iss,480,270,rv(t,7));pop(ast,500+Math.sin(t*1.5)*30,270+Math.cos(t*1.2)*10,rv(t,7,.7));ar.forEach((a,i)=>{tr(a,380+i*50,350);setO(a,rv(t,7,.8))});setO(ff,rv(t,7));setO(nz,rv(t,8));setO(lg,rv(t,9))}}]];
+// ---------- s08 Kepler
+SC.s08=[
+[1,3,g=>{const e=earthC(g,420,260,30);const el=E('ellipse',{cx:480,cy:260,rx:250,ry:150,fill:'none',stroke:C.cy,'stroke-width':3},g);const f1=Ci(g,420,260,4,{fill:C.am}),f2=Ci(g,540,260,4,{fill:C.dm});const l1=lab(g,'LAW 1',480,90,28,C.cy);const l2=lab(g,'ELLIPSE, EARTH AT ONE FOCUS',480,420,22,C.am);const sa=sat(g,.6);
+ return(t,lt)=>{setO(l1,rv(t,1));setO(el,rv(t,2));setO(l2,rv(t,2,.6));const a=t*.9;tr(sa,480+250*Math.cos(a),260+150*Math.sin(a),.8)}}],
+[3,4,g=>{const e=earthC(g,420,260,30);const el=E('ellipse',{cx:480,cy:260,rx:250,ry:150,fill:'none',stroke:C.pb,'stroke-width':2},g);const w1=Pg(g,[[420,260],[640,200],[690,260],[650,330]],{fill:C.gr,'fill-opacity':.25,stroke:C.gr});const w2=Pg(g,[[420,260],[240,170],[250,260],[260,330]],{fill:C.gr,'fill-opacity':.25,stroke:C.gr});const l=lab(g,'LAW 2: EQUAL AREAS, EQUAL TIMES',480,90,24,C.gr);const f=lab(g,'FAST NEAR EARTH',650,150,18,C.cy);const s=lab(g,'SLOW FAR AWAY',250,420,18,C.am);
+ return(t,lt)=>{setO(l,rv(t,3));setO(w1,rv(t,3,.8));setO(w2,rv(t,3,1.6));setO(f,rv(t,3,1.2));setO(s,rv(t,3,2))}}],
+[4,5,g=>{const f=lab(g,'T² ∝ a³',480,250,80,C.am);const l=lab(g,'LAW 3',480,120,28,C.cy);const hi=lab(g,'HIGHER ORBIT = MUCH LONGER PERIOD',480,370,22,C.gr);const bars=[1,2.8,5.2].map((v,i)=>{const o=Gp(g);R(o,0,-v*20,60,v*20,{rx:6,fill:[C.cy,C.am,C.rd][i],'fill-opacity':.8});return o});
+ return(t,lt)=>{setO(l,rv(t,4,.3));setO(f,rv(t,4,.5));tr(f,480,230,1+.03*Math.sin(t*4));bars.forEach((b,i)=>pop(b,200+i*230,440,P(t,B(4)+1+i*.5,.4)));setO(hi,P(t,B(4)+1.5,.4))}}],
+[5,6,g=>{const f=lab(g,'v² = μ ( 2/r − 1/a )',480,250,48,C.cy);const l=lab(g,'SPEED AT ANY DISTANCE',480,360,24,C.am);
+ return(t,lt)=>{setO(f,rv(t,5,.5));setO(l,rv(t,5,1))}}]];
+// ---------- s09 satellite anatomy
+SC.s09=[
+[1,3,g=>{const bus=Gp(g);R(bus,-300,-110,600,220,{rx:20,fill:C.pn,stroke:C.cy,'stroke-width':3});lab(bus,'BUS',0,-120,24,C.cy);const parts=[['SOLAR + BATTERY',C.am],['COMPUTER',C.cy],['COMMS',C.gr]].map(([s,c],i)=>{const o=Gp(g);R(o,-85,-34,170,68,{rx:12,fill:C.pn,stroke:c,'stroke-width':2.5});Tx(o,s,0,6,15,c);return o});
+ return(t,lt)=>{pop(bus,480,270,rv(t,1));parts.forEach((o,i)=>pop(o,300+i*180,270,P(t,B(2)+i*.8,.4)))}}],
+[3,5,g=>{const bus=Gp(g);R(bus,-250,-100,500,200,{rx:20,fill:C.pn,stroke:C.cy,'stroke-width':3});const ps=['ATTITUDE','THERMAL','STRUCTURE','PROPULSION'].map((s,i)=>{const o=Gp(g);R(o,-70,-24,140,48,{rx:10,fill:C.pn,stroke:C.pb,'stroke-width':2});Tx(o,s,0,6,14,C.dm);return o});const pay=Gp(g);R(pay,-100,-40,200,80,{rx:14,fill:C.pn,stroke:C.rd,'stroke-width':3});Tx(pay,'PAYLOAD',0,8,24,C.rd);const why=lab(g,'THE REASON IT EXISTS',480,120,20,C.am);
+ return(t,lt)=>{tr(bus,480,320);ps.forEach((o,i)=>pop(o,360+(i%2)*240,290+Math.floor(i/2)*60,P(t,B(3)+i*.5,.4)));pop(pay,480,150,rv(t,4));setO(why,rv(t,4,.6))}}],
+[5,6,g=>{const people=[C.cy,C.am,C.gr,C.rd,C.pu].map(c=>{const o=Gp(g);Ci(o,0,0,34,{fill:C.pn,stroke:c,'stroke-width':3});Ci(o,-10,-6,4,{fill:c});Ci(o,10,-6,4,{fill:c});Pa(o,'M-12 10 Q0 20 12 10',{stroke:c});return o});const l=lab(g,'EVERY MEMBER HAS A JOB',480,150,26,C.gr);
+ return(t,lt)=>{people.forEach((o,i)=>pop(o,200+i*140,280-Math.abs(Math.sin(t*4+i))*14,rv(t,5)));setO(l,rv(t,5,.5))}}]];
+// ---------- s10 ADCS
+SC.s10=[
+[1,3,g=>{const sa=sat(g,1.3);const ar=arrow(g,0,0,100,0,C.am);const q=lab(g,'WHICH WAY IS IT FACING?',480,100,26,C.cy);
+ return(t,lt)=>{const r=Math.sin(t*1.2)*35;tr(sa,480,270,1.5,r);tr(ar,560,270);ar.setAttribute('transform',`translate(480 270) rotate(${r}) translate(80 0)`);setO(q,rv(t,2))}}],
+[3,4,g=>{const sn=[['SUN SENSOR',C.am],['MAGNETOMETER',C.cy],['GYROSCOPE',C.gr],['STAR TRACKER',C.pu]].map(([s,c],i)=>{const o=Gp(g);R(o,-100,-34,200,68,{rx:12,fill:C.pn,stroke:c,'stroke-width':2.5});Tx(o,s,0,6,16,c);return o});const best=lab(g,'MOST ACCURATE',700,400,18,C.pu);const st=[...Array(12)].map(()=>Ci(g,0,0,2.5,{fill:'#fff'}));
+ return(t,lt)=>{sn.forEach((o,i)=>pop(o,250+(i%2)*460,190+Math.floor(i/2)*110,P(t,B(3)+i*.7,.4)));setO(best,P(t,B(3)+2.5,.4));st.forEach((s,i)=>{setO(s,P(t,B(3)+2.2,.3));s.setAttribute('cx',640+(i%4)*14+sr(i)*12);s.setAttribute('cy',310+Math.floor(i/4)*12+sr(i+3)*8)})}}],
+[4,7,g=>{const sa=sat(g,1);const wh=Gp(g);Ci(wh,0,0,40,{fill:C.pn,stroke:C.am,'stroke-width':4});L(wh,-40,0,40,0,{stroke:C.am});L(wh,0,-40,0,40,{stroke:C.am});const a1=Pa(g,'M-70 -50 A 80 80 0 0 1 70 -50',{stroke:C.am});const a2=Pa(g,'M70 50 A 80 80 0 0 1 -70 50',{stroke:C.cy});const l1=lab(g,'WHEEL THIS WAY',250,350,18,C.am),l2=lab(g,'SATELLITE THE OTHER WAY',700,350,18,C.cy);const l3=lab(g,'REACTION WHEELS · MAGNETORQUERS · THRUSTERS',480,100,19,C.dm);const nw=lab(g,'NEWTON IS ALWAYS WATCHING',480,430,24,C.gr);
+ return(t,lt)=>{setO(l3,rv(t,4));tr(sa,620,230,1.3,-t*10%360*0-Math.sin(t)*20);wh.setAttribute('transform',`translate(300 240) rotate(${t*180})`);tr(a1,300,240);tr(a2,620,230);setO(l1,rv(t,5));setO(l2,rv(t,5,.8));setO(nw,rv(t,6))}}]];
+// ---------- s11 Hohmann
+SC.s11=[
+[1,3,g=>{earthC(g,480,290,50);const o1=orbit(g,480,290,110,110,C.cy,3),o2=orbit(g,480,290,210,210,C.am,3,'8 6');const q=lab(g,'HOW DO WE CLIMB?',480,70,26,C.cy);const two=lab(g,'2 BURNS',480,460,34,C.am);const sa=sat(g,.5);
+ return(t,lt)=>{setO(o2,rv(t,1,.8));mv(sa,480,290,110,110,t*1.3,.8);setO(two,rv(t,2));setO(q,rv(t,1))}}],
+[3,5,g=>{earthC(g,420,290,50);const o1=orbit(g,420,290,110,110,C.cy,3),o2=orbit(g,420,290,210,210,C.am,2.5,'8 6');const tl=E('ellipse',{cx:470,cy:290,rx:160,ry:132,fill:'none',stroke:C.gr,'stroke-width':3},g);const b1=lab(g,'BURN 1 AT THE LOW POINT',700,420,18,C.rd,'start');const b2=lab(g,'BURN 2 AT THE HIGH POINT',700,150,18,C.rd,'start');const f1=Pg(g,[[0,0],[-8,18],[8,18]],{fill:C.rd}),f2=Pg(g,[[0,0],[-8,18],[8,18]],{fill:C.rd});
+ return(t,lt)=>{setO(tl,rv(t,3,.5));setO(b1,rv(t,3,.5));setO(f1,rv(t,3,.5));tr(f1,420+110,290);f1.setAttribute('transform','translate(530 290) rotate(-90)');setO(b2,rv(t,4,.5));setO(f2,rv(t,4,.5));f2.setAttribute('transform','translate(210 290) rotate(90)')}}],
+[5,8,g=>{earthC(g,420,290,50);const o1=orbit(g,420,290,110,110,C.cy,2),o2=orbit(g,420,290,210,210,C.am,2,'8 6');const tl=E('ellipse',{cx:470,cy:290,rx:160,ry:132,fill:'none',stroke:C.gr,'stroke-width':4},g);const sa=sat(g,.5);const hh=lab(g,'HOHMANN TRANSFER',700,100,22,C.gr);const st=lab(g,'BURN FORWARD, THE OPPOSITE SIDE RISES',480,450,20,C.am);const bw=lab(g,'SPACE WORKS BACKWARDS',480,490,22,C.rd);
+ return(t,lt)=>{setO(hh,rv(t,5));const a=Math.PI+ -t*1.1;const x=470+160*Math.cos(a),y=290+132*Math.sin(a);tr(sa,x,y,.8);setO(st,rv(t,6));setO(bw,rv(t,7))}}],
+[8,10,g=>{const b1=R(g,180,260,600,40,{rx:10,fill:C.pn,stroke:C.pb});const f=R(g,184,264,0,32,{rx:8,fill:C.am});const l=lab(g,'LEO to GEO ≈ 3.9 km/s',480,200,30,C.am);const d=lab(g,'DELTA-V = SPACEFLIGHT FUEL',480,370,24,C.cy);const e=lab(g,'EVERY MANEUVER SPENDS SOME',480,410,20,C.dm);
+ return(t,lt)=>{setO(l,rv(t,8));f.setAttribute('width',592*P(t,B(8),2));f.setAttribute('fill',P(t,B(9),4)>.5?C.rd:C.am);setO(d,rv(t,9));setO(e,rv(t,9,1))}}]];
+// ---------- s12 Doppler / ground stations
+SC.s12=[
+[1,3,g=>{const hz=L(g,150,370,810,370,{stroke:C.dm});const arc=Pa(g,'M180 370 Q480 40 780 370',{stroke:C.pb,'stroke-dasharray':'6 6'});const sa=sat(g,.6);const gs=Pg(g,[[-18,0],[18,0],[0,-26]],{fill:C.cy});const l=lab(g,'ONE PASS: 5 TO 15 MINUTES',480,430,24,C.am);const w=lab(g,'SEND FAST',480,90,26,C.rd);
+ return(t,lt)=>{tr(gs,480,370);const u=(t*.22)%1;const x=lerp(180,780,u);const y=(1-u)*(1-u)*370+2*u*(1-u)*40+u*u*370;tr(sa,x,y,.8);setO(l,rv(t,2,.5));setO(w,rv(t,2,1.6))}}],
+[3,6,g=>{const sa=sat(g,.8);const rg=Gp(g);const w=[...Array(6)].map(()=>Ci(g,0,0,10,{fill:'none',stroke:C.cy,'stroke-width':2}));const hi=lab(g,'HIGHER WHILE APPROACHING',250,430,18,C.gr);const lo=lab(g,'LOWER WHILE LEAVING',710,430,18,C.rd);const dp=lab(g,'DOPPLER EFFECT',480,90,28,C.am);const kh=lab(g,'± tens of kHz',480,130,20,C.dm);const rx=lab(g,'RECEIVER TRACKS AND CORRECTS',480,490,18,C.cy);
+ return(t,lt)=>{const x=lerp(180,780,(t*.18)%1);tr(sa,x,270);w.forEach((c,i)=>{const r=((t*60+i*28)%170);const side=x>480?1:-1;c.setAttribute('cx',x);c.setAttribute('cy',270);c.setAttribute('r',r);c.setAttribute('stroke',x<480?C.gr:C.rd);setO(c,.5*(1-r/170))});setO(hi,P(t,B(3)+.5,.4));setO(lo,P(t,B(3)+1.2,.4));setO(dp,rv(t,4));setO(kh,rv(t,4,.6));setO(rx,rv(t,5))}}],
+[6,8,g=>{const items=[['TX POWER','+',C.gr],['ANTENNA GAINS','+',C.gr],['DISTANCE LOSS','−',C.rd],['NOISE','−',C.rd]].map(([s,sg,c])=>{const o=Gp(g);R(o,-100,-30,200,60,{rx:10,fill:C.pn,stroke:c,'stroke-width':2.5});Tx(o,sg+' '+s,0,6,15,c);return o});const res=lab(g,'ENOUGH LEFT? LINK WORKS',480,420,28,C.gr);
+ return(t,lt)=>{items.forEach((o,i)=>pop(o,180+i*200,230,P(t,B(6)+i*.7,.4)));setO(res,rv(t,7))}}]];
