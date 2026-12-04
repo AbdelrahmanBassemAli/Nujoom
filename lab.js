@@ -378,13 +378,13 @@ const KB=[
 
 const CHIPS={
  en:["What is Arduino?","Arduino vs Raspberry Pi?","How do I blink an LED?","Explain Python loops","What is GPIO?","Why does an LED need a resistor?"],
- ar:["ما هو الأردوينو؟","ما الفرق بين الأردوينو والراسبيري باي؟","ما هو برنامج وميض LED؟","اشرحلي حلقات بايثون","ما هو الـGPIO؟","لماذا يحتاج الـLED إلى مقاومة؟"]};
+ ar:["ما هو الأردوينو؟","ما الفرق بين الأردوينو والراسبيري باي؟","ما هو برنامج وميض LED؟","اشرح لي حلقات بايثون","ما هو الـGPIO؟","لماذا يحتاج الـLED إلى مقاومة؟"]};
 const NOMATCH={
  en:"Great question — my built-in answers cover the boards, Python basics and electronics. Try asking about Arduino, Raspberry Pi, GPIO, sensors, PWM, or Python loops and functions.",
  ar:"سؤال جيد، إجاباتي المدمجة تغطي اللوحات وأساسيات بايثون والإلكترونيات. جرّب أن تسأل عن الأردوينو أو الراسبيري باي أو الـGPIO أو الحساسات أو PWM أو حلقات ودوال بايثون."};
 const NOMATCH_CTX={
  en:t=>`Just to make sure I follow: we were talking about ${t}. Ask me to go deeper into it, compare it with something else, or ask anything about the boards, Python, space or AI.`,
- ar:t=>`عشان أتأكد إني فاهمك: كنا بنتكلم عن ${t}. اطلب مني أشرحه أعمق، أو قارنه بحاجة تانية، أو اسألني أي حاجة عن اللوحات أو بايثون أو الفضاء أو الذكاء الاصطناعي.`};
+ ar:t=>`للتأكد من فهمي: كنا نتحدث عن ${t}. اطلب مني شرحه بعمق أكبر، أو قارنه بشيء آخر، أو اسألني أي شيء عن اللوحات أو بايثون أو الفضاء أو الذكاء الاصطناعي.`};
 const GREET={
  en:"Hello! Great to meet a curious engineer. What would you like to explore first — the boards, or Python?",
  ar:"أهلًا! سعيد بلقاء مهندس فضولي. بماذا تحب أن نبدأ، باللوحات أم ببايثون؟"};
