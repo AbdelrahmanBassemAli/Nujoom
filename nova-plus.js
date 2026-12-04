@@ -186,10 +186,10 @@ const logEl=document.getElementById("chatLog"),formEl=document.getElementById("c
 if(!logEl||!formEl)return;
 let started=false,reveal=null;
 function actions(msg,text){
-  const ar=AR(text);
+  const ar=AR(text)||(typeof LANG!=="undefined"&&LANG==="ar");
   const row=document.createElement("div");row.className="msg-act";
   const mk=(label,q)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{inputEl.value=q;formEl.requestSubmit();row.remove()});row.appendChild(b)};
-  if(ar){mk("بسّطها أكثر","بسّطها أكتر بمثال من الحياة");mk("مثال بالكود","اديني مثال عملي بالكود");mk("اختبرني","اختبرني")}
+  if(ar){mk("بسّطها أكثر","بسّط الشرح أكثر مع مثال من الحياة");mk("مثال بالكود","أعطني مثالًا عمليًا بالكود");mk("اختبرني","اختبرني")}
   else{mk("Simpler please","Explain that more simply with a real-life example");mk("Show an example","Give me a short practical example");mk("Quiz me","Quiz me")}
   msg.appendChild(row);logEl.scrollTop=logEl.scrollHeight;
 }

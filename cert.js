@@ -1,7 +1,7 @@
 "use strict";
 /* Track completion certificates: per-track panel, client-side PDF download.
    No dependencies; the PDF is built byte-by-byte so it works offline.
-   PDF text uses the standard Helvetica fonts: Latin names only for now. */
+   PDF text uses the standard Helvetica fonts. Names with non-Latin letters (Arabic) are drawn on a canvas and embedded as a JPEG image. */
 (function(){
 
 /* ---------- PDF builder (also runnable in node for tests) ---------- */
@@ -20,7 +20,8 @@ function winAnsi(s){ /* keep only WinAnsi-safe printable Latin */
 
 function buildCertPDF(o){
   const W=842,H=595; /* A4 landscape */
-  const name=winAnsi(o.name),track=winAnsi(o.track),date=winAnsi(o.date);
+  const img=o.nameImg||null;
+  const name=img?"":winAnsi(o.name),track=winAnsi(o.track),date=winAnsi(o.date);
   const lessons=o.lessons;
   let c="";
   const T=s=>{c+=s+"\n"};
@@ -49,8 +50,15 @@ function buildCertPDF(o){
   cx(522,"F2",11,"NUJOOM  SPACE  ENGINEERS","0.604 0.42 0.063",2.5);
   cx(418,"F1",34,"Certificate of Completion");
   cx(390,"F3",13,"This certifies that","0.298 0.361 0.522");
-  cx(340,"F1",40,name);
-  const nw=[...name].reduce((a,ch)=>a+(ch===" "?0.28:0.55),0)*40;
+  let nw;
+  if(img){ /* name drawn as an image: fit into 520 x 54 pt box, centred on y=340 */
+    const sc=Math.min(520/img.w,54/img.h),iw=img.w*sc,ih=img.h*sc;
+    T("q "+iw.toFixed(1)+" 0 0 "+ih.toFixed(1)+" "+((W-iw)/2).toFixed(1)+" "+(333).toFixed(1)+" cm /Im1 Do Q");
+    nw=Math.max(iw,160);
+  }else{
+    cx(340,"F1",40,name);
+    nw=[...name].reduce((a,ch)=>a+(ch===" "?0.28:0.55),0)*40;
+  }
   T("0.604 0.42 0.063 RG 1.2 w "+((W-nw)/2).toFixed(1)+" 322 m "+((W+nw)/2).toFixed(1)+" 322 l S");
   cx(285,"F2",14,"has completed the "+track+" track of Nujoom Mission Lab","0.086 0.129 0.235");
   cx(262,"F3",12,lessons+" lessons, English and Arabic","0.298 0.361 0.522");
@@ -66,19 +74,24 @@ function buildCertPDF(o){
   const objs=[];
   objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
   objs[2]="<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
-  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >> >> /Contents 4 0 R >>";
+  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >>"+(img?" /XObject << /Im1 9 0 R >>":"")+" >> /Contents 4 0 R >>";
   objs[4]="<< /Length "+c.length+" >>\nstream\n"+c+"endstream";
   objs[5]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
   objs[6]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[7]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
   objs[8]="<< /Type /Font /Subtype /Type1 /BaseFont /ZapfChancery /Encoding /WinAnsiEncoding >>";
+  if(img){
+    let bin="";for(let i=0;i<img.jpeg.length;i++)bin+=String.fromCharCode(img.jpeg[i]);
+    objs[9]="<< /Type /XObject /Subtype /Image /Width "+img.w+" /Height "+img.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.jpeg.length+" >>\nstream\n"+bin+"\nendstream";
+  }
+  const N=img?9:8;
   let out="%PDF-1.4\n";
   const off=[0];
-  for(let i=1;i<=8;i++){off[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
+  for(let i=1;i<=N;i++){off[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
   const xref=out.length;
-  out+="xref\n0 9\n0000000000 65535 f \n";
-  for(let i=1;i<=8;i++)out+=String(off[i]).padStart(10,"0")+" 00000 n \n";
-  out+="trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  out+="xref\n0 "+(N+1)+"\n0000000000 65535 f \n";
+  for(let i=1;i<=N;i++)out+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  out+="trailer\n<< /Size "+(N+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
   const bytes=new Uint8Array(out.length);
   for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&0xff;
   return bytes;
@@ -93,15 +106,15 @@ const t=k=>(typeof STR!=="undefined"&&STR[LANG]&&STR[LANG][k])||k;
 
 if(typeof STR!=="undefined"){
   Object.assign(STR.en,{
-    certTitle:"Track certificate",certNamePh:"Your name (Latin letters)",
+    certTitle:"Track certificate",certNamePh:"Your name (Arabic or Latin letters)",
     certBtn:"Download certificate (PDF)",certLocked:"Finish all {n} lessons to unlock ({d} done)",
     certReady:"Track complete! Add your name and download your certificate.",
-    certLatin:"The PDF supports Latin letters only for now."});
+    certLatin:"Arabic and Latin names both work on the certificate."});
   Object.assign(STR.ar,{
-    certTitle:"شهادة إتمام المسار",certNamePh:"اسمك (حروف لاتينية)",
+    certTitle:"شهادة إتمام المسار",certNamePh:"اسمك (بحروف عربية أو لاتينية)",
     certBtn:"حمّل الشهادة (PDF)",certLocked:"أكمل كل الدروس ({n}) لتفتح الشهادة (أنجزتَ {d})",
-    certReady:"المسار خلص! اكتب اسمك وحمّل شهادتك.",
-    certLatin:"ملف PDF يدعم الحروف اللاتينية فقط حتى الآن."});
+    certReady:"اكتمل المسار! اكتب اسمك وحمّل شهادتك.",
+    certLatin:"تعمل الشهادة بالاسم العربي أو اللاتيني."});
 }
 
 function stats(a){
@@ -121,6 +134,22 @@ function refresh(){
   });
 }
 
+/* Draw a name with the browser's own text shaping (Arabic joins, right-to-left) and return a JPEG on the page tint. */
+function nameToJpeg(name){
+  const sz=96,pad=24,cv=document.createElement("canvas"),g=cv.getContext("2d");
+  const font="700 "+sz+"px system-ui,'Segoe UI',Tahoma,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif";
+  g.font=font;g.direction=/[\u0590-\u08FF]/.test(name)?"rtl":"ltr";
+  const w=Math.min(2400,Math.ceil(g.measureText(name).width)+pad*2),h=sz+pad*2;
+  cv.width=w;cv.height=h;
+  g.fillStyle="#f5f7ff";g.fillRect(0,0,w,h);
+  g.font=font;g.direction=/[\u0590-\u08FF]/.test(name)?"rtl":"ltr";
+  g.fillStyle="#16213c";g.textBaseline="middle";g.textAlign="center";
+  g.fillText(name,w/2,h/2+4,w-pad);
+  const b64=cv.toDataURL("image/jpeg",0.95).split(",")[1],bin=atob(b64),u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return {w,h,jpeg:u};
+}
+
 function mount(){
   ["robotics","space","ai","cubesat","rover"].forEach(a=>{
     const area=$("#area-"+a);if(!area||$("#cert-"+a))return;
@@ -138,8 +167,9 @@ function mount(){
     $(".cert-go",sec).addEventListener("click",()=>{
       const name=(inp.value.trim()||"Mission Lab Graduate");
       const s=stats(a);
-      const bytes=buildCertPDF({name,track:TRACKS[a].en,lessons:s.total,
-        date:new Date().toLocaleDateString(LANG==="ar"?"ar-EG-u-nu-latn":"en-GB",{year:"numeric",month:"long",day:"numeric"})});
+      const nameImg=/[^\x20-\x7E\xA0-\xFF]/.test(name)?nameToJpeg(name):null;
+      const bytes=buildCertPDF({name,nameImg,track:TRACKS[a].en,lessons:s.total,
+        date:new Date().toLocaleDateString("en-GB",{year:"numeric",month:"long",day:"numeric"})});
       const blob=new Blob([bytes],{type:"application/pdf"});
       const u=URL.createObjectURL(blob);
       const link=document.createElement("a");
