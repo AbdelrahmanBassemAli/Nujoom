@@ -3,8 +3,8 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V="17";
-/* Kids mode (EN only for now): adult video id -> kids file stem in media/<stem>-kid-en.mp4 */
+const VIDEO_V="18";
+/* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
 const VIDEOS=[
@@ -422,11 +422,11 @@ function mount(v){
   const ref=document.getElementById(v.before);
   if(ref&&ref.parentNode)ref.parentNode.insertBefore(sec,ref);else area.firstElementChild&&area.firstElementChild.prepend(sec);
  }
- const l=L();const kd=isKid()&&l==="en"&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
+ const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="hint">${v.hint[l]}</p>
-  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${kd?"media/"+kd+"-kid-en.jpg":v.poster[l]}${q}" data-src="${kd?"media/"+kd+"-kid-en.mp4":v.src[l]}${q}"></video></div>
+  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l]}${q}" data-src="${kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l]}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  lazyVid(sec);
 }
