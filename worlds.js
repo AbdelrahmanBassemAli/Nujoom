@@ -8,7 +8,7 @@ const WORLDS={
  home:{},
  robotics:{i:"🛠",en:["The Workshop","Build it, wire it, test it"],ar:["الورشة","ابنيه، وصّله، جرّبه"],
   teachEn:["Learn by building","Every idea is a bench job: parts, wire, code, test. If it does not work, check the wiring first."],
-  teachAr:["اتعلم بالبناء","كل فكرة شغلانة على الورشة: قطع، توصيل، كود، اختبار. لو مشتغلش راجع التوصيل الأول."],
+  teachAr:["تعلّم بالبناء","كل فكرة عمل في الورشة: قطع، توصيل، كود، اختبار. إن لم يعمل فراجع التوصيل أولًا."],
   move:{en:["🛠","Bench challenge","Change one number or pin in the code, run it, and see what moves. Then break it on purpose and fix it. That is how it sticks."],ar:["🛠","تحدي الورشة","غيّر رقمًا أو طرفًا واحدًا في الشيفرة وشغّلها وانظر ماذا تغيّر. ثم اكسرها عمدًا وأصلحها. هكذا ترسخ."]},
   rail:{en:["Parts","Wire","Code","Test"],ar:["القطع","التوصيل","الكود","الاختبار"]},
   lbl:{why:["🔧","What it does on the bench","ماذا تفعل في الورشة"],mist:["⚡","Smoke test: what breaks","اختبار الدخان: ما الذي يتعطل"],tryit:["🛠","Build step","خطوة البناء"],fun:["💡","Workshop tip","نصيحة الورشة"]}},

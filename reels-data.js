@@ -9,7 +9,7 @@ const PY="Hello, Space! — your first program";
 R(PY,"python","print(): your program talks","print(): برنامجك يتحدث",{k:"code",lines:['print("Hello, Mission Lab!")','print("I am learning Python")'],out:"Hello, Mission Lab!",hi:0},[
  ["print shows text on the screen. It is how your program talks to you.","print تعرض كلامًا على الشاشة. وبها يتحدث برنامجك إليك.","point"],
  ["Put the text inside quotes, and Python writes it out line by line.","ضع الكلام بين علامتي تنصيص، وسيطبعه بايثون سطرًا بعد سطر.","happy"],
- ["My first print made me prouder than my graduation day.","أول print عملتها فرّحتني أكتر من يوم تخرجي.","laugh"]]);
+ ["My first print made me prouder than my graduation day.","أول print كتبتها أفرحتني أكثر من يوم تخرجي.","laugh"]]);
 R(PY,"python","Comments: notes Python ignores","التعليقات: ملاحظات يتجاهلها بايثون",{k:"code",lines:['print("Hello")','# Comments start with #','# Python ignores this line','print("Still running")'],out:"Hello · Still running",hi:1},[
  ["A line that starts with a hash sign is a comment, a note for humans.","السطر الذي يبدأ بعلامة الهاش تعليق، أي ملاحظة للبشر.","point"],
  ["Python skips it completely, so write notes to your future self.","يتجاوزه بايثون تمامًا، فاكتب ملاحظات لنفسك في المستقبل.","happy"],
@@ -107,7 +107,7 @@ R("PWM: faking analog with a digital pin","robotics","analogWrite and servo puls
 R("Talking to chips: UART, I2C and SPI","robotics","UART: two wires, two devices","UART: سلكين وجهازين",{k:"chain",nodes:[["🖥️","PC",C.vi],["↔️","TX / RX",C.yl],["🤖","Arduino",C.cy]],tag:"2 wires"},[
  ["UART uses two wires, TX and RX, between two devices.","الـUART يستخدم سلكين، TX وRX، بين جهازين.","point"],
  ["Like your Arduino talking to the PC over USB, or to a GPS module.","مثل الأردوينو وهو يخاطب الحاسوب عبر USB، أو وحدة GPS.","happy"],
- ["I talk, you listen. Then we swap. Polite wires.","أنا أتكلم وإنت تسمع. وبعدين نبدّل. أسلاك مؤدبة.","laugh"]]);
+ ["I talk, you listen. Then we swap. Polite wires.","أنا أتكلم وأنت تسمع. ثم نتبادل. أسلاك مؤدبة.","laugh"]]);
 R("Talking to chips: UART, I2C and SPI","robotics","I2C: one bus, many addresses","I2C: ناقل واحد وعناوين كثيرة",{k:"chain",nodes:[["🧠","Master",C.vi],["🌡️","0x76",C.cy],["🧭","0x1E",C.gr],["📟","0x3C",C.or]],tag:"SDA + SCL"},[
  ["I2C uses two shared wires: SDA for data and SCL for the clock.","الـI2C يستخدم سلكين مشتركين: SDA للبيانات وSCL للساعة.","point"],
  ["Every device gets an address, so many sensors can share one bus.","لكل جهاز عنوان، فتتشارك حساسات كثيرة ناقلًا واحدًا.","happy"],
@@ -128,7 +128,7 @@ R("Power and safety rules","robotics","3.3V Pi vs 5V Uno","باي 3.3 فولت �
  ["The Arduino Uno works at 5 volts. The Raspberry Pi GPIO works at 3.3 volts.","يعمل الأردوينو أونو بـ 5 فولت. وGPIO الراسبيري باي يعمل بـ 3.3 فولت.","point"],
  ["The Pi is not 5-volt tolerant. A 5-volt signal can destroy it. Use a level shifter or a voltage divider.","الباي لا يتحمل 5 فولت. إشارة 5 فولت قد تحرقه. استخدم level shifter أو مقسّم جهد.","wow"],
  ["Most dead boards come from wrong voltage or a short. Not from code.","أغلب اللوحات الميتة سببها جهد خاطئ أو ماس كهربائي. لا الشيفرة.","laugh"]]);
-R("Power and safety rules","robotics","Polarity, shorts and clean power","القطبية والشورت والطاقة النضيفة",{k:"chain",nodes:[["➕➖","Polarity",C.cy],["⚡","No short",C.pk],["🔌","Power off",C.yl],["🔋","5V / 3A",C.gr]],tag:["check, then power","اتأكد وبعدين شغّل"]},[
+R("Power and safety rules","robotics","Polarity, shorts and clean power","القطبية والشورت والطاقة النظيفة",{k:"chain",nodes:[["➕➖","Polarity",C.cy],["⚡","No short",C.pk],["🔌","Power off",C.yl],["🔋","5V / 3A",C.gr]],tag:["check, then power","اتأكد وبعدين شغّل"]},[
  ["Check polarity before powering on. Never short 5 volts to ground.","تأكد من القطبية قبل التشغيل. ولا تصنع ماسًا بين 5 فولت والأرضي أبدًا.","point"],
  ["Disconnect power before changing wires. Feed the Pi a proper 5 volt, 3 amp supply.","افصل الطاقة قبل ما تغيّر الأسلاك. وادّي الباي شاحن 5 فولت 3 أمبير مظبوط.","think"],
  ["A weak supply gives random reboots and a lightning bolt. Dramatic.","شاحن ضعيف يعني إعادة تشغيل عشوائية وصاعقة. دراما.","laugh"]]);
@@ -296,7 +296,7 @@ R("Rockets and the rocket equation","space","Reaching orbit: 9.3–10 km/s","ا�
  ["Reaching low Earth orbit needs about 9.3 to 10 kilometres a second, once gravity and drag are counted.","الوصول إلى مدار منخفض يحتاج نحو 9.3 إلى 10 كم في الثانية، بعد حساب الجاذبية والمقاومة.","wow"],
  ["So most of a rocket is fuel. Staging drops empty tanks so the rest does not carry dead weight.","فأغلب الصاروخ وقود. والمراحل تُسقط الخزانات الفارغة لكي لا يحمل الباقي وزنًا ميتًا.","point"],
  ["Launching eastward gives a free boost of up to 0.46 kilometres a second from Earth's spin.","الإطلاق نحو الشرق يعطي دفعة مجانية تصل إلى 0.46 كم في الثانية من دوران الأرض.","happy"]]);
-R("Earth observation and remote sensing","space","Bands: seeing more than light","النطاقات: نشوف أكتر من الضوء",{k:"bars",bars:[["Visible",.5,C.cy,""],["NIR",.9,C.gr,"plants"],["Thermal",.6,C.or,"heat"],["Radar",.75,C.vi,"night"]],tag:"each band shows something"},[
+R("Earth observation and remote sensing","space","Bands: seeing more than light","النطاقات: نرى أكثر من الضوء",{k:"bars",bars:[["Visible",.5,C.cy,""],["NIR",.9,C.gr,"plants"],["Thermal",.6,C.or,"heat"],["Radar",.75,C.vi,"night"]],tag:"each band shows something"},[
  ["Many satellites see more than visible light. Each spectral band shows something different.","كثير من الأقمار ترى أكثر من الضوء المرئي. كل نطاق يُظهر شيئًا مختلفًا.","point"],
  ["Near-infrared reflects strongly from healthy plants. Thermal infrared shows heat.","الأشعة تحت الحمراء القريبة تنعكس بقوة من النباتات الصحية. والحرارية تُظهر الحرارة.","think"],
  ["Radar, called SAR, sees through clouds and at night. Superhero vision.","الرادار SAR يرى من خلال السحاب وفي الليل. رؤية خارقة.","wow"]]);
@@ -358,7 +358,7 @@ R("Is the model any good? Accuracy, precision, recall","ai","Precision and recal
  ["Precision asks: of the alarms it raised, how many were real?","الـprecision تسأل: من الإنذارات التي رفعها، كم كان حقيقيًا؟","point"],
  ["Recall asks: of the real faults, how many did it catch?","والـrecall تسأل: من الأعطال الحقيقية، كم التقط؟","think"],
  ["In safety systems, missing a real fault is usually worse than a false alarm.","في أنظمة الأمان، تفويت عطل حقيقي غالبا أسوأ من إنذار كاذب.","wow"]]);
-R("Cleaning data with pandas","ai","Cleaning data with pandas","تنضيف البيانات بـpandas",{k:"table",tag:"NaN → clean",sub:"df.fillna(df.mean())"},[
+R("Cleaning data with pandas","ai","Cleaning data with pandas","تنظيف البيانات بـpandas",{k:"table",tag:"NaN → clean",sub:"df.fillna(df.mean())"},[
  ["Most of an AI project is data work. pandas gives you tables, called DataFrames.","أغلب مشروع الـAI عمل على البيانات. pandas تعطيك جداول اسمها DataFrames.","point"],
  ["Load a CSV, look at it with head and describe, then handle missing values: drop or fill.","حمّل CSV، وانظر فيه بـhead وdescribe، ثم تعامل مع القيم الناقصة: احذف أو املأ.","think"],
  ["Fix types, remove obvious errors, scale numbers. Good data beats a fancier model.","صحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد. البيانات الجيدة تغلب نموذجًا أنيقًا.","happy"]]);
@@ -372,5 +372,5 @@ R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: كيف يرى ا
  ["Deep-learning detection runs on a Pi with TensorFlow Lite. This is how a robot sees.","الكشف بالـdeep learning يعمل على الباي بـTensorFlow Lite. وهكذا يرى الروبوت.","wow"]]);
 R("Space project: spot a bad sensor reading","ai","z-score: spot a bad reading","z-score: اكتشف القراءة الغلط",{k:"bars",bars:[["t1",.4,C.cy,""],["t2",.45,C.cy,""],["t3",.42,C.cy,""],["t4",.95,C.pk,"z>3"],["t5",.44,C.cy,""]],line:.7,tag:"anomaly"},[
  ["Satellites send telemetry: temperatures, voltages, currents. How do you spot a bad reading?","ترسل الأقمار قياسات عن بُعد: حرارة وجهد وتيار. كيف تكتشف قراءة خاطئة؟","point"],
- ["Use the z-score: how many standard deviations a reading is from the average. Beyond 2 or 3 deserves a look.","استخدم الـz-score: القراءة بعيدة كام انحراف معياري عن المتوسط. أكتر من 2 أو 3 تستاهل نظرة.","think"],
+ ["Use the z-score: how many standard deviations a reading is from the average. Beyond 2 or 3 deserves a look.","استخدم الـz-score: القراءة بعيدة بكم انحرافًا معياريًا عن المتوسط. أكثر من 2 أو 3 تستحق النظر.","think"],
  ["Real systems use richer models, but the idea is the same. A nice space story.","تستخدم الأنظمة الحقيقية نماذج أغنى، لكن الفكرة واحدة. قصة فضائية جميلة.","happy"]]);
