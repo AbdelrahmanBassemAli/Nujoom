@@ -134,14 +134,14 @@ ar:[
 "سأل الأردوينو الباي: لماذا تأكل هذا القدر من الرام؟ قال: لأفكر مثل العقل."]};
 const QUIZ=[
 ["What does GPIO stand for?","General Purpose Input Output.","GPIO اختصار لماذا؟","General Purpose Input Output، أي أطراف إدخال وإخراج عامة."],
-["How many satellites does a GPS fix need at minimum, and why?","Four: three for position and one to correct the receiver clock.","أقل عدد أقمار لتحديد موقع GPS كام ولماذا؟","أربعة: تلاتة للموقع وواحد لتصحيح ساعة المستقبِل."],
+["How many satellites does a GPS fix need at minimum, and why?","Four: three for position and one to correct the receiver clock.","ما أقل عدد أقمار لتحديد موقع GPS، ولماذا؟","أربعة: ثلاثة للموقع وواحد لتصحيح ساعة المستقبِل."],
 ["What is the difference between = and == in Python?","= stores a value, == compares two values.","ما الفرق بين = و== في بايثون؟","= تخزّن قيمة، و== تقارن قيمتين."],
 ["Why does an LED need a resistor?","To limit the current so the LED does not burn out.","لماذا يحتاج الـLED إلى مقاومة؟","لتحدّ من التيار فلا يحترق الـLED."],
 ["Does a higher orbit mean a faster or slower satellite?","Slower. Higher orbits have lower speed and a longer period.","المدار الأعلى يعني قمرًا أسرع أم أبطأ؟","أبطأ. المدارات الأعلى سرعتها أقل وزمنها أطول."],
 ["What does PWM do on a digital pin?","It switches on and off very fast; the on-time ratio acts like an analog level.","ماذا تفعل PWM على طرف رقمي؟","تفتح وتغلق بسرعة كبيرة، ونسبة وقت التشغيل تعمل كمستوى تماثلي."],
 ["What does for i in range(3) print if you print(i)?","0, 1, 2.","ماذا سيُطبع لو طبعت i في for i in range(3)؟","0 و1 و2."],
 ["What is overfitting?","A model that memorised the training data and fails on new data.","ماذا يعني overfitting؟","نموذج حفظ بيانات التدريب ويفشل على بيانات جديدة."],
-["Which orbit lets a satellite hover over one spot on Earth?","Geostationary orbit, about 35,786 km up.","أي مدار يجعل القمر ثابتًا فوق نقطة على الأرض؟","المدار الثابت بالنسبة للأرض GEO على ارتفاع حوالي 35,786 كم."],
+["Which orbit lets a satellite hover over one spot on Earth?","Geostationary orbit, about 35,786 km up.","أي مدار يجعل القمر ثابتًا فوق نقطة على الأرض؟","المدار الثابت بالنسبة للأرض GEO على ارتفاع نحو 35,786 كم."],
 ["Arduino or Raspberry Pi: which one runs a full operating system?","The Raspberry Pi.","أردوينو أم راسبيري باي: من يشغّل نظام تشغيل كاملًا؟","الراسبيري باي."]];
 let quizLast=null;
 const T={
@@ -155,8 +155,8 @@ const T={
  hello:null};
 function small(q){
   const ar=AR(q),L=ar?"ar":"en",s=q.trim();
-  if(T.reveal.test(s)&&quizLast){const a=ar?quizLast[3]:quizLast[1];quizLast=null;return ar?"الإجابة: "+a+" فاكرها؟ اكتب 'اختبرني' لسؤال تاني.":"Answer: "+a+" Got it? Type 'quiz me' for the next one."}
-  if(T.quiz.test(s)){quizLast=pick(QUIZ);return ar?"يلا يا بطل، سؤال سريع: "+quizLast[2]+" أجب، وإن أردت الإجابة فاكتب 'الإجابة'.":"Quick one, champ: "+quizLast[0]+" Answer it, or type 'answer' to peek."}
+  if(T.reveal.test(s)&&quizLast){const a=ar?quizLast[3]:quizLast[1];quizLast=null;return ar?"الإجابة: "+a+" هل تذكّرتها؟ اكتب 'اختبرني' لسؤال آخر.":"Answer: "+a+" Got it? Type 'quiz me' for the next one."}
+  if(T.quiz.test(s)){quizLast=pick(QUIZ);return ar?"هيا يا بطل، سؤال سريع: "+quizLast[2]+" أجب، وإن أردت الإجابة فاكتب 'الإجابة'.":"Quick one, champ: "+quizLast[0]+" Answer it, or type 'answer' to peek."}
   if(T.who.test(s))return ar?"أنا نوفا، زميلك المجتهد في المذاكرة 🤖✨ أشرح الأردوينو والراسبيري باي وبايثون والمدارات والذكاء الاصطناعي، وأحاول أن أكون ألطف من الكتاب. اسألني أي شيء!":"I'm NOVA, your study buddy: part teacher, part stand-up comedian, fully committed to Arduino, Raspberry Pi, Python, orbits and AI. Ask me anything and I'll try to be funnier than the textbook.";
   if(T.joke.test(s))return pick(JOKES[L])+(ar?" هل تريد سؤالًا آخر؟":" Want another?");
   if(T.tired.test(s))return ar?"لا بأس، هذا طبيعي جدًا. العقل يتعب قبل أن يفهم، وهذا يعني أنه يعمل. خذ نفسًا وقم اشرب ماء، ثم نقسّم المشكلة إلى خطوة صغيرة واحدة. قل لي عند أي نقطة تقف بالضبط؟":"That is completely normal. Your brain gets tired right before it gets it. Take a breath, drink some water, and let's shrink the problem to one tiny step. What exactly are you stuck on?";
@@ -166,17 +166,17 @@ function small(q){
 }
 /* ---------- 4. better kbAnswer: small talk first, then KB, then a friendlier fallback ---------- */
 const prev=kbAnswer;
-const STARTS={en:["","","Nice one. ","Good question. ","Let's break it down. "],ar:["","","سؤال جامد. ","تمام، بص يا هندسة. ","ببساطة: "]};
+const STARTS={en:["","","Nice one. ","Good question. ","Let's break it down. "],ar:["","","سؤال ممتاز. ","حسنًا، انظر يا مهندس. ","ببساطة: "]};
 kbAnswer=function(q){
   const sm=small(q);if(sm)return sm;
   const a=prev(q),ar=AR(q);
   const fallbacks=[typeof NOMATCH==="object"&&NOMATCH.en,typeof NOMATCH==="object"&&NOMATCH.ar];
-  const ctxMsg=typeof a==="string"&&/^(Just to make sure|عشان أتأكد)/.test(a);
+  const ctxMsg=typeof a==="string"&&/^(Just to make sure|عشان أتأكد|للتأكد من فهمي)/.test(a);
   if(a===fallbacks[0]||a===fallbacks[1]||(ctxMsg&&q.trim().split(/\s+/).length>=4)){
     return ar?"هذا خارج الكتالوج المدمج عندي بعد 😅 لكن اسألني عن: الأردوينو، الباي، GPIO، PWM، حلقات بايثون، المدارات، GPS، أو الذكاء الاصطناعي، أو اكتب 'اختبرني' ونلعب. وحين أكون متصلًا بالإنترنت أجيب أي شيء في هذه المواضيع بتفصيل أكثر."
       :"That one is outside my built-in notebook 😅 but I know a lot about: Arduino, the Pi, GPIO, PWM, Python loops, orbits, GPS and AI. Or type 'quiz me' and we play. When I'm online I can go much deeper on all of these.";
   }
-  if(typeof a==="string"&&a.length>40&&!/^(Just to make sure|عشان أتأكد)/.test(a)){const s=pick(STARTS[ar?"ar":"en"]);return s+a}
+  if(typeof a==="string"&&a.length>40&&!/^(Just to make sure|عشان أتأكد|للتأكد من فهمي)/.test(a)){const s=pick(STARTS[ar?"ar":"en"]);return s+a}
   return a;
 };
 
@@ -189,7 +189,7 @@ function actions(msg,text){
   const ar=AR(text);
   const row=document.createElement("div");row.className="msg-act";
   const mk=(label,q)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{inputEl.value=q;formEl.requestSubmit();row.remove()});row.appendChild(b)};
-  if(ar){mk("بسّطها أكتر","بسّطها أكتر بمثال من الحياة");mk("مثال بالكود","اديني مثال عملي بالكود");mk("اختبرني","اختبرني")}
+  if(ar){mk("بسّطها أكثر","بسّطها أكتر بمثال من الحياة");mk("مثال بالكود","اديني مثال عملي بالكود");mk("اختبرني","اختبرني")}
   else{mk("Simpler please","Explain that more simply with a real-life example");mk("Show an example","Give me a short practical example");mk("Quiz me","Quiz me")}
   msg.appendChild(row);logEl.scrollTop=logEl.scrollHeight;
 }

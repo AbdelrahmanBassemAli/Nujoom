@@ -55,7 +55,7 @@ const RVL=[
 ];
 
 if(typeof QUIZ!=="undefined")QUIZ.rover=[
-{en:{q:"Why can't you drive a Mars rover live with a joystick?",o:["Signals take 3 to 22 minutes one way","The rover has no antenna","Joysticks break in the cold","Mars has no internet"]},ar:{q:"لماذا لا يمكن قيادة روفر المريخ مباشرة بعصا تحكم؟",o:["تستغرق الإشارة من 3 إلى 22 دقيقة في الاتجاه الواحد","الروفر مفيهوش هوائي","عصا التحكم تنكسر من البرد","لا يوجد إنترنت على المريخ"]},a:0},
+{en:{q:"Why can't you drive a Mars rover live with a joystick?",o:["Signals take 3 to 22 minutes one way","The rover has no antenna","Joysticks break in the cold","Mars has no internet"]},ar:{q:"لماذا لا يمكن قيادة روفر المريخ مباشرة بعصا تحكم؟",o:["تستغرق الإشارة من 3 إلى 22 دقيقة في الاتجاه الواحد","ليس في الروفر هوائي","عصا التحكم تنكسر من البرد","لا يوجد إنترنت على المريخ"]},a:0},
 {en:{q:"What does the rocker-bogie suspension do?",o:["Charges the battery","Keeps all six wheels on the ground over rocks","Steers the antenna","Folds the rover for launch"]},ar:{q:"ماذا يفعل نظام روكر-بوجي؟",o:["يشحن البطارية","يبقي العجلات الست ملتصقة بالأرض فوق الصخور","يوجّه الهوائي","يطوي الروفر للإطلاق"]},a:1},
 {en:{q:"What finally ended the solar-powered Opportunity rover?",o:["A software bug","A planet-wide dust storm covered its panels","Its wheels fell off","It ran out of fuel"]},ar:{q:"ما الذي أنهى روفر أوبورتيونيتي الشمسي؟",o:["بوج في السوفتوير","عاصفة ترابية غطّت الكوكب وغطّت ألواحه","عجلاته وقعت","وقوده خلص"]},a:1},
 {en:{q:"SLAM means the rover…",o:["Sleeps at night","Builds a map and locates itself in it at the same time","Lands safely","Transmits faster"]},ar:{q:"SLAM معناها إن الروفر…",o:["ينام في الليل","يرسم خريطة ويحدد مكانه فيها في الوقت نفسه","يهبط بأمان","يرسل أسرع"]},a:1},

@@ -22,13 +22,14 @@ function render(){
  '<p class="pf-k">'+T("Progress per lab","التقدم في كل معمل")+'</p>'+labs+
  '<p class="pf-k">'+T("Certificates","الشهادات")+'</p><p class="ln-empty">'+T("Earn 5 stars in a lab to unlock its certificate.","اجمع 5 نجوم في معمل لتفتح شهادته.")+'</p>'+
  '<p class="pf-k">'+T("History","السجل")+'</p>'+(hist?'<ul class="ln-hist">'+hist+'</ul>':'<p class="ln-empty">'+T("No lessons finished yet. Start a mission!","لم تُكمل أي درس بعد. ابدأ مهمتك!")+'</p>')+
- '<button type="button" class="pf-btn" data-act="badges">'+T("See badges and rank","شاهد الشارات والرتبة")+'</button></div>';
+ '<button type="button" class="pf-btn" data-act="flash">'+T("Flashcards","البطاقات")+'</button><button type="button" class="pf-btn" data-act="badges">'+T("See badges and rank","شاهد الشارات والرتبة")+'</button></div>';
  o.classList.add("on");
 }
 function close(){var o=D.getElementById("njLearn");if(o)o.classList.remove("on")}
 D.addEventListener("click",function(e){var o=D.getElementById("njLearn");if(!o||!o.classList.contains("on"))return;var t=e.target;
  if(t===o||t.closest(".pf-x")){close();return}
- var b=t.closest("button");if(b&&o.contains(b)&&b.dataset.act==="badges"){close();if(window.__fun&&__fun.panel)__fun.panel()}});
+ var b=t.closest("button");if(b&&o.contains(b)&&b.dataset.act==="flash"){close();if(window.njFlashOpen)njFlashOpen();return}
+ if(b&&o.contains(b)&&b.dataset.act==="badges"){close();if(window.__fun&&__fun.panel)__fun.panel()}});
 D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 window.njLearnOpen=render;
 })();
