@@ -15,3 +15,6 @@ Transfer orbit example in elements.js (e = 0.73 for rp 6,578 km and ra 42,164 km
 
 ## Not checked
 Every article body line by line (about 70 articles in two languages), the books list details and source links (links were not opened), the Rover sim maths, and the video narration beyond the numbers above. The "80%" seen earlier is the CubeSat battery depth of discharge, which is correct; no "Naif" spelling remains (the code uses Nayif).
+
+## Fixed (v134)
+- Rashid rover: text said it "flew to the Moon in 2022". It launched in December 2022 but the lander crashed in April 2023. Rover article (EN and AR) and the kids card (EN and AR, "sent it toward the Moon") now say so. The baked-in narration of the Rover videos (adult v01 and kids kv01) may still use the old wording; check their scripts when they are re-recorded.

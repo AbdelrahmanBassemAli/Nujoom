@@ -1,0 +1,1 @@
+Hi, I'm Najm. Your Pi can send a signal out, so now let's read one in. With gpiozero, you define a button on a pin, and is pressed gives yes or no. Call wait for press, then turn on the LED, and you have a light switch in a few lines. Remember the pull-up and the debounce from the button lesson. Reading the world is the start of every interaction. Try the lesson.
