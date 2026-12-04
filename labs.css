@@ -6,3 +6,16 @@
 .lb-card i{width:72px;height:72px;display:block}.lb-card i svg{width:72px;height:72px}
 .lb-card b{font-size:15px;line-height:1.25;min-height:2.5em;display:grid;place-items:center}
 .lb-card .ln-st{display:flex;gap:3px;color:#35446d}.lb-card .ln-st svg{width:16px;height:16px}.lb-card .ln-st .on{color:#ffd479}
+
+/* v108: opaque overlays + spacing (Android overlap fixes) */
+.najm-bubble{background:#121a52!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.najm-bubble:after{background:#121a52!important}
+.subnav{background:#050b1b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:45!important;box-shadow:0 8px 14px -6px #050b1b}
+.bnav{background:#050b1b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:50!important}
+html[data-theme="light"] .bnav{background:#eef2fb!important}
+html[data-theme="light"] .subnav{background:#eef2fb!important}
+video{position:relative;z-index:0}
+.najm-wrap{z-index:48}
+@media(max-width:780px){
+ .najm-wrap{bottom:calc(104px + env(safe-area-inset-bottom))}
+}

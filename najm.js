@@ -344,6 +344,9 @@ function idleNudge(){
  clearTimeout(idleT);
  idleT=setTimeout(function(){
   if(touring||bub.classList.contains("on"))return;
+  try{if(sessionStorage.getItem("nj_nudged"))return;
+   var vs=document.querySelectorAll("video");for(var i=0;i<vs.length;i++){var v=vs[i];if(!v.paused&&!v.ended)return;var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&v.currentTime>0&&!v.ended)return}
+   sessionStorage.setItem("nj_nudged","1")}catch(e){}
   var j=pick(JOKES);
   show(j[0],j[1],[["نكتة أخرى 😄",joke],["تمام 👌",hideBubble,true]]);
  },60000);
