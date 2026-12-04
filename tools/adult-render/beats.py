@@ -61,5 +61,5 @@ def run(lab,lang):
 if __name__=='__main__':
     lab=sys.argv[1];lang=sys.argv[2]
     import glob as g,os as o
-    import json as j;BR.update(j.load(open('/tmp/fx/'+{'space':'out','cubesat':'cs','ai':'ai','robotics':'rb'}[lab]+'.bridges.json')))
+    import json as j;BR.update(j.load(open('/tmp/fx/'+{'space':'out','cubesat':'cs','ai':'ai','robotics':'rb','rover':'ro'}[lab]+'.bridges.json')))
     json.dump(run(lab,lang),open(f'/tmp/ad/beats{"-ar" if lang=="ar" else ""}.json','w'),ensure_ascii=False)
