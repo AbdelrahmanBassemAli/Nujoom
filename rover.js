@@ -108,7 +108,7 @@ function step(dt,now){
     RS.v*=-0.25;
   }else{
     RS.x=Math.min(W-12,Math.max(12,nx));RS.y=Math.min(H-12,Math.max(12,ny));
-    RS.dist+=Math.abs(RS.v)*dt*0.1;
+    RS.dist+=Math.abs(RS.v)*dt*0.006; /* 0.6 cm per px, same scale as the cm/s readout */
   }
   const draw=6+Math.abs(RS.v)/42*55*(1+rough(RS.x,RS.y))+(RS.auto?4:0);
   RS.batt=Math.min(100,RS.batt-(Math.abs(RS.v)>2?draw*dt*0.0035:-14*dt*0.0035));

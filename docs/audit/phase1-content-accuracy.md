@@ -18,3 +18,8 @@ Every article body line by line (about 70 articles in two languages), the books 
 
 ## Fixed (v134)
 - Rashid rover: text said it "flew to the Moon in 2022". It launched in December 2022 but the lander crashed in April 2023. Rover article (EN and AR) and the kids card (EN and AR, "sent it toward the Moon") now say so. The baked-in narration of the Rover videos (adult v01 and kids kv01) may still use the old wording; check their scripts when they are re-recorded.
+
+## Fixed and checked (v148)
+- Source links: all 104 URLs in books.js, sources.js and content.js were opened. 93 return 200. Five return 403 to scripts only (opencv docs, oreilly, hachette, mbrsc.ae, fireflyspace.com; bot blocks, the Rashid pages were verified by hand). The six "404" results came from the check cutting URLs at a closing bracket, not from the links.
+- Rover sim: the distance readout used 0.1 m per pixel (4.2 m/s at full speed) while the speed readout used 0.6 cm per pixel (25 cm/s). Distance now uses 0.006 m per pixel, same scale. Battery, turning, rock avoidance and delay logic checked, no other change. Signal delay is a teaching scale (0 to 8 s), not real Mars light time (about 3 to 22 min).
+- Rover videos (adult v01, kids kv01) were re-recorded with the corrected Rashid wording in v136 to v147.
