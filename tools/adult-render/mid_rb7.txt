@@ -1,0 +1,7 @@
+// ---------- inp
+SC.inp=[
+[1,3,g=>{const pi=Gp(g);R(pi,-170,-90,340,180,{rx:12,fill:'#0f2a1f',stroke:C.gr,'stroke-width':3});Tx(pi,'RASPBERRY PI',0,60,18,C.gr);const pins=[];for(let i=0;i<10;i++)pins.push(Ci(pi,-135+i*30,-62,7,{fill:i==2?C.cy:C.dm}));const l2=Tx(pi,'GPIO 2',-45,-90,14,C.cy);const bt=Gp(g);Ci(bt,-24,0,6,{fill:'#fff'});Ci(bt,24,0,6,{fill:'#fff'});const arm=L(bt,-24,0,24,-24,{stroke:'#fff','stroke-width':4});const w=L(g,0,0,0,0,{stroke:C.cy,'stroke-width':3});const rd=Tx(g,'',760,350,26,C.cy);
+ return(t,lt)=>{pop(pi,300,300,sh(t,1,.1));pop(bt,760,250,sh(t,1,1.2),1.3);w.setAttribute('x1',255);w.setAttribute('y1',238);w.setAttribute('x2',736);w.setAttribute('y2',250);setO(w,sh(t,1,1.5));const pr=Math.floor(lt*1.2)%2===1;arm.setAttribute('y2',pr?0:-24);rd.textContent=pr?tx('PRESSED: YES'):tx('PRESSED: NO');rd.setAttribute('fill',pr?C.gr:C.dm);setO(rd,sh(t,1,1.8))}}],
+[3,5,g=>{const cd=rbCode(g,['btn = Button(2)','btn.wait_for_press()','led.on()'],90,170,460,22,C.cy);const led=rbLed(g,C.rd);const run=Tx(g,'A LIGHT SWITCH IN 3 LINES',480,420-20,22,C.am);
+ return(t,lt)=>{setO(cd,sh(t,3,0));const on=t>=B(3)+3.2;pop(led,740,255,sh(t,3,.2),1.8);led.gl.setAttribute('opacity',on?.55:0);cd.ts.forEach((x,i)=>x.setAttribute('fill',i===(on?2:1)?C.am:(i%2?C.gr:'#fff')));setO(run,sh(t,4,.2))}}]];
+META.lab[1].inp='READING INPUTS';if(V==='inp')META.lab[0]='ROBOTICS LAB';
