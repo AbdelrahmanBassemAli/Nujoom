@@ -20,8 +20,8 @@ Object.assign(STR.en,{
 Object.assign(STR.ar,{
   areaRover:"عربات الكواكب",
   areaDescRover:"قُد روبوتات على عوالم أخرى: الحركة، الحساسات، الملاحة والقيادة الذاتية.",
-  rvSimTitle:"سوق روفر على المريخ",
-  rvSimHint:"اضغط مطولًا على الأزرار (أو أسهم لوحة المفاتيح) لتصل إلى العلَم. زد تأخير الإشارة لتحس لماذا يستحيل التحكم المباشر من الأرض، أو شغّل AutoNav ودع الروفر يقود وحده.",
+  rvSimTitle:"قُد روفر على المريخ",
+  rvSimHint:"اضغط مطولًا على الأزر (أو أسهم لوحة المفاتيح) لتصل إلى العلَم. زد تأخير الإشارة لتشعر لماذا يستحيل التحكم المباشر من الأرض، أو شغّل AutoNav ودع الروفر يقود وحده.",
   rvFwd:"▲ أمام",rvBack:"▼ خلف",rvLeft:"◀ يسار",rvRight:"▶ يمين",
   rvDelay:"تأخير الإشارة",rvAuto:"القيادة الذاتية",rvOn:"مفعّلة",rvOff:"متوقفة",
   rvSpeed:"السرعة",rvPower:"استهلاك الطاقة",rvBatt:"البطارية",rvDist:"المسافة",
@@ -57,7 +57,7 @@ const RVL=[
 if(typeof QUIZ!=="undefined")QUIZ.rover=[
 {en:{q:"Why can't you drive a Mars rover live with a joystick?",o:["Signals take 3 to 22 minutes one way","The rover has no antenna","Joysticks break in the cold","Mars has no internet"]},ar:{q:"لماذا لا يمكن قيادة روفر المريخ مباشرة بعصا تحكم؟",o:["تستغرق الإشارة من 3 إلى 22 دقيقة في الاتجاه الواحد","ليس في الروفر هوائي","عصا التحكم تنكسر من البرد","لا يوجد إنترنت على المريخ"]},a:0},
 {en:{q:"What does the rocker-bogie suspension do?",o:["Charges the battery","Keeps all six wheels on the ground over rocks","Steers the antenna","Folds the rover for launch"]},ar:{q:"ماذا يفعل نظام روكر-بوجي؟",o:["يشحن البطارية","يبقي العجلات الست ملتصقة بالأرض فوق الصخور","يوجّه الهوائي","يطوي الروفر للإطلاق"]},a:1},
-{en:{q:"What finally ended the solar-powered Opportunity rover?",o:["A software bug","A planet-wide dust storm covered its panels","Its wheels fell off","It ran out of fuel"]},ar:{q:"ما الذي أنهى روفر أوبورتيونيتي الشمسي؟",o:["بوج في السوفتوير","عاصفة ترابية غطّت الكوكب وغطّت ألواحه","عجلاته وقعت","وقوده خلص"]},a:1},
+{en:{q:"What finally ended the solar-powered Opportunity rover?",o:["A software bug","A planet-wide dust storm covered its panels","Its wheels fell off","It ran out of fuel"]},ar:{q:"ما الذي أنهى روفر أوبورتيونيتي الشمسي؟",o:["بوج في السوفتوير","عاصفة ترابية غطّت الكوكب وغطّت ألواحه","سقطت عجلاته","نفد وقوده"]},a:1},
 {en:{q:"SLAM means the rover…",o:["Sleeps at night","Builds a map and locates itself in it at the same time","Lands safely","Transmits faster"]},ar:{q:"SLAM معناها إن الروفر…",o:["ينام في الليل","يرسم خريطة ويحدد مكانه فيها في الوقت نفسه","يهبط بأمان","يرسل أسرع"]},a:1},
 {en:{q:"Visual odometry estimates motion by…",o:["Counting wheel turns","Tracking how features move between camera images","Listening to echoes","Reading GPS"]},ar:{q:"الملاحة البصرية تقدّر الحركة عن طريق…",o:["عدّ لفات العجلات","تتبع كيف تتحرك المعالم بين صور الكاميرا","سماع الصدى","قراءة الـGPS"]},a:1}];
 

@@ -81,7 +81,7 @@ R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح 
  ["In the middle, each short column of five holes is connected together.","في المنتصف، كل عمود قصير من خمس فتحات موصول ببعضه.","happy"],
  ["No soldering, no tears. Breadboards are the best invention ever.","من غير لحام ومن غير عياط. البريدبورد أحسن اختراع.","laugh"]]);
 R("Breadboard basics","robotics","Power rails and common ground","قضبان الطاقة والأرضي المشترك",{k:"bread",mode:"rails",tag:"+  /  −"},[
- ["The two long rails on the sides are for power plus, and ground minus.","القضيبين الطويلين على الجنب للطاقة زائد، والأرضي ناقص.","point"],
+ ["The two long rails on the sides are for power plus, and ground minus.","القضيبين الطويلين على الجانب للطاقة زائد، والأرضي ناقص.","point"],
  ["Build in order: rails, components, signal wires, and plug the power in last.","ابنِ بالترتيب: القضبان، ثم القطع، ثم أسلاك الإشارة، وآخر شيء وصّل الطاقة.","think"],
  ["Always join the grounds of every board. Friends share a ground.","وصّل أرضي كل اللوحات دائمًا. الأصدقاء يتشاركون الأرضي.","laugh"]]);
 R("Breadboard basics","robotics","The middle gap protects chips","الفجوة في الوسط تحمي الشرائح",{k:"bread",mode:"gap",tag:["chip straddles the gap","الشريحة راكبة على الفجوة"]},[
@@ -90,7 +90,7 @@ R("Breadboard basics","robotics","The middle gap protects chips","الفجوة �
  ["The gap is a tiny hero. Nobody thanks it.","الفجوة بطل صغير. ولا أحد يشكرها.","laugh"]]);
 R("Digital vs analog signals","robotics","Digital: HIGH or LOW","الرقمي: HIGH أو LOW",{k:"wave",kind:"digital",tag:"Digital",sub:"5V or 0V, nothing between"},[
  ["A digital signal has only two states: HIGH, 5 or 3.3 volts, and LOW, zero volts.","للإشارة الرقمية حالتان فقط: HIGH أي 5 أو 3.3 فولت، وLOW أي صفر.","point"],
- ["Buttons, switches and motion sensors are all digital.","الأزرار والسويتشات وحساسات الحركة كلها رقمية.","happy"],
+ ["Buttons, switches and motion sensors are all digital.","الأزر والسويتشات وحساسات الحركة كلها رقمية.","happy"],
  ["Yes or no. No maybe. Like my uncle at dinner.","نعم أو لا. لا يوجد ربما. مثل عمّي على الغداء.","laugh"]]);
 R("Digital vs analog signals","robotics","Analog: any value 0 to 1023","التماثلي: أي قيمة من 0 لـ 1023",{k:"wave",kind:"analog",tag:"Analog",sub:"analogRead(A0): 0 to 1023",hi:"1023",lo:"0"},[
  ["An analog signal is any value in a range, like a light sensor or a potentiometer.","الإشارة التماثلية أي قيمة في مدى، مثل حساس الضوء أو البوتنشيومتر.","point"],
@@ -137,9 +137,9 @@ R("Buttons: pull-ups and debouncing","robotics","Floating pins and pull-ups","ا
  ["A pull-up resistor ties it to HIGH. Pressing the button connects it to ground, which reads LOW.","مقاومة pull-up تربطه على HIGH. وعند ضغط الزر يتصل بالأرضي ويقرأ LOW.","point"],
  ["With INPUT_PULLUP, pressed means LOW. It surprises everyone once.","مع INPUT_PULLUP، الضغط يعني LOW. يفاجئ الجميع مرة.","laugh"]]);
 R("Buttons: pull-ups and debouncing","robotics","Debouncing: one press, one count","Debounce: ضغطة واحدة = عدّة واحدة",{k:"sw",mode:"bounce",tag:["ignore changes for 20–50 ms","تجاهل التغيير 20–50 مللي"]},[
- ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزرار الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
+ ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزر الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
  ["Ignore changes for about 20 to 50 milliseconds, or one press counts as many.","تجاهل التغيير نحو 20 إلى 50 ملي ثانية، وإلا عُدّت الضغطة الواحدة مرات كثيرة.","think"],
- ["Even buttons get nervous when pressed. Relatable.","حتى الأزرار تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
+ ["Even buttons get nervous when pressed. Relatable.","حتى الأزر تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
 
 /* ===== Projects ===== */
 R("Night light with a light sensor","robotics","Night light: LDR + PWM","نور ليلي: LDR وPWM",{k:"gauge",val:["dark → LED fades in","الظلام → الـLED يضيء"],tag:"LDR → A0"},[
@@ -249,7 +249,7 @@ R("Ground stations and Doppler","space","Doppler: the frequency shifts","دوب�
 R("Ground stations and Doppler","space","Link budget","ميزانية الوصلة",{k:"bars",bars:[["TX power",.7,C.gr,"+"],["Antennas",.6,C.cy,"+"],["Distance",.9,C.pk,"−"],["Noise",.45,C.or,"−"]],tag:"does it add up?"},[
  ["A link budget adds it all up: transmit power, plus antenna gains, minus distance loss, minus noise.","ميزانية الوصلة تجمع كل شيء: قدرة الإرسال، زائد ربح الهوائيات، ناقص خسارة المسافة، ناقص التشويش.","point"],
  ["If what is left is strong enough, the link works. If not, bigger dish or more power.","إن كان الباقي كافيًا، تعمل الوصلة. وإلا، فطبق أكبر أو قدرة أكثر.","think"],
- ["It is basically a bank account for signals.","هي حساب بنكي للإشارات بالظبط.","laugh"]]);
+ ["It is basically a bank account for signals.","هي حساب بنكي للإشارات بالضبط.","laugh"]]);
 R("GNSS constellations and accuracy","space","GNSS: a family of constellations","GNSS: عيلة كوكبات",{k:"chain",nodes:[["🇺🇸","GPS",C.cy],["🇷🇺","GLONASS",C.pk],["🇪🇺","Galileo",C.vi],["🇨🇳","BeiDou",C.or]],tag:"+ NavIC · QZSS"},[
  ["GNSS is the family name: GPS from the USA, GLONASS from Russia, Galileo from Europe, BeiDou from China.","GNSS اسم العيلة: GPS أمريكا، GLONASS روسيا، Galileo أوروبا، BeiDou الصين.","point"],
  ["Plus regional systems: NavIC for India and QZSS for Japan.","وأنظمة إقليمية: NavIC للهند وQZSS لليابان.","happy"],

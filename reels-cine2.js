@@ -272,7 +272,7 @@ SC.sw=S=>{const c=S.c,t=S.t,m=S.p.mode,u=t%8;
  CN.txt(S,rl(["GPIO pin","طرف GPIO"]),100,sy-13,{al:"right",sz:11,col:"cy"});
  if(m==="float"){const pu=u>4;/* pull-up resistor */
   if(pu){c.globalAlpha=.9;c.strokeStyle="rgb(255,154,86)";c.lineWidth=1.4;c.beginPath();c.moveTo(40,sy-30);c.lineTo(40,sy-20);for(let i=0;i<6;i++)c.lineTo(40+(i%2?-5:5),sy-20+(i+1)*3);c.lineTo(40,sy);c.stroke();CN.txt(S,rl(["3.3V","3.3V"]),40,sy-37,{sz:11,col:"or"});CN.txt(S,rl(["pull-up","بول-أب"]),40,sy-49,{sz:11,col:"or"})}
-  else CN.txt(S,rl(["floating?","عايم؟"]),40,sy-24,{sz:12,col:"pk",a:.8+.2*sin(t*8)})}
+  else CN.txt(S,rl(["floating?","معلّق؟"]),40,sy-24,{sz:12,col:"pk",a:.8+.2*sin(t*8)})}
  /* the trace (bottom) */
  const rn=(x)=>M.sin(x*.71+t*13)*M.cos(x*.37-t*9);
  let f;
