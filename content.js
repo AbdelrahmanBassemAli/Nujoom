@@ -258,7 +258,7 @@ print(confusion_matrix(truth, pred))
 print("precision", precision_score(truth, pred))   # 2 of 3 alarms were real
 print("recall   ", recall_score(truth, pred))      # caught 2 of 3 real faults`},
 {en:{title:"Cleaning data with pandas",tag:"real data is messy",body:"Most of an AI project is data work. pandas gives you tables (DataFrames). Typical steps: load a CSV, look at it (head, describe), handle missing values (drop or fill), fix types, remove obvious errors, and scale numbers so one big feature does not dominate. Good data beats a fancier model.",cap:"Garbage in, garbage out. Always plot the data before you trust it."},
- ar:{title:"تنضيف البيانات بـpandas",tag:"البيانات الحقيقية ليست نظيفة",body:"أغلب مشروع الذكاء الاصطناعي عمل على البيانات. مكتبة pandas تعطيك جداول (DataFrames). الخطوات المعتادة: حمّل ملف CSV، وانظر فيه (head وdescribe)، وتعامل مع القيم الناقصة (احذف أو عوّض)، وصحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد لئلا تسيطر خاصية كبيرة. البيانات الجيدة أفضل من نموذج أعقد.",cap:"مدخلات سيئة = مخرجات سيئة. ارسم البيانات دائمًا قبل أن تثق بها."},
+ ar:{title:"تنظيف البيانات بـpandas",tag:"البيانات الحقيقية ليست نظيفة",body:"أغلب مشروع الذكاء الاصطناعي عمل على البيانات. مكتبة pandas تعطيك جداول (DataFrames). الخطوات المعتادة: حمّل ملف CSV، وانظر فيه (head وdescribe)، وتعامل مع القيم الناقصة (احذف أو عوّض)، وصحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد لئلا تسيطر خاصية كبيرة. البيانات الجيدة أفضل من نموذج أعقد.",cap:"مدخلات سيئة = مخرجات سيئة. ارسم البيانات دائمًا قبل أن تثق بها."},
  code:`import pandas as pd
 
 df = pd.read_csv("log.csv", names=["time", "temp", "humidity"])

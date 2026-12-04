@@ -135,7 +135,7 @@ var STEPS=[
  ["home",".area-cards","ثلاثة مسارات: روبوتات، ومدارات، وذكاء اصطناعي. اختر ما تريده، وعلى كل مسار عداد يريك كم أنهيت.","Three tracks, each with a progress bar so you can watch yourself win."],
  ["home",".quick","هذه اختصارات سريعة: NOVA، ووضع الاستماع، واختبار. مثل زر الطوارئ لكن للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
  ["robotics","#boards","هنا الأردوينو والراسبيري باي حقًا. اضغط على أي رقم وسيخبرك ماذا يفعل هذا الجزء. لا خطر من الكهرباء 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
- ["robotics","#quiz-robotics","بعد الدروس جرّب الكويز. خمس أسئلة، وأنا هشجعك لو غلطت… وهشجعك أكتر لو صح.","After the lessons, take the quiz. Five questions. I cheer for wrong answers too."],
+ ["robotics","#quiz-robotics","بعد الدروس جرّب الاختبار. خمسة أسئلة، وسأشجعك إن أخطأت… وسأشجعك أكثر إن أصبت.","After the lessons, take the quiz. Five questions. I cheer for wrong answers too."],
  ["space","#orbits","محاكي المدارات: غيّر الارتفاع وشاهد ماذا يفعل القمر الصناعي. جرّب أن تجعله يسقط… لعبة فقط طبعًا.","The orbit simulator: change the altitude and watch the satellite react. Try to crash it. It's only a game."],
  ["ai","#aiLessons","الذكاء الاصطناعي في بايثون: عروض حية ترى فيها النموذج يتعلم أمامك.","AI in Python: live demos where you watch a model learn in front of you."],
  ["ai","#teacher","وهذه NOVA، معلّمتنا. اسألها أي شيء بالعربية أو الإنجليزية، ولن تملّ منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
@@ -155,7 +155,7 @@ var CHEER_DONE=[
  ["ممتاز! هذا هو التقدم 📈","That's what progress looks like."],
  ["ممتاز! ريّح دقيقتين وبعدين كمّل 😄","Great. Rest two minutes, then continue."]
 ];
-var CHEER_RIGHT=[["صح! 👏","Correct!"],["ضربة معلم 🎯","Right on target."],["إجابة نضيفة ✨","Clean answer."]];
+var CHEER_RIGHT=[["صح! 👏","Correct!"],["ضربة معلم 🎯","Right on target."],["إجابة نظيفة ✨","Clean answer."]];
 var CONSOLE_WRONG=[["لا يهم، الخطأ يعلّم أكثر من الصواب 🙂","No stress, mistakes teach more than hits."],["قريبة! الإجابة الصح متظللة، خدها تمرين 💪","Close! The right one is highlighted. Free practice."]];
 
 var wrap,bud,bub,pAr,pEn,btns,tourIdx=-1,touring=false,spotEl=null,idleT=null,hideT=null,ready=false,clicks=[],doneCount=0,lastToast=0;

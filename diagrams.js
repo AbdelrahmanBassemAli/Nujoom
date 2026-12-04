@@ -61,7 +61,7 @@ const DIAG={
  ${dgT(272,68,"LED",DG_R,10)}
  <path d="M265 86v32H105" fill="none" stroke="${DG_M}" stroke-width="2"/>
  <path d="M252 118h20M256 122h12M259 126h6" stroke="${DG_M}" stroke-width="2"/>
- ${dgT(160,164,l==="ar"?"دايرة الوميض: طرف ← مقاومة ← LED ← أرضي":"blink circuit: pin → resistor → LED → ground",DG_M,11)}`),
+ ${dgT(160,164,l==="ar"?"دائرة الوميض: طرف ← مقاومة ← LED ← أرضي":"blink circuit: pin → resistor → LED → ground",DG_M,11)}`),
 "gpio-button":l=>dgWrap(`
  <path d="M60 30v34" stroke="${DG_G}" stroke-width="2"/>
  ${dgT(60,24,"3.3V",DG_G,10)}
