@@ -1,0 +1,11 @@
+// ======== ROBOTICS helpers
+const sh=(t,k,d=0,l=.4)=>P(t,B(k)+d,l);
+const rbLed=(g,col)=>{const o=Gp(g);const gl=Ci(o,0,0,40,{fill:col,opacity:0});Pg(o,[[-14,-18],[-14,18],[16,0]],{fill:C.pn,stroke:col,'stroke-width':3,'stroke-linejoin':'round'});L(o,16,-18,16,18,{stroke:col,'stroke-width':3});L(o,-36,0,-14,0,{stroke:col,'stroke-width':3});L(o,16,0,38,0,{stroke:col,'stroke-width':3});o.gl=gl;return o};
+const rbRes=(g,col)=>{const o=Gp(g);Pa(o,'M-44 0 L-30 0 L-24 -14 L-12 14 L0 -14 L12 14 L24 -14 L30 0 L44 0',{stroke:col||C.am,'stroke-width':3,'stroke-linejoin':'round'});return o};
+const rbBat=(g,col)=>{const o=Gp(g);L(o,-8,-26,-8,26,{stroke:col||C.gr,'stroke-width':4});L(o,8,-14,8,14,{stroke:col||C.gr,'stroke-width':4});L(o,-30,0,-8,0,{stroke:col||C.gr});L(o,8,0,30,0,{stroke:col||C.gr});Tx(o,'+',-22,-14,18,col||C.gr);return o};
+const rbChip=(g,s,w,h,col,sz)=>{const o=Gp(g);for(let i=0;i<4;i++){R(o,-w/2-8,-h/2+10+i*((h-30)/3),8,10,{rx:2,fill:col});R(o,w/2,-h/2+10+i*((h-30)/3),8,10,{rx:2,fill:col})}R(o,-w/2,-h/2,w,h,{rx:8,fill:C.pn,stroke:col,'stroke-width':2.5});Tx(o,s,0,6,sz||17,'#fff');return o};
+const rbBox=(g,s,col,w=170,h=54,sz=16)=>{const o=Gp(g);R(o,-w/2,-h/2,w,h,{rx:12,fill:C.pn,stroke:col,'stroke-width':2.5});Tx(o,s,0,6,sz,'#fff');return o};
+const rbSq=(x0,y0,w,h,duty,n)=>{let d='M'+x0+' '+(y0+h);const pw=w/n;for(let i=0;i<n;i++){const a=x0+i*pw;d+=` L${a} ${y0} L${a+pw*duty} ${y0} L${a+pw*duty} ${y0+h} L${a+pw} ${y0+h}`}return d};
+const rbCode=(g,lines,x,y,w,sz=18,col)=>{const o=Gp(g);const h=lines.length*(sz+12)+24;R(o,x,y,w,h,{rx:10,fill:'#08112a',stroke:col||C.pb,'stroke-width':2});const ts=lines.map((s,i)=>Tx(o,s,x+18,y+30+i*(sz+12),sz,i%2?C.gr:'#fff','start',{'font-family':'DejaVu Sans Mono','direction':'ltr','unicode-bidi':'isolate'}));o.ts=ts;return o};
+const rbPin=(g,s,x,y)=>{const o=Gp(g);Ci(o,0,0,7,{fill:C.cy});Tx(o,s,0,-14,13,C.dm);tr(o,x,y);return o};
+const rbWire=(g,x1,y1,x2,y2,col)=>L(g,x1,y1,x2,y2,{stroke:col||C.pb,'stroke-width':4});
