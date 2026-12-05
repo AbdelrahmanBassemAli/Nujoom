@@ -73,7 +73,7 @@ R("Ohm's law and resistors","robotics","Ohm's law: V = I × R","قانون أو�
  ["Same push, more resistance, and less current gets through.","الدفعة نفسها مع مقاومة أكبر يعني تيارًا أقل يمر.","think"],
  ["Three letters holding up all of electronics. No pressure.","ثلاثة حروف تحمل الإلكترونيات كلها. دون ضغط.","laugh"]]);
 R("Ohm's law and resistors","robotics","Why an LED needs a resistor","لماذا يحتاج الـLED إلى مقاومة",{k:"flow",r:2,v:"5V",rl:"220Ω",i:"≈ 14 mA"},[
- ["An LED has almost no resistance once it lights, so it would draw too much current and burn out.","مقاومة الـLED شبه صفر بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
+ ["Once an LED lights, its resistance drops sharply, so it would draw too much current and burn out.","تنخفض مقاومة الـLED بشدة بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
  ["With 5 volts and an LED that drops 2, you need 200 ohms. Use 220.","مع 5 فولت وLED يفقد 2، تحتاج 200 أوم. استخدم 220.","point"],
  ["Higher value, dimmer LED, safer circuit. When unsure, start at 330.","قيمة أكبر، إضاءة أخفت، ودائرة أكثر أمانًا. وإن لم تكن متأكدًا فابدأ بـ 330.","laugh"]]);
 R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: ٥ فتحات موصولة",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من ٥ فتحات موصول"]},[
