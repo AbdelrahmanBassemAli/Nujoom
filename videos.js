@@ -228,17 +228,17 @@ const VIDEOS=[
   poster:{en:"media/can-msa-en.jpg",ar:"media/can-msa-ar.jpg"},
   title:{en:"Watch: CanSat telemetry",ar:"شاهد: قمر في علبة (CanSat)"},
   hint:{en:"Narrated short (Arabic, bilingual captions): pressure, temperature and acceleration; the Arduino reads them every second and sends a data packet to the ground.",ar:"درس صوتي قصير: ضغط وحرارة وتسارع؛ الأردوينو يقرؤها كل ثانية ويرسل حزمة بيانات إلى الأرض."}},
- {id:"vid-pid",area:"robotics",before:"boards",sub:"subVidPid",land:1,
+ {id:"vid-pid",area:"robotics",before:"projects",sub:"subVidPid",land:1,
   src:{en:"media/pid-msa-en.mp4",ar:"media/pid-msa-ar.mp4"},
   poster:{en:"media/pid-msa-en.jpg",ar:"media/pid-msa-ar.jpg"},
   title:{en:"Watch: PID control",ar:"شاهد: التحكم PID"},
   hint:{en:"Narrated short (Arabic, bilingual captions): P pushes and overshoots, D calms the shaking, and I removes the remaining offset.",ar:"درس صوتي قصير: P يدفع فيتجاوز الهدف، وD يهدئ الاهتزاز، وI يزيل الانحراف الباقي."}},
- {id:"vid-irq",area:"robotics",before:"boards",sub:"subVidIrq",land:1,
+ {id:"vid-irq",area:"robotics",before:"projects",sub:"subVidIrq",land:1,
   src:{en:"media/irq-msa-en.mp4",ar:"media/irq-msa-ar.mp4"},
   poster:{en:"media/irq-msa-en.jpg",ar:"media/irq-msa-ar.jpg"},
   title:{en:"Watch: interrupts and timers",ar:"شاهد: المقاطعات والمؤقتات"},
   hint:{en:"Narrated short (Arabic, bilingual captions): polling wastes cycles; an interrupt wakes the code at once, and wheel pulses are counted as they arrive.",ar:"درس صوتي قصير: الاستطلاع يضيع الوقت؛ المقاطعة توقظ الكود فورًا، ونبضات العجلة تُعدّ لحظة وصولها."}},
- {id:"vid-kal",area:"robotics",before:"boards",sub:"subVidKal",land:1,
+ {id:"vid-kal",area:"robotics",before:"projects",sub:"subVidKal",land:1,
   src:{en:"media/kal-msa-en.mp4",ar:"media/kal-msa-ar.mp4"},
   poster:{en:"media/kal-msa-en.jpg",ar:"media/kal-msa-ar.jpg"},
   title:{en:"Watch: Kalman filter",ar:"شاهد: مرشح كالمان"},
@@ -342,7 +342,7 @@ const VIDEOS=[
 ];
 const L=()=>(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";
 if(typeof STR!=="undefined"){
- STR.en.subVideo="Video";STR.ar.subVideo="فيديو";
+ STR.en.subVideo="Video: elements";STR.ar.subVideo="فيديو: العناصر";
  STR.en.subVidLeo="Video: LEO";STR.ar.subVidLeo="فيديو: LEO";
  STR.en.subVidMeo="Video: MEO";STR.ar.subVidMeo="فيديو: MEO";
  STR.en.subVidGeo="Video: GEO";STR.ar.subVidGeo="فيديو: GEO";
@@ -436,19 +436,58 @@ const LES={"vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvide
 "vid-prk":"parking-sensor-with-ultrasonic-distance","vid-lnf":"line-following-robot","vid-tpl":"pi-temperature-and-humidity-logger","vid-cam":"pi-camera-motion-alarm","vid-can":"cansat-style-telemetry-probe","vid-pid":"pid-control-making-motors-behave","vid-irq":"interrupts-and-timers","vid-kal":"sensor-fusion-with-a-kalman-filter",
 "vid-c01":"what-is-a-cubesat","vid-c02":"structure-and-sizes","vid-c05":"orbits-and-lifetime","vid-c03":"subsystems-overview","vid-c04":"power-panels-and-batteries","vid-c08":"thermal-design","vid-c06":"communications","vid-c07":"onboard-computer-and-software","vid-c09":"from-idea-to-launch",
 "vid-v01":"why-send-rovers","vid-v02":"mobility-wheels-tracks-or-legs","vid-v03":"the-rocker-bogie-suspension","vid-v04":"power-on-another-world","vid-v05":"rover-senses","vid-v06":"knowing-where-you-are","vid-v07":"slam-mapping-while-moving","vid-v08":"teleop-vs-autonomy","vid-v09":"how-a-drive-actually-happens","vid-v10":"science-tools-and-samples"};
+const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f"}};
+const ABBR=/(?<!\b(?:e\.g|i\.e|vs|Fig|approx|etc|Ch|No|Dr))(?<=[.!?\u061f])\s+(?=[A-Z\u0600-\u06FF0-9(])/;
+function chunkP(p){
+ const out=[];const t=p.textContent.trim();
+ if(p.children.length){const c=p.cloneNode(true);out.push(c);return out}
+ if(/^1\)\s/.test(t)){const ol=document.createElement("ol");ol.className="vt-steps";t.split(/\s+(?=\d\)\s)/).forEach(x=>{const li=document.createElement("li");li.textContent=x.replace(/^\d\)\s*/,"");ol.appendChild(li)});out.push(ol);return out}
+ const ss=t.split(ABBR).filter(Boolean);
+ if(ss.length<3){const c=document.createElement("p");c.textContent=t;out.push(c);return out}
+ const lead=document.createElement("p");lead.className="vt-lead";lead.textContent=ss[0];out.push(lead);
+ const ul=document.createElement("ul");ul.className="vt-pts";ss.slice(1).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});out.push(ul);return out}
 function fillText(sec,v){
  const id=LES[v.id];if(!id)return;
  const area=document.getElementById("area-"+v.area);const les=area&&area.querySelector("#c-"+id);if(!les)return;
  const body=les.querySelector(".l-body");if(!body)return;
  const keep=[...body.children].filter(e=>e.tagName==="P"||(e.tagName==="PRE"&&e.classList.contains("l-code"))||(e.tagName==="SPAN"&&e.classList.contains("l-cap")));
  if(!keep.length)return;
- const l=L();let box=sec.querySelector(".vid-text");
+ const l=L();const T=TX[l]||TX.en;let box=sec.querySelector(".vid-text");
  if(!box){box=document.createElement("div");box.className="vid-text";const wrap=sec.querySelector(".vid-wrap");wrap.insertAdjacentElement("afterend",box)}
- const sig=l+"|"+keep.map(e=>e.textContent).join("").length+"|"+(les.classList.contains("kid")?"k":"");
+ const sig=l+"|"+keep.map(e=>e.textContent).join("").length+"|"+(les.classList.contains("kid")?"k":"")+"|c2";
  if(box.dataset.sig===sig)return;box.dataset.sig=sig;
- box.innerHTML="";const h=document.createElement("h3");h.textContent=l==="ar"?"نص الدرس":"Lesson text";box.appendChild(h);
- keep.forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll("button,[id]").forEach(x=>{if(x.tagName==="BUTTON")x.remove();else x.removeAttribute("id")});box.appendChild(c)});
+ box.innerHTML="";const h=document.createElement("h3");h.textContent=T.lt;box.appendChild(h);
+ keep.forEach(e=>{
+  if(e.tagName==="P"){chunkP(e).forEach(x=>{x.querySelectorAll&&x.querySelectorAll("button,[id]").forEach(y=>{if(y.tagName==="BUTTON")y.remove();else y.removeAttribute("id")});box.appendChild(x)});return}
+  if(e.tagName==="SPAN"){const d=document.createElement("div");d.className="vt-rem";const b=document.createElement("b");b.textContent=T.rem;const sp=document.createElement("span");sp.textContent=e.textContent;d.appendChild(b);d.appendChild(sp);box.appendChild(d);return}
+  const c=e.cloneNode(true);c.querySelectorAll("button,[id]").forEach(x=>{if(x.tagName==="BUTTON")x.remove();else x.removeAttribute("id")});const w=document.createElement("div");w.className="vt-code";const lb=document.createElement("span");lb.className="vt-codel";lb.textContent=T.code;w.appendChild(lb);w.appendChild(c);box.appendChild(w)});
 }
+/* v154: contents list per section, previous/next bar per lesson, robotics lessons in teaching order */
+function go(el){if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function organise(){
+ const rb=document.getElementById("area-robotics");const pr=document.getElementById("vid-prn"),el=document.getElementById("elec");
+ if(rb&&pr&&el&&(pr.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)){
+  const ids=["vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"];
+  const rows=[...rb.querySelectorAll(".vid-panel")].filter(x=>ids.includes(x.id));
+  rows.forEach(x=>pr.parentNode.insertBefore(x,pr));pr.parentNode.insertBefore(el,pr)}
+ const l=L();const T=TX[l]||TX.en;
+ document.querySelectorAll(".vid-toc").forEach(x=>x.remove());
+ const byId={};VIDEOS.forEach(v=>byId[v.id]=v);
+ document.querySelectorAll(".area").forEach(ar=>{
+  const ps=[...ar.querySelectorAll(".vid-panel")].filter(p=>byId[p.id]);
+  const groups=[];ps.forEach(p=>{const g=groups[groups.length-1];if(g&&g[g.length-1].nextElementSibling===p)g.push(p);else groups.push([p])});
+  groups.forEach((g,gi)=>{
+   const toc=document.createElement("nav");toc.className="vid-toc";toc.id="toc-"+ar.id+"-"+gi;toc.setAttribute("aria-label",T.toc);
+   const h=document.createElement("h3");h.textContent=T.toc+" \u00b7 "+g.length;toc.appendChild(h);
+   const ol=document.createElement("ol");
+   g.forEach((p,i)=>{const t=clean(byId[p.id].title[l]);const li=document.createElement("li");const a=document.createElement("button");a.type="button";a.innerHTML="<i></i><span></span>";a.querySelector("i").textContent=i+1;a.querySelector("span").textContent=t.charAt(0).toUpperCase()+t.slice(1);a.addEventListener("click",()=>go(p));li.appendChild(a);ol.appendChild(li)});
+   toc.appendChild(ol);g[0].parentNode.insertBefore(toc,g[0]);
+   g.forEach((p,i)=>{
+    let nv=p.querySelector(".vid-nav");if(nv)nv.remove();
+    nv=document.createElement("div");nv.className="vid-nav";
+    const mk=(txt,fn,dis)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;if(dis)b.disabled=true;else b.addEventListener("click",fn);nv.appendChild(b)};
+    mk(T.prev,()=>go(g[i-1]),i===0);mk(T.top,()=>go(toc));mk(T.next,()=>go(g[i+1]),i===g.length-1);
+    p.appendChild(nv)})})})}
 /* only one video plays at a time */
 document.addEventListener("play",e=>{if(!e.target||e.target.tagName!=="VIDEO")return;document.querySelectorAll("video").forEach(x=>{if(x!==e.target&&!x.paused)x.pause()})},true);
 function mount(v){
@@ -477,7 +516,7 @@ function lazyVid(sec){const vid=sec.querySelector("video");if(!vid)return;
  vid._go=go;IO.observe(vid);
 }
 window.NJVIDEOS=VIDEOS;
-function run(){addSub();VIDEOS.forEach(mount);setTimeout(()=>VIDEOS.forEach(v=>{const sec=document.getElementById(v.id);if(sec)fillText(sec,v)}),120)}
+function run(){addSub();VIDEOS.forEach(mount);organise();setTimeout(()=>{VIDEOS.forEach(v=>{const sec=document.getElementById(v.id);if(sec)fillText(sec,v)});organise()},120)}
 (window.EXT_RENDER=window.EXT_RENDER||[]).push(run);
 run();
 })();
