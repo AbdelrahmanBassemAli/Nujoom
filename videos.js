@@ -128,6 +128,46 @@ const VIDEOS=[
   poster:{en:"media/e08-msa-en.jpg",ar:"media/e08-msa-ar.jpg"},
   title:{en:"Watch: from idea to mission",ar:"شاهد: من الفكرة إلى المهمة"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u01",area:"uae",before:"uaeRoot",sub:"subVidU01",land:1,
+  src:{en:"media/u01-msa-en.mp4",ar:"media/u01-msa-ar.mp4"},
+  poster:{en:"media/u01-msa-en.jpg",ar:"media/u01-msa-ar.jpg"},
+  title:{en:"Watch: the Hope Probe",ar:"شاهد: مسبار الأمل"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u02",area:"uae",before:"uaeRoot",sub:"subVidU02",land:1,
+  src:{en:"media/u02-msa-en.mp4",ar:"media/u02-msa-ar.mp4"},
+  poster:{en:"media/u02-msa-en.jpg",ar:"media/u02-msa-ar.jpg"},
+  title:{en:"Watch: the Rashid rovers",ar:"شاهد: المستكشفان راشد"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u03",area:"uae",before:"uaeRoot",sub:"subVidU03",land:1,
+  src:{en:"media/u03-msa-en.mp4",ar:"media/u03-msa-ar.mp4"},
+  poster:{en:"media/u03-msa-en.jpg",ar:"media/u03-msa-ar.jpg"},
+  title:{en:"Watch: MBRSC satellites",ar:"شاهد: أقمار مركز محمد بن راشد"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u04",area:"uae",before:"uaeRoot",sub:"subVidU04",land:1,
+  src:{en:"media/u04-msa-en.mp4",ar:"media/u04-msa-ar.mp4"},
+  poster:{en:"media/u04-msa-en.jpg",ar:"media/u04-msa-ar.jpg"},
+  title:{en:"Watch: the Space Agency and Strategy 2031",ar:"شاهد: وكالة الفضاء والاستراتيجية 2031"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u05",area:"uae",before:"uaeRoot",sub:"subVidU05",land:1,
+  src:{en:"media/u05-msa-en.mp4",ar:"media/u05-msa-ar.mp4"},
+  poster:{en:"media/u05-msa-en.jpg",ar:"media/u05-msa-ar.jpg"},
+  title:{en:"Watch: Emirati astronauts",ar:"شاهد: رواد الفضاء الإماراتيون"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u06",area:"uae",before:"uaeRoot",sub:"subVidU06",land:1,
+  src:{en:"media/u06-msa-en.mp4",ar:"media/u06-msa-ar.mp4"},
+  poster:{en:"media/u06-msa-en.jpg",ar:"media/u06-msa-ar.jpg"},
+  title:{en:"Watch: the space economy",ar:"شاهد: اقتصاد الفضاء"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u07",area:"uae",before:"uaeRoot",sub:"subVidU07",land:1,
+  src:{en:"media/u07-msa-en.mp4",ar:"media/u07-msa-ar.mp4"},
+  poster:{en:"media/u07-msa-en.jpg",ar:"media/u07-msa-ar.jpg"},
+  title:{en:"Watch: the Asteroid Belt mission",ar:"شاهد: مهمة حزام الكويكبات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-u08",area:"uae",before:"uaeRoot",sub:"subVidU08",land:1,
+  src:{en:"media/u08-msa-en.mp4",ar:"media/u08-msa-ar.mp4"},
+  poster:{en:"media/u08-msa-en.jpg",ar:"media/u08-msa-ar.jpg"},
+  title:{en:"Watch: the Emirates and the Moon",ar:"شاهد: الإمارات والقمر"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"orbvideo",area:"space",before:"orbits",sub:"subVideo",land:1,
   src:{en:"media/s06-msa-en.mp4",ar:"media/s06-msa-ar.mp4"},
   poster:{en:"media/s06-msa-en.jpg",ar:"media/s06-msa-ar.jpg"},
@@ -487,6 +527,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidE06="Video: attitude";STR.ar.subVidE06="فيديو: الاتجاه";
  STR.en.subVidE07="Video: comms";STR.ar.subVidE07="فيديو: الاتصالات";
  STR.en.subVidE08="Video: idea to mission";STR.ar.subVidE08="فيديو: من الفكرة";
+ STR.en.subVidU01="Video: Hope";STR.ar.subVidU01="فيديو: الأمل";
+ STR.en.subVidU02="Video: Rashid";STR.ar.subVidU02="فيديو: راشد";
+ STR.en.subVidU03="Video: satellites";STR.ar.subVidU03="فيديو: الأقمار";
+ STR.en.subVidU04="Video: strategy";STR.ar.subVidU04="فيديو: الاستراتيجية";
+ STR.en.subVidU05="Video: astronauts";STR.ar.subVidU05="فيديو: الرواد";
+ STR.en.subVidU06="Video: economy";STR.ar.subVidU06="فيديو: الاقتصاد";
+ STR.en.subVidU07="Video: asteroids";STR.ar.subVidU07="فيديو: الكويكبات";
+ STR.en.subVidU08="Video: the Moon";STR.ar.subVidU08="فيديو: القمر";
  STR.en.subVidLeo="Video: LEO";STR.ar.subVidLeo="فيديو: LEO";
  STR.en.subVidMeo="Video: MEO";STR.ar.subVidMeo="فيديو: MEO";
  STR.en.subVidGeo="Video: GEO";STR.ar.subVidGeo="فيديو: GEO";
@@ -582,7 +630,8 @@ const LES={"vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvide
 "vid-v01":"why-send-rovers","vid-v02":"mobility-wheels-tracks-or-legs","vid-v03":"the-rocker-bogie-suspension","vid-v04":"power-on-another-world","vid-v05":"rover-senses","vid-v06":"knowing-where-you-are","vid-v07":"slam-mapping-while-moving","vid-v08":"teleop-vs-autonomy","vid-v09":"how-a-drive-actually-happens","vid-v10":"science-tools-and-samples",
 "vid-r01":"what-is-remote-sensing","vid-r02":"sensors-and-platforms","vid-r03":"the-four-resolutions","vid-r04":"bands-and-false-colour-images","vid-r05":"ndvi-and-other-indices","vid-r06":"what-remote-sensing-is-used-for","vid-r07":"getting-real-satellite-data","vid-r08":"reading-a-satellite-image",
 "vid-a01":"mapping-the-night-sky","vid-a02":"the-sun-our-star","vid-a03":"the-moon-and-eclipses","vid-a04":"the-planets-of-the-solar-system","vid-a05":"the-lives-of-stars","vid-a06":"galaxies-and-the-milky-way","vid-a07":"telescopes-how-we-see-farther","vid-a08":"the-expanding-universe",
-"vid-e01":"what-space-engineering-is","vid-e02":"rockets-and-propulsion","vid-e03":"structures-and-materials","vid-e04":"power-systems","vid-e05":"thermal-control","vid-e06":"attitude-determination-and-control","vid-e07":"communications-and-ground-stations","vid-e08":"designing-a-mission"};
+"vid-e01":"what-space-engineering-is","vid-e02":"rockets-and-propulsion","vid-e03":"structures-and-materials","vid-e04":"power-systems","vid-e05":"thermal-control","vid-e06":"attitude-determination-and-control","vid-e07":"communications-and-ground-stations","vid-e08":"designing-a-mission",
+"vid-u01":"the-hope-probe-emirates-mars-mission","vid-u02":"the-rashid-rovers","vid-u03":"mbrsc-and-its-satellites","vid-u04":"the-uae-space-agency-and-the-national-sp","vid-u05":"emirati-astronauts","vid-u06":"the-space-economy-and-careers","vid-u07":"beyond-mars-the-asteroid-belt-mission-an","vid-u08":"the-emirates-and-the-moon"};
 const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code",ot:"Lesson objectives",oi:"By the end of this lesson you should be able to:",ck:"Self-check",ckO:"checks objective",show:"Show answer",of:"of"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f",ot:"أهداف الدرس",oi:"في نهاية الدرس تحقق أنك قادر على:",ck:"اختبر نفسك",ckO:"يقيس الهدف",show:"أظهر الإجابة",of:"من"}};
 const ABBR=/(?<!\b(?:e\.g|i\.e|vs|Fig|approx|etc|Ch|No|Dr))(?<=[.!?\u061f])\s+(?=[A-Z\u0600-\u06FF0-9(])/;
 function chunkP(p){
