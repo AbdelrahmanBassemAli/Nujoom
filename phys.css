@@ -1,0 +1,31 @@
+/* Space Math & Physics (adults) and Number & Force Lab (kids): audience-only tabs, lab and game styles */
+body:not(.kid-on) .areas button[data-area="kphys"],body.kid-on .areas button[data-area="mphys"]{display:none}
+body:not(.kid-on) #bnav button[data-k="kphys"],body.kid-on #bnav button[data-k="mphys"]{display:none}
+.mp-verdict{min-height:1.6em;text-align:center;font-weight:700;margin:4px 0}
+.mp-verdict.r0{color:#ff9d5c}.mp-verdict.r1{color:#2fb97a}.mp-verdict.r2{color:#56b8ff}
+#mpLab .sliders{display:grid;gap:10px}
+#mpLab input[type=range]{width:100%}
+.kp-lab{font-weight:700;margin:6px 0}
+.kp-worlds{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.kp-world{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.kp-world i{width:18px;height:18px;border-radius:50%;background:var(--w);display:inline-block;border:1px solid #0003}
+.kp-world.on{background:#ffd479;color:#2a1a00;border-color:#ffd479}
+.kp-stage{position:relative;height:230px;border-radius:16px;overflow:hidden;background:linear-gradient(#1c1a52,#4a3a9a 70%,#6f55c8);margin:6px 0}
+.kp-stage img{position:absolute;left:50%;bottom:34px;margin-left:-32px;will-change:transform}
+.kp-ground{position:absolute;left:0;right:0;bottom:0;height:34px;border-top:3px solid #0004}
+.kp-out{text-align:center;margin:8px 0;font-size:1.05em}
+.kp-out span{font-weight:700;color:#d9722b}
+.kp-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.kp-opt{padding:14px 10px;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:1.1em;font-weight:700;cursor:pointer;min-height:48px}
+.kp-opt.ok{background:#2fb97a;border-color:#2fb97a;color:#fff}
+.kp-opt.bad{background:#e0584f;border-color:#e0584f;color:#fff}
+.kp-fb{font-weight:700;min-height:1.4em}
+.kp-end{font-size:1.2em;text-align:center}
+@media (max-width:480px){.kp-opts{grid-template-columns:1fr 1fr}}
+/* Kids quiz answers: the generated theme files leave a dark answer background with dark text in Kids mode on the light cards */
+html[data-theme="nebula"] body.kid-on .q-opts button:not(.right){background:#faf7ff}
+html[data-theme="ocean"] body.kid-on .q-opts button:not(.right){background:#f4fcfc}
+html[data-theme="mars"] body.kid-on .q-opts button:not(.right){background:#fbf3e2}
+html[data-theme="emerald"] body.kid-on .q-opts button:not(.right){background:#faf5e6}
+html[data-theme="desert"] body.kid-on .q-opts button:not(.right){background:#fdf6e4}
+html[data-theme] body.kid-on .q-opts button.wrong{background:#ffe1e5;border-color:#e0584f}
