@@ -114,3 +114,52 @@ body:has(.rl-wrap:not([hidden])) #worldEnter,body:has(.rl-wrap:not([hidden])) #w
 .vid-panel.land video{aspect-ratio:16/9;width:min(100%,520px)}
 html[data-theme="light"] .vid-panel.land video{aspect-ratio:16/9;width:min(100%,520px)}
 @media(min-width:900px){.vid-panel.land{grid-template-columns:minmax(320px,460px) 1fr}.vid-panel.land video{width:100%}}
+/* v154: readable lesson text, contents list, prev/next bar */
+.vid-panel{scroll-margin-top:118px}
+.vid-toc{scroll-margin-top:118px;margin:18px 0 14px;padding:16px 18px;border-radius:18px;border:1px solid #56e4ff33;background:#0d1634aa}
+.vid-toc h3{margin:0 0 10px;font-size:16px;color:#56e4ff}
+.vid-toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:700px){.vid-toc ol{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.vid-toc ol{grid-template-columns:1fr 1fr 1fr}}
+.vid-toc button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:start;padding:8px 12px;border-radius:12px;border:1px solid #ffffff1f;background:#ffffff0d;color:inherit;font:600 14px/1.3 inherit;cursor:pointer}
+.vid-toc button:hover,.vid-toc button:focus-visible{border-color:#56e4ff;background:#56e4ff1a}
+.vid-toc button i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:#56e4ff;color:#04210f;font:800 13px/1 inherit;font-style:normal}
+.vid-panel .vid-text{padding:14px 16px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1a;line-height:1.75}
+.vid-panel .vid-text h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #56e4ff44}
+html[lang="ar"] .vid-panel .vid-text h3{letter-spacing:0;text-transform:none;font-size:15px}
+.vid-panel .vid-text p{font-size:16px;margin:0 0 10px;max-width:68ch}
+.vid-panel .vid-text .vt-lead{font-size:17px;font-weight:700;line-height:1.6}
+.vid-panel .vid-text .vt-pts,.vid-panel .vid-text .vt-steps{margin:0 0 12px;padding-inline-start:22px;max-width:68ch;font-size:15.5px}
+.vid-panel .vid-text .vt-pts li,.vid-panel .vid-text .vt-steps li{margin:0 0 7px;padding-inline-start:4px}
+.vid-panel .vid-text .vt-pts li::marker{color:#56e4ff}
+.vid-panel .vid-text .vt-steps li::marker{color:#56e4ff;font-weight:800}
+.vid-panel .vid-text .vt-rem{display:block;margin:8px 0 0;padding:10px 12px;border-inline-start:4px solid #ffd479;border-radius:10px;background:#ffd4791a;font-size:14.5px;line-height:1.6}
+.vid-panel .vid-text .vt-rem b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#ffd479;margin-bottom:2px}
+html[lang="ar"] .vid-panel .vid-text .vt-rem b{letter-spacing:0;text-transform:none;font-size:13px}
+.vid-panel .vid-text .vt-code{margin:10px 0}
+.vid-panel .vid-text .vt-codel{display:block;font:700 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:0 0 4px;direction:ltr;text-align:left}
+.vid-panel .vid-text pre{font-size:13px;line-height:1.55;margin:0;max-height:340px;overflow:auto}
+.vid-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff1a}
+.vid-nav button{flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid #56e4ff55;background:#56e4ff14;color:inherit;font:700 14px/1.2 inherit;cursor:pointer}
+.vid-nav button:disabled{opacity:.35;cursor:default}
+.vid-nav button:not(:disabled):hover{background:#56e4ff2e}
+html[data-theme="light"] .vid-toc{background:#ffffffcc;border-color:#0888b844}
+html[data-theme="light"] .vid-toc h3,html[data-theme="light"] .vid-panel .vid-text h3{color:#0a5f7d;border-color:#0888b855}
+html[data-theme="light"] .vid-toc button{background:#fff;border-color:#16213c22}
+html[data-theme="light"] .vid-toc button i{background:#0a6f94;color:#fff}
+html[data-theme="light"] .vid-panel .vid-text{background:#f5f8fe;border-color:#16213c1f}
+html[data-theme="light"] .vid-panel .vid-text .vt-rem{background:#fff4d6;border-color:#c98a00;color:#3a2c00}
+html[data-theme="light"] .vid-panel .vid-text .vt-rem b{color:#8a5b00}
+html[data-theme="light"] .vid-panel .vid-text .vt-pts li::marker,html[data-theme="light"] .vid-panel .vid-text .vt-steps li::marker{color:#0a6f94}
+html[data-theme="light"] .vid-nav{border-color:#16213c1f}
+html[data-theme="light"] .vid-nav button{background:#fff;border-color:#0888b866}
+@media(min-width:900px){
+ .vid-panel .vid-nav{grid-column:2;grid-row:6}
+ .vid-panel:has(.vid-text) .vid-wrap{grid-row:1 / span 6;position:sticky;top:124px}
+}
+@media(min-width:900px){
+ .vid-panel{grid-template-columns:300px minmax(0,1fr)}
+ .vid-panel.land{grid-template-columns:minmax(320px,460px) minmax(0,1fr)}
+}
+.vid-panel .vid-text,.vid-panel .vid-nav{min-width:0;max-width:100%}
+.vid-panel .vid-text pre,html[data-theme="light"] .vid-panel .vid-text pre{background:#050a1e!important;color:#e6edff;border:1px solid #56e4ff33;border-radius:12px;padding:12px 14px}
