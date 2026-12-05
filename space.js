@@ -84,6 +84,57 @@ function orbitClass(rpAlt,raAlt){
 function kepler(M,e){let E=M;for(let i=0;i<12;i++)E-= (E-e*Math.sin(E)-M)/(1-e*Math.cos(E));return E}
 const pxR=r=>55+125*Math.min(1.45,Math.max(0,(r-RE)/35786)**0.4);
 
+
+Object.assign(STR.en,{
+ fleetTitle:"NASA's science fleet: who is watching what?",
+ fleetIntro:"Dozens of NASA spacecraft are working right now, and many more are being built. This poster places each one near the thing it studies: Earth and its orbit, the Moon, the Sun, Mars, the outer planets and deep space. It was published in July 2024, so some missions have launched or changed since then.",
+ fleetOpen:"Open and zoom",fleetZoomIn:"Zoom in",fleetZoomOut:"Zoom out",fleetClose:"Close",
+ fleetAlt:"NASA poster of the operating and future science fleet, July 2024: spacecraft names placed around Earth, the Moon, the Sun, Mars, Jupiter and Saturn.",
+ fleetReadTitle:"How to read it",
+ fleetKeyEarth:"Earth science",fleetKeyHelio:"Heliophysics (the Sun and space weather)",fleetKeyPlan:"Planetary science",fleetKeyAstro:"Astrophysics (the universe)",fleetKeyBio:"Biological and physical science",
+ fleetRules:"Bold names are future launches. A * means a partner leads the mission, ~ means a commercial partnership, and ° means under review.",
+ fleetQTitle:"Self-check",
+ fleetQ1:"A mission is written in yellow. What does it study?",fleetA1:"The Sun and space weather (heliophysics).",
+ fleetQ2:"How can you tell a spacecraft has not launched yet?",fleetA2:"Its name is in bold.",
+ fleetQ3:"Why are Earth science missions drawn around the Earth and along the ISS orbit?",fleetA3:"They circle Earth in low orbits, so they can watch the land, ocean and air.",
+ fleetShow:"Show answer",
+ fleetCredit:"Credit: NASA / Jenny Mottar. NASA content is generally not copyrighted in the US and may be used for education with NASA credited; this use does not imply NASA endorsement.",
+ fleetLatest:"Latest version on NASA Science",fleetGuide:"NASA image usage guidelines"});
+Object.assign(STR.ar,{
+ fleetTitle:"أسطول ناسا العلمي: من يراقب ماذا؟",
+ fleetIntro:"عشرات المركبات الفضائية التابعة لناسا تعمل الآن، والمزيد قيد البناء. تضع هذه اللوحة كل مهمة قرب ما تدرسه: الأرض ومدارها، والقمر، والشمس، والمريخ، والكواكب الخارجية، والفضاء العميق. نُشرت اللوحة في يوليو 2024، لذا قد تكون بعض المهمات قد أُطلقت أو تغيّرت منذ ذلك الوقت.",
+ fleetOpen:"افتح وكبّر",fleetZoomIn:"تكبير",fleetZoomOut:"تصغير",fleetClose:"إغلاق",
+ fleetAlt:"لوحة ناسا لأسطول المهمات العلمية العاملة والمستقبلية، يوليو 2024: أسماء المركبات موزعة حول الأرض والقمر والشمس والمريخ والمشتري وزحل.",
+ fleetReadTitle:"كيف تقرأ اللوحة",
+ fleetKeyEarth:"علوم الأرض",fleetKeyHelio:"فيزياء الشمس (الشمس وطقس الفضاء)",fleetKeyPlan:"علوم الكواكب",fleetKeyAstro:"الفيزياء الفلكية (الكون)",fleetKeyBio:"العلوم الحيوية والفيزيائية",
+ fleetRules:"الأسماء بالخط العريض هي مهمات ستُطلق مستقبلًا. علامة * تعني أن شريكًا يقود المهمة، و~ تعني شراكة تجارية، و° تعني قيد المراجعة.",
+ fleetQTitle:"اختبر نفسك",
+ fleetQ1:"كُتبت مهمة باللون الأصفر. ماذا تدرس؟",fleetA1:"الشمس وطقس الفضاء (فيزياء الشمس).",
+ fleetQ2:"كيف تعرف أن مركبة لم تُطلق بعد؟",fleetA2:"اسمها مكتوب بالخط العريض.",
+ fleetQ3:"لماذا رُسمت مهمات علوم الأرض حول الأرض وعلى طول مدار محطة الفضاء الدولية؟",fleetA3:"لأنها تدور حول الأرض في مدارات منخفضة، فتراقب اليابسة والمحيطات والهواء.",
+ fleetShow:"أظهر الإجابة",
+ fleetCredit:"المصدر: NASA / Jenny Mottar. محتوى ناسا لا يخضع عمومًا لحقوق النشر في الولايات المتحدة ويجوز استخدامه للتعليم مع ذكر ناسا، ولا يعني هذا الاستخدام تأييد ناسا.",
+ fleetLatest:"أحدث نسخة على موقع NASA Science",fleetGuide:"إرشادات استخدام صور ناسا"});
+const FLEET_SRC="https://science.nasa.gov/resource/science-mission-fleet/",FLEET_GUIDE="https://www.nasa.gov/nasa-brand-center/images-and-media/",FLEET_IMG="assets/img/nasa-science-fleet-2024-07.jpg";
+function renderFleet(){
+  const el=document.getElementById("fleetBody");if(!el)return;
+  const key=[["#3ddc84","fleetKeyEarth"],["#ffd54a","fleetKeyHelio"],["#b39ddb","fleetKeyPlan"],["#4fc3f7","fleetKeyAstro"],["#ff9a4d","fleetKeyBio"]];
+  el.innerHTML=`<button type="button" class="fleet-img" id="fleetOpen" aria-label="${t("fleetOpen")}"><img src="${FLEET_IMG}" alt="${t("fleetAlt")}" loading="lazy" width="1280" height="720"><span class="fleet-zoom">🔍 ${t("fleetOpen")}</span></button>
+  <h3>${t("fleetReadTitle")}</h3>
+  <ul class="fleet-key">${key.map(([c,s])=>`<li><i style="background:${c}"></i>${t(s)}</li>`).join("")}</ul>
+  <p>${t("fleetRules")}</p>
+  <h3>${t("fleetQTitle")}</h3>
+  ${[1,2,3].map(n=>`<details class="fleet-q"><summary>${t("fleetQ"+n)} <small>${t("fleetShow")}</small></summary><p>${t("fleetA"+n)}</p></details>`).join("")}
+  <p class="note">${t("fleetCredit")}<br><a href="${FLEET_SRC}" target="_blank" rel="noopener">${t("fleetLatest")}</a> · <a href="${FLEET_GUIDE}" target="_blank" rel="noopener">${t("fleetGuide")}</a></p>`;
+  document.getElementById("fleetOpen").addEventListener("click",openFleetZoom);
+}
+function openFleetZoom(){
+  openModal(`<div class="fz"><div class="fz-bar"><button type="button" data-z="-1" aria-label="${t("fleetZoomOut")}">−</button><button type="button" data-z="1" aria-label="${t("fleetZoomIn")}">+</button></div><div class="fz-scroll" dir="ltr"><img src="${FLEET_IMG}" alt="${t("fleetAlt")}"></div><p class="fz-cap">NASA / Jenny Mottar · <a href="${FLEET_SRC}" target="_blank" rel="noopener">${t("fleetLatest")}</a></p></div>`,"wide");
+  const im=document.querySelector(".fz-scroll img");let z=1;
+  const set=n=>{z=Math.max(1,Math.min(3,n));im.style.width=(z*100)+"%";im.parentNode.style.cursor=z>1?"grab":"zoom-in"};
+  document.querySelectorAll(".fz-bar button").forEach(b=>b.addEventListener("click",()=>set(z+ +b.dataset.z)));
+  im.addEventListener("click",()=>set(z>=3?1:z+1));set(1);
+}
 function buildSpace(){
   const root=document.getElementById("spaceRoot");
   root.innerHTML=`
@@ -107,7 +158,8 @@ function buildSpace(){
     <div class="readouts" id="gRead"></div>
     <p class="note" data-i18n="gNote"></p>
   </section>
-  <section class="panel"><h2 data-i18n="conceptsTitle"></h2><div class="lessons" id="spConcepts"></div></section>`;
+  <section class="panel"><h2 data-i18n="conceptsTitle"></h2><div class="lessons" id="spConcepts"></div></section>
+  <section class="panel" id="fleet"><h2 data-i18n="fleetTitle"></h2><p class="hint" data-i18n="fleetIntro"></p><div id="fleetBody"></div></section>`;
   orbCtx=fitCanvas(document.getElementById("orbCanvas"),OW,OH);
   gCtx=fitCanvas(document.getElementById("gCanvas"),GW,GH);
   const rpIn=document.getElementById("rpIn"),raIn=document.getElementById("raIn");
@@ -129,7 +181,7 @@ function renderSpace(){
   document.querySelectorAll("#gMode button").forEach(b=>b.addEventListener("click",()=>{gMode=+b.dataset.m;renderSpace();gDraw()}));
   mountAcc(document.getElementById("orbTypes"),ORBTYPES,-1);
   mountAcc(document.getElementById("spConcepts"),CONCEPTS,-1);
-  orbReadout();gDraw();
+  renderFleet();orbReadout();gDraw();
 }
 function orbElems(){const rp=RE+orb.rp,ra=RE+orb.ra,a=(rp+ra)/2,e=(ra-rp)/(ra+rp),T=2*Math.PI*Math.sqrt(a**3/MU);return{rp,ra,a,e,T}}
 function orbReadout(){
