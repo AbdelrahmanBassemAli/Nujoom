@@ -428,6 +428,29 @@ function addSub(){try{
  for(let i=VIDEOS.length-1;i>=0;i--){const v=VIDEOS[i];const s=SUB[v.area];
   if(s&&!s.some(x=>x[0]==="#"+v.id))s.unshift(["#"+v.id,v.sub]);}
 }catch(e){}}
+/* v153: each video shows its own lesson text beside/under it (copied from the lesson below; no new text) */
+const LES={"vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety",
+"vid-ohm":"ohm-s-law-and-resistors","vid-brd":"breadboard-basics","vid-pwr":"power-and-safety-rules","vid-sig":"digital-vs-analog-signals","vid-pwm":"pwm-faking-analog-with-a-digital-pin","vid-bus":"talking-to-chips-uart-i2c-and-spi","vid-mot":"motors-and-drivers","vid-btn":"buttons-pull-ups-and-debouncing","vid-nlt":"night-light-with-a-light-sensor",
+"vid-prn":"hello-space-your-first-program","vid-var":"variables-naming-things","vid-loo":"loops-do-it-again","vid-fun":"functions-your-own-commands","vid-gio":"gpio-python-meets-hardware","vid-inp":"button-input-reading-the-world",
+"vid-mlw":"what-is-machine-learning","vid-npy":"data-with-numpy","vid-reg":"your-first-model-linear-regression","vid-knn":"classification-with-k-nn","vid-ovr":"overfitting-memorising-is-not-learning","vid-ano":"space-project-spot-a-bad-sensor-reading","vid-ocv":"seeing-with-opencv","vid-net":"a-tiny-neural-network",
+"vid-prk":"parking-sensor-with-ultrasonic-distance","vid-lnf":"line-following-robot","vid-tpl":"pi-temperature-and-humidity-logger","vid-cam":"pi-camera-motion-alarm","vid-can":"cansat-style-telemetry-probe","vid-pid":"pid-control-making-motors-behave","vid-irq":"interrupts-and-timers","vid-kal":"sensor-fusion-with-a-kalman-filter",
+"vid-c01":"what-is-a-cubesat","vid-c02":"structure-and-sizes","vid-c05":"orbits-and-lifetime","vid-c03":"subsystems-overview","vid-c04":"power-panels-and-batteries","vid-c08":"thermal-design","vid-c06":"communications","vid-c07":"onboard-computer-and-software","vid-c09":"from-idea-to-launch",
+"vid-v01":"why-send-rovers","vid-v02":"mobility-wheels-tracks-or-legs","vid-v03":"the-rocker-bogie-suspension","vid-v04":"power-on-another-world","vid-v05":"rover-senses","vid-v06":"knowing-where-you-are","vid-v07":"slam-mapping-while-moving","vid-v08":"teleop-vs-autonomy","vid-v09":"how-a-drive-actually-happens","vid-v10":"science-tools-and-samples"};
+function fillText(sec,v){
+ const id=LES[v.id];if(!id)return;
+ const area=document.getElementById("area-"+v.area);const les=area&&area.querySelector("#c-"+id);if(!les)return;
+ const body=les.querySelector(".l-body");if(!body)return;
+ const keep=[...body.children].filter(e=>e.tagName==="P"||(e.tagName==="PRE"&&e.classList.contains("l-code"))||(e.tagName==="SPAN"&&e.classList.contains("l-cap")));
+ if(!keep.length)return;
+ const l=L();let box=sec.querySelector(".vid-text");
+ if(!box){box=document.createElement("div");box.className="vid-text";const wrap=sec.querySelector(".vid-wrap");wrap.insertAdjacentElement("afterend",box)}
+ const sig=l+"|"+keep.map(e=>e.textContent).join("").length+"|"+(les.classList.contains("kid")?"k":"");
+ if(box.dataset.sig===sig)return;box.dataset.sig=sig;
+ box.innerHTML="";const h=document.createElement("h3");h.textContent=l==="ar"?"نص الدرس":"Lesson text";box.appendChild(h);
+ keep.forEach(e=>{const c=e.cloneNode(true);c.querySelectorAll("button,[id]").forEach(x=>{if(x.tagName==="BUTTON")x.remove();else x.removeAttribute("id")});box.appendChild(c)});
+}
+/* only one video plays at a time */
+document.addEventListener("play",e=>{if(!e.target||e.target.tagName!=="VIDEO")return;document.querySelectorAll("video").forEach(x=>{if(x!==e.target&&!x.paused)x.pause()})},true);
 function mount(v){
  const area=document.getElementById("area-"+v.area);if(!area)return;
  let sec=document.getElementById(v.id);
@@ -443,7 +466,7 @@ function mount(v){
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
   <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l]}${q}" data-src="${kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l]}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
- lazyVid(sec);
+ lazyVid(sec);fillText(sec,v);
 }
 /* load poster + source only when the panel is near the screen; preload none = no video bytes until Play */
 let IO=null;
@@ -454,7 +477,7 @@ function lazyVid(sec){const vid=sec.querySelector("video");if(!vid)return;
  vid._go=go;IO.observe(vid);
 }
 window.NJVIDEOS=VIDEOS;
-function run(){addSub();VIDEOS.forEach(mount)}
+function run(){addSub();VIDEOS.forEach(mount);setTimeout(()=>VIDEOS.forEach(v=>{const sec=document.getElementById(v.id);if(sec)fillText(sec,v)}),120)}
 (window.EXT_RENDER=window.EXT_RENDER||[]).push(run);
 run();
 })();
