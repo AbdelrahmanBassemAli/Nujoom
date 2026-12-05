@@ -56,7 +56,7 @@ const ADV_KEYS={};Object.values(ADV).flat().forEach(l=>ADV_KEYS[l.en.title]=1);
 
 /* ---------- quiz: tag levels, add advanced questions ---------- */
 if(typeof QUIZ!=="undefined"){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
   const AQ={
   robotics:[
   {l:"a",en:{q:"Why keep interrupt service routines short?",o:["To avoid missing the next event","To save battery only","Shorter code compiles","No reason"]},ar:{q:"لماذا يجب أن تكون شيفرة المقاطعة (ISR) قصيرة؟",o:["لئلا نفوّت الحدث التالي","لنوفر البطارية فقط","الشيفرة القصيرة تُترجم أسرع","لا سبب"]},a:0},
@@ -82,7 +82,7 @@ if(typeof QUIZ!=="undefined"){
 }
 
 /* ---------- level picking ---------- */
-const TRACKS=["robotics","space","ai","cubesat","rover","rsense","astro","speng"];
+const TRACKS=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"];
 const current=()=>{try{return localStorage.getItem("lab-level")||"all"}catch(e){return "all"}};
 window.LEVELS={
   current,
