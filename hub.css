@@ -173,7 +173,7 @@ html[dir=rtl] .brand,html[dir=rtl] .cont-btn,html[dir=rtl] .search{direction:rtl
 .fleet-zoom{position:absolute;inset-inline-end:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px}
 .fleet-key{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
 .fleet-key li{display:flex;align-items:center;gap:10px}.fleet-key i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35)}
-.fleet-q{margin:8px 0;border:1px solid var(--line,#2a3550);border-radius:10px;padding:10px 12px}.fleet-q summary{cursor:pointer;font-weight:600}.fleet-q summary small{color:var(--cyan);font-weight:400;margin-inline-start:8px}.fleet-q p{margin:8px 0 0}
+.fleet-q{margin:8px 0;border:1px solid var(--line,#2a3550);border-radius:10px;padding:10px 12px}.fleet-q summary{cursor:pointer;font-weight:600}.fleet-q summary small{color:#0a6aa6;font-weight:400;margin-inline-start:8px}.fleet-q p{margin:8px 0 0}
 .fz-bar{display:flex;gap:8px;margin-bottom:8px}.fz-bar button{width:44px;height:44px;font-size:22px;border-radius:10px}
 .fz-scroll{overflow:auto;max-height:68vh;border-radius:10px;background:#000;-webkit-overflow-scrolling:touch}.fz-scroll img{display:block;max-width:none;width:100%;height:auto}
 .fz-cap{font-size:13px;color:var(--muted);margin:8px 0 0}.fz-cap a{color:var(--cyan)}
