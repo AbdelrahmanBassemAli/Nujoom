@@ -158,6 +158,7 @@ function areaStats(a){
 
 /* ---------- home ---------- */
 const AREA_PHOTO={robotics:"uno",space:"iss",cubesat:"cubesat"};
+const RS_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="rsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1e"/><stop offset="1" stop-color="#0e2a4a"/></linearGradient><radialGradient id="rse" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#2a7a4a"/><stop offset=".6" stop-color="#1a4a6a"/><stop offset="1" stop-color="#0a1e3a"/></radialGradient></defs><rect width="320" height="180" fill="url(#rsg)"/><circle cx="60" cy="30" r="1.4" fill="#fff" opacity=".8"/><circle cx="120" cy="18" r="1" fill="#fff" opacity=".6"/><circle cx="220" cy="26" r="1.2" fill="#fff" opacity=".7"/><circle cx="280" cy="44" r="1" fill="#fff" opacity=".5"/><circle cx="30" cy="70" r="1" fill="#fff" opacity=".5"/><circle cx="160" cy="215" r="95" fill="url(#rse)"/><path d="M80 150a95 95 0 0 1 160 0" fill="none" stroke="#56e4ff" stroke-width="1.5" opacity=".7"/><g stroke="#e8edf5" stroke-width="2.5" fill="none" stroke-linecap="round"><rect x="226" y="62" width="16" height="10" rx="2" fill="#e8edf5"/><path d="M226 67h-14m30 0h14M234 62V52m0 20v8"/><rect x="206" y="63" width="8" height="8" fill="#56b6ff" stroke="none"/><rect x="254" y="63" width="8" height="8" fill="#56b6ff" stroke="none"/></g><path d="M234 74L120 160M234 74l60 86" stroke="#56e4ff" stroke-width="1" opacity=".45" stroke-dasharray="4 4" fill="none"/></svg>`;
 const NEURAL=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="nn" x1="0" x2="1"><stop offset="0" stop-color="#56e4ff"/><stop offset="1" stop-color="#ac8bff"/></linearGradient></defs><rect width="320" height="180" fill="#0a1230"/>
 ${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,105],[210,150],[285,90]].map(()=>"").join("")}
 <g stroke="url(#nn)" stroke-width="1.2" opacity=".5">${(()=>{const L=[[[50,40],[50,90],[50,140]],[[130,25],[130,70],[130,110],[130,155]],[[210,55],[210,105],[210,150]],[[285,90]]];let s="";for(let i=0;i<3;i++)for(const a of L[i])for(const b of L[i+1])s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;return s})()}</g>
@@ -172,7 +173,7 @@ function renderHome(){
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
   const cards=["robotics","space","ai","cubesat","rover","rsense"].map(a=>{
     const key=a[0].toUpperCase()+a.slice(1);
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:NEURAL;
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:NEURAL;
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
       <div class="ac-media">${media}</div>
