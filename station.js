@@ -15,20 +15,24 @@ inner.appendChild(h);
 var row=D.createElement("div");row.className="st-sheet-row";inner.appendChild(row);
 row.appendChild(tools);
 ["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)row.appendChild(b)});
-/* Theme choice: Space (default) or Emerald (emerald / cream / canary) */
+/* Theme choice: Space (default), Emerald or Mars */
 var trow=D.createElement("div");trow.className="st-theme";
 var tl=D.createElement("span");tl.className="st-theme-l";
-var tb1=D.createElement("button");tb1.type="button";tb1.className="st-tb";tb1.dataset.t="space";
-var tb2=D.createElement("button");tb2.type="button";tb2.className="st-tb";tb2.dataset.t="emerald";
-trow.appendChild(tl);trow.appendChild(tb1);trow.appendChild(tb2);inner.appendChild(trow);
-function emr(){return !!(window.NJTHEME&&NJTHEME.isEmerald&&NJTHEME.isEmerald())}
-function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Theme";tb1.textContent=a?"\u0641\u0636\u0627\u0626\u064a":"Space";tb2.textContent=a?"\u0632\u0645\u0631\u062f\u064a":"Emerald";var e=emr();tb1.setAttribute("aria-pressed",e?"false":"true");tb2.setAttribute("aria-pressed",e?"true":"false");if(typeof qb!=="undefined"){qb.classList.toggle("on",e);qb.setAttribute("aria-label",e?(a?"\u0627\u0644\u0631\u062c\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u062b\u064a\u0645 \u0627\u0644\u0641\u0636\u0627\u0626\u064a":"Back to the space theme"):(a?"\u0627\u0644\u062b\u064a\u0645 \u0627\u0644\u0632\u0645\u0631\u062f\u064a":"Emerald theme"));qb.title=qb.getAttribute("aria-label")}}
-function setT(on){if(window.NJTHEME&&NJTHEME.emerald)NJTHEME.emerald(on);tlab()}
-tb1.addEventListener("click",function(){setT(false)});tb2.addEventListener("click",function(){setT(true)});
+var tbs={};["space","emerald","mars"].forEach(function(k){var b=D.createElement("button");b.type="button";b.className="st-tb";b.dataset.t=k;b.addEventListener("click",function(){setT(k)});tbs[k]=b});
+trow.appendChild(tl);["space","emerald","mars"].forEach(function(k){trow.appendChild(tbs[k])});inner.appendChild(trow);
+var NM={space:["Space","\u0641\u0636\u0627\u0626\u064a"],emerald:["Emerald","\u0632\u0645\u0631\u062f\u064a"],mars:["Mars","\u0627\u0644\u0645\u0631\u064a\u062e"]};
+function cur(){return window.NJTHEME&&NJTHEME.name?NJTHEME.name():"space"}
+function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Theme";var c=cur();
+ ["space","emerald","mars"].forEach(function(k){tbs[k].textContent=NM[k][a?1:0];tbs[k].setAttribute("aria-pressed",k===c?"true":"false")});
+ if(typeof qb!=="undefined"){qb.classList.toggle("on",c!=="space");qb.dataset.t=c;
+  var nx=c==="space"?"emerald":c==="emerald"?"mars":"space";
+  var lbl=(a?"\u0627\u0644\u062b\u064a\u0645: ":"Theme: ")+NM[c][a?1:0]+(a?" \u2190 ":" \u2192 ")+NM[nx][a?1:0];
+  qb.setAttribute("aria-label",lbl);qb.title=lbl}}
+function setT(k){if(window.NJTHEME&&NJTHEME.choose)NJTHEME.choose(k);tlab()}
 D.body.appendChild(sheet);
 var gear=mk("st-gear",G,"Settings"),prof=mk("st-prof",U,"Profile");
 var Q='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 2.2 6.5 5.4 6.5 9a6.5 6.5 0 0 1-13 0c0-3.6 2-6.8 6.5-9z"/><path d="M12 8v13"/></svg>';
-var qb=mk("st-emr",Q,"Emerald theme");qb.addEventListener("click",function(){setT(!emr())});
+var qb=mk("st-emr",Q,"Theme");qb.addEventListener("click",function(){if(window.NJTHEME)NJTHEME.cycle();tlab()});
 var wrap=D.createElement("div");wrap.className="st-hbtns";wrap.appendChild(qb);wrap.appendChild(gear);wrap.appendChild(prof);top.appendChild(wrap);
 function lab(){hb.textContent=ar()?"\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a":"Settings";gear.setAttribute("aria-label",hb.textContent);prof.setAttribute("aria-label",ar()?"\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a":"Profile")}
 lab();tlab();

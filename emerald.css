@@ -62,7 +62,7 @@ html[data-theme="emerald"] .vid-toc h3{color:#0c3326}
 .st-theme-l{font-weight:700;font-size:14px;margin-inline-end:4px}
 .st-tb{border:1.5px solid #56a8ff;background:transparent;color:inherit;border-radius:999px;padding:9px 18px;font:700 14px/1 inherit;cursor:pointer;min-height:40px}
 .st-tb[aria-pressed="true"]{background:#56e4ff;color:#04121f;border-color:#56e4ff}
-.st-hbtn.st-emr{color:#5ef0b8}
+.st-hbtn.st-emr{color:#ffc27a}
 .st-hbtn.st-emr.on{background:#ffd60a;color:#0c3326}
 html[data-theme="emerald"] .st-tb{border-color:#ffd60a99;color:#f3ebd2}
 html[data-theme="emerald"] .st-tb[aria-pressed="true"]{background:#ffd60a;color:#0c3326;border-color:#ffd60a}
