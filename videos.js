@@ -529,7 +529,7 @@ function fillText(sec,v){
 }
 function objGet(id,i){try{return localStorage.getItem("nj-obj-"+id+"-"+i)==="1"}catch(e){return false}}
 function objSet(id,i,v){try{v?localStorage.setItem("nj-obj-"+id+"-"+i,"1"):localStorage.removeItem("nj-obj-"+id+"-"+i)}catch(e){}}
-function objDone(id){const o=window.LOBJ&&window.LOBJ[id];if(!o)return false;const n=o.en.o.length;for(let i=0;i<n;i++)if(!objGet(id,i))return false;return true}
+function objDone(id){const o=window.LOBJ&&window.LOBJ[id];if(!o||!o.en||!o.en.o)return false;const n=o.en.o.length;for(let i=0;i<n;i++)if(!objGet(id,i))return false;return true}
 /* v154: contents list per section, previous/next bar per lesson, robotics lessons in teaching order */
 function go(el){if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function organise(){
