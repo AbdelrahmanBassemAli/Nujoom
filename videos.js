@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "49";
+const VIDEO_V = "50";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -47,6 +47,46 @@ const VIDEOS=[
   src:{en:"media/r08-msa-en.mp4",ar:"media/r08-msa-ar.mp4"},
   poster:{en:"media/r08-msa-en.jpg",ar:"media/r08-msa-ar.jpg"},
   title:{en:"Watch: reading a satellite image",ar:"شاهد: قراءة صورة قمر صناعي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a01",area:"astro",before:"astroRoot",sub:"subVidA01",land:1,
+  src:{en:"media/t01-msa-en.mp4",ar:"media/t01-msa-ar.mp4"},
+  poster:{en:"media/t01-msa-en.jpg",ar:"media/t01-msa-ar.jpg"},
+  title:{en:"Watch: Mapping the night sky",ar:"شاهد: رسم خريطة سماء الليل"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a02",area:"astro",before:"astroRoot",sub:"subVidA02",land:1,
+  src:{en:"media/t02-msa-en.mp4",ar:"media/t02-msa-ar.mp4"},
+  poster:{en:"media/t02-msa-en.jpg",ar:"media/t02-msa-ar.jpg"},
+  title:{en:"Watch: the Sun, our star",ar:"شاهد: الشمس، نجمنا"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a03",area:"astro",before:"astroRoot",sub:"subVidA03",land:1,
+  src:{en:"media/t03-msa-en.mp4",ar:"media/t03-msa-ar.mp4"},
+  poster:{en:"media/t03-msa-en.jpg",ar:"media/t03-msa-ar.jpg"},
+  title:{en:"Watch: the Moon and eclipses",ar:"شاهد: القمر والكسوف"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a04",area:"astro",before:"astroRoot",sub:"subVidA04",land:1,
+  src:{en:"media/t04-msa-en.mp4",ar:"media/t04-msa-ar.mp4"},
+  poster:{en:"media/t04-msa-en.jpg",ar:"media/t04-msa-ar.jpg"},
+  title:{en:"Watch: the solar system",ar:"شاهد: المجموعة الشمسية"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a05",area:"astro",before:"astroRoot",sub:"subVidA05",land:1,
+  src:{en:"media/t05-msa-en.mp4",ar:"media/t05-msa-ar.mp4"},
+  poster:{en:"media/t05-msa-en.jpg",ar:"media/t05-msa-ar.jpg"},
+  title:{en:"Watch: the lives of stars",ar:"شاهد: حياة النجوم"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a06",area:"astro",before:"astroRoot",sub:"subVidA06",land:1,
+  src:{en:"media/t06-msa-en.mp4",ar:"media/t06-msa-ar.mp4"},
+  poster:{en:"media/t06-msa-en.jpg",ar:"media/t06-msa-ar.jpg"},
+  title:{en:"Watch: galaxies",ar:"شاهد: المجرات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a07",area:"astro",before:"astroRoot",sub:"subVidA07",land:1,
+  src:{en:"media/t07-msa-en.mp4",ar:"media/t07-msa-ar.mp4"},
+  poster:{en:"media/t07-msa-en.jpg",ar:"media/t07-msa-ar.jpg"},
+  title:{en:"Watch: telescopes",ar:"شاهد: التلسكوبات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-a08",area:"astro",before:"astroRoot",sub:"subVidA08",land:1,
+  src:{en:"media/t08-msa-en.mp4",ar:"media/t08-msa-ar.mp4"},
+  poster:{en:"media/t08-msa-en.jpg",ar:"media/t08-msa-ar.jpg"},
+  title:{en:"Watch: the expanding universe",ar:"شاهد: الكون المتوسع"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"orbvideo",area:"space",before:"orbits",sub:"subVideo",land:1,
   src:{en:"media/s06-msa-en.mp4",ar:"media/s06-msa-ar.mp4"},
@@ -391,6 +431,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidR06="Video: uses";STR.ar.subVidR06="فيديو: الاستخدامات";
  STR.en.subVidR07="Video: real data";STR.ar.subVidR07="فيديو: بيانات حقيقية";
  STR.en.subVidR08="Video: read an image";STR.ar.subVidR08="فيديو: قراءة صورة";
+ STR.en.subVidA01="Video: the night sky";STR.ar.subVidA01="فيديو: خريطة السماء";
+ STR.en.subVidA02="Video: the Sun";STR.ar.subVidA02="فيديو: الشمس";
+ STR.en.subVidA03="Video: the Moon";STR.ar.subVidA03="فيديو: القمر";
+ STR.en.subVidA04="Video: planets";STR.ar.subVidA04="فيديو: الكواكب";
+ STR.en.subVidA05="Video: star lives";STR.ar.subVidA05="فيديو: حياة النجوم";
+ STR.en.subVidA06="Video: galaxies";STR.ar.subVidA06="فيديو: المجرات";
+ STR.en.subVidA07="Video: telescopes";STR.ar.subVidA07="فيديو: التلسكوبات";
+ STR.en.subVidA08="Video: expansion";STR.ar.subVidA08="فيديو: التوسع";
  STR.en.subVidLeo="Video: LEO";STR.ar.subVidLeo="فيديو: LEO";
  STR.en.subVidMeo="Video: MEO";STR.ar.subVidMeo="فيديو: MEO";
  STR.en.subVidGeo="Video: GEO";STR.ar.subVidGeo="فيديو: GEO";
