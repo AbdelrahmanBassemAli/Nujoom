@@ -73,7 +73,7 @@
   });
 
   /* Follow the system only while the user has not chosen explicitly. */
-  if(mq.addEventListener)mq.addEventListener("change",e=>{if(!stored())apply(e.matches?"light":"dark")});
+  if(mq.addEventListener)mq.addEventListener("change",e=>{if(!stored()&&ALT.indexOf(current())===-1)apply(e.matches?"light":"dark")});
 
   /* Keep the button label in the active language. */
   new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:["lang"]});
