@@ -59,6 +59,11 @@
 .vid-panel .vid-wrap{display:flex;justify-content:center;margin:14px 0 6px}
 .vid-panel video{width:min(100%,340px);aspect-ratio:9/16;max-height:78vh;border-radius:20px;background:#050a1c;border:1px solid #ffffff22;box-shadow:0 14px 40px #0009,0 0 0 1px #56e4ff33;object-fit:contain}
 .vid-panel .vid-credit{text-align:center;font-size:12px;opacity:.6;margin:6px 0 0}
+.vid-panel .vid-text{margin:10px 0 0;text-align:start;line-height:1.6}
+.vid-panel .vid-text h3{margin:0 0 6px;font-size:15px;color:#56e4ff}
+.vid-panel .vid-text p{margin:0 0 8px;font-size:15px}
+.vid-panel .vid-text pre{overflow-x:auto;max-width:100%;direction:ltr;text-align:left;font-size:12.5px;margin:8px 0}
+.vid-panel .vid-text .l-cap{display:block;font-size:13px;opacity:.8;margin:4px 0 0}
 @media(min-width:900px){
  .vid-panel{display:grid;grid-template-columns:300px 1fr;column-gap:34px;align-items:center}
  .vid-panel h2,.vid-panel .hint,.vid-panel .vid-credit{grid-column:2;text-align:start}
@@ -66,6 +71,11 @@
  .vid-panel h2{grid-row:2}.vid-panel .hint{grid-row:3}.vid-panel .vid-credit{grid-row:4}
  .vid-panel .vid-wrap{grid-column:1;grid-row:1 / -1;margin:0}
  .vid-panel video{width:300px}
+ /* v153: lesson text sits in the right column with the title */
+ .vid-panel:has(.vid-text){grid-template-rows:auto auto auto auto 1fr;align-items:start}
+ .vid-panel:has(.vid-text) h2{grid-row:1}.vid-panel:has(.vid-text) .vid-seq{grid-column:2;grid-row:2;margin:0 0 6px}.vid-panel:has(.vid-text) .hint{grid-row:3}.vid-panel:has(.vid-text) .vid-credit{grid-row:5;text-align:start}
+ .vid-panel .vid-text{grid-column:2;grid-row:4;margin:6px 0 0}
+ .vid-panel:has(.vid-text) .vid-wrap{grid-row:1 / -1;align-self:start}
 }
 .rl-wrap .rl-title{unicode-bidi:plaintext}
 body:has(.rl-wrap:not([hidden])) #worldEnter,body:has(.rl-wrap:not([hidden])) #worldFlash{display:none!important}
