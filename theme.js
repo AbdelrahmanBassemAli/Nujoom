@@ -5,16 +5,17 @@
   const KEY="nj-theme";
   const root=document.documentElement;
   const mq=window.matchMedia("(prefers-color-scheme: light)");
-  const COLORS={dark:"#050b1b",light:"#eef2fb",emerald:"#0b4a33",mars:"#662b1a"};
+  const COLORS={dark:"#050b1b",light:"#eef2fb",emerald:"#0b4a33",mars:"#662b1a",nebula:"#3d2080",ocean:"#0b4a63",desert:"#5e4824"};
+  const ALT=["emerald","mars","nebula","ocean","desert"];const ORDER=["space"].concat(ALT);
   const PREV="nj-theme-prev";
 
   function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-  function current(){var t=root.dataset.theme;return t==="light"||t==="emerald"||t==="mars"?t:"dark"}
+  function current(){var t=root.dataset.theme;return t==="light"||ALT.indexOf(t)>-1?t:"dark"}
   function sys(){return mq.matches?"light":"dark"}
   function label(){
     const ar=(root.lang||"").toLowerCase().startsWith("ar");
     const c=current();
-    if(c==="emerald"||c==="mars")return ar?"الرجوع إلى الثيم الفضائي":"Back to the space theme";
+    if(ALT.indexOf(c)>-1)return ar?"الرجوع إلى الثيم الفضائي":"Back to the space theme";
     return c==="dark"?(ar?"التبديل إلى الوضع الفاتح":"Switch to light mode")
                               :(ar?"التبديل إلى الوضع الداكن":"Switch to dark mode");
   }
@@ -28,7 +29,7 @@
       b.setAttribute("aria-label",l);
       b.setAttribute("title",l);
       const sun=b.querySelector(".tb-sun"),moon=b.querySelector(".tb-moon");
-      if(sun)sun.hidden=t!=="dark"&&t!=="emerald"&&t!=="mars";   /* dark mode: sun = tap for light */
+      if(sun)sun.hidden=t==="light";   /* dark mode: sun = tap for light */
       if(moon)moon.hidden=t!=="light";
     }
   }
@@ -36,8 +37,8 @@
 
   function choose(n){
     const c=current();
-    if(n==="emerald"||n==="mars"){
-      if(c!=="emerald"&&c!=="mars"){try{localStorage.setItem(PREV,c)}catch(e){}}
+    if(ALT.indexOf(n)>-1){
+      if(ALT.indexOf(c)===-1){try{localStorage.setItem(PREV,c)}catch(e){}}
       try{localStorage.setItem(KEY,n)}catch(e){}
       apply(n);
     }else{
@@ -50,13 +51,14 @@
   }
   window.NJTHEME={
     choose,
-    name(){const c=current();return c==="emerald"||c==="mars"?c:"space"},
-    cycle(){const n=window.NJTHEME.name();choose(n==="space"?"emerald":n==="emerald"?"mars":"space")},
+    name(){const c=current();return ALT.indexOf(c)>-1?c:"space"},
+    order:ORDER,
+    cycle(){const n=window.NJTHEME.name();choose(ORDER[(ORDER.indexOf(n)+1)%ORDER.length])},
     emerald(on){choose(on?"emerald":"space")},
     isEmerald(){return current()==="emerald"},
     isMars(){return current()==="mars"},
     toggle(){
-      if(current()==="emerald"||current()==="mars"){choose("space");return}
+      if(ALT.indexOf(current())>-1){choose("space");return}
       const t=current()==="dark"?"light":"dark";
       try{localStorage.setItem(KEY,t)}catch(e){}
       apply(t);

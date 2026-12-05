@@ -18,14 +18,14 @@ row.appendChild(tools);
 /* Theme choice: Space (default), Emerald or Mars */
 var trow=D.createElement("div");trow.className="st-theme";
 var tl=D.createElement("span");tl.className="st-theme-l";
-var tbs={};["space","emerald","mars"].forEach(function(k){var b=D.createElement("button");b.type="button";b.className="st-tb";b.dataset.t=k;b.addEventListener("click",function(){setT(k)});tbs[k]=b});
-trow.appendChild(tl);["space","emerald","mars"].forEach(function(k){trow.appendChild(tbs[k])});inner.appendChild(trow);
-var NM={space:["Space","\u0641\u0636\u0627\u0626\u064a"],emerald:["Emerald","\u0632\u0645\u0631\u062f\u064a"],mars:["Mars","\u0627\u0644\u0645\u0631\u064a\u062e"]};
+var TH=["space","emerald","mars","nebula","ocean","desert"];var tbs={};TH.forEach(function(k){var b=D.createElement("button");b.type="button";b.className="st-tb";b.dataset.t=k;b.addEventListener("click",function(){setT(k)});tbs[k]=b});
+trow.appendChild(tl);TH.forEach(function(k){trow.appendChild(tbs[k])});inner.appendChild(trow);
+var NM={space:["Space","\u0641\u0636\u0627\u0626\u064a"],emerald:["Emerald","\u0632\u0645\u0631\u062f\u064a"],mars:["Mars","\u0627\u0644\u0645\u0631\u064a\u062e"],nebula:["Nebula","\u0633\u062f\u064a\u0645\u064a"],ocean:["Ocean","\u0645\u062d\u064a\u0637\u064a"],desert:["Desert","\u0635\u062d\u0631\u0627\u0648\u064a"]};
 function cur(){return window.NJTHEME&&NJTHEME.name?NJTHEME.name():"space"}
 function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Theme";var c=cur();
- ["space","emerald","mars"].forEach(function(k){tbs[k].textContent=NM[k][a?1:0];tbs[k].setAttribute("aria-pressed",k===c?"true":"false")});
+ TH.forEach(function(k){tbs[k].textContent=NM[k][a?1:0];tbs[k].setAttribute("aria-pressed",k===c?"true":"false")});
  if(typeof qb!=="undefined"){qb.classList.toggle("on",c!=="space");qb.dataset.t=c;
-  var nx=c==="space"?"emerald":c==="emerald"?"mars":"space";
+  var nx=TH[(TH.indexOf(c)+1)%TH.length];
   var lbl=(a?"\u0627\u0644\u062b\u064a\u0645: ":"Theme: ")+NM[c][a?1:0]+(a?" \u2190 ":" \u2192 ")+NM[nx][a?1:0];
   qb.setAttribute("aria-label",lbl);qb.title=lbl}}
 function setT(k){if(window.NJTHEME&&NJTHEME.choose)NJTHEME.choose(k);tlab()}
