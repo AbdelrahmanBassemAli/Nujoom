@@ -79,6 +79,7 @@ html.open-on body{overflow:hidden}
 #njOpen .os-rk{right:12%;bottom:calc(9% + 42px);width:34px;height:84px;z-index:2}
 #njOpen .os-kick{font:700 11px/1 ui-monospace,monospace;letter-spacing:.26em;color:#9fd0ff;margin-top:6px}
 #njOpen .os-title{margin:8px 0 0;font-size:44px;line-height:1.1;font-weight:800;color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:0 0 22px #56a8ffaa}
+#njOpen .os-title .os-o{font-size:0;line-height:0}
 #njOpen .os-title svg{width:.8em;height:.8em;vertical-align:-.04em;color:#ffb23d;margin:0 1px}
 #njOpen .os-tag{margin:6px 0 0;font-size:18px;color:#e8f4ff;font-weight:600}
 #njOpen .os-tag2{margin:2px 0 0;font-size:14px;color:#9fd0ff}

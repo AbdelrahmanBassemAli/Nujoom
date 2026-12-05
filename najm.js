@@ -265,7 +265,7 @@ function step(i){
   var back=i>0?[["← عُد",function(){step(i-1)},true]]:[];
   show(s[2],s[3],last
    ?[["تمّ ✨",endTour]].concat(back)
-   :[["التالي ("+(i+1)+"/"+STEPS.length+")",function(){step(i+1)}]].concat(back,[["إنهاء الجولة",endTour,true]]));
+   :[["التالي ("+(i+1)+"/"+STEPS.length+")",function(){if(tourIdx===i)step(i+1)}]].concat(back,[["إنهاء الجولة",endTour,true]]));
  },REDUCE?80:820);
 }
 function startTour(){touring=true;step(0)}
@@ -358,11 +358,12 @@ function init(){
  var v=0;try{v=parseInt(localStorage.getItem(LS_VISITS)||"0",10)||0;localStorage.setItem(LS_VISITS,String(v+1))}catch(e){}
  decorate();lastArea=(typeof curArea!=="undefined")?curArea:null;
  if(!localStorage.getItem(LS_HELLO)){
-  localStorage.setItem(LS_HELLO,"1");setTimeout(greet,1800);
+  localStorage.setItem(LS_HELLO,"1");try{localStorage.setItem("najm-lab-last",String(Date.now()))}catch(e){}setTimeout(greet,1800);
  }else{
-  var h=new Date().getHours();
+  var h=new Date().getHours();var now=Date.now(),lastV=0;try{lastV=parseInt(localStorage.getItem("najm-lab-last")||"0",10)||0;localStorage.setItem("najm-lab-last",String(now))}catch(e){}
+  var away=lastV&&now-lastV>6*3600*1000;
   if(h>=0&&h<5)setTimeout(function(){toast("ما زلت مستيقظًا؟ الفضاء لن يهرب، لكن خذ استراحة 😴","Still up? Space isn't going anywhere.")},2200);
-  else setTimeout(function(){toast("أهلًا مجددًا! من أين نكمل؟ 😄","Welcome back! Where do we continue?")},2200);
+  else if(away)setTimeout(function(){toast("أهلًا مجددًا! من أين نكمل؟ 😄","Welcome back! Where do we continue?")},2200);
   idleNudge();
  }
 }
