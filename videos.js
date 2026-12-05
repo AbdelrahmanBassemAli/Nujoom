@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "50";
+const VIDEO_V = "51";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -87,6 +87,46 @@ const VIDEOS=[
   src:{en:"media/t08-msa-en.mp4",ar:"media/t08-msa-ar.mp4"},
   poster:{en:"media/t08-msa-en.jpg",ar:"media/t08-msa-ar.jpg"},
   title:{en:"Watch: the expanding universe",ar:"شاهد: الكون المتوسع"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e01",area:"speng",before:"spengRoot",sub:"subVidE01",land:1,
+  src:{en:"media/e01-msa-en.mp4",ar:"media/e01-msa-ar.mp4"},
+  poster:{en:"media/e01-msa-en.jpg",ar:"media/e01-msa-ar.jpg"},
+  title:{en:"Watch: what is space engineering?",ar:"شاهد: ما هي هندسة الفضاء؟"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e02",area:"speng",before:"spengRoot",sub:"subVidE02",land:1,
+  src:{en:"media/e02-msa-en.mp4",ar:"media/e02-msa-ar.mp4"},
+  poster:{en:"media/e02-msa-en.jpg",ar:"media/e02-msa-ar.jpg"},
+  title:{en:"Watch: propulsion",ar:"شاهد: الدفع"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e03",area:"speng",before:"spengRoot",sub:"subVidE03",land:1,
+  src:{en:"media/e03-msa-en.mp4",ar:"media/e03-msa-ar.mp4"},
+  poster:{en:"media/e03-msa-en.jpg",ar:"media/e03-msa-ar.jpg"},
+  title:{en:"Watch: structures and materials",ar:"شاهد: الهياكل والمواد"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e04",area:"speng",before:"spengRoot",sub:"subVidE04",land:1,
+  src:{en:"media/e04-msa-en.mp4",ar:"media/e04-msa-ar.mp4"},
+  poster:{en:"media/e04-msa-en.jpg",ar:"media/e04-msa-ar.jpg"},
+  title:{en:"Watch: power systems",ar:"شاهد: أنظمة الطاقة"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e05",area:"speng",before:"spengRoot",sub:"subVidE05",land:1,
+  src:{en:"media/e05-msa-en.mp4",ar:"media/e05-msa-ar.mp4"},
+  poster:{en:"media/e05-msa-en.jpg",ar:"media/e05-msa-ar.jpg"},
+  title:{en:"Watch: thermal control",ar:"شاهد: التحكم الحراري"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e06",area:"speng",before:"spengRoot",sub:"subVidE06",land:1,
+  src:{en:"media/e06-msa-en.mp4",ar:"media/e06-msa-ar.mp4"},
+  poster:{en:"media/e06-msa-en.jpg",ar:"media/e06-msa-ar.jpg"},
+  title:{en:"Watch: attitude control",ar:"شاهد: التحكم في الاتجاه"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e07",area:"speng",before:"spengRoot",sub:"subVidE07",land:1,
+  src:{en:"media/e07-msa-en.mp4",ar:"media/e07-msa-ar.mp4"},
+  poster:{en:"media/e07-msa-en.jpg",ar:"media/e07-msa-ar.jpg"},
+  title:{en:"Watch: communications",ar:"شاهد: الاتصالات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-e08",area:"speng",before:"spengRoot",sub:"subVidE08",land:1,
+  src:{en:"media/e08-msa-en.mp4",ar:"media/e08-msa-ar.mp4"},
+  poster:{en:"media/e08-msa-en.jpg",ar:"media/e08-msa-ar.jpg"},
+  title:{en:"Watch: from idea to mission",ar:"شاهد: من الفكرة إلى المهمة"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"orbvideo",area:"space",before:"orbits",sub:"subVideo",land:1,
   src:{en:"media/s06-msa-en.mp4",ar:"media/s06-msa-ar.mp4"},
@@ -439,6 +479,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidA06="Video: galaxies";STR.ar.subVidA06="فيديو: المجرات";
  STR.en.subVidA07="Video: telescopes";STR.ar.subVidA07="فيديو: التلسكوبات";
  STR.en.subVidA08="Video: expansion";STR.ar.subVidA08="فيديو: التوسع";
+ STR.en.subVidE01="Video: what is it";STR.ar.subVidE01="فيديو: ما هي";
+ STR.en.subVidE02="Video: propulsion";STR.ar.subVidE02="فيديو: الدفع";
+ STR.en.subVidE03="Video: structures";STR.ar.subVidE03="فيديو: الهياكل";
+ STR.en.subVidE04="Video: power";STR.ar.subVidE04="فيديو: الطاقة";
+ STR.en.subVidE05="Video: thermal";STR.ar.subVidE05="فيديو: الحرارة";
+ STR.en.subVidE06="Video: attitude";STR.ar.subVidE06="فيديو: الاتجاه";
+ STR.en.subVidE07="Video: comms";STR.ar.subVidE07="فيديو: الاتصالات";
+ STR.en.subVidE08="Video: idea to mission";STR.ar.subVidE08="فيديو: من الفكرة";
  STR.en.subVidLeo="Video: LEO";STR.ar.subVidLeo="فيديو: LEO";
  STR.en.subVidMeo="Video: MEO";STR.ar.subVidMeo="فيديو: MEO";
  STR.en.subVidGeo="Video: GEO";STR.ar.subVidGeo="فيديو: GEO";
