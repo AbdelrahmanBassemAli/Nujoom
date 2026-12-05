@@ -163,3 +163,21 @@ html[data-theme="light"] .vid-nav button{background:#fff;border-color:#0888b866}
 }
 .vid-panel .vid-text,.vid-panel .vid-nav{min-width:0;max-width:100%}
 .vid-panel .vid-text pre,html[data-theme="light"] .vid-panel .vid-text pre{background:#050a1e!important;color:#e6edff;border:1px solid #56e4ff33;border-radius:12px;padding:12px 14px}
+/* v155: lesson objectives + self-check */
+.vid-panel .vid-obj,.vid-panel .vid-chk{margin:0 0 12px;padding:14px 16px;border-radius:14px;border:1px solid #56e4ff44;background:#56e4ff12}
+.vid-panel .vid-chk{margin:12px 0 0;border-color:#a98bff55;background:#a98bff14}
+.vid-panel .vid-obj h3,.vid-panel .vid-chk h3{margin:0 0 6px;padding:0;border:0}
+.vid-panel .vid-chk h3{color:#c9b6ff}
+.vid-panel .vid-obj .vo-intro{margin:0 0 8px;font-size:14px;opacity:.85}
+.vid-panel .vid-obj ol{list-style:none;margin:0;padding:0}
+.vid-panel .vid-obj li{margin:0 0 6px}
+.vid-panel .vid-obj label{display:flex;gap:10px;align-items:flex-start;min-height:32px;font-size:15px;line-height:1.5;cursor:pointer}
+.vid-panel .vid-obj input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#2fd6a1}
+.vid-panel .vid-obj .vo-count{margin:6px 0 0;font-size:12.5px;font-weight:700;opacity:.8}
+.vid-panel .vid-chk .vc-q{margin:0 0 8px;font-size:16px;font-weight:700}
+.vid-panel .vid-chk summary{display:inline-block;min-height:40px;line-height:40px;padding:0 16px;border-radius:12px;border:1px solid #a98bff88;cursor:pointer;font-weight:700;font-size:14px}
+.vid-panel .vid-chk .vc-a{margin:10px 0 0;padding:10px 12px;border-inline-start:4px solid #2fd6a1;border-radius:10px;background:#2fd6a11a;font-size:15px}
+html[data-theme="light"] .vid-panel .vid-obj{background:#e8f6fb;border-color:#0888b855}
+html[data-theme="light"] .vid-panel .vid-chk{background:#f1ecff;border-color:#7a5bd066}
+html[data-theme="light"] .vid-panel .vid-chk h3{color:#5a3fb0}
+html[data-theme="light"] .vid-panel .vid-chk .vc-a{background:#e3f7ef}

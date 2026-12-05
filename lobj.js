@@ -1,0 +1,1727 @@
+/* Lesson objectives + self-check per video lesson (v155). EN and MSA Arabic kept in sync. */
+window.LOBJ={
+"vid-orb": {
+"en": {
+"o": [
+"Explain an orbit as falling that keeps missing the ground",
+"Say why astronauts float (free fall, not zero gravity)",
+"Give the speed needed in LEO (about 7.7 km/s)"
+],
+"q": "Does gravity switch off in orbit? Why do astronauts float?",
+"a": "No. The astronauts and the station are in free fall together.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اشرح المدار بأنه سقوط يظل يخطئ الأرض",
+"وضّح لماذا يطفو رواد الفضاء (سقوط حر وليس انعدام الجاذبية)",
+"اذكر السرعة اللازمة في المدار الأرضي المنخفض (نحو 7.7 كم/ث)"
+],
+"q": "هل تتوقف الجاذبية في المدار؟ ولماذا يطفو رواد الفضاء؟",
+"a": "لا. الرواد والمحطة في حالة سقوط حر معًا.",
+"n": [
+2
+]
+}
+},
+"vid-kep": {
+"en": {
+"o": [
+"State Kepler's three laws in words",
+"Say where a satellite moves fastest and slowest",
+"Use T = 2π √(a³ / μ) with μ = 398,600 km³/s²"
+],
+"q": "Where is a satellite fastest on its orbit?",
+"a": "At perigee, the closest point to Earth. It is slowest at apogee.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر قوانين كبلر الثلاثة بالكلمات",
+"حدّد أين يكون القمر أسرع وأين يكون أبطأ",
+"احسب زمن الدورة من نصف المحور الأكبر باستخدام قانون كبلر الثالث"
+],
+"q": "أين يكون القمر الاصطناعي أسرع على مداره؟",
+"a": "عند الحضيض، وهو أقرب نقطة إلى الأرض. ويكون أبطأ عند الأوج.",
+"n": [
+2
+]
+}
+},
+"orbvideo": {
+"en": {
+"o": [
+"Name the six orbital elements",
+"Tell which element sets the shape, the tilt and the size",
+"Say which element changes with time"
+],
+"q": "Which of the six numbers changes with time?",
+"a": "The true anomaly θ. The first five numbers fix the orbit.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"سمِّ العناصر المدارية الستة",
+"حدّد العنصر الذي يضبط الشكل والذي يضبط الميل والذي يضبط الحجم",
+"اذكر العنصر الذي يتغير مع الزمن"
+],
+"q": "أيّ الأرقام الستة يتغير مع الزمن؟",
+"a": "الشذوذ الحقيقي θ. أما الأرقام الخمسة الأولى فتثبّت المدار.",
+"n": [
+3
+]
+}
+},
+"vid-leo": {
+"en": {
+"o": [
+"Give the LEO altitude (160 to 2,000 km) and lap time (about 90 to 127 minutes)",
+"List what LEO is used for",
+"Explain the trade-off: low signal delay but a small view of Earth"
+],
+"q": "Why do constellations like Starlink need many LEO satellites?",
+"a": "Each satellite sees only a small patch of Earth.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اذكر ارتفاع المدار الأرضي المنخفض (160 إلى 2,000 كم) وزمن الدورة (نحو 90 إلى 127 دقيقة)",
+"عدّد استخدامات المدار الأرضي المنخفض",
+"اشرح المفاضلة: تأخير إشارة قليل لكن رؤية صغيرة للأرض"
+],
+"q": "لماذا تحتاج كوكبات مثل ستارلينك إلى أقمار كثيرة في المدار الأرضي المنخفض؟",
+"a": "لأن كل قمر يرى رقعة صغيرة فقط من الأرض.",
+"n": [
+3
+]
+}
+},
+"vid-meo": {
+"en": {
+"o": [
+"Name the navigation systems that fly in MEO and their altitudes",
+"Explain why about 24 satellites give worldwide coverage",
+"Give the GPS period (about 11 h 58 min)"
+],
+"q": "How many satellites give worldwide coverage from MEO, and how many are visible almost anywhere?",
+"a": "About 24 satellites, with at least 4 visible almost anywhere.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"سمِّ أنظمة الملاحة التي تطير في المدار المتوسط وارتفاعاتها",
+"اشرح لماذا تكفي نحو 24 قمرًا لتغطية العالم",
+"اذكر زمن دورة GPS (نحو 11 ساعة و58 دقيقة)"
+],
+"q": "كم قمرًا يكفي للتغطية العالمية من المدار المتوسط، وكم قمرًا يظهر تقريبًا في أي مكان؟",
+"a": "نحو 24 قمرًا، ويظهر منها 4 على الأقل تقريبًا في أي مكان.",
+"n": [
+2
+]
+}
+},
+"vid-geo": {
+"en": {
+"o": [
+"Give the GEO altitude (35,786 km) and period (one sidereal day)",
+"Explain why a GEO satellite hangs over one spot",
+"Name one cost of GEO"
+],
+"q": "Why does a GEO satellite stay over one spot?",
+"a": "It orbits at 35,786 km above the equator, and one lap takes a sidereal day (23 h 56 min), the same as Earth's spin.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر ارتفاع المدار الثابت (35,786 كم) وزمن دورته (يوم نجمي واحد)",
+"اشرح لماذا يبقى القمر الثابت فوق نقطة واحدة",
+"اذكر ثمنًا واحدًا للمدار الثابت"
+],
+"q": "لماذا يبقى القمر في المدار الثابت فوق نقطة واحدة؟",
+"a": "لأنه يدور على ارتفاع 35,786 كم فوق خط الاستواء، ودورته يوم نجمي (23 ساعة و56 دقيقة) مثل دوران الأرض.",
+"n": [
+2
+]
+}
+},
+"vid-sso": {
+"en": {
+"o": [
+"Describe an SSO (slightly retrograde, nearly polar LEO)",
+"Explain why it passes each place at the same local solar time",
+"Say why that helps imaging"
+],
+"q": "Why is an SSO good for imaging?",
+"a": "The orbit plane turns about one degree per day, matching the Sun, so light and shadows stay consistent between pictures.",
+"n": [
+2,
+3
+]
+},
+"ar": {
+"o": [
+"صف المدار المتزامن مع الشمس (منخفض شبه قطبي وعكسي قليلًا)",
+"اشرح لماذا يمر فوق كل مكان في التوقيت الشمسي المحلي نفسه",
+"وضّح لماذا يفيد هذا التصوير"
+],
+"q": "لماذا يناسب المدار المتزامن مع الشمس التصوير؟",
+"a": "لأن مستوى المدار يدور نحو درجة واحدة يوميًا مثل الشمس، فتبقى الإضاءة والظلال متسقة من صورة إلى أخرى.",
+"n": [
+2,
+3
+]
+}
+},
+"vid-heo": {
+"en": {
+"o": [
+"Describe a Molniya orbit (low perigee, very high apogee)",
+"Explain why the satellite hangs over high latitudes for hours",
+"Give the special inclination (63.4°)"
+],
+"q": "Why did Russia use Molniya orbits?",
+"a": "GEO covers its far north poorly. In a Molniya orbit the satellite crawls near apogee and hangs over high latitudes for hours.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"صف مدار مولنيا (حضيض منخفض وأوج مرتفع جدًا)",
+"اشرح لماذا يبقى القمر فوق خطوط العرض العالية ساعات",
+"اذكر الميل الخاص (63.4°)"
+],
+"q": "لماذا استخدمت روسيا مدارات مولنيا؟",
+"a": "لأن المدار الثابت يغطي أقصى شمالها بشكل ضعيف. وفي مدار مولنيا يتحرك القمر ببطء قرب الأوج فيبقى فوق خطوط العرض العالية ساعات.",
+"n": [
+2
+]
+}
+},
+"vid-sat": {
+"en": {
+"o": [
+"Separate the payload from the bus",
+"List the bus subsystems",
+"Say what a CubeSat unit (1U, 3U, 6U) is"
+],
+"q": "What is the difference between the payload and the bus?",
+"a": "The payload is the reason for the mission. The bus keeps it alive: power, computer, communications, attitude control, thermal control, structure and sometimes propulsion.",
+"n": [
+1,
+2
+]
+},
+"ar": {
+"o": [
+"ميّز الحمولة من المنصة",
+"عدّد الأنظمة الفرعية للمنصة",
+"اذكر ما هي وحدة الكيوبسات (1U و3U و6U)"
+],
+"q": "ما الفرق بين الحمولة والمنصة؟",
+"a": "الحمولة هي سبب المهمة. والمنصة تُبقيها حية: الطاقة والحاسوب والاتصالات والتحكم في الاتجاه والتحكم الحراري والهيكل، وأحيانًا الدفع.",
+"n": [
+1,
+2
+]
+}
+},
+"vid-adc": {
+"en": {
+"o": [
+"Define attitude",
+"Name ADCS sensors and actuators",
+"Explain how a reaction wheel turns a satellite"
+],
+"q": "How does a reaction wheel turn a satellite?",
+"a": "Spin the wheel up and the satellite turns the other way.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"عرّف الاتجاه (attitude)",
+"سمِّ حساسات ومشغّلات نظام التحكم في الاتجاه",
+"اشرح كيف تدير عجلة التفاعل القمر"
+],
+"q": "كيف تدير عجلة التفاعل القمر الاصطناعي؟",
+"a": "عند تسريع دوران العجلة يدور القمر في الاتجاه المعاكس.",
+"n": [
+3
+]
+}
+},
+"vid-hoh": {
+"en": {
+"o": [
+"Describe the two burns of a Hohmann transfer",
+"Define delta-v and give the LEO to GEO cost (about 3.9 km/s)",
+"Write the rocket equation"
+],
+"q": "How many burns does a Hohmann transfer need, and where?",
+"a": "Two. One at the low point stretches the orbit into an ellipse, and one at the high point circles it.",
+"n": [
+1
+]
+},
+"ar": {
+"o": [
+"صف الاحتراقين في انتقال هومان",
+"عرّف delta-v واذكر كلفة الانتقال من المدار المنخفض إلى الثابت (نحو 3.9 كم/ث)",
+"اكتب معادلة الصاروخ"
+],
+"q": "كم احتراقًا يحتاج انتقال هومان، وأين؟",
+"a": "احتراقان: الأول عند النقطة المنخفضة لمدّ المدار إلى قطع ناقص، والثاني عند النقطة العالية لتدويره.",
+"n": [
+1
+]
+}
+},
+"vid-dop": {
+"en": {
+"o": [
+"State how long a LEO pass lasts (about 5 to 15 minutes)",
+"Explain the Doppler shift of the radio frequency",
+"Name the terms of a link budget"
+],
+"q": "Is the received frequency higher while the satellite approaches or while it leaves?",
+"a": "Higher while approaching, lower while leaving.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر مدة مرور قمر منخفض فوق المحطة (نحو 5 إلى 15 دقيقة)",
+"اشرح انزياح دوبلر في تردد الراديو",
+"سمِّ عناصر ميزانية الوصلة"
+],
+"q": "هل يكون التردد المستقبل أعلى أثناء اقتراب القمر أم أثناء ابتعاده؟",
+"a": "أعلى أثناء الاقتراب وأقل أثناء الابتعاد.",
+"n": [
+2
+]
+}
+},
+"vid-gns": {
+"en": {
+"o": [
+"Name the GNSS systems (GPS, GLONASS, Galileo, BeiDou, NavIC, QZSS)",
+"List the main error sources",
+"Name the fixes (dual-frequency, SBAS, DGPS, RTK)"
+],
+"q": "Which fix reaches centimetre-level accuracy?",
+"a": "RTK, which uses a nearby base station.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"سمِّ أنظمة GNSS (GPS وGLONASS وGalileo وBeiDou وNavIC وQZSS)",
+"عدّد مصادر الخطأ الرئيسية",
+"سمِّ طرق التصحيح (ثنائي التردد وSBAS وDGPS وRTK)"
+],
+"q": "أيّ طريقة تصل إلى دقة بالسنتيمتر؟",
+"a": "RTK، وهي تستخدم محطة أساس قريبة.",
+"n": [
+3
+]
+}
+},
+"vid-rel": {
+"en": {
+"o": [
+"State the two relativity effects on GPS clocks and the net (+38 µs per day)",
+"Explain why the clocks are tuned before launch",
+"Give the size of the uncorrected error (about 11 km per day)"
+],
+"q": "What would happen if GPS clocks were not corrected?",
+"a": "The position error would grow by roughly 11 km every day.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اذكر تأثيري النسبية على ساعات GPS والصافي (+38 ميكروثانية يوميًا)",
+"اشرح لماذا تُضبط الساعات قبل الإطلاق",
+"اذكر حجم الخطأ دون تصحيح (نحو 11 كم يوميًا)"
+],
+"q": "ماذا يحدث لو لم تُصحَّح ساعات GPS؟",
+"a": "سيزداد خطأ الموقع بنحو 11 كم كل يوم.",
+"n": [
+3
+]
+}
+},
+"vid-nav": {
+"en": {
+"o": [
+"Explain why no single navigation sensor is enough",
+"Say what a Kalman filter does with them",
+"Name what rovers use where there is no GNSS"
+],
+"q": "What does a rover use on Mars, where there is no GNSS?",
+"a": "Visual odometry, star trackers and SLAM.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اشرح لماذا لا يكفي حساس ملاحة واحد",
+"وضّح ما يفعله مرشّح كالمان بها",
+"سمِّ ما تستخدمه المركبات حيث لا يوجد GNSS"
+],
+"q": "ماذا تستخدم المركبة على المريخ حيث لا يوجد GNSS؟",
+"a": "الملاحة البصرية (visual odometry) وتتبّعات النجوم وSLAM.",
+"n": [
+3
+]
+}
+},
+"vid-deb": {
+"en": {
+"o": [
+"Describe why debris is dangerous (7 to 8 km/s)",
+"List what operators must do (track, avoid, de-orbit)",
+"Define Kessler syndrome"
+],
+"q": "What is Kessler syndrome?",
+"a": "The fear of a chain reaction of collisions that makes an orbit unusable.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"صف سبب خطورة الحطام (سرعة 7 إلى 8 كم/ث)",
+"عدّد ما يجب أن يفعله المشغّلون (التتبع وتجنب التصادم والإنزال من المدار)",
+"عرّف متلازمة كيسلر"
+],
+"q": "ما متلازمة كيسلر؟",
+"a": "الخوف من تفاعل متسلسل من التصادمات يجعل المدار غير صالح.",
+"n": [
+3
+]
+}
+},
+"vid-ohm": {
+"en": {
+"o": [
+"State Ohm's law, V = I × R",
+"Explain why an LED needs a resistor",
+"Calculate a resistor from supply voltage, LED voltage and current"
+],
+"q": "A 5 V pin, an LED that drops about 2 V and likes about 15 mA: which resistor?",
+"a": "R = (5 − 2) / 0.015 = 200 Ω, so use 220 Ω.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اذكر قانون أوم V = I × R",
+"اشرح لماذا يحتاج الـLED إلى مقاومة",
+"احسب المقاومة من جهد التغذية وجهد الـLED والتيار"
+],
+"q": "طرف 5 فولت وLED يفقد نحو 2 فولت ويريد 15 مللي أمبير: أي مقاومة نستخدم؟",
+"a": "R = (5 − 2) / 0.015 = 200 أوم، أي نستخدم 220 أوم.",
+"n": [
+3
+]
+}
+},
+"vid-brd": {
+"en": {
+"o": [
+"Explain the power rails and the short columns",
+"Say what the middle gap does",
+"Follow the build order and share a common ground"
+],
+"q": "Why can a chip straddle the middle gap of a breadboard?",
+"a": "The gap isolates the two halves, so the chip's pins do not short.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اشرح قضبان الطاقة والأعمدة القصيرة",
+"وضّح وظيفة الفجوة في المنتصف",
+"اتبع ترتيب التركيب واجعل الأرضي مشتركًا"
+],
+"q": "لماذا يمكن وضع الشريحة فوق الفجوة الوسطى للوحة التجارب؟",
+"a": "لأن الفجوة تعزل النصفين، فلا تتلامس أطراف الشريحة.",
+"n": [
+2
+]
+}
+},
+"vid-pwr": {
+"en": {
+"o": [
+"State the voltage of the Uno (5 V) and the Pi GPIO (3.3 V)",
+"Explain why a 5 V signal can destroy a Pi pin",
+"Apply the five safety rules"
+],
+"q": "Can you connect a 5 V signal straight to a Raspberry Pi GPIO pin?",
+"a": "No. The pin is not 5 V tolerant and can be destroyed. Use a level shifter or a voltage divider.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر جهد الأردوينو أونو (5 فولت) وجهد أطراف GPIO في الباي (3.3 فولت)",
+"اشرح لماذا قد تتلف إشارة 5 فولت طرف الباي",
+"طبّق قواعد الأمان الخمس"
+],
+"q": "هل يمكن توصيل إشارة 5 فولت مباشرة بطرف GPIO في الراسبيري باي؟",
+"a": "لا. الطرف لا يتحمل 5 فولت وقد يتلف. استخدم محوّل مستوى أو مقسّم جهد.",
+"n": [
+2
+]
+}
+},
+"vid-sig": {
+"en": {
+"o": [
+"Tell a digital signal from an analog one",
+"Give the Uno analog range (A0 to A5, 0 to 1023)",
+"Say how a Pi reads analog (an ADC chip such as the MCP3008)"
+],
+"q": "What range of numbers does analogRead return on the Uno?",
+"a": "0 to 1023 (a 10-bit converter).",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"ميّز الإشارة الرقمية من التناظرية",
+"اذكر مدى القراءة التناظرية في أونو (من A0 إلى A5، ومن 0 إلى 1023)",
+"اذكر كيف يقرأ الباي إشارة تناظرية (شريحة ADC مثل MCP3008)"
+],
+"q": "ما مدى الأرقام التي تعيدها analogRead في أونو؟",
+"a": "من 0 إلى 1023 (محوّل 10 بت).",
+"n": [
+2
+]
+}
+},
+"vid-pwm": {
+"en": {
+"o": [
+"Define duty cycle",
+"Use analogWrite on the Uno PWM pins (0 to 255)",
+"Describe servo PWM (a pulse every 20 ms, about 1 to 2 ms wide)"
+],
+"q": "What duty cycle is analogWrite(9, 128)?",
+"a": "About 50 percent.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عرّف دورة العمل (duty cycle)",
+"استخدم analogWrite على أطراف PWM في أونو (من 0 إلى 255)",
+"صف PWM للسيرفو (نبضة كل 20 ملي ثانية بعرض نحو 1 إلى 2 ملي ثانية)"
+],
+"q": "ما دورة العمل في analogWrite(9, 128)؟",
+"a": "نحو 50 بالمئة.",
+"n": [
+2
+]
+}
+},
+"vid-bus": {
+"en": {
+"o": [
+"Describe UART, I2C and SPI",
+"Pick the right bus for a job",
+"Name the Uno I2C pins (A4, A5) and the Pi I2C pins (GPIO2, GPIO3)"
+],
+"q": "Which bus lets many slow sensors share two wires?",
+"a": "I2C. It uses SDA and SCL, and every device has an address.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"صف UART وI2C وSPI",
+"اختر الناقل المناسب لكل مهمة",
+"اذكر أطراف I2C في أونو (A4 وA5) وفي الباي (GPIO2 وGPIO3)"
+],
+"q": "أيّ ناقل يسمح لحساسات بطيئة كثيرة بمشاركة سلكين؟",
+"a": "ناقل I2C. يستخدم SDA وSCL ولكل جهاز عنوان.",
+"n": [
+2
+]
+}
+},
+"vid-mot": {
+"en": {
+"o": [
+"Explain why a pin must never drive a motor directly",
+"Name drivers (transistor, H-bridge)",
+"List the protection steps (own supply, shared ground, diode)"
+],
+"q": "Why add a diode across the motor?",
+"a": "So the voltage spike does not hurt the board.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اشرح لماذا لا يجوز لطرف أن يشغّل محركًا مباشرة",
+"سمِّ أنواع الـDriver (ترانزستور وH-bridge)",
+"عدّد خطوات الحماية (مصدر مستقل وأرضي مشترك وثنائي)"
+],
+"q": "لماذا نضيف ثنائيًا على طرفي المحرك؟",
+"a": "حتى لا تؤذي قفزة الجهد اللوحة.",
+"n": [
+3
+]
+}
+},
+"vid-btn": {
+"en": {
+"o": [
+"Explain a floating pin and a pull-up resistor",
+"Explain button bounce and debounce (about 20 to 50 ms)",
+"Read a button with INPUT_PULLUP"
+],
+"q": "With INPUT_PULLUP, what does a pressed button read?",
+"a": "LOW.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اشرح الطرف العائم ومقاومة السحب للأعلى",
+"اشرح ارتداد الزر وتخطّيه (نحو 20 إلى 50 ملي ثانية)",
+"اقرأ زرًا باستخدام INPUT_PULLUP"
+],
+"q": "مع INPUT_PULLUP، ماذا يقرأ الطرف عند ضغط الزر؟",
+"a": "LOW (منخفض).",
+"n": [
+3
+]
+}
+},
+"vid-nlt": {
+"en": {
+"o": [
+"List the parts of the night light",
+"Describe the LDR voltage divider and where its middle point goes",
+"Explain how map() makes a darker room give a brighter LED"
+],
+"q": "Where does the middle point of the voltage divider go?",
+"a": "To analog pin A0.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد قطع المصباح الليلي",
+"صف مقسّم الجهد مع LDR وإلى أين تذهب نقطته الوسطى",
+"اشرح كيف تجعل map() الغرفة الأغمق تعطي LED أسطع"
+],
+"q": "إلى أين تذهب النقطة الوسطى لمقسّم الجهد؟",
+"a": "إلى الطرف التناظري A0.",
+"n": [
+2
+]
+}
+},
+"vid-prn": {
+"en": {
+"o": [
+"Show text with print()",
+"Explain why indentation matters in Python",
+"Write a comment with #"
+],
+"q": "What does # do in Python?",
+"a": "It starts a comment. Python ignores it.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اعرض نصًا باستخدام print()",
+"اشرح لماذا تهم المسافات البادئة في بايثون",
+"اكتب تعليقًا باستخدام #"
+],
+"q": "ماذا يفعل الرمز # في بايثون؟",
+"a": "يبدأ تعليقًا، وبايثون يتجاهله.",
+"n": [
+3
+]
+}
+},
+"vid-var": {
+"en": {
+"o": [
+"Describe a variable as a labelled box",
+"Name the four basic types (string, int, float, bool)",
+"Create variables and print them"
+],
+"q": "Which type is voltage = 3.3?",
+"a": "A float (a decimal number).",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"صف المتغير بأنه صندوق عليه اسم",
+"سمِّ الأنواع الأربعة الأساسية (نص وعدد صحيح وعدد عشري وقيمة منطقية)",
+"أنشئ متغيرات واطبعها"
+],
+"q": "ما نوع voltage = 3.3؟",
+"a": "عدد عشري (float).",
+"n": [
+2
+]
+}
+},
+"vid-loo": {
+"en": {
+"o": [
+"Tell a for loop from a while loop",
+"Use range(5)",
+"Write a countdown with while"
+],
+"q": "Which numbers does range(5) give?",
+"a": "0, 1, 2, 3, 4. Counting starts at zero.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"ميّز حلقة for من حلقة while",
+"استخدم range(5)",
+"اكتب عدًّا تنازليًا بحلقة while"
+],
+"q": "ما الأرقام التي تعطيها range(5)؟",
+"a": "0 و1 و2 و3 و4. فالعد يبدأ من الصفر.",
+"n": [
+2
+]
+}
+},
+"vid-fun": {
+"en": {
+"o": [
+"Define a function with def",
+"Pass arguments into it",
+"Return a result with return"
+],
+"q": "Which keyword hands back a result from a function?",
+"a": "return.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"عرّف دالة باستخدام def",
+"مرّر لها وسائط",
+"أعد نتيجة باستخدام return"
+],
+"q": "أيّ كلمة تعيد نتيجة من الدالة؟",
+"a": "return.",
+"n": [
+3
+]
+}
+},
+"vid-gio": {
+"en": {
+"o": [
+"Blink an LED on the Pi with gpiozero",
+"Explain BCM pin numbering",
+"Describe the same thinking as Arduino in Python words"
+],
+"q": "Is GPIO17 the position of the pin on the header?",
+"a": "No. It is a pin number in the BCM naming.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اجعل LED يومض على الباي باستخدام gpiozero",
+"اشرح ترقيم BCM للأطراف",
+"صف أن الفكرة نفسها كما في أردوينو لكن بكلمات بايثون"
+],
+"q": "هل GPIO17 هو موضع الطرف على الصف؟",
+"a": "لا. إنه رقم الطرف في تسمية BCM.",
+"n": [
+2
+]
+}
+},
+"vid-inp": {
+"en": {
+"o": [
+"Read a button with a Button object",
+"Use when_pressed to run a function",
+"Explain why no loop is needed"
+],
+"q": "Do you need a loop with when_pressed?",
+"a": "No. when_pressed calls your function for you.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اقرأ زرًا باستخدام كائن Button",
+"استخدم when_pressed لتشغيل دالة",
+"اشرح لماذا لا نحتاج حلقة"
+],
+"q": "هل نحتاج حلقة مع when_pressed؟",
+"a": "لا. فهي تنادي الدالة بنفسها.",
+"n": [
+3
+]
+}
+},
+"vid-mlw": {
+"en": {
+"o": [
+"Contrast normal programming with machine learning",
+"Name the three families of machine learning",
+"Give an example of each family"
+],
+"q": "Which family learns by trial and reward?",
+"a": "Reinforcement learning, like a robot learning to walk.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"قارن البرمجة العادية بتعلّم الآلة",
+"سمِّ العائلات الثلاث لتعلّم الآلة",
+"أعطِ مثالًا لكل عائلة"
+],
+"q": "أيّ عائلة تتعلم بالتجربة والمكافأة؟",
+"a": "التعلم المعزَّز، مثل روبوت يتعلم المشي.",
+"n": [
+2
+]
+}
+},
+"vid-npy": {
+"en": {
+"o": [
+"Say what a NumPy array lets you do",
+"Use mean and max on an array",
+"Install the libraries with pip"
+],
+"q": "What does a NumPy array let you do without loops?",
+"a": "Work on all its numbers at once.",
+"n": [
+1
+]
+},
+"ar": {
+"o": [
+"اذكر ماذا يتيح لك مصفوف NumPy",
+"استخدم mean وmax على مصفوف",
+"ثبّت المكتبات باستخدام pip"
+],
+"q": "ماذا يتيح لك مصفوف NumPy دون حلقات؟",
+"a": "العمل على كل أرقامه دفعة واحدة.",
+"n": [
+1
+]
+}
+},
+"vid-reg": {
+"en": {
+"o": [
+"Say what regression predicts (a number)",
+"Use fit() and predict()",
+"Read the line y = m·x + b"
+],
+"q": "What do fit() and predict() do?",
+"a": "fit() finds the best line. predict() uses it on new inputs.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر ما يتنبأ به الانحدار (رقم)",
+"استخدم fit() وpredict()",
+"اقرأ الخط y = m·x + b"
+],
+"q": "ماذا تفعل fit() وpredict()؟",
+"a": "fit() تجد أفضل خط، وpredict() تستخدمه على مدخلات جديدة.",
+"n": [
+2
+]
+}
+},
+"vid-knn": {
+"en": {
+"o": [
+"Say what classification predicts (a label)",
+"Explain how k-NN votes among the k closest points",
+"Explain why we hold back 20 percent of the data"
+],
+"q": "Why do we hold back 20 percent of the data?",
+"a": "To test on examples the model never saw.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اذكر ما يتنبأ به التصنيف (تسمية)",
+"اشرح كيف يصوّت k-NN بين أقرب k نقطة",
+"اشرح لماذا نحتفظ بـ 20 بالمئة من البيانات"
+],
+"q": "لماذا نحتفظ بـ 20 بالمئة من البيانات؟",
+"a": "لنختبر النموذج على أمثلة لم يرها من قبل.",
+"n": [
+3
+]
+}
+},
+"vid-ovr": {
+"en": {
+"o": [
+"Define overfitting",
+"Spot the warning sign (high training score, much lower test score)",
+"List the fixes"
+],
+"q": "What is the warning sign of overfitting?",
+"a": "A very high training score but a much lower test score.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عرّف الحفظ الزائد (overfitting)",
+"اكتشف علامة التحذير (درجة تدريب عالية ودرجة اختبار أقل بكثير)",
+"عدّد طرق العلاج"
+],
+"q": "ما علامة التحذير من الحفظ الزائد؟",
+"a": "درجة تدريب عالية جدًا ودرجة اختبار أقل منها بكثير.",
+"n": [
+2
+]
+}
+},
+"vid-ano": {
+"en": {
+"o": [
+"Define the z-score",
+"Flag readings beyond 2 or 3 standard deviations",
+"Apply it to satellite telemetry"
+],
+"q": "Which z-score deserves a look?",
+"a": "Anything beyond 2 or 3.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عرّف الدرجة المعيارية z-score",
+"علِّم القراءات التي تتجاوز 2 أو 3 انحرافات معيارية",
+"طبّقها على قياسات القمر الاصطناعي"
+],
+"q": "أيّ قيمة z-score تستحق الفحص؟",
+"a": "أي قيمة تتجاوز 2 أو 3.",
+"n": [
+2
+]
+}
+},
+"vid-ocv": {
+"en": {
+"o": [
+"Say that OpenCV reads camera frames as NumPy arrays",
+"List the classic steps (grey, blur, edges, shapes)",
+"Name what runs deep-learning detection on a Pi (TensorFlow Lite)"
+],
+"q": "What are the classic steps of seeing with OpenCV?",
+"a": "Convert to grey, blur, find edges, then find shapes.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر أن OpenCV يقرأ إطارات الكاميرا كمصفوفات NumPy",
+"عدّد الخطوات التقليدية (رمادي وتمويه وحواف وأشكال)",
+"سمِّ ما يشغّل الكشف بالتعلم العميق على الباي (TensorFlow Lite)"
+],
+"q": "ما الخطوات التقليدية للرؤية باستخدام OpenCV؟",
+"a": "التحويل إلى رمادي، ثم التمويه، ثم إيجاد الحواف، ثم إيجاد الأشكال.",
+"n": [
+2
+]
+}
+},
+"vid-net": {
+"en": {
+"o": [
+"Describe a neural network as layers of simple units",
+"Say what a unit does (weights, sum, activation)",
+"Explain what training adjusts"
+],
+"q": "What does training adjust?",
+"a": "The weights, step by step (gradient descent), to reduce the loss.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"صف الشبكة العصبية بأنها طبقات من وحدات بسيطة",
+"اذكر ما تفعله كل وحدة (أوزان وجمع ودالة تنشيط)",
+"اشرح ما الذي يعدّله التدريب"
+],
+"q": "ما الذي يعدّله التدريب؟",
+"a": "الأوزان خطوة بعد خطوة (انحدار التدرج) لتقليل الخسارة.",
+"n": [
+3
+]
+}
+},
+"vid-prk": {
+"en": {
+"o": [
+"List the parts of the parking sensor",
+"Calculate distance from echo time",
+"Link it to radar and lidar (time of flight)"
+],
+"q": "Why is the distance divided by 2?",
+"a": "The ping goes there and back.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد قطع حساس الركنة",
+"احسب المسافة من زمن الصدى",
+"اربطها بالرادار والليدار (زمن الرحلة)"
+],
+"q": "لماذا تُقسم المسافة على 2؟",
+"a": "لأن النبضة تذهب وتعود.",
+"n": [
+2
+]
+}
+},
+"vid-lnf": {
+"en": {
+"o": [
+"List the parts of the line follower",
+"Describe the turning rule for the two IR sensors",
+"Add a proportional correction (the P in PID)"
+],
+"q": "If the left sensor sees the line, which way does the robot turn?",
+"a": "Left.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد قطع الروبوت المتتبع للخط",
+"صف قاعدة الدوران لحساسَي الأشعة تحت الحمراء",
+"أضف تصحيحًا تناسبيًا (حرف P في PID)"
+],
+"q": "إذا رأى الحساس الأيسر الخط، فإلى أي جهة يدور الروبوت؟",
+"a": "إلى اليسار.",
+"n": [
+2
+]
+}
+},
+"vid-tpl": {
+"en": {
+"o": [
+"List the parts of the logger",
+"Describe the loop: sense, timestamp, store, analyse",
+"Plot the data later with Python"
+],
+"q": "What are the four steps of every telemetry system?",
+"a": "Sense, timestamp, store, analyse.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد قطع المسجّل",
+"صف الحلقة: استشعار وتوقيت وتخزين وتحليل",
+"ارسم البيانات لاحقًا باستخدام بايثون"
+],
+"q": "ما الخطوات الأربع لكل نظام قياس عن بُعد؟",
+"a": "استشعار، ثم توقيت، ثم تخزين، ثم تحليل.",
+"n": [
+2
+]
+}
+},
+"vid-cam": {
+"en": {
+"o": [
+"Describe frame differencing with OpenCV",
+"Explain the pixel-count threshold",
+"Name what can cause false alarms"
+],
+"q": "What else can trigger the alarm, and what is the fix?",
+"a": "Lighting changes. Raise the threshold if it is too sensitive.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"صف طريقة الفرق بين الإطارات باستخدام OpenCV",
+"اشرح عتبة عدد البكسلات",
+"اذكر ما يسبب إنذارات كاذبة"
+],
+"q": "ما الذي قد يشغّل الإنذار أيضًا، وما الحل؟",
+"a": "تغيّر الإضاءة. ارفع العتبة إذا كان حساسًا أكثر من اللازم.",
+"n": [
+3
+]
+}
+},
+"vid-can": {
+"en": {
+"o": [
+"Define a CanSat",
+"Describe the data line it sends (pressure, temperature, acceleration)",
+"Name the skills it practises"
+],
+"q": "What is a CanSat?",
+"a": "A mini satellite the size of a soda can, launched on a rocket or a drone.",
+"n": [
+1
+]
+},
+"ar": {
+"o": [
+"عرّف الكان سات (CanSat)",
+"صف سطر البيانات الذي يرسله (ضغط وحرارة وتسارع)",
+"اذكر المهارات التي يتدرب عليها"
+],
+"q": "ما الكان سات؟",
+"a": "قمر مصغّر بحجم علبة المشروب، يُطلق على صاروخ أو طائرة مسيّرة.",
+"n": [
+1
+]
+}
+},
+"vid-pid": {
+"en": {
+"o": [
+"Explain what P, I and D each do",
+"Say what tuning trades (speed against stability)",
+"Follow the tuning order: raise P, add D, then a little I"
+],
+"q": "What does the derivative term do?",
+"a": "It damps the oscillation.",
+"n": [
+1
+]
+},
+"ar": {
+"o": [
+"اشرح ما يفعله كل من P وI وD",
+"اذكر ما يوازنه الضبط (السرعة مقابل الاستقرار)",
+"اتبع ترتيب الضبط: ارفع P ثم أضف D ثم قليلًا من I"
+],
+"q": "ماذا يفعل الحد التفاضلي D؟",
+"a": "يخمّد التذبذب.",
+"n": [
+1
+]
+}
+},
+"vid-irq": {
+"en": {
+"o": [
+"Explain why polling wastes cycles",
+"Describe what an interrupt does",
+"Keep an interrupt routine short"
+],
+"q": "Why must interrupt routines stay short?",
+"a": "Otherwise you miss the next event. Set a flag and do the real work in the main loop.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اشرح لماذا يهدر الاستطلاع الدورات",
+"صف ما تفعله المقاطعة (interrupt)",
+"اجعل روتين المقاطعة قصيرًا"
+],
+"q": "لماذا يجب أن تبقى روتينات المقاطعة قصيرة؟",
+"a": "وإلا فاتك الحدث التالي. ارفع علَمًا وأنجز العمل الحقيقي في الحلقة الرئيسية.",
+"n": [
+3
+]
+}
+},
+"vid-kal": {
+"en": {
+"o": [
+"Say why every sensor is imperfect",
+"Describe predict then correct",
+"Explain how the filter weighs each source"
+],
+"q": "How does a Kalman filter weigh its sources?",
+"a": "In proportion to how sure it is of each one.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اذكر لماذا كل حساس غير مثالي",
+"صف التنبؤ ثم التصحيح",
+"اشرح كيف يوزّن المرشّح كل مصدر"
+],
+"q": "كيف يوزّن مرشّح كالمان مصادره؟",
+"a": "بحسب مدى ثقته بكل مصدر.",
+"n": [
+3
+]
+}
+},
+"vid-c01": {
+"en": {
+"o": [
+"Define a CubeSat and a unit (U)",
+"Give the mass of a 1U (about 1 to 1.3 kg)",
+"Explain why a standard opened space to schools"
+],
+"q": "What size is a 1U CubeSat?",
+"a": "10 × 10 × 10 cm, weighing about 1 to 1.3 kg.",
+"n": [
+1,
+2
+]
+},
+"ar": {
+"o": [
+"عرّف الكيوبسات والوحدة (U)",
+"اذكر كتلة 1U (نحو 1 إلى 1.3 كجم)",
+"اشرح لماذا فتح المعيار الفضاء أمام المدارس"
+],
+"q": "ما حجم الكيوبسات 1U؟",
+"a": "10 × 10 × 10 سم، ويزن نحو 1 إلى 1.3 كجم.",
+"n": [
+1,
+2
+]
+}
+},
+"vid-c02": {
+"en": {
+"o": [
+"List the common sizes (1U, 2U, 3U, 6U)",
+"Say what the four rails do",
+"Explain why design rules fix the centre of mass"
+],
+"q": "Which part of a CubeSat touches the deployer?",
+"a": "Only the four rails.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد الأحجام الشائعة (1U و2U و3U و6U)",
+"اذكر وظيفة القضبان الأربعة",
+"اشرح لماذا تحدد قواعد التصميم موضع مركز الكتلة"
+],
+"q": "أيّ جزء من الكيوبسات يلامس أداة الإطلاق؟",
+"a": "القضبان الأربعة فقط.",
+"n": [
+2
+]
+}
+},
+"vid-c05": {
+"en": {
+"o": [
+"Give the CubeSat orbit range (about 300 to 800 km)",
+"Compare lifetime at 400 km and at 700 km",
+"State the 5-year US rule"
+],
+"q": "How long can a CubeSat last at 400 km, and at 700 km?",
+"a": "Months to a couple of years at 400 km. Decades at 700 km.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر مدى مدارات الكيوبسات (نحو 300 إلى 800 كم)",
+"قارن العمر عند 400 كم وعند 700 كم",
+"اذكر القاعدة الأمريكية: 5 سنوات"
+],
+"q": "كم يعيش الكيوبسات عند 400 كم وعند 700 كم؟",
+"a": "من أشهر إلى سنتين عند 400 كم، وعقودًا عند 700 كم.",
+"n": [
+2
+]
+}
+},
+"vid-c03": {
+"en": {
+"o": [
+"Name the six main parts of a CubeSat",
+"Say what each abbreviation means (OBC, EPS, ADCS, COMMS)",
+"Match each part to its job"
+],
+"q": "What does the EPS do?",
+"a": "It gathers and distributes energy.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"سمِّ الأجزاء الستة الرئيسية للكيوبسات",
+"اذكر معنى كل اختصار (OBC وEPS وADCS وCOMMS)",
+"اربط كل جزء بمهمته"
+],
+"q": "ماذا يفعل نظام الطاقة EPS؟",
+"a": "يجمع الطاقة ويوزّعها.",
+"n": [
+3
+]
+}
+},
+"vid-c04": {
+"en": {
+"o": [
+"Say how much sunlight the cells convert (about 30 percent)",
+"Explain the energy budget rule",
+"State the typical battery depth of discharge in LEO (about 10 to 40 percent)"
+],
+"q": "What must be true of average generation and consumption over an orbit?",
+"a": "Average generation must exceed average consumption, with margin.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر نسبة ضوء الشمس التي تحوّلها الخلايا (نحو 30%)",
+"اشرح قاعدة ميزانية الطاقة",
+"اذكر عمق التفريغ المعتاد للبطارية في المدار المنخفض (نحو 10% إلى 40%)"
+],
+"q": "ماذا يجب أن يتحقق بين متوسط التوليد والاستهلاك في الدورة؟",
+"a": "يجب أن يتجاوز متوسط التوليد متوسط الاستهلاك بهامش.",
+"n": [
+2
+]
+}
+},
+"vid-c08": {
+"en": {
+"o": [
+"Explain why space is both hot and cold",
+"Name the passive tools (coatings, MLI)",
+"Give the battery temperature goal (about 0 to 20 °C)"
+],
+"q": "Which part is the most temperature-sensitive, and what range is it kept in?",
+"a": "The battery, kept near 0 to 20 °C.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"اشرح لماذا الفضاء حار وبارد معًا",
+"سمِّ الأدوات السلبية (الطلاءات وبطانيات MLI)",
+"اذكر هدف حرارة البطارية (نحو 0 إلى 20 °م)"
+],
+"q": "أيّ جزء أشد حساسية للحرارة، وفي أي مدى يُبقى؟",
+"a": "البطارية، وتُبقى قرب 0 إلى 20 °م.",
+"n": [
+3
+]
+}
+},
+"vid-c06": {
+"en": {
+"o": [
+"Compare UHF/VHF and S-band",
+"Say how long a ground station sees the satellite",
+"Explain what the link budget decides"
+],
+"q": "What does the link budget decide?",
+"a": "How much data the mission can bring down.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"قارن بين UHF/VHF وS-band",
+"اذكر المدة التي تراها المحطة الأرضية للقمر",
+"اشرح ما تحدده ميزانية الوصلة"
+],
+"q": "ماذا تحدد ميزانية الوصلة؟",
+"a": "كمية البيانات التي تستطيع المهمة إنزالها.",
+"n": [
+3
+]
+}
+},
+"vid-c07": {
+"en": {
+"o": [
+"List the flight software states (safe, idle, mission, downlink)",
+"Explain what the watchdog does",
+"Say what safe mode keeps alive"
+],
+"q": "What does the hardware watchdog do?",
+"a": "It restarts the computer if it stops responding.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد حالات برنامج الطيران (آمن وخمول ومهمة وإنزال بيانات)",
+"اشرح ما يفعله الـwatchdog",
+"اذكر ما تحافظ عليه الحالة الآمنة"
+],
+"q": "ماذا يفعل الـwatchdog العتادي؟",
+"a": "يعيد تشغيل الحاسوب إذا توقف عن الاستجابة.",
+"n": [
+2
+]
+}
+},
+"vid-c09": {
+"en": {
+"o": [
+"Start a mission from one sentence",
+"Name the steps from concept to test",
+"Name the two big tests (vibration, thermal vacuum)"
+],
+"q": "Which two tests prove a CubeSat can survive launch and orbit?",
+"a": "Vibration to survive the rocket, and thermal vacuum to survive orbit.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"ابدأ المهمة بجملة واحدة",
+"سمِّ الخطوات من الفكرة إلى الاختبار",
+"سمِّ الاختبارين الكبيرين (الاهتزاز والفراغ الحراري)"
+],
+"q": "أيّ اختبارين يثبتان أن الكيوبسات سينجو من الإطلاق والمدار؟",
+"a": "الاهتزاز لينجو من الصاروخ، والفراغ الحراري لينجو من المدار.",
+"n": [
+3
+]
+}
+},
+"vid-v01": {
+"en": {
+"o": [
+"Describe a rover as a robot geologist",
+"Order the milestones: Sojourner, Spirit and Opportunity, Curiosity and Perseverance",
+"Name the UAE's Rashid rover and what happened"
+],
+"q": "Which UAE rover launched toward the Moon in December 2022, and what happened?",
+"a": "Rashid. Its lander crashed in April 2023, and the team is building a second rover.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"صف المركبة الجوالة بأنها روبوت جيولوجي",
+"رتّب المحطات: سوجورنر ثم سبيريت وأوبورتيونيتي ثم كيوريوسيتي وبيرسيفيرنس",
+"اذكر مركبة راشد الإماراتية وما حدث لها"
+],
+"q": "أيّ مركبة إماراتية انطلقت نحو القمر في ديسمبر 2022، وماذا حدث؟",
+"a": "راشد. تحطمت المركبة الهابطة في أبريل 2023، والفريق يبني مركبة ثانية.",
+"n": [
+3
+]
+}
+},
+"vid-v02": {
+"en": {
+"o": [
+"Compare wheels, tracks and legs",
+"Say why Mars rovers use wheels",
+"Explain how the wheels changed from Curiosity to Perseverance"
+],
+"q": "Why do Mars rovers drive on wheels?",
+"a": "Wheels are simple, efficient and steerable.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"قارن بين العجلات والجنازير والأرجل",
+"اذكر لماذا تستخدم مركبات المريخ العجلات",
+"اشرح كيف تغيرت العجلات من كيوريوسيتي إلى بيرسيفيرنس"
+],
+"q": "لماذا تسير مركبات المريخ على عجلات؟",
+"a": "لأن العجلات بسيطة وفعّالة وقابلة للتوجيه.",
+"n": [
+2
+]
+}
+},
+"vid-v03": {
+"en": {
+"o": [
+"Describe the rocker-bogie (two linked arms that pivot freely)",
+"Say what it keeps level and what it climbs",
+"State what it does not need (springs, axles)"
+],
+"q": "What keeps the rover body level over rocks?",
+"a": "Two linked arms that pivot freely, with no springs or axles to break.",
+"n": [
+1,
+2
+]
+},
+"ar": {
+"o": [
+"صف نظام rocker-bogie (ذراعان مترابطتان تدوران بحرية)",
+"اذكر ما يبقيه مستويًا وما يتسلقه",
+"اذكر ما لا يحتاجه (نوابض ومحاور)"
+],
+"q": "ما الذي يُبقي جسم المركبة مستويًا فوق الصخور؟",
+"a": "ذراعان مترابطتان تدوران بحرية، دون نوابض أو محاور قد تنكسر.",
+"n": [
+1,
+2
+]
+}
+},
+"vid-v04": {
+"en": {
+"o": [
+"Compare solar panels and an RTG",
+"Say why Mars sunlight and dust are a problem",
+"Explain why an RTG gives steady power"
+],
+"q": "Why does an RTG ignore dust seasons?",
+"a": "Heat from plutonium decay gives steady power day and night for decades.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"قارن بين الألواح الشمسية والمولّد RTG",
+"اذكر لماذا يشكّل ضوء المريخ والغبار مشكلة",
+"اشرح لماذا يعطي RTG طاقة ثابتة"
+],
+"q": "لماذا لا يتأثر RTG بمواسم الغبار؟",
+"a": "لأن حرارة تحلل البلوتونيوم تعطي طاقة ثابتة ليلًا ونهارًا لعقود.",
+"n": [
+3
+]
+}
+},
+"vid-v05": {
+"en": {
+"o": [
+"List the rover's senses (navigation cameras, hazard cameras, IMU, wheel counts)",
+"Explain why each sense is partial and noisy",
+"Say what autonomy starts with"
+],
+"q": "Why does a rover need several senses?",
+"a": "None can be trusted alone: cameras cannot see in the dark, odometry slips in sand, and the IMU drifts.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد حواس المركبة (كاميرات الملاحة وكاميرات الأخطار وIMU وعدّ دورات العجلات)",
+"اشرح لماذا كل حاسة ناقصة ومشوشة",
+"اذكر ما يبدأ منه الاستقلال الذاتي"
+],
+"q": "لماذا تحتاج المركبة إلى عدة حواس؟",
+"a": "لا يمكن الوثوق بأي منها وحدها: الكاميرات لا ترى في الظلام، وعدّاد العجلات ينزلق في الرمل، والـIMU ينحرف.",
+"n": [
+2
+]
+}
+},
+"vid-v06": {
+"en": {
+"o": [
+"Describe dead reckoning",
+"Say why wheel slip makes the guess drift (up to about ten percent)",
+"Explain how visual odometry brings the error near one percent"
+],
+"q": "How does visual odometry fix the drift?",
+"a": "The rover tracks how rocks move between stereo images and measures its real motion.",
+"n": [
+3
+]
+},
+"ar": {
+"o": [
+"صف الملاحة التقديرية (dead reckoning)",
+"اذكر لماذا يجعل انزلاق العجلات التقدير ينحرف (حتى نحو عشرة بالمئة)",
+"اشرح كيف تُنزل الملاحة البصرية الخطأ إلى نحو واحد بالمئة"
+],
+"q": "كيف تعالج الملاحة البصرية الانحراف؟",
+"a": "تتتبع المركبة حركة الصخور بين الصور المجسمة وتقيس حركتها الحقيقية.",
+"n": [
+3
+]
+}
+},
+"vid-v07": {
+"en": {
+"o": [
+"Spell out SLAM",
+"Explain the chicken-and-egg problem it solves",
+"Name where else SLAM is used (robot vacuums, warehouse robots)"
+],
+"q": "What is the chicken-and-egg problem in SLAM?",
+"a": "You need a map to know where you are, and you need to know where you are to build a map.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر معنى SLAM",
+"اشرح مشكلة البيضة والدجاجة التي تحلها",
+"اذكر أين يُستخدم أيضًا (المكانس الروبوتية وروبوتات المستودعات)"
+],
+"q": "ما مشكلة البيضة والدجاجة في SLAM؟",
+"a": "تحتاج إلى خريطة لتعرف مكانك، وتحتاج إلى معرفة مكانك لتبني الخريطة.",
+"n": [
+2
+]
+}
+},
+"vid-v08": {
+"en": {
+"o": [
+"Give the signal delay to Mars (3 to 22 minutes one way)",
+"Explain why joystick driving is impossible",
+"Say what AutoNav adds"
+],
+"q": "How long does a signal take to reach Mars, and what does the team do about it?",
+"a": "3 to 22 minutes one way. The team sends one command sequence per sol and the rover runs it alone.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"اذكر تأخير الإشارة إلى المريخ (من 3 إلى 22 دقيقة في اتجاه واحد)",
+"اشرح لماذا القيادة بعصا التحكم مستحيلة",
+"اذكر ما يضيفه AutoNav"
+],
+"q": "كم تستغرق الإشارة للوصول إلى المريخ، وماذا يفعل الفريق؟",
+"a": "من 3 إلى 22 دقيقة في اتجاه واحد. يرسل الفريق تسلسل أوامر واحدًا لكل سول وتنفذه المركبة وحدها.",
+"n": [
+2
+]
+}
+},
+"vid-v09": {
+"en": {
+"o": [
+"Describe the steps of a drive, from Earth planning to results",
+"Say when the sequence goes up and when results return",
+"Explain when AutoNav takes over"
+],
+"q": "When does the command sequence go up, and when do the results come back?",
+"a": "The sequence goes up in the morning. The results come home in the evening.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"صف خطوات المشوار من تخطيط الأرض إلى النتائج",
+"اذكر متى يُرسل التسلسل ومتى تعود النتائج",
+"اشرح متى يتولى AutoNav القيادة"
+],
+"q": "متى يُرسل تسلسل الأوامر، ومتى تعود النتائج؟",
+"a": "يُرسل التسلسل في الصباح، وتعود النتائج في المساء.",
+"n": [
+2
+]
+}
+},
+"vid-v10": {
+"en": {
+"o": [
+"List the science tools (arm, drill, spectrometers)",
+"Describe how Perseverance caches samples",
+"Say what instrument choices trade against"
+],
+"q": "What does Perseverance do with its best cores?",
+"a": "It seals them in titanium tubes and caches them for a future mission to fly back to Earth.",
+"n": [
+2
+]
+},
+"ar": {
+"o": [
+"عدّد أدوات العلم (الذراع والمثقاب ومطيافات)",
+"صف كيف تخزّن بيرسيفيرنس العينات",
+"اذكر ما تُوازن به خيارات الأجهزة"
+],
+"q": "ماذا تفعل بيرسيفيرنس بأفضل عيناتها؟",
+"a": "تغلقها في أنابيب من التيتانيوم وتخزّنها لتعيدها مهمة مستقبلية إلى الأرض.",
+"n": [
+2
+]
+}
+}
+};

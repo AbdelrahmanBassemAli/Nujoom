@@ -436,16 +436,17 @@ const LES={"vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvide
 "vid-prk":"parking-sensor-with-ultrasonic-distance","vid-lnf":"line-following-robot","vid-tpl":"pi-temperature-and-humidity-logger","vid-cam":"pi-camera-motion-alarm","vid-can":"cansat-style-telemetry-probe","vid-pid":"pid-control-making-motors-behave","vid-irq":"interrupts-and-timers","vid-kal":"sensor-fusion-with-a-kalman-filter",
 "vid-c01":"what-is-a-cubesat","vid-c02":"structure-and-sizes","vid-c05":"orbits-and-lifetime","vid-c03":"subsystems-overview","vid-c04":"power-panels-and-batteries","vid-c08":"thermal-design","vid-c06":"communications","vid-c07":"onboard-computer-and-software","vid-c09":"from-idea-to-launch",
 "vid-v01":"why-send-rovers","vid-v02":"mobility-wheels-tracks-or-legs","vid-v03":"the-rocker-bogie-suspension","vid-v04":"power-on-another-world","vid-v05":"rover-senses","vid-v06":"knowing-where-you-are","vid-v07":"slam-mapping-while-moving","vid-v08":"teleop-vs-autonomy","vid-v09":"how-a-drive-actually-happens","vid-v10":"science-tools-and-samples"};
-const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f"}};
+const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code",ot:"Lesson objectives",oi:"By the end of this lesson you should be able to:",ck:"Self-check",ckO:"checks objective",show:"Show answer",of:"of"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f",ot:"أهداف الدرس",oi:"في نهاية الدرس تحقق أنك قادر على:",ck:"اختبر نفسك",ckO:"يقيس الهدف",show:"أظهر الإجابة",of:"من"}};
 const ABBR=/(?<!\b(?:e\.g|i\.e|vs|Fig|approx|etc|Ch|No|Dr))(?<=[.!?\u061f])\s+(?=[A-Z\u0600-\u06FF0-9(])/;
 function chunkP(p){
- const out=[];const t=p.textContent.trim();
- if(p.children.length){const c=p.cloneNode(true);out.push(c);return out}
- if(/^1\)\s/.test(t)){const ol=document.createElement("ol");ol.className="vt-steps";t.split(/\s+(?=\d\)\s)/).forEach(x=>{const li=document.createElement("li");li.textContent=x.replace(/^\d\)\s*/,"");ol.appendChild(li)});out.push(ol);return out}
+ const out=[];const bd=p.children.length>0&&[...p.children].every(c=>c.tagName==="BDI");const t=(bd?p.innerHTML:p.textContent).trim();
+ const setT=(el,x)=>{if(bd)el.innerHTML=x;else el.textContent=x};
+ if(p.children.length&&!bd){const c=p.cloneNode(true);out.push(c);return out}
+ if(/^1\)\s/.test(t)){const ol=document.createElement("ol");ol.className="vt-steps";t.split(/\s+(?=\d\)\s)/).forEach(x=>{const li=document.createElement("li");setT(li,x.replace(/^\d\)\s*/,""));ol.appendChild(li)});out.push(ol);return out}
  const ss=t.split(ABBR).filter(Boolean);
- if(ss.length<3){const c=document.createElement("p");c.textContent=t;out.push(c);return out}
- const lead=document.createElement("p");lead.className="vt-lead";lead.textContent=ss[0];out.push(lead);
- const ul=document.createElement("ul");ul.className="vt-pts";ss.slice(1).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});out.push(ul);return out}
+ if(ss.length<3){const c=document.createElement("p");setT(c,t);out.push(c);return out}
+ const lead=document.createElement("p");lead.className="vt-lead";setT(lead,ss[0]);out.push(lead);
+ const ul=document.createElement("ul");ul.className="vt-pts";ss.slice(1).forEach(x=>{const li=document.createElement("li");setT(li,x);ul.appendChild(li)});out.push(ul);return out}
 function fillText(sec,v){
  const id=LES[v.id];if(!id)return;
  const area=document.getElementById("area-"+v.area);const les=area&&area.querySelector("#c-"+id);if(!les)return;
@@ -454,14 +455,32 @@ function fillText(sec,v){
  if(!keep.length)return;
  const l=L();const T=TX[l]||TX.en;let box=sec.querySelector(".vid-text");
  if(!box){box=document.createElement("div");box.className="vid-text";const wrap=sec.querySelector(".vid-wrap");wrap.insertAdjacentElement("afterend",box)}
- const sig=l+"|"+keep.map(e=>e.textContent).join("").length+"|"+(les.classList.contains("kid")?"k":"")+"|c2";
+ const sig=l+"|"+keep.map(e=>e.textContent).join("").length+"|"+(les.classList.contains("kid")?"k":"")+"|c3";
  if(box.dataset.sig===sig)return;box.dataset.sig=sig;
  box.innerHTML="";const h=document.createElement("h3");h.textContent=T.lt;box.appendChild(h);
  keep.forEach(e=>{
   if(e.tagName==="P"){chunkP(e).forEach(x=>{x.querySelectorAll&&x.querySelectorAll("button,[id]").forEach(y=>{if(y.tagName==="BUTTON")y.remove();else y.removeAttribute("id")});box.appendChild(x)});return}
   if(e.tagName==="SPAN"){const d=document.createElement("div");d.className="vt-rem";const b=document.createElement("b");b.textContent=T.rem;const sp=document.createElement("span");sp.textContent=e.textContent;d.appendChild(b);d.appendChild(sp);box.appendChild(d);return}
   const c=e.cloneNode(true);c.querySelectorAll("button,[id]").forEach(x=>{if(x.tagName==="BUTTON")x.remove();else x.removeAttribute("id")});const w=document.createElement("div");w.className="vt-code";const lb=document.createElement("span");lb.className="vt-codel";lb.textContent=T.code;w.appendChild(lb);w.appendChild(c);box.appendChild(w)});
+ const O=window.LOBJ&&window.LOBJ[v.id]&&window.LOBJ[v.id][l];
+ if(O){
+  const ob=document.createElement("div");ob.className="vid-obj";
+  const oh=document.createElement("h3");oh.textContent=T.ot;ob.appendChild(oh);
+  const oi=document.createElement("p");oi.className="vo-intro";oi.textContent=T.oi;ob.appendChild(oi);
+  const ol=document.createElement("ol");
+  O.o.forEach((x,i)=>{const li=document.createElement("li");const lab=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=objGet(v.id,i);cb.addEventListener("change",()=>{objSet(v.id,i,cb.checked);const n=O.o.filter((_,k)=>objGet(v.id,k)).length;ct.textContent=n+" "+T.of+" "+O.o.length;organise()});const sp=document.createElement("span");sp.textContent=x;lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);ol.appendChild(li)});
+  ob.appendChild(ol);
+  const ct=document.createElement("p");ct.className="vo-count";ct.textContent=O.o.filter((_,k)=>objGet(v.id,k)).length+" "+T.of+" "+O.o.length;ob.appendChild(ct);
+  box.insertBefore(ob,h);
+  const ck=document.createElement("div");ck.className="vid-chk";
+  const kh=document.createElement("h3");kh.textContent=T.ck+" \u00b7 "+T.ckO+" "+O.n.join(", ");ck.appendChild(kh);
+  const q=document.createElement("p");q.className="vc-q";q.textContent=O.q;ck.appendChild(q);
+  const d=document.createElement("details");const sm=document.createElement("summary");sm.textContent=T.show;const an=document.createElement("p");an.className="vc-a";an.textContent=O.a;d.appendChild(sm);d.appendChild(an);ck.appendChild(d);
+  box.appendChild(ck)}
 }
+function objGet(id,i){try{return localStorage.getItem("nj-obj-"+id+"-"+i)==="1"}catch(e){return false}}
+function objSet(id,i,v){try{v?localStorage.setItem("nj-obj-"+id+"-"+i,"1"):localStorage.removeItem("nj-obj-"+id+"-"+i)}catch(e){}}
+function objDone(id){const o=window.LOBJ&&window.LOBJ[id];if(!o)return false;const n=o.en.o.length;for(let i=0;i<n;i++)if(!objGet(id,i))return false;return true}
 /* v154: contents list per section, previous/next bar per lesson, robotics lessons in teaching order */
 function go(el){if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function organise(){
@@ -480,7 +499,7 @@ function organise(){
    const toc=document.createElement("nav");toc.className="vid-toc";toc.id="toc-"+ar.id+"-"+gi;toc.setAttribute("aria-label",T.toc);
    const h=document.createElement("h3");h.textContent=T.toc+" \u00b7 "+g.length;toc.appendChild(h);
    const ol=document.createElement("ol");
-   g.forEach((p,i)=>{const t=clean(byId[p.id].title[l]);const li=document.createElement("li");const a=document.createElement("button");a.type="button";a.innerHTML="<i></i><span></span>";a.querySelector("i").textContent=i+1;a.querySelector("span").textContent=t.charAt(0).toUpperCase()+t.slice(1);a.addEventListener("click",()=>go(p));li.appendChild(a);ol.appendChild(li)});
+   g.forEach((p,i)=>{const t=clean(byId[p.id].title[l]);const li=document.createElement("li");const a=document.createElement("button");a.type="button";a.innerHTML="<i></i><span></span>";a.querySelector("i").textContent=objDone(p.id)?"\u2713":i+1;a.querySelector("span").textContent=t.charAt(0).toUpperCase()+t.slice(1);a.addEventListener("click",()=>go(p));li.appendChild(a);ol.appendChild(li)});
    toc.appendChild(ol);g[0].parentNode.insertBefore(toc,g[0]);
    g.forEach((p,i)=>{
     let nv=p.querySelector(".vid-nav");if(nv)nv.remove();
