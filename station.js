@@ -15,17 +15,30 @@ inner.appendChild(h);
 var row=D.createElement("div");row.className="st-sheet-row";inner.appendChild(row);
 row.appendChild(tools);
 ["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)row.appendChild(b)});
+/* Theme choice: Space (default) or Emerald (emerald / cream / canary) */
+var trow=D.createElement("div");trow.className="st-theme";
+var tl=D.createElement("span");tl.className="st-theme-l";
+var tb1=D.createElement("button");tb1.type="button";tb1.className="st-tb";tb1.dataset.t="space";
+var tb2=D.createElement("button");tb2.type="button";tb2.className="st-tb";tb2.dataset.t="emerald";
+trow.appendChild(tl);trow.appendChild(tb1);trow.appendChild(tb2);inner.appendChild(trow);
+function emr(){return !!(window.NJTHEME&&NJTHEME.isEmerald&&NJTHEME.isEmerald())}
+function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Theme";tb1.textContent=a?"\u0641\u0636\u0627\u0626\u064a":"Space";tb2.textContent=a?"\u0632\u0645\u0631\u062f\u064a":"Emerald";var e=emr();tb1.setAttribute("aria-pressed",e?"false":"true");tb2.setAttribute("aria-pressed",e?"true":"false");if(typeof qb!=="undefined"){qb.classList.toggle("on",e);qb.setAttribute("aria-label",e?(a?"\u0627\u0644\u0631\u062c\u0648\u0639 \u0625\u0644\u0649 \u0627\u0644\u062b\u064a\u0645 \u0627\u0644\u0641\u0636\u0627\u0626\u064a":"Back to the space theme"):(a?"\u0627\u0644\u062b\u064a\u0645 \u0627\u0644\u0632\u0645\u0631\u062f\u064a":"Emerald theme"));qb.title=qb.getAttribute("aria-label")}}
+function setT(on){if(window.NJTHEME&&NJTHEME.emerald)NJTHEME.emerald(on);tlab()}
+tb1.addEventListener("click",function(){setT(false)});tb2.addEventListener("click",function(){setT(true)});
 D.body.appendChild(sheet);
 var gear=mk("st-gear",G,"Settings"),prof=mk("st-prof",U,"Profile");
-var wrap=D.createElement("div");wrap.className="st-hbtns";wrap.appendChild(gear);wrap.appendChild(prof);top.appendChild(wrap);
+var Q='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 2.2 6.5 5.4 6.5 9a6.5 6.5 0 0 1-13 0c0-3.6 2-6.8 6.5-9z"/><path d="M12 8v13"/></svg>';
+var qb=mk("st-emr",Q,"Emerald theme");qb.addEventListener("click",function(){setT(!emr())});
+var wrap=D.createElement("div");wrap.className="st-hbtns";wrap.appendChild(qb);wrap.appendChild(gear);wrap.appendChild(prof);top.appendChild(wrap);
 function lab(){hb.textContent=ar()?"\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a":"Settings";gear.setAttribute("aria-label",hb.textContent);prof.setAttribute("aria-label",ar()?"\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a":"Profile")}
-lab();
-function open(){lab();sheet.classList.add("on")}function close(){sheet.classList.remove("on")}
+lab();tlab();
+function open(){lab();tlab();sheet.classList.add("on")}function close(){sheet.classList.remove("on")}
 gear.addEventListener("click",open);x.addEventListener("click",close);
 sheet.addEventListener("click",function(e){if(e.target===sheet)close()});
 D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 ["listenOpen","reelsOpen"].forEach(function(id){var b=D.getElementById(id);if(b)b.addEventListener("click",close)});
-D.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(lab,80)})});
+D.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){lab();tlab()},80)})});
+D.addEventListener("nj-themechange",tlab);
 prof.addEventListener("click",function(){
  if(window.njProfileOpen){njProfileOpen();return}
  var home=D.querySelector('.areas [data-area="home"]');if(home)home.click();

@@ -5,13 +5,17 @@
   const KEY="nj-theme";
   const root=document.documentElement;
   const mq=window.matchMedia("(prefers-color-scheme: light)");
-  const COLORS={dark:"#050b1b",light:"#eef2fb"};
+  const COLORS={dark:"#050b1b",light:"#eef2fb",emerald:"#0b4a33"};
+  const PREV="nj-theme-prev";
 
   function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-  function current(){return root.dataset.theme==="light"?"light":"dark"}
+  function current(){var t=root.dataset.theme;return t==="light"||t==="emerald"?t:"dark"}
+  function sys(){return mq.matches?"light":"dark"}
   function label(){
     const ar=(root.lang||"").toLowerCase().startsWith("ar");
-    return current()==="dark"?(ar?"التبديل إلى الوضع الفاتح":"Switch to light mode")
+    const c=current();
+    if(c==="emerald")return ar?"الرجوع إلى الثيم الفضائي":"Back to the space theme";
+    return c==="dark"?(ar?"التبديل إلى الوضع الفاتح":"Switch to light mode")
                               :(ar?"التبديل إلى الوضع الداكن":"Switch to dark mode");
   }
   function paint(){
@@ -24,14 +28,29 @@
       b.setAttribute("aria-label",l);
       b.setAttribute("title",l);
       const sun=b.querySelector(".tb-sun"),moon=b.querySelector(".tb-moon");
-      if(sun)sun.hidden=t!=="dark";   /* dark mode: sun = tap for light */
+      if(sun)sun.hidden=t!=="dark"&&t!=="emerald";   /* dark mode: sun = tap for light */
       if(moon)moon.hidden=t!=="light";
     }
   }
   function apply(t){root.dataset.theme=t;paint()}
 
   window.NJTHEME={
+    emerald(on){
+      if(on){
+        if(current()!=="emerald"){try{localStorage.setItem(PREV,current())}catch(e){}}
+        try{localStorage.setItem(KEY,"emerald")}catch(e){}
+        apply("emerald");
+      }else{
+        let p=null;try{p=localStorage.getItem(PREV)}catch(e){}
+        if(p!=="light"&&p!=="dark")p=sys();
+        try{localStorage.setItem(KEY,p)}catch(e){}
+        apply(p);
+      }
+      document.dispatchEvent(new Event("nj-themechange"));
+    },
+    isEmerald(){return current()==="emerald"},
     toggle(){
+      if(current()==="emerald"){window.NJTHEME.emerald(false);return}
       const t=current()==="dark"?"light":"dark";
       try{localStorage.setItem(KEY,t)}catch(e){}
       apply(t);
