@@ -609,7 +609,8 @@ function fillText(sec,v){
   if(e.tagName==="P"){chunkP(e).forEach(x=>{x.querySelectorAll&&x.querySelectorAll("button,[id]").forEach(y=>{if(y.tagName==="BUTTON")y.remove();else y.removeAttribute("id")});box.appendChild(x)});return}
   if(e.tagName==="SPAN"){const d=document.createElement("div");d.className="vt-rem";const b=document.createElement("b");b.textContent=T.rem;const sp=document.createElement("span");sp.textContent=e.textContent;d.appendChild(b);d.appendChild(sp);box.appendChild(d);return}
   const c=e.cloneNode(true);c.querySelectorAll("button,[id]").forEach(x=>{if(x.tagName==="BUTTON")x.remove();else x.removeAttribute("id")});const w=document.createElement("div");w.className="vt-code";const lb=document.createElement("span");lb.className="vt-codel";lb.textContent=T.code;w.appendChild(lb);w.appendChild(c);box.appendChild(w)});
- const O=window.LOBJ&&window.LOBJ[v.id]&&window.LOBJ[v.id][l];
+ let O=window.LOBJ&&window.LOBJ[v.id]&&window.LOBJ[v.id][l];
+ if(O&&!O.n){const E=window.LOBJ[v.id].en;O=Object.assign({},O,{n:(E&&E.n)||[]})}
  if(O){
   const ob=document.createElement("div");ob.className="vid-obj";
   const oh=document.createElement("h3");oh.textContent=T.ot;ob.appendChild(oh);
