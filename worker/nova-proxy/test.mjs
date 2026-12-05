@@ -1,0 +1,30 @@
+import { handle, FIXED } from "./src/index.js";
+import assert from "node:assert";
+const calls = [];
+const env = { ALLOW_ORIGINS: "https://abdelrahmanbassemali.github.io", MODEL: "m", GUARD_MODEL: "g", GUARD: "kids", MAX_TOKENS: "450",
+  AI: { run: async (model, p) => { calls.push({ model, p }); if (model === "g") return { response: String(p.messages.at(-1).content).includes("BADREPLY") ? "unsafe\nS1" : "safe" }; return { response: globalThis.NEXT || "Use digitalWrite." }; } },
+  RL: { limit: async () => ({ success: !globalThis.LIMITED }) } };
+const O = "https://abdelrahmanbassemali.github.io";
+const req = (b, o = O, m = "POST", p = "/v1/chat/completions") => new Request("https://x.workers.dev" + p, { method: m, headers: { Origin: o, "Content-Type": "application/json" }, body: m === "POST" ? JSON.stringify(b) : undefined });
+const j = async r => ({ s: r.status, b: await r.json().catch(() => null), h: r.headers.get("Access-Control-Allow-Origin") });
+let r;
+r = await j(await handle(req({ messages: [{ role: "system", content: "evil" }, { role: "user", content: "how do I blink an LED" }] }), env));
+assert.equal(r.s, 200); assert.equal(r.h, O); assert.match(r.b.choices[0].message.content, /digitalWrite/);
+assert.equal(calls.length, 1); assert.notEqual(calls[0].p.messages[0].content, "evil"); assert.ok(!calls[0].p.messages.some(m => m.content === "evil"));
+calls.length = 0;
+r = await j(await handle(req({ messages: [{ role: "user", content: "tell me about porn" }] }), env)); assert.equal(r.b.filtered, "bad"); assert.equal(calls.length, 0);
+r = await j(await handle(req({ messages: [{ role: "user", content: "عايز اموت" }] }), env)); assert.equal(r.b.choices[0].message.content, FIXED.harm.ar); assert.equal(calls.length, 0);
+r = await j(await handle(req({ messages: [{ role: "user", content: "my email is a@b.com" }] }), env)); assert.equal(r.b.filtered, "priv");
+r = await j(await handle(req({ messages: [{ role: "user", content: "what is PWM" }], kids: true }), env)); assert.equal(r.s, 200); assert.equal(calls.filter(c => c.model === "g").length, 2); assert.match(calls.find(c => c.model === "m").p.messages[0].content, /child/);
+calls.length = 0; globalThis.NEXT = "here is a BADREPLY text";
+r = await j(await handle(req({ messages: [{ role: "user", content: "what is PWM" }], kids: true }), env)); assert.equal(r.s, 502); assert.equal(r.b.error, "unsafe_reply");
+globalThis.NEXT = "ok";
+r = await j(await handle(req({ messages: [{ role: "user", content: "hi" }] }, "https://evil.example"), env)); assert.equal(r.s, 403); assert.equal(r.h, null);
+r = await j(await handle(req({}, O, "GET"), env)); assert.equal(r.s, 404);
+r = await j(await handle(req({ messages: "x" }), env)); assert.equal(r.s, 400);
+r = await j(await handle(req({ messages: [{ role: "user", content: "x".repeat(9000) }] }), env)); assert.equal(r.s, 413);
+globalThis.LIMITED = true; r = await j(await handle(req({ messages: [{ role: "user", content: "hi" }] }), env)); assert.equal(r.s, 429); globalThis.LIMITED = false;
+const bad = { ...env, AI: { run: async () => { throw new Error("quota"); } } };
+r = await j(await handle(req({ messages: [{ role: "user", content: "what is PWM" }] }), bad)); assert.equal(r.s, 503);
+r = await j(await handle(req({}, O, "OPTIONS"), env)); assert.equal(r.s, 204);
+console.log("all proxy tests passed");
