@@ -261,7 +261,7 @@ document.addEventListener("submit",e=>{
 /* areas explored */
 addEventListener("areachange",()=>{
  const a=typeof curArea!=="undefined"?curArea:"";
- if(a&&a!=="home"){S.areas[a]=1;save();if(["robotics","space","ai","cubesat","rover","rsense"].every(x=>S.areas[x])){unlock("explore")}}
+ if(a&&a!=="home"){S.areas[a]=1;save();if(["robotics","space","ai","cubesat","rover","rsense","astro"].every(x=>S.areas[x])){unlock("explore")}}
  setTimeout(mountHome,0);
 });
 /* reels poll + level queue */
@@ -366,7 +366,7 @@ function openChest(){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function lightning(){
  if(typeof QUIZ==="undefined")return;
- const P=[];["robotics","space","ai","cubesat","rover","rsense"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
+ const P=[];["robotics","space","ai","cubesat","rover","rsense","astro"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
  if(P.length<4)return;
  const Q=shuffle(P).slice(0,10),DUR=9000;
  let i=0,score=0,run=0,best=0,locked=false,t0=0,raf=0;

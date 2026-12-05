@@ -81,13 +81,14 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","books"];
+const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","astro","books"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
  space:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>',
  rover:'<path d="M4 9h11l4 5v3h-3M4 9v8h3"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M12 9V5M12 5h4"/>',
  rsense:'<rect x="10" y="10" width="4" height="4" rx="1"/><path d="M2 8l8 2M22 16l-8-2"/><path d="M9 17a4 4 0 016 0M6.5 20a7.5 7.5 0 0111 0"/>',
+ astro:'<path d="M4 16l8-6 4 4-8 6z"/><path d="M16 8l2-2 4 4-2 2z"/><path d="M12 20v2M12 20l-3 2M12 20l3 2"/>',
  ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/>',
  nova:'<path d="M12 2c.6 6 3.4 8.4 10 10-6.600 1.600-9.400 4-10 10-.6-6-3.400-8.400-10-10 6.600-1.600 9.400-4 10-10z"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -158,6 +159,7 @@ function areaStats(a){
 
 /* ---------- home ---------- */
 const AREA_PHOTO={robotics:"uno",space:"iss",cubesat:"cubesat"};
+const ASTRO_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><radialGradient id="asg" cx=".7" cy=".2" r="1"><stop offset="0" stop-color="#1a1440"/><stop offset="1" stop-color="#050818"/></radialGradient></defs><rect width="320" height="180" fill="url(#asg)"/><circle cx="40" cy="30" r="1.5" fill="#fff" opacity=".9"/><circle cx="90" cy="18" r="1" fill="#fff" opacity=".6"/><circle cx="160" cy="26" r="1.3" fill="#fff" opacity=".8"/><circle cx="230" cy="40" r="1" fill="#fff" opacity=".6"/><circle cx="290" cy="22" r="1.5" fill="#fff" opacity=".8"/><circle cx="60" cy="70" r="1" fill="#fff" opacity=".5"/><circle cx="200" cy="60" r="1.2" fill="#fff" opacity=".7"/><circle cx="268" cy="120" r="1" fill="#fff" opacity=".5"/><circle cx="262" cy="52" r="22" fill="#e8e4d8"/><circle cx="254" cy="46" r="5" fill="#c9c4b4"/><circle cx="270" cy="58" r="4" fill="#c9c4b4"/><circle cx="262" cy="52" r="22" fill="none" stroke="#fff4cf" stroke-width="1" opacity=".4"/><g stroke="#e8edf5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M96 128l36-52"/><path d="M88 140l40-12"/><path d="M96 128l-8 32M96 128l20 32"/></g><rect x="122" y="60" width="18" height="34" rx="4" transform="rotate(35 131 77)" fill="#0b1530" stroke="#56e4ff" stroke-width="2"/><path d="M138 62l14 18" stroke="#56e4ff" stroke-width="2" opacity=".5"/></svg>`;
 const RS_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="rsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1e"/><stop offset="1" stop-color="#0e2a4a"/></linearGradient><radialGradient id="rse" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#2a7a4a"/><stop offset=".6" stop-color="#1a4a6a"/><stop offset="1" stop-color="#0a1e3a"/></radialGradient></defs><rect width="320" height="180" fill="url(#rsg)"/><circle cx="60" cy="30" r="1.4" fill="#fff" opacity=".8"/><circle cx="120" cy="18" r="1" fill="#fff" opacity=".6"/><circle cx="220" cy="26" r="1.2" fill="#fff" opacity=".7"/><circle cx="280" cy="44" r="1" fill="#fff" opacity=".5"/><circle cx="30" cy="70" r="1" fill="#fff" opacity=".5"/><circle cx="160" cy="215" r="95" fill="url(#rse)"/><path d="M80 150a95 95 0 0 1 160 0" fill="none" stroke="#56e4ff" stroke-width="1.5" opacity=".7"/><g stroke="#e8edf5" stroke-width="2.5" fill="none" stroke-linecap="round"><rect x="226" y="62" width="16" height="10" rx="2" fill="#e8edf5"/><path d="M226 67h-14m30 0h14M234 62V52m0 20v8"/><rect x="206" y="63" width="8" height="8" fill="#56b6ff" stroke="none"/><rect x="254" y="63" width="8" height="8" fill="#56b6ff" stroke="none"/></g><path d="M234 74L120 160M234 74l60 86" stroke="#56e4ff" stroke-width="1" opacity=".45" stroke-dasharray="4 4" fill="none"/></svg>`;
 const NEURAL=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="nn" x1="0" x2="1"><stop offset="0" stop-color="#56e4ff"/><stop offset="1" stop-color="#ac8bff"/></linearGradient></defs><rect width="320" height="180" fill="#0a1230"/>
 ${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,105],[210,150],[285,90]].map(()=>"").join("")}
@@ -171,9 +173,9 @@ function renderHome(){
   const last=store.get("lab-last",null);
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
-  const cards=["robotics","space","ai","cubesat","rover","rsense"].map(a=>{
+  const cards=["robotics","space","ai","cubesat","rover","rsense","astro"].map(a=>{
     const key=a[0].toUpperCase()+a.slice(1);
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:NEURAL;
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:a==="astro"?ASTRO_IMG:NEURAL;
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
       <div class="ac-media">${media}</div>
@@ -290,6 +292,7 @@ const SUB={
  ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]],
  cubesat:[["#csSim","subSim"],["#csLessons","subLessons",1],["#quiz-cubesat","subQuiz"]],
  rsense:[["#rsLab","subSim"],["#rsLessons","subLessons",1],["#quiz-rsense","subQuiz"]],
+ astro:[["#asLab","subSim"],["#asLessons","subLessons",1],["#quiz-astro","subQuiz"]],
  rover:[["#rvSim","subSim"],["#rvLessons","subLessons",1],["#quiz-rover","subQuiz"]]
 };
 function renderSubnav(){
@@ -305,7 +308,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["books","navBooks"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["books","navBooks"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }

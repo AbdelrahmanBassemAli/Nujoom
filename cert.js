@@ -125,7 +125,7 @@ function stats(a){
 }
 
 function refresh(){
-  ["robotics","space","ai","cubesat","rover","rsense"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro"].forEach(a=>{
     const p=$("#cert-"+a);if(!p)return;
     const s=stats(a),btn=$(".cert-go",p),hint=$(".cert-hint",p);
     const ok=s.total>0&&s.done>=s.total;
@@ -151,7 +151,7 @@ function nameToJpeg(name){
 }
 
 function mount(){
-  ["robotics","space","ai","cubesat","rover","rsense"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro"].forEach(a=>{
     const area=$("#area-"+a);if(!area||$("#cert-"+a))return;
     const sec=document.createElement("section");
     sec.className="panel cert-panel";sec.id="cert-"+a;
