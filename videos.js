@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "51";
+const VIDEO_V = "52";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -499,9 +499,105 @@ const VIDEOS=[
   poster:{en:"media/v10-msa-en.jpg",ar:"media/v10-msa-ar.jpg"},
   title:{en:"Watch: science tools and samples",ar:"شاهد: أدوات العلم والعينات"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m01",area:"mphys",before:"mphysRoot",sub:"subVidM01",land:1,
+  src:{en:"media/m01-msa-en.mp4",ar:"media/m01-msa-ar.mp4"},
+  poster:{en:"media/m01-msa-en.jpg",ar:"media/m01-msa-ar.jpg"},
+  title:{en:"Watch: Vectors and coordinate frames",ar:"شاهد: المتجهات وأُطر الإحداثيات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m02",area:"mphys",before:"mphysRoot",sub:"subVidM02",land:1,
+  src:{en:"media/m02-msa-en.mp4",ar:"media/m02-msa-ar.mp4"},
+  poster:{en:"media/m02-msa-en.jpg",ar:"media/m02-msa-ar.jpg"},
+  title:{en:"Watch: Calculus intuition for motion",ar:"شاهد: حدس التفاضل والتكامل للحركة"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m03",area:"mphys",before:"mphysRoot",sub:"subVidM03",land:1,
+  src:{en:"media/m03-msa-en.mp4",ar:"media/m03-msa-ar.mp4"},
+  poster:{en:"media/m03-msa-en.jpg",ar:"media/m03-msa-ar.jpg"},
+  title:{en:"Watch: Newton's laws and gravity",ar:"شاهد: قوانين نيوتن والجاذبية"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m04",area:"mphys",before:"mphysRoot",sub:"subVidM04",land:1,
+  src:{en:"media/m04-msa-en.mp4",ar:"media/m04-msa-ar.mp4"},
+  poster:{en:"media/m04-msa-en.jpg",ar:"media/m04-msa-ar.jpg"},
+  title:{en:"Watch: Energy and momentum",ar:"شاهد: الطاقة والزخم"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m05",area:"mphys",before:"mphysRoot",sub:"subVidM05",land:1,
+  src:{en:"media/m05-msa-en.mp4",ar:"media/m05-msa-ar.mp4"},
+  poster:{en:"media/m05-msa-en.jpg",ar:"media/m05-msa-ar.jpg"},
+  title:{en:"Watch: Rotation and torque",ar:"شاهد: الدوران والعزم"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m06",area:"mphys",before:"mphysRoot",sub:"subVidM06",land:1,
+  src:{en:"media/m06-msa-en.mp4",ar:"media/m06-msa-ar.mp4"},
+  poster:{en:"media/m06-msa-en.jpg",ar:"media/m06-msa-ar.jpg"},
+  title:{en:"Watch: Waves and light",ar:"شاهد: الأمواج والضوء"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m07",area:"mphys",before:"mphysRoot",sub:"subVidM07",land:1,
+  src:{en:"media/m07-msa-en.mp4",ar:"media/m07-msa-ar.mp4"},
+  poster:{en:"media/m07-msa-en.jpg",ar:"media/m07-msa-ar.jpg"},
+  title:{en:"Watch: Heat and radiation",ar:"شاهد: الحرارة والإشعاع"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-m08",area:"mphys",before:"mphysRoot",sub:"subVidM08",land:1,
+  src:{en:"media/m08-msa-en.mp4",ar:"media/m08-msa-ar.mp4"},
+  poster:{en:"media/m08-msa-en.jpg",ar:"media/m08-msa-ar.jpg"},
+  title:{en:"Watch: Probability, statistics and error",ar:"شاهد: الاحتمال والإحصاء والخطأ"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k01",area:"kphys",before:"kphysRoot",sub:"subVidK01",land:1,
+  src:{en:"media/k01-kid-en.mp4",ar:"media/k01-kid-ar.mp4"},
+  poster:{en:"media/k01-kid-en.jpg",ar:"media/k01-kid-ar.jpg"},
+  title:{en:"Watch: Counting to the stars",ar:"شاهد: نعدّ حتى النجوم"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k02",area:"kphys",before:"kphysRoot",sub:"subVidK02",land:1,
+  src:{en:"media/k02-kid-en.mp4",ar:"media/k02-kid-ar.mp4"},
+  poster:{en:"media/k02-kid-en.jpg",ar:"media/k02-kid-ar.jpg"},
+  title:{en:"Watch: How big is space?",ar:"شاهد: ما أكبر الفضاء؟"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k03",area:"kphys",before:"kphysRoot",sub:"subVidK03",land:1,
+  src:{en:"media/k03-kid-en.mp4",ar:"media/k03-kid-ar.mp4"},
+  poster:{en:"media/k03-kid-en.jpg",ar:"media/k03-kid-ar.jpg"},
+  title:{en:"Watch: Gravity: the invisible pull",ar:"شاهد: الجاذبية: الشدّ الخفي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k04",area:"kphys",before:"kphysRoot",sub:"subVidK04",land:1,
+  src:{en:"media/k04-kid-en.mp4",ar:"media/k04-kid-ar.mp4"},
+  poster:{en:"media/k04-kid-en.jpg",ar:"media/k04-kid-ar.jpg"},
+  title:{en:"Watch: Weight on other worlds",ar:"شاهد: الوزن على عوالم أخرى"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k05",area:"kphys",before:"kphysRoot",sub:"subVidK05",land:1,
+  src:{en:"media/k05-kid-en.mp4",ar:"media/k05-kid-ar.mp4"},
+  poster:{en:"media/k05-kid-en.jpg",ar:"media/k05-kid-ar.jpg"},
+  title:{en:"Watch: Speed, distance and time",ar:"شاهد: السرعة والمسافة والزمن"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k06",area:"kphys",before:"kphysRoot",sub:"subVidK06",land:1,
+  src:{en:"media/k06-kid-en.mp4",ar:"media/k06-kid-ar.mp4"},
+  poster:{en:"media/k06-kid-en.jpg",ar:"media/k06-kid-ar.jpg"},
+  title:{en:"Watch: Light is fast, but not instant",ar:"شاهد: الضوء سريع لكنه ليس لحظيًا"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k07",area:"kphys",before:"kphysRoot",sub:"subVidK07",land:1,
+  src:{en:"media/k07-kid-en.mp4",ar:"media/k07-kid-ar.mp4"},
+  poster:{en:"media/k07-kid-en.jpg",ar:"media/k07-kid-ar.jpg"},
+  title:{en:"Watch: Push, pull and balloon rockets",ar:"شاهد: دفع وشدّ وصواريخ البالون"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-k08",area:"kphys",before:"kphysRoot",sub:"subVidK08",land:1,
+  src:{en:"media/k08-kid-en.mp4",ar:"media/k08-kid-ar.mp4"},
+  poster:{en:"media/k08-kid-en.jpg",ar:"media/k08-kid-ar.jpg"},
+  title:{en:"Watch: Shapes in space",ar:"شاهد: أشكال في الفضاء"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
 ];
 const L=()=>(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";
 if(typeof STR!=="undefined"){
+ STR.en.subVidM01="Video: Vectors and coordina...";STR.ar.subVidM01="فيديو: المتجهات وأُطر الإحد...";
+ STR.en.subVidM02="Video: Calculus intuition f...";STR.ar.subVidM02="فيديو: حدس التفاضل والتكامل...";
+ STR.en.subVidM03="Video: Newton's laws and gr...";STR.ar.subVidM03="فيديو: قوانين نيوتن والجاذبية";
+ STR.en.subVidM04="Video: Energy and momentum";STR.ar.subVidM04="فيديو: الطاقة والزخم";
+ STR.en.subVidM05="Video: Rotation and torque";STR.ar.subVidM05="فيديو: الدوران والعزم";
+ STR.en.subVidM06="Video: Waves and light";STR.ar.subVidM06="فيديو: الأمواج والضوء";
+ STR.en.subVidM07="Video: Heat and radiation";STR.ar.subVidM07="فيديو: الحرارة والإشعاع";
+ STR.en.subVidM08="Video: Probability, statist...";STR.ar.subVidM08="فيديو: الاحتمال والإحصاء وا...";
+ STR.en.subVidK01="Video: Counting to the stars";STR.ar.subVidK01="فيديو: نعدّ حتى النجوم";
+ STR.en.subVidK02="Video: How big is space?";STR.ar.subVidK02="فيديو: ما أكبر الفضاء؟";
+ STR.en.subVidK03="Video: Gravity: the invisib...";STR.ar.subVidK03="فيديو: الجاذبية: الشدّ الخفي";
+ STR.en.subVidK04="Video: Weight on other worlds";STR.ar.subVidK04="فيديو: الوزن على عوالم أخرى";
+ STR.en.subVidK05="Video: Speed, distance and...";STR.ar.subVidK05="فيديو: السرعة والمسافة والزمن";
+ STR.en.subVidK06="Video: Light is fast, but n...";STR.ar.subVidK06="فيديو: الضوء سريع لكنه ليس...";
+ STR.en.subVidK07="Video: Push, pull and ballo...";STR.ar.subVidK07="فيديو: دفع وشدّ وصواريخ الب...";
+ STR.en.subVidK08="Video: Shapes in space";STR.ar.subVidK08="فيديو: أشكال في الفضاء";
  STR.en.subVideo="Video: elements";STR.ar.subVideo="فيديو: العناصر";
  STR.en.subVidR01="Video: remote sensing";STR.ar.subVidR01="فيديو: الاستشعار عن بعد";
  STR.en.subVidR02="Video: sensors";STR.ar.subVidR02="فيديو: الحساسات";
@@ -621,7 +717,7 @@ function addSub(){try{
   if(s&&!s.some(x=>x[0]==="#"+v.id))s.unshift(["#"+v.id,v.sub]);}
 }catch(e){}}
 /* v153: each video shows its own lesson text beside/under it (copied from the lesson below; no new text) */
-const LES={"vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety",
+const LES={"vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuition-for-motion","vid-m03":"newton-s-laws-and-gravity","vid-m04":"energy-and-momentum","vid-m05":"rotation-and-torque","vid-m06":"waves-and-light","vid-m07":"heat-and-radiation","vid-m08":"probability-statistics-and-error","vid-k01":"counting-to-the-stars","vid-k02":"how-big-is-space","vid-k03":"gravity-the-invisible-pull","vid-k04":"weight-on-other-worlds","vid-k05":"speed-distance-and-time","vid-k06":"light-is-fast-but-not-instant","vid-k07":"push-pull-and-balloon-rockets","vid-k08":"shapes-in-space","vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety",
 "vid-ohm":"ohm-s-law-and-resistors","vid-brd":"breadboard-basics","vid-pwr":"power-and-safety-rules","vid-sig":"digital-vs-analog-signals","vid-pwm":"pwm-faking-analog-with-a-digital-pin","vid-bus":"talking-to-chips-uart-i2c-and-spi","vid-mot":"motors-and-drivers","vid-btn":"buttons-pull-ups-and-debouncing","vid-nlt":"night-light-with-a-light-sensor",
 "vid-prn":"hello-space-your-first-program","vid-var":"variables-naming-things","vid-loo":"loops-do-it-again","vid-fun":"functions-your-own-commands","vid-gio":"gpio-python-meets-hardware","vid-inp":"button-input-reading-the-world",
 "vid-mlw":"what-is-machine-learning","vid-npy":"data-with-numpy","vid-reg":"your-first-model-linear-regression","vid-knn":"classification-with-k-nn","vid-ovr":"overfitting-memorising-is-not-learning","vid-ano":"space-project-spot-a-bad-sensor-reading","vid-ocv":"seeing-with-opencv","vid-net":"a-tiny-neural-network",
