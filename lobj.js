@@ -1723,5 +1723,93 @@ window.LOBJ={
 2
 ]
 }
-}
+},
+ "vid-r01":{
+  objectives:[
+   {en:"Say what remote sensing is, in one sentence.",ar:"أن تقول ما هو الاستشعار عن بعد في جملة واحدة."},
+   {en:"Put the electromagnetic spectrum in order from radio to gamma.",ar:"أن ترتّب الطيف الكهرومغناطيسي من الراديو إلى أشعة غاما."},
+   {en:"Explain why satellites can see light our eyes cannot.",ar:"أن تشرح لماذا ترى الأقمار الصناعية ضوءًا لا تراه أعيننا."}
+  ],
+  checks:[
+   {q:{en:"Your eyes are remote sensors too. What makes a sensor remote?",ar:"عيناك مستشعران عن بعد أيضًا. ما الذي يجعل المستشعر «عن بعد»؟"},a:{en:"It measures from a distance, without touching the thing.",ar:"أنه يقيس من مسافة بعيدة دون أن يلمس الشيء."}},
+   {q:{en:"Which has the shorter wavelength: blue light or red light?",ar:"أيهما أقصر طولًا موجيًا: الضوء الأزرق أم الأحمر؟"},a:{en:"Blue light.",ar:"الضوء الأزرق."}}
+  ]
+ },
+ "vid-r02":{
+  objectives:[
+   {en:"Tell passive sensors from active sensors, with an example of each.",ar:"أن تميّز بين المستشعرات السلبية والنشطة مع مثال لكل منهما."},
+   {en:"Name the three kinds of platforms that carry sensors.",ar:"أن تذكر الأنواع الثلاثة من المنصات التي تحمل المستشعرات."},
+   {en:"Explain one advantage of satellites over aircraft.",ar:"أن تشرح ميزة واحدة للأقمار الصناعية على الطائرات."}
+  ],
+  checks:[
+   {q:{en:"A camera is a passive sensor. What does it need to take a picture?",ar:"الكاميرا مستشعر سلبي. ما الذي تحتاجه لتلتقط صورة؟"},a:{en:"Light coming from the scene, usually sunlight.",ar:"ضوء قادم من المشهد، وعادة ضوء الشمس."}},
+   {q:{en:"Name one active sensor and what it sends out.",ar:"اذكر مستشعرًا نشطًا واحدًا وما الذي يرسله."},a:{en:"Radar or lidar; it sends out its own pulses of energy.",ar:"الرادار أو الليدار؛ يرسل نبضات طاقة خاصة به."}}
+  ]
+ },
+ "vid-r03":{
+  objectives:[
+   {en:"Name the four resolutions of a satellite image.",ar:"أن تسمّي الدقات الأربع للصور الفضائية."},
+   {en:"Say what a 30 m pixel means on the ground.",ar:"أن تقول ماذا تعني بكسل بعرض ٣٠ مترًا على الأرض."},
+   {en:"Explain why no satellite has the best of all four.",ar:"أن تشرح لماذا لا يستطيع قمر واحد أن يكون الأفضل في الدقات الأربع معًا."}
+  ],
+  checks:[
+   {q:{en:"MODIS revisits daily but its pixels are 250-1000 m. What trade-off is that?",ar:"يقوم موديس بتغطية الأرض يوميًا لكن بكسلاته ٢٥٠-١٠٠٠ متر. ما هذه المقايضة؟"},a:{en:"It trades sharp detail for seeing everywhere, every day.",ar:"إنه يضحّي بالتفاصيل الدقيقة مقابل رؤية كل الأرض كل يوم."}},
+   {q:{en:"What does temporal resolution mean?",ar:"ماذا تعني الدقة الزمنية؟"},a:{en:"How often the satellite images the same place.",ar:"كم مرة يصوّر القمر الصناعي المكان نفسه."}}
+  ]
+ },
+ "vid-r04":{
+  objectives:[
+   {en:"Say what a band is.",ar:"أن تقول ما هو النطاق الطيفي."},
+   {en:"Explain why a false-colour image is not a fake image.",ar:"أن تشرح لماذا الصورة بالألوان الزائفة ليست صورة مزيّفة."},
+   {en:"Describe how healthy plants look in near-infrared.",ar:"أن تصف كيف تبدو النباتات السليمة في الأشعة تحت الحمراء القريبة."}
+  ],
+  checks:[
+   {q:{en:"A Landsat pixel stores several numbers. What does each number mean?",ar:"كل بكسل في لاندسات يخزّن عدة أرقام. ماذا يعني كل رقم؟"},a:{en:"How bright the ground is in one band of light.",ar:"مدى سطوع الأرض في نطاق واحد من الضوء."}},
+   {q:{en:"In a common false-colour image, plants appear red. Which band is shown as red?",ar:"في صورة شائعة بالألوان الزائفة تظهر النباتات باللون الأحمر. أي نطاق يُعرض باللون الأحمر؟"},a:{en:"The near-infrared band.",ar:"النطاق تحت الأحمر القريب."}}
+  ]
+ },
+ "vid-r05":{
+  objectives:[
+   {en:"Write the NDVI formula and say what it measures.",ar:"أن تكتب معادلة NDVI وتقول ماذا تقيس."},
+   {en:"Tell high NDVI from low NDVI on a map.",ar:"أن تميّز بين NDVI المرتفع والمنخفض على الخريطة."},
+   {en:"Name one other index and what it tracks.",ar:"أن تذكر مؤشرًا آخر وماذا يتتبع."}
+  ],
+  checks:[
+   {q:{en:"A pixel has red 0.1 and near-infrared 0.5. What is its NDVI?",ar:"بكسل قيمته في الأحمر ٠٫١ وفي الأشعة تحت الحمراء القريبة ٠٫٥. ما قيمة NDVI؟"},a:{en:"(0.5-0.1)/(0.5+0.1) = 0.67, dense healthy vegetation.",ar:"‎(٠٫٥-٠٫١)/(٠٫٥+٠٫١) = ٠٫٦٧، غطاء نباتي كثيف وسليم."}},
+   {q:{en:"Why do healthy leaves have high NDVI?",ar:"لماذا تكون قيمة NDVI عالية للأوراق السليمة؟"},a:{en:"They absorb red light and reflect near-infrared strongly.",ar:"لأنها تمتص الضوء الأحمر وتعكس الأشعة تحت الحمراء القريبة بقوة."}}
+  ]
+ },
+ "vid-r06":{
+  objectives:[
+   {en:"Name four fields that use remote sensing every day.",ar:"أن تذكر أربعة مجالات تستخدم الاستشعار عن بعد يوميًا."},
+   {en:"Give one example of remote sensing helping after a disaster.",ar:"أن تعطي مثالًا واحدًا لمساعدة الاستشعار عن بعد بعد كارثة."},
+   {en:"Say how farmers use satellite images.",ar:"أن تقول كيف يستخدم المزارعون الصور الفضائية."}
+  ],
+  checks:[
+   {q:{en:"A city wants to know where it is hottest in summer. Which satellite data helps?",ar:"تريد مدينة أن تعرف أين تكون أشد حرارة في الصيف. أي بيانات فضائية تساعد؟"},a:{en:"Thermal band data, which shows surface temperature.",ar:"بيانات النطاق الحراري التي تُظهر درجة حرارة السطح."}},
+   {q:{en:"Why is remote sensing useful for tracking a flood?",ar:"لماذا يفيد الاستشعار عن بعد في تتبع الفيضانات؟"},a:{en:"Satellites see huge areas at once, even places people cannot reach.",ar:"لأن الأقمار الصناعية ترى مساحات شاسعة دفعة واحدة، حتى الأماكن التي يصعب الوصول إليها."}}
+  ]
+ },
+ "vid-r07":{
+  objectives:[
+   {en:"Name two free sources of real satellite images.",ar:"أن تذكر مصدرين مجانيين لصور الأقمار الصناعية الحقيقية."},
+   {en:"Say what KhalifaSat and MBZ-SAT are.",ar:"أن تقول ما هما خليفة سات وMBZ-SAT."},
+   {en:"Describe the basic steps to download a Landsat scene.",ar:"أن تصف الخطوات الأساسية لتنزيل مشهد من لاندسات."}
+  ],
+  checks:[
+   {q:{en:"Where can you download Landsat images for free?",ar:"من أين يمكنك تنزيل صور لاندسات مجانًا؟"},a:{en:"USGS EarthExplorer, or NASA Earthdata.",ar:"من موقع USGS EarthExplorer أو NASA Earthdata."}},
+   {q:{en:"Which country built KhalifaSat and MBZ-SAT?",ar:"أي دولة بنت خليفة سات وMBZ-SAT؟"},a:{en:"The United Arab Emirates, at the Mohammed bin Rashid Space Centre.",ar:"الإمارات العربية المتحدة، في مركز محمد بن راشد للفضاء."}}
+  ]
+ },
+ "vid-r08":{
+  objectives:[
+   {en:"Read a satellite image step by step: where, when, which bands.",ar:"أن تقرأ صورة قمر صناعي خطوة بخطوة: أين، ومتى، وأي نطاقات."},
+   {en:"Spot water, vegetation and desert in a false-colour image.",ar:"أن تميّز الماء والنباتات والصحراء في صورة بالألوان الزائفة."},
+   {en:"Use NDVI to check if vegetation is healthy.",ar:"أن تستخدم NDVI لتتحقق من صحة الغطاء النباتي."}
+  ],
+  checks:[
+   {q:{en:"In a false-colour image a dark area sits next to red farmland. What is the dark area likely to be?",ar:"في صورة بالألوان الزائفة توجد منطقة داكنة بجوار أراضٍ زراعية حمراء. ما هذه المنطقة الداكنة غالبًا؟"},a:{en:"Water, which absorbs near-infrared.",ar:"الماء، الذي يمتص الأشعة تحت الحمراء القريبة."}},
+   {q:{en:"What is the first question to ask when you open a satellite image?",ar:"ما أول سؤال تطرحه عندما تفتح صورة قمر صناعي؟"},a:{en:"Where and when was it taken?",ar:"أين التُقطت ومتى؟"}}
+  ]
+ }
 };

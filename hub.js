@@ -81,12 +81,13 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat","rover","books"];
+const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","books"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
  space:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>',
  rover:'<path d="M4 9h11l4 5v3h-3M4 9v8h3"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M12 9V5M12 5h4"/>',
+ rsense:'<rect x="10" y="10" width="4" height="4" rx="1"/><path d="M2 8l8 2M22 16l-8-2"/><path d="M9 17a4 4 0 016 0M6.5 20a7.5 7.5 0 0111 0"/>',
  ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/>',
  nova:'<path d="M12 2c.6 6 3.4 8.4 10 10-6.600 1.600-9.400 4-10 10-.6-6-3.400-8.400-10-10 6.600-1.600 9.400-4 10-10z"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -169,7 +170,7 @@ function renderHome(){
   const last=store.get("lab-last",null);
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
-  const cards=["robotics","space","ai","cubesat","rover"].map(a=>{
+  const cards=["robotics","space","ai","cubesat","rover","rsense"].map(a=>{
     const key=a[0].toUpperCase()+a.slice(1);
     const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:NEURAL;
     const q=store.get("lab-quiz",{})[a];
@@ -287,6 +288,7 @@ const SUB={
  space:[["#orbits","subSim"],["#orbTypes","subTypes",1],["#gnss","subGnss"],["#gallery","subGallery"],["#spConcepts","subConcepts",1],["#quiz-space","subQuiz"]],
  ai:[["#regPanel","subRegress"],["#knnPanel","subKnn"],["#aiLessons","subLessons",1],["#quiz-ai","subQuiz"]],
  cubesat:[["#csSim","subSim"],["#csLessons","subLessons",1],["#quiz-cubesat","subQuiz"]],
+ rsense:[["#rsLab","subSim"],["#rsLessons","subLessons",1],["#quiz-rsense","subQuiz"]],
  rover:[["#rvSim","subSim"],["#rvLessons","subLessons",1],["#quiz-rover","subQuiz"]]
 };
 function renderSubnav(){
@@ -302,7 +304,7 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["books","navBooks"],["nova","navNova"]];
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["books","navBooks"],["nova","navNova"]];
   $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }
