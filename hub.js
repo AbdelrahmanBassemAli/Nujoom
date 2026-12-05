@@ -20,7 +20,7 @@ Object.assign(STR.en,{
  markDone:"Mark as learned",isDone:"Learned ✓",
  subBoards:"Boards",subPython:"Python",subElec:"Electronics",subProjects:"Projects",subQuiz:"Quiz",
  subSim:"Orbit simulator",subTypes:"Orbit types",subGnss:"GNSS demo",subGallery:"Photos",subConcepts:"Concepts",
- subRegress:"Regression",subKnn:"k-NN",subLessons:"Lessons",
+ subRegress:"Regression",subKnn:"k-NN",subLessons:"Lessons",subGame:"Game",
  elecTitle:"Electronics essentials",elecHint:"The short theory behind every circuit, from Ohm's law to safe power.",
  projTitle:"Build projects",projHint:"Six projects from a night light to a CanSat-style probe. Each lists parts, the idea, and starter code.",
  galTitle:"Real satellites and missions",galHint:"Photographs of real spacecraft and ground stations. Tap a photo to enlarge it.",
@@ -48,7 +48,7 @@ Object.assign(STR.ar,{
  markDone:"علّمه كمكتمل",isDone:"تم تعلمه ✓",
  subBoards:"اللوحات",subPython:"بايثون",subElec:"الإلكترونيات",subProjects:"المشاريع",subQuiz:"اختبار",
  subSim:"محاكي المدارات",subTypes:"أنواع المدارات",subGnss:"عرض GNSS",subGallery:"الصور",subConcepts:"المفاهيم",
- subRegress:"الانحدار",subKnn:"k-NN",subLessons:"الدروس",
+ subRegress:"الانحدار",subKnn:"k-NN",subLessons:"الدروس",subGame:"اللعبة",
  elecTitle:"أساسيات الإلكترونيات",elecHint:"النظرية المختصرة خلف كل دائرة، من قانون أوم إلى الكهرباء الآمنة.",
  projTitle:"ابني مشاريع",projHint:"ستة مشاريع، من مصباح مكتبي إلى مجسّ على طريقة CanSat. في كل مشروع القطع والفكرة وشيفرة البداية.",
  galTitle:"أقمار ومهمات حقيقية",galHint:"صور حقيقية لمركبات فضائية ومحطات أرضية. اضغط على الصورة لتكبيرها.",
@@ -81,7 +81,7 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","books"];
+const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","kphys","books"];
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
  robotics:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
@@ -91,6 +91,9 @@ const IC={
  astro:'<path d="M4 16l8-6 4 4-8 6z"/><path d="M16 8l2-2 4 4-2 2z"/><path d="M12 20v2M12 20l-3 2M12 20l3 2"/>',
  speng:'<path d="M12 2c3 3 4 8 4 12l3 3-3 1H8l-3-1 3-3c0-4 1-9 4-12z"/><circle cx="12" cy="10" r="1.6"/><path d="M10 20c0 2-1 3-2 4M14 20c0 2 1 3 2 4M12 20v4"/>',
  uae:'<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/><path d="M17 3l.7 1.6L19.4 5l-1.7.7L17 7.4l-.7-1.7L14.6 5l1.7-.4z"/>',
+ cubesat:'<rect x="8" y="8" width="8" height="8" rx="1"/><path d="M8 12H3M3 9v6M16 12h5M21 9v6M12 8V4M12 16v4"/>',
+ mphys:'<path d="M17 4H7l6 8-6 8h10"/><path d="M3 21c3-7 7-11 18-13" stroke-dasharray="2 3"/>',
+ kphys:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
  ai:'<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.5 5M7 18l3.5-5M14 12h3"/>',
  nova:'<path d="M12 2c.6 6 3.4 8.4 10 10-6.600 1.600-9.400 4-10 10-.6-6-3.400-8.400-10-10 6.600-1.600 9.400-4 10-10z"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -172,14 +175,17 @@ ${[[50,40],[50,90],[50,140],[130,25],[130,70],[130,110],[130,155],[210,55],[210,
 
 const ROVER_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="rvs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0e2e"/><stop offset=".55" stop-color="#5b2a1e"/><stop offset="1" stop-color="#a4552f"/></linearGradient></defs><rect width="320" height="180" fill="url(#rvs)"/><circle cx="262" cy="42" r="16" fill="#ffd479" opacity=".9"/><ellipse cx="80" cy="150" rx="120" ry="26" fill="#7c3f27"/><ellipse cx="250" cy="165" rx="140" ry="24" fill="#8f4a2c"/><g stroke="#e8edf5" stroke-width="4" fill="none" stroke-linecap="round"><path d="M120 128h52l14 12"/><path d="M126 128l-8 14M166 128l10 14"/><rect x="126" y="112" width="42" height="18" rx="3" fill="#e8edf5"/><path d="M162 112l8-14M170 98h12"/><circle cx="184" cy="98" r="4" fill="#56e4ff"/></g><circle cx="124" cy="148" r="9" fill="#22262e"/><circle cx="146" cy="152" r="9" fill="#22262e"/><circle cx="176" cy="148" r="9" fill="#22262e"/></svg>`;
 
+const MPHYS_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="mpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050818"/><stop offset="1" stop-color="#10264a"/></linearGradient></defs><rect width="320" height="180" fill="url(#mpg)"/><circle cx="250" cy="210" r="120" fill="#1c4d8f"/><path d="M30 150C90 20 190 10 280 96" fill="none" stroke="#5cf2a0" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><circle cx="160" cy="40" r="6" fill="#ffd479"/><path d="M160 40l34 14" stroke="#ffd479" stroke-width="2.5"/><path d="M160 40l-8 26" stroke="#ff9d5c" stroke-width="2.5"/><text x="26" y="40" fill="#56e4ff" font-family="system-ui,sans-serif" font-size="22" font-weight="700">F = ma</text></svg>`;
+const KPHYS_IMG=`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><linearGradient id="kpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a6a"/><stop offset="1" stop-color="#6a3fb8"/></linearGradient></defs><rect width="320" height="180" fill="url(#kpg)"/><circle cx="60" cy="40" r="2" fill="#fff"/><circle cx="250" cy="30" r="2" fill="#fff"/><circle cx="180" cy="70" r="1.6" fill="#fff"/><circle cx="90" cy="100" r="30" fill="#ffd479"/><circle cx="215" cy="105" r="18" fill="#d9774c"/><circle cx="270" cy="60" r="10" fill="#cfd3da"/><ellipse cx="90" cy="100" rx="46" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".7" transform="rotate(-20 90 100)"/><text x="40" y="168" fill="#fff" font-family="system-ui,sans-serif" font-size="20" font-weight="700">1 + 2 = 3</text></svg>`;
 function renderHome(){
   const fact=FACTS[(new Date().getDate())%FACTS.length];
   const last=store.get("lab-last",null);
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
-  const cards=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].map(a=>{
+  const kidH=typeof kidMode==="function"&&kidMode();
+  const cards=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].concat(kidH?["kphys"]:["mphys"]).map(a=>{
     const key=a[0].toUpperCase()+a.slice(1);
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:a==="astro"?ASTRO_IMG:a==="speng"?SPENG_IMG:a==="uae"?UAE_IMG:NEURAL;
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:a==="astro"?ASTRO_IMG:a==="speng"?SPENG_IMG:a==="mphys"?MPHYS_IMG:a==="kphys"?KPHYS_IMG:a==="uae"?UAE_IMG:NEURAL;
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
       <div class="ac-media">${media}</div>
@@ -298,6 +304,8 @@ const SUB={
  rsense:[["#rsLab","subSim"],["#rsLessons","subLessons",1],["#quiz-rsense","subQuiz"]],
  astro:[["#asLab","subSim"],["#asLessons","subLessons",1],["#quiz-astro","subQuiz"]],
  uae:[["#uaLab","subSim"],["#uaLessons","subLessons",1],["#quiz-uae","subQuiz"]],
+ mphys:[["#mpLab","subLabM"],["#mpLessons","subLessons",1],["#quiz-mphys","subQuiz"]],
+ kphys:[["#kpGame","subGame"],["#kpLessons","subLessons",1],["#quiz-kphys","subQuiz"]],
  speng:[["#seLab","subSim"],["#seLessons","subLessons",1],["#quiz-speng","subQuiz"]],
  rover:[["#rvSim","subSim"],["#rvLessons","subLessons",1],["#quiz-rover","subQuiz"]]
 };
@@ -314,8 +322,8 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["speng","areaSpeng"],["uae","areaUae"],["books","navBooks"],["nova","navNova"]];
-  $("#bnav").innerHTML=items.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["speng","areaSpeng"],["uae","areaUae"],["mphys","areaMphys"],["kphys","areaKphys"],["books","navBooks"],["nova","navNova"]];
+  $("#bnav").innerHTML=items.filter(([k])=>{const kd=typeof kidMode==="function"&&kidMode();return k==="mphys"?!kd:k==="kphys"?kd:true}).map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }
 
