@@ -1,0 +1,8 @@
+/* Space in the UAE: filter chips and timeline cards. Uses the shared variables so every theme applies. */
+.uae-f a.on{border-color:var(--cyan);color:var(--cyan);background:var(--glass)}
+.uae-f a{cursor:pointer;user-select:none}
+.uae-tl{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.uae-tl div{display:flex;flex-direction:column;gap:4px}
+.uae-tl b{font-size:15px;font-weight:600;line-height:1.4}
+.uae-tl i{color:var(--gold)}
+html[dir=rtl] .uae-tl{direction:rtl}

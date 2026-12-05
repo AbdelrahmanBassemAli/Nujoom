@@ -37,15 +37,15 @@ if(typeof STR!=="undefined"){
     clFrom:"كود التقدم",clOpen:"افتح"});
 }
 
-const AREA_SHORT={robotics:"r",space:"s",ai:"a",cubesat:"c",rover:"v",rsense:"e",astro:"t",speng:"g"},SHORT_AREA={r:"robotics",s:"space",a:"ai",c:"cubesat",v:"rover",e:"rsense",t:"astro",g:"speng"};
-const AREA_ICON={robotics:"🤖",space:"🛰",ai:"🧠",cubesat:"📡",rover:"🚙",rsense:"🌍",astro:"🔭",speng:"🚀"};
+const AREA_SHORT={robotics:"r",space:"s",ai:"a",cubesat:"c",rover:"v",rsense:"e",astro:"t",speng:"g",uae:"u"},SHORT_AREA={r:"robotics",s:"space",a:"ai",c:"cubesat",v:"rover",e:"rsense",t:"astro",g:"speng",u:"uae"};
+const AREA_ICON={robotics:"🤖",space:"🛰",ai:"🧠",cubesat:"📡",rover:"🚙",rsense:"🌍",astro:"🔭",speng:"🚀",uae:"🌙"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))};
 
 function lessonsOf(a){return $$(".lesson",$("#area-"+a)).map((el,i)=>({ref:AREA_SHORT[a]+":"+i,id:el.id,area:a,el}))}
 function resolveRef(ref){
-  const m=/^([rsacvetg]):(\d+)$/.exec(ref);if(!m)return null;
+  const m=/^([rsacvetgu]):(\d+)$/.exec(ref);if(!m)return null;
   const a=SHORT_AREA[m[1]],ls=$$(".lesson",$("#area-"+a))[+m[2]];
   return ls?{ref,area:a,id:ls.id,el:ls}:null;
 }
@@ -96,7 +96,7 @@ function studentHTML(){
 }
 
 function teacherHTML(){
-  const groups=["robotics","space","ai","cubesat","rover","rsense","astro","speng"].map(a=>{
+  const groups=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].map(a=>{
     const items=lessonsOf(a).map(l=>`<label class="cl-pick"><input type="checkbox" data-ref="${l.ref}" ${picked.has(l.ref)?"checked":""}><span>${esc($(".l-title",l.el)?$(".l-title",l.el).textContent:l.ref)}</span></label>`).join("");
     return `<details class="cl-area" ${picked.size&&[...picked].some(r=>r.startsWith(AREA_SHORT[a]+":"))?"open":""}><summary>${AREA_ICON[a]} ${t("area"+a[0].toUpperCase()+a.slice(1))}</summary>${items}</details>`}).join("");
   return `

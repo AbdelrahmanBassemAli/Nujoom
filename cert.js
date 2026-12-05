@@ -10,7 +10,11 @@ const TRACKS={
   space:{en:"Orbits & Space",lessons:0},
   ai:{en:"AI in Python",lessons:0},
   cubesat:{en:"CubeSat Design",lessons:0},
-  rover:{en:"Planetary Rovers",lessons:0}
+  rover:{en:"Planetary Rovers",lessons:0},
+  rsense:{en:"Remote Sensing",lessons:0},
+  astro:{en:"Astronomy",lessons:0},
+  speng:{en:"Space Engineering",lessons:0},
+  uae:{en:"Space in the UAE",lessons:0}
 };
 
 function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
@@ -125,7 +129,7 @@ function stats(a){
 }
 
 function refresh(){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].forEach(a=>{
     const p=$("#cert-"+a);if(!p)return;
     const s=stats(a),btn=$(".cert-go",p),hint=$(".cert-hint",p);
     const ok=s.total>0&&s.done>=s.total;
@@ -151,7 +155,7 @@ function nameToJpeg(name){
 }
 
 function mount(){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].forEach(a=>{
     const area=$("#area-"+a);if(!area||$("#cert-"+a))return;
     const sec=document.createElement("section");
     sec.className="panel cert-panel";sec.id="cert-"+a;
