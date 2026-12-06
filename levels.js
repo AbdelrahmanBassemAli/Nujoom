@@ -109,6 +109,14 @@ rover:[
 try{Object.values(ADV).flat().forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k})}catch(e){}
 try{if(typeof LESSONS!=="undefined")ADV.robotics.forEach(l=>LESSONS.push(l))}catch(e){}
 try{if(typeof CONCEPTS!=="undefined")ADV.space.forEach(l=>CONCEPTS.push(l))}catch(e){}
+/* teach orbital elements right after Kepler, not at the end of the list */
+try{if(typeof CONCEPTS!=="undefined"){
+  const names=["The six orbital elements","Eccentricity: how stretched an orbit is","The four types of orbit by eccentricity"];
+  const mv=names.map(n=>CONCEPTS.find(x=>x.en.title===n)).filter(Boolean);
+  const ki=CONCEPTS.findIndex(x=>/^Kepler/.test(x.en.title));
+  if(ki>=0&&mv.length===3){mv.forEach(x=>CONCEPTS.splice(CONCEPTS.indexOf(x),1));CONCEPTS.splice(ki+1,0,...mv)}
+  CONCEPTS.forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k});
+}}catch(e){}
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
 try{if(typeof CSL!=="undefined")ADV.cubesat.forEach(l=>CSL.push(l))}catch(e){}
 try{if(typeof RVL!=="undefined")ADV.rover.forEach(l=>RVL.push(l))}catch(e){}
