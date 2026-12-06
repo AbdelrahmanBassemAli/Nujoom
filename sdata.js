@@ -104,7 +104,7 @@ ts = load.timescale()
 sat = load.tle_file("stations.txt")[0]     # ISS, from CelesTrak
 dubai = wgs84.latlon(25.2048, 55.2708)
 
-t, events = sat.find_events(dubai, ts.now(), ts.now() + 86400)
+t, events = sat.find_events(dubai, ts.now(), ts.now() + 1)   # +1 = one day (skyfield adds days)
 for ti, ev in zip(t, events):
     if ev == 0:  # 0 = rises above the horizon
         print("ISS rises:", ti.utc_iso())`},
