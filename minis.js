@@ -1,6 +1,12 @@
 "use strict";
 /* End-of-course mini-projects for AI, CubeSat and Rover. Added after levels.js so they come last. */
 (function(){
+/* AI lessons: teach in a sensible order (pandas after NumPy, metrics after overfitting, neuron before the tiny network) */
+try{if(typeof AILESS!=="undefined"){
+  const order=["What is machine learning?","Data with NumPy","Cleaning data with pandas","Your first model: linear regression","Classification with k-NN","Overfitting: memorising is not learning","Is the model any good? Accuracy, precision, recall","A neuron and a neural network","A tiny neural network","Seeing with OpenCV","Space project: spot a bad sensor reading"];
+  const pick=order.map(t=>AILESS.find(x=>x.en.title===t));
+  if(pick.every(Boolean)){const rest=AILESS.filter(x=>pick.indexOf(x)<0);AILESS.length=0;pick.concat(rest).forEach(x=>AILESS.push(x))}
+}}catch(e){}
 const M=[{arr:"AILESS",en:{"title": "Mini-project: classify sensor readings with k-NN", "tag": "end of course", "body": "End-of-course mini-project. Train a k-NN classifier from scratch, with no library, that labels a satellite reading as ok or bad. Checklist: 1) Run the code and check it prints accuracy 4 of 4. 2) Remove the division by 20 in distance() and see which test point breaks. 3) Add two more bad training points and a new test point of your own. 4) Change k to 1 and to 5 and compare. You can now: represent data as features, measure distance, classify by majority vote, and test on points the model has not seen.", "cap": "Distance, vote, test."},ar:{"title": "مشروع مصغّر: صنّف قراءات الحساس بـ k-NN", "tag": "نهاية الكورس", "body": "مشروع نهاية الكورس. درّب مصنّف k-NN من الصفر دون أي مكتبة ليصنّف قراءة القمر الصناعي إلى سليمة أو سيئة. الخطوات: 1) شغّل الكود وتأكد أنه يطبع دقة 4 من 4. 2) احذف القسمة على 20 في distance() وانظر أي نقطة اختبار تفشل. 3) أضف نقطتي تدريب سيئتين ونقطة اختبار من عندك. 4) غيّر k إلى 1 ثم إلى 5 وقارن. صرت الآن تستطيع: تمثيل البيانات كخصائص، وقياس المسافة، والتصنيف بتصويت الأغلبية، والاختبار على نقاط لم يرها النموذج.", "cap": "مسافة وتصويت واختبار."},code:`# Mini-project: classify satellite sensor readings as "ok" or "bad" with k-NN, from scratch.
 # Run: python3 knn_sensor.py
 from math import sqrt
