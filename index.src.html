@@ -86,6 +86,8 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <link rel="stylesheet" href="desert.css?v=1">
 <link rel="stylesheet" href="phys.css?v=2">
 <link rel="stylesheet" href="sdata.css?v=1">
+<link rel="stylesheet" href="gnav.css?v=1">
+
 </head>
 <body>
 <script>try{if(!localStorage.getItem("nj-open")&&!localStorage.getItem("nj-aud")&&!/[?&]noopen=1/.test(location.search))document.documentElement.classList.add("open-on")}catch(e){}</script>
@@ -145,6 +147,8 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
     <button type="button" role="tab" data-area="mphys"><i aria-hidden="true">∑</i><span data-i18n="areaMphys">Space Math &amp; Physics</span></button>
     <button type="button" role="tab" data-area="wx"><i aria-hidden="true">☀</i><span data-i18n="areaWx">Space Weather &amp; Radiation</span></button>
     <button type="button" role="tab" data-area="sdata"><i aria-hidden="true">🐍</i><span data-i18n="areaSdata">Space Data with Python</span></button>
+    <button type="button" role="tab" data-area="gnav"><i aria-hidden="true">🧭</i><span data-i18n="areaGnav">Navigation &amp; GNSS</span></button>
+
     <button type="button" role="tab" data-area="kphys"><i aria-hidden="true">✚</i><span data-i18n="areaKphys">Number &amp; Force Lab</span></button>
     <button type="button" role="tab" data-area="books"><i aria-hidden="true">📚</i><span data-i18n="navBooks">Library</span></button>
     <button type="button" class="nav-nova" id="navNova"><i aria-hidden="true">✦</i><span data-i18n="navNova">Ask NOVA</span></button>
@@ -205,6 +209,8 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
   <div class="area" id="area-mphys"><div id="mphysRoot"></div></div>
   <div class="area" id="area-wx"><div id="wxRoot"></div></div>
   <div class="area" id="area-sdata"><div id="sdataRoot"></div></div>
+  <div class="area" id="area-gnav"><div id="gnavRoot"></div></div>
+
   <div class="area" id="area-kphys"><div id="kphysRoot"></div></div>
   <div class="area" id="area-books"><div id="booksRoot"></div></div>
 
@@ -268,7 +274,8 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <script src="offline.js?v=49" defer></script>
 <script src="class.js?v=54" defer></script>
 <script src="cubesat.js?v=54" defer></script>
-<script src="rover.js?v=60" defer></script><script src="kid-content2.js?v=1" defer></script><script src="rs.js?v=1" defer></script><script src="astro.js?v=1" defer></script><script src="speng.js?v=1" defer></script><script src="uae.js?v=1" defer></script><script src="mphys.js?v=1" defer></script><script src="wx.js?v=1" defer></script><script src="sdata.js?v=1" defer></script><script src="kphys.js?v=1" defer></script>
+<script src="rover.js?v=60" defer></script><script src="kid-content2.js?v=1" defer></script><script src="rs.js?v=1" defer></script><script src="astro.js?v=1" defer></script><script src="speng.js?v=1" defer></script><script src="uae.js?v=1" defer></script><script src="mphys.js?v=1" defer></script><script src="wx.js?v=1" defer></script><script src="sdata.js?v=1" defer></script><script src="gnav.js?v=1" defer></script><script src="kphys.js?v=1" defer></script>
+
 <script src="elements.js?v=1" defer></script>
 <script src="levels.js?v=58" defer></script>
 <script src="audience.js?v=2" defer></script>

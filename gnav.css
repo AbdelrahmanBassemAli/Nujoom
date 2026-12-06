@@ -1,0 +1,5 @@
+/* Space Navigation & GNSS (gnav): audience gating + lab legend. */
+body.kid-on .areas button[data-area="gnav"],body.kid-on #bnav button[data-k="gnav"]{display:none}
+.gn-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.gn-lg{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe}
+.gn-lg::before{content:"";width:12px;height:3px;border-radius:2px;background:var(--c)}
