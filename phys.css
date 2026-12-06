@@ -1,5 +1,6 @@
 /* Space Math & Physics (adults) and Number & Force Lab (kids): audience-only tabs, lab and game styles */
 body:not(.kid-on) .areas button[data-area="kphys"],body.kid-on .areas button[data-area="mphys"],body.kid-on .areas button[data-area="wx"]{display:none}
+body.kid-on button[data-area="uae"]{display:none}
 body:not(.kid-on) #bnav button[data-k="kphys"],body.kid-on #bnav button[data-k="mphys"],body.kid-on #bnav button[data-k="wx"]{display:none}
 .mp-verdict{min-height:1.6em;text-align:center;font-weight:700;margin:4px 0}
 .mp-verdict.r0{color:#ff9d5c}.mp-verdict.r1{color:#2fb97a}.mp-verdict.r2{color:#56b8ff}
