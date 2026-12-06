@@ -305,7 +305,45 @@ void loop() {                // runs again and again, forever
   analogWrite(LED_PIN, level);                   // PWM dimming
   Serial.println(raw);                           // print it on your computer
   delay(100);                                    // wait 0.1 second
-}`}];
+}`},
+{en:{title:"Python for hardware projects: files, imports and try/except",tag:"skills the Pi projects use",body:"The Raspberry Pi projects need a few Python skills that the first six lessons do not cover. import brings in a module: import time loads the whole module, from datetime import datetime loads one name from it. Modules that do not come with Python are installed with pip install name. A file is opened with open(name, mode): \"r\" reads, \"w\" overwrites, \"a\" adds to the end, which is what a logger wants. Wrap it in with so Python closes the file for you, and call flush() to push the data to disk straight away. The csv module writes one row per list. Real sensors sometimes fail a read, so wrap the read in try and except: the program prints a note and carries on instead of crashing. A dictionary stores labelled values, like r[\"temp\"]. Text lines are cut up with split(\",\"), partition(\"*\") splits at the first marker, and an f-string such as f\"temp={temp}\" builds text from variables. The code below is a complete mini-logger with a pretend sensor, so you can run it on any computer before you touch a real one.",cap:"Real sensors fail sometimes. try/except keeps the logger alive."},
+ ar:{title:"بايثون لمشاريع الهاردوير: الملفات وimport وtry/except",tag:"مهارات تستعملها مشاريع الباي",body:"مشاريع الراسبيري باي تحتاج مهارات بايثون لا تغطيها الدروس الستة الأولى. أمر import يجلب وحدة: import time يحمّل الوحدة كلها، وfrom datetime import datetime يجلب اسمًا واحدًا منها. أما الوحدات التي لا تأتي مع بايثون فتُثبَّت بالأمر pip install اسم_الوحدة. ويُفتح الملف بالأمر open(name, mode): الوضع \"r\" للقراءة، و\"w\" للكتابة فوق القديم، و\"a\" للإضافة في نهاية الملف، وهو ما يحتاجه مسجّل البيانات. ضعه داخل with ليغلق بايثون الملف عنك، واستعمل flush() لدفع البيانات إلى القرص فورًا. وحدة csv تكتب صفًا لكل قائمة. الحساسات الحقيقية تفشل في القراءة أحيانًا، لذلك ضع القراءة داخل try وexcept: يطبع البرنامج ملاحظة ويكمل بدل أن ينهار. القاموس (dictionary) يحفظ قيمًا لها أسماء مثل r[\"temp\"]. وتُقطَّع أسطر النص بالأمر split(\",\")، ويقسم partition(\"*\") النص عند أول علامة، وتبني f-string مثل f\"temp={temp}\" نصًا من المتغيرات. الكود التالي مسجّل صغير كامل بحساس تمثيلي، فتستطيع تشغيله على أي حاسوب قبل أن تلمس حساسًا حقيقيًا.",cap:"الحساسات الحقيقية تفشل أحيانًا. try/except يُبقي المسجّل شغّالًا."},
+ code:`import csv
+import random              # a module that comes with Python
+import time
+from datetime import datetime
+
+def read_sensor():         # a pretend sensor that sometimes fails, like real ones
+    if random.random() < 0.2:
+        raise RuntimeError("missed a read")
+    return {"temp": round(random.uniform(20, 30), 1), "humidity": random.randint(30, 60)}
+
+with open("log.csv", "a", newline="") as f:     # "a" adds to the end of the file
+    w = csv.writer(f)
+    for _ in range(5):
+        try:
+            r = read_sensor()
+            w.writerow([datetime.now().isoformat(), r["temp"], r["humidity"]])
+            f.flush()                            # write to disk right now
+        except RuntimeError:
+            print("skipping a bad read")         # keep going, do not crash
+        time.sleep(1)
+
+line = "12.0,1012.5,31.2"                         # split a text line into parts
+t, p, temp = line.split(",")
+print(f"time={t} pressure={p} temp={temp}")
+print(line.partition(",")[0])                     # the text before the first comma`},
+{en:{title:"Raspberry Pi setup: first boot, libraries and the camera",tag:"do this once",body:"Projects 4 to 6 run on a Raspberry Pi, so set it up once. 1) On your computer, use Raspberry Pi Imager to write Raspberry Pi OS onto a microSD card; in its settings, choose a hostname, a user name and password, your Wi-Fi, and turn on SSH. 2) Put the card in the Pi, plug in a proper 5 V / 3 A power supply, and wait for the first boot. 3) Open a terminal on the Pi, or connect from your computer with ssh your-user@your-hostname.local, and update it with the first two commands below. 4) gpiozero is already installed. Current Raspberry Pi OS (Bookworm and later) refuses to pip install into the system Python, so make a virtual environment with the third command, activate it, and install libraries inside it. The temperature sensor library may also need a system package, and OpenCV is easiest through apt. 5) Camera: a USB webcam works with cv2.VideoCapture(0). A Pi Camera Module uses the libcamera stack on current systems: test it with rpicam-hello (libcamera-hello on older releases), and read frames with Picamera2 if OpenCV cannot see it. 6) Always power the Pi off properly (sudo shutdown now) before pulling the plug, and never feed a Pi pin more than 3.3 V.",cap:"Use a virtual environment, so pip never breaks the system Python."},
+ ar:{title:"إعداد الراسبيري باي: أول تشغيل والمكتبات والكاميرا",tag:"مرة واحدة فقط",body:"المشاريع من 4 إلى 6 تعمل على راسبيري باي، فجهّزه مرة واحدة. 1) على حاسوبك استخدم Raspberry Pi Imager لكتابة نظام Raspberry Pi OS على بطاقة microSD؛ وفي إعداداته اختر اسم الجهاز واسم المستخدم وكلمة المرور وشبكة الواي فاي، وفعّل SSH. 2) ضع البطاقة في الباي، وصِل شاحنًا مناسبًا 5 فولت / 3 أمبير، وانتظر أول إقلاع. 3) افتح الطرفية على الباي، أو اتصل من حاسوبك بالأمر ssh اسم-المستخدم@اسم-الجهاز.local، وحدّث النظام بأول أمرين في الأسفل. 4) مكتبة gpiozero مثبّتة جاهزة. أما نظام Raspberry Pi OS الحديث (Bookworm وما بعده) فيرفض تثبيت pip داخل بايثون النظام، لذلك أنشئ بيئة افتراضية بالأمر الثالث، وفعّلها، وثبّت المكتبات بداخلها. وقد تحتاج مكتبة حساس الحرارة إلى حزمة نظام أيضًا، وأسهل طريقة لتثبيت OpenCV هي apt. 5) الكاميرا: كاميرا USB تعمل مع cv2.VideoCapture(0). أما وحدة كاميرا الباي فتعمل على مكتبة libcamera في الأنظمة الحديثة: جرّبها بالأمر rpicam-hello (وlibcamera-hello في الإصدارات الأقدم)، واقرأ الإطارات بـPicamera2 إذا لم يرها OpenCV. 6) أطفئ الباي بشكل صحيح (sudo shutdown now) قبل سحب القابس، ولا تُدخل أبدًا في طرفه أكثر من 3.3 فولت.",cap:"استعمل بيئة افتراضية حتى لا يفسد pip بايثون النظام."},
+ code:`# Run these in the Pi terminal, one line at a time
+sudo apt update
+sudo apt full-upgrade
+python3 -m venv --system-site-packages ~/env   # a private Python box that can also see system packages
+source ~/env/bin/activate                      # the prompt now starts with (env)
+pip install adafruit-circuitpython-dht         # the DHT22 sensor library
+sudo apt install libgpiod2                     # system library it may need (the name can change between releases)
+sudo apt install python3-opencv                # OpenCV, easiest through apt
+python3 logger.py                              # run your script, stop it with Ctrl+C`}];
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function hi(code){
