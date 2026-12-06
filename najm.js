@@ -336,7 +336,7 @@ function watch(){
   })});
  }).observe(document.body,{childList:true,subtree:true});
  /* NOVA opener get a quick wink */
- var ps={navNova:["ستجدها بالأسفل! NOVA في انتظارك ✦","NOVA is waiting below."]};
+ var ps={navNova:["نوفا جاهزة لمساعدتك ✦","NOVA is ready to help ✦"]};
  Object.keys(ps).forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(function(){react([ps[id]],3000)},700)})});
 }
 

@@ -214,7 +214,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="66">0</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">0</b><span>${t("hsReels")}</span></div><div><b data-cv="5">0</b><span>${t("hsTracks")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="66">66</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">${nReels}</b><span>${t("hsReels")}</span></div><div><b data-cv="5">5</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
@@ -230,7 +230,7 @@ function renderHome(){
   $$("[data-qa]",$("#homeRoot")).forEach(b=>b.addEventListener("click",()=>{
     const q=b.dataset.qa;
     if(q==="nova")gotoNova();else if(q==="listen")$("#listenOpen").click();
-    else{setArea("robotics");setTimeout(()=>$("#quiz-robotics").scrollIntoView({behavior:"smooth",block:"start"}),60)}
+    else{const la=store.get("lab-last",null),qa=(la&&la.area&&document.getElementById("quiz-"+la.area))?la.area:"robotics";setArea(qa);const jump=()=>{const el=document.getElementById("quiz-"+qa)||$("#quiz-robotics");const sn=$("#subnav");const y=el.getBoundingClientRect().top+scrollY-((sn?sn.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:"instant"})};/* content-visibility panels change height as they render: re-aim a few times */[120,500,1000].forEach(ms=>setTimeout(jump,ms))}
   }));
   $("#installNow").addEventListener("click",doInstall);
   const si=$("#hubSearch");si.addEventListener("input",()=>runSearch(si.value));

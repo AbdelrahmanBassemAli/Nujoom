@@ -1,0 +1,12 @@
+/* Visitor-audit fixes */
+.quiz-panel,.vid-panel,.lesson{scroll-margin-top:120px}
+#novaDrawer{position:fixed;z-index:95;right:16px;bottom:16px;width:min(440px,calc(100vw - 24px));max-height:min(82vh,680px);overflow:auto;border-radius:20px;box-shadow:0 18px 60px #000a,0 0 0 1px #ffffff22;background:var(--bg,#0b1330)}
+#novaDrawer[hidden]{display:none}
+#novaDrawer #teacher{margin:0;border-radius:20px}
+#novaDrawer .nd-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;background:#0008;color:#fff;cursor:pointer;font-size:18px;line-height:1}
+#novaDrawer .nd-x::before{content:"\00d7"}
+html[dir=rtl] #novaDrawer{right:auto;left:16px}
+html[dir=rtl] #novaDrawer .nd-x{right:auto;left:10px}
+.ask-nova{background:linear-gradient(135deg,#7c5cff,#2ec4ff);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:700px){#novaDrawer{left:0;right:0;bottom:0;width:100%;max-height:88vh;border-radius:20px 20px 0 0}html[dir=rtl] #novaDrawer{left:0}}
+body.nova-open .najm-fab,body.nova-open #najm{z-index:1}

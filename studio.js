@@ -61,6 +61,7 @@ function countUp(){
   const v=+b.dataset.cv;
   if(RM.matches){b.textContent=v;return}
   const t0=performance.now(),d=1000;
+  setTimeout(()=>{b.textContent=v},d+400); /* final value even if rAF is throttled (background tab, screenshots) */
   (function f(ts){const p=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-p,3);
    b.textContent=Math.round(v*e);if(p<1)requestAnimationFrame(f)})(t0);
  });
