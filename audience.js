@@ -20,7 +20,7 @@ function paint(){
   if(!k)return;
   k.classList.toggle("on",kidMode());f.classList.toggle("on",!kidMode());
   k.setAttribute("aria-pressed",String(kidMode()));f.setAttribute("aria-pressed",String(!kidMode()));
-  const tb=document.getElementById("tierSw");if(tb){tb.style.display=kidMode()?"inline-flex":"none";const adv=kidTier()==="advanced";tb.querySelector("#tierExp").classList.toggle("on",!adv);tb.querySelector("#tierAdv").classList.toggle("on",adv);tb.querySelector("#tierExp span").textContent=LANG==="ar"?"مستكشف":"Explorer";tb.querySelector("#tierAdv span").textContent=LANG==="ar"?"متقدم":"Advanced"}
+  const tb=document.getElementById("tierSw");if(tb){tb.style.display=kidMode()?"flex":"none";const adv=kidTier()==="advanced";tb.querySelector("#tierExp").classList.toggle("on",!adv);tb.querySelector("#tierAdv").classList.toggle("on",adv);tb.querySelector("#tierExp span").textContent=LANG==="ar"?"مستكشف":"Explorer";tb.querySelector("#tierAdv span").textContent=LANG==="ar"?"متقدم":"Advanced"}
   k.querySelector("span").textContent=LANG==="ar"?"أطفال":"Kids";
   f.querySelector("span").textContent=LANG==="ar"?"كبار":"Adults";
 }
