@@ -836,7 +836,7 @@ if(typeof STR!=="undefined"){
  STR.en.subVidV04="Video: power";STR.ar.subVidV04="فيديو: الطاقة";
  STR.en.subVidV05="Video: senses";STR.ar.subVidV05="فيديو: الحواس";
  STR.en.subVidV06="Video: location";STR.ar.subVidV06="فيديو: المكان";
- STR.en.subVidV07="Video: SLAM";STR.ar.subVidV07="فيديو: سلام";
+ STR.en.subVidV07="Video: SLAM";STR.ar.subVidV07="فيديو: الـSLAM";
  STR.en.subVidV08="Video: autonomy";STR.ar.subVidV08="فيديو: القيادة الذاتية";
  STR.en.subVidV09="Video: drive";STR.ar.subVidV09="فيديو: المشوار";
  STR.en.subVidV10="Video: science";STR.ar.subVidV10="فيديو: العلم";
