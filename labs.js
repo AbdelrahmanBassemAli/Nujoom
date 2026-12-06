@@ -1,13 +1,13 @@
 /* Labs view: the six-lab grid on its own screen. Opens from the bottom Labs button; tapping a lab opens it through the hub card. */
 (function(){
 "use strict";
-var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",rsense:"#3fd0c9",astro:"#ac8bff",speng:"#ff6e4a",uae:"#ff5a5f",mphys:"#56e4ff",kphys:"#ffd479"};
+var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",rsense:"#3fd0c9",astro:"#ac8bff",speng:"#ff6e4a",uae:"#ff5a5f",mphys:"#56e4ff",kphys:"#ffd479",wx:"#ff9d5c"};
 var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9L6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>';
 function ar(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return false}}
 function T(e,a){return ar()?a:e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function render(){
- var kid=localStorage.getItem("nj-aud")==="kid",o=D.getElementById("njLabs"),labs=kid?LABS.concat(["kphys"]):LABS.concat(["rsense","astro","speng","uae","mphys"]);
+ var kid=localStorage.getItem("nj-aud")==="kid",o=D.getElementById("njLabs"),labs=kid?LABS.concat(["kphys"]):LABS.concat(["rsense","astro","speng","uae","mphys","wx"]);
  if(!o){o=D.createElement("div");o.id="njLabs";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");D.body.appendChild(o)}
  o.dir=ar()?"rtl":"ltr";
  o.innerHTML='<div class="lb-in"><div class="pf-h"><b>'+T("Labs","المعامل")+'</b><button type="button" class="pf-x" aria-label="'+T("Close","إغلاق")+'">\u00d7</button></div><p class="fc-sub">'+T("Choose your mission","اختر مهمتك")+'</p><div class="lb-grid">'+
