@@ -15,12 +15,71 @@ Object.assign(STR.ar,{lvAll:"كل المستويات",lvB:"مبتدئ",lvI:"مت
 /* ---------- advanced lessons, appended to each track's source array ---------- */
 const ADV={
 robotics:[
-{en:{title:"PID control: making motors behave",tag:"control theory",body:"A proportional controller pushes harder the further you are from the target, but it overshoots and oscillates. Add the integral term to erase steady error, and the derivative term to damp the oscillation. Tuning means trading speed against stability: raise P until it oscillates, add D to calm it, then a little I to remove the remaining offset."},
- ar:{title:"التحكم PID: اجعل المحرك يعمل بدقة",tag:"نظرية التحكم",body:"التحكم التناسبي (P) يضغط أقوى كلما ابتعدت عن الهدف، لكنه يتجاوز الهدف ويهتز. أضف التكامل (I) ليمسح الخطأ الثابت، والتفاضل (D) ليهدّئ الاهتزاز. والضبط مقايضة بين السرعة والثبات: ارفع P حتى يهتز، وأضف D ليهدّئه، ثم قليلًا من I ليزيل الباقي."}},
-{en:{title:"Interrupts and timers",tag:"real-time basics",body:"Polling wastes cycles and misses fast events. An interrupt lets a pin or timer wake the code the moment something happens: encoders counting wheel ticks, or a timer giving you an exact 1 ms heartbeat. Keep interrupt routines short, set a flag and do the real work in the main loop, or you will miss the next event."},
- ar:{title:"المقاطعات والمؤقتات",tag:"أساسيات الوقت الحقيقي",body:"السؤال المتكرر (polling) يضيّع وقتًا ويفوّت أحداثًا سريعة. والمقاطعة (interrupt) تجعل طرفًا أو مؤقتًا يوقظ الشيفرة لحظة حدوث شيء: عدّادات العجلات، أو مؤقت يعطيك نبضة 1 ملّي ثانية دقيقة. اجعل شيفرة المقاطعة قصيرة، وارفع علَمًا ونفّذ العمل الحقيقي في الحلقة الأساسية، وإلا فستفوّت الحدث التالي."}},
-{en:{title:"Sensor fusion with a Kalman filter",tag:"estimation",body:"Every sensor lies a little: the IMU drifts, the GPS jumps. A Kalman filter keeps a belief about the state and its uncertainty, predicts it forward with a motion model, then corrects it with each measurement, trusting each source in proportion to how sure it is. The result is smoother and more accurate than any single sensor."},
- ar:{title:"دمج الحساسات بفلتر كالمان",tag:"التقدير",body:"كل حساس يكذب قليلًا: الـIMU ينحرف والـGPS يقفز. ومرشح كالمان يحتفظ باعتقاد عن الحالة وعدم يقينها، يتوقعها إلى الأمام بنموذج حركة، ثم يصححها مع كل قراءة، واثقًا في كل مصدر بقدر يقينه. والنتيجة أنعم وأدق من أي حساس وحده."}}],
+{en:{title:"PID control: making motors behave",tag:"control theory",body:"A PID controller decides how hard to push a motor from the error, the gap between where you are and where you want to be. P (proportional) pushes in proportion to the error: simple, but it overshoots and rings, and a steady load such as gravity leaves a constant gap. D (derivative) looks at how fast the error is changing and brakes early, which calms the ringing. I (integral) adds up the error over time, so a small gap that lasts keeps growing the push until it disappears. The formula is power = kP x error + kI x (sum of error x dt) + kD x (change in error / dt). Tune in this order: raise kP until the response is fast but starts to ring, add kD until it calms, then add a little kI to remove the leftover gap. Too much kI makes it overshoot and wind up. The simulation below is a robot arm with inertia and gravity, so you can see all three terms at work before you touch real hardware; run it, then change the three gains.",cap:"Raise P until it rings, add D to calm it, add a little I to close the gap."},
+ ar:{title:"التحكم PID: اجعل المحرك يعمل بدقة",tag:"نظرية التحكم",body:"متحكم PID يقرر مقدار دفع المحرك اعتمادًا على الخطأ، أي الفرق بين مكانك والمكان الذي تريده. الحد P (التناسبي) يدفع بما يتناسب مع الخطأ: بسيط، لكنه يتجاوز الهدف ويهتز، وأي حمل ثابت مثل الجاذبية يترك فرقًا ثابتًا. الحد D (التفاضلي) ينظر إلى سرعة تغيّر الخطأ ويكبح مبكرًا، فيهدّئ الاهتزاز. والحد I (التكاملي) يجمع الخطأ عبر الزمن، فالفرق الصغير الذي يدوم يزيد الدفع حتى يختفي. المعادلة: القدرة = kP × الخطأ + kI × (مجموع الخطأ × dt) + kD × (تغيّر الخطأ ÷ dt). اضبط بهذا الترتيب: ارفع kP حتى تصبح الاستجابة سريعة لكنها تبدأ بالاهتزاز، ثم زد kD حتى تهدأ، ثم أضف قليلًا من kI لإزالة الفرق الباقي. وكثرة kI تسبب التجاوز والتراكم الزائد. المحاكاة في الأسفل ذراع روبوت له قصور ذاتي وجاذبية، فترى الحدود الثلاثة وهي تعمل قبل أن تلمس أي عتاد؛ شغّلها ثم غيّر المعاملات الثلاثة.",cap:"ارفع P حتى يهتز، وأضف D ليهدّئه، وقليلًا من I لسد الفرق."},
+ code:`# A simulated robot arm that should move to 100 degrees. Change kp, ki, kd and watch.
+def simulate(kp, ki, kd, steps=1500, dt=0.02):
+    target, angle, speed = 100.0, 0.0, 0.0
+    integral, prev_error = 0.0, target
+    peak = 0.0
+    for _ in range(steps):
+        error = target - angle
+        integral += error * dt
+        derivative = (error - prev_error) / dt
+        prev_error = error
+        power = kp * error + ki * integral + kd * derivative    # the PID formula
+        power = max(-500, min(500, power))                       # a motor has limits
+        speed += (power - 0.5 * speed - 30) * dt              # inertia, plus gravity pulling down
+        angle += speed * dt
+        peak = max(peak, angle)
+    return round(angle, 1), round(peak, 1)
+
+print("P only :", simulate(1.0, 0.0, 0.0))   # gravity wins: it ends 30 degrees short
+print("PD     :", simulate(1.0, 0.0, 1.5))   # calm, but still 30 short
+print("PID    :", simulate(1.0, 0.2, 1.5))   # the I term reaches 100`},
+{en:{title:"Interrupts and timers",tag:"real-time basics",body:"Polling, checking a pin again and again in loop(), wastes time and can miss a fast event. An interrupt lets a pin or a timer stop the main code for a moment the instant something happens, run a tiny function, and then hand control back. Wheel encoders are the classic case: each tick of the wheel must be counted, however busy the loop is. Four rules keep interrupts safe: keep the function very short, never call delay() or print inside it, mark any variable shared with it as volatile, and copy such a variable while interrupts are switched off if it is bigger than one byte. For timing without delay(), compare millis() with the time of the last action, as in the sketch below. This is how a robot can read encoders, blink a light and read a sensor all at once. On an Uno, only pins 2 and 3 can trigger interrupts.",cap:"Short interrupt function, long main loop. Never delay() inside an interrupt."},
+ ar:{title:"المقاطعات والمؤقتات",tag:"أساسيات الوقت الحقيقي",body:"الفحص المتكرر، أي سؤال الطرف مرارًا داخل loop()، يضيّع الوقت وقد تفوته حادثة سريعة. أما المقاطعة (interrupt) فتسمح لطرف أو لمؤقت أن يوقف الكود الرئيسي لحظة وقوع الحدث، فينفّذ دالة صغيرة ثم يعيد التحكم. ومثالها الكلاسيكي مشفّرات العجلات (encoders): يجب عدّ كل نبضة مهما كانت الحلقة مشغولة. أربع قواعد تجعل المقاطعات آمنة: اجعل الدالة قصيرة جدًا، ولا تستدعِ delay() ولا الطباعة بداخلها، وعلّم أي متغير تشاركه معها بـ volatile، وانسخ المتغير الذي يزيد حجمه على بايت واحد بينما المقاطعات متوقفة. وللتوقيت دون delay() قارن millis() بوقت آخر إجراء، كما في السكتش في الأسفل. وهكذا يقرأ الروبوت المشفّرات ويومض ضوءًا ويقرأ حساسًا في الوقت نفسه. وفي أونو لا يطلق المقاطعات إلا الطرفان 2 و3.",cap:"دالة مقاطعة قصيرة وحلقة رئيسية طويلة. لا تستعمل delay() داخل المقاطعة."},
+ code:`// Count wheel-encoder ticks with an interrupt, print speed twice a second
+const int ENCODER_PIN = 2;             // on an Uno, pins 2 and 3 support interrupts
+volatile unsigned long ticks = 0;      // volatile: it changes inside an interrupt
+
+void onTick() {                        // keep it tiny: no delay(), no Serial
+  ticks++;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(ENCODER_PIN, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(ENCODER_PIN), onTick, RISING);
+}
+
+void loop() {
+  static unsigned long last = 0;
+  if (millis() - last >= 500) {        // a timer made from millis(), no delay() needed
+    last = millis();
+    noInterrupts();                    // copy safely while no tick can change it
+    unsigned long n = ticks;
+    ticks = 0;
+    interrupts();
+    Serial.print("ticks per second: ");
+    Serial.println(n * 2);
+  }
+}`},
+{en:{title:"Sensor fusion with a Kalman filter",tag:"estimation",body:"Every sensor is a little wrong: an IMU drifts, GPS jumps. A Kalman filter keeps two things: its best estimate, and how unsure it is about it. It works in two repeating steps. Predict: use a motion model to move the estimate forward, which makes the uncertainty grow. Update: compare the new measurement with the prediction, and correct the estimate by the Kalman gain times the difference. The gain, K = P / (P + R), is the trust dial: P is how unsure we are of the estimate, R is how noisy the sensor is. If the sensor is noisy, K is small and the estimate barely moves; if we are very unsure, K is large and the new reading wins. Each update lowers P, so K shrinks as the filter learns. The one-dimensional example below estimates a steady temperature from noisy readings: the gain falls from about 0.86 on step 1 to 0.10 on step 10, and the estimate settles near the true 25 degrees. A real robot does the same with several numbers at once, such as position and velocity, using matrices instead of single values.",cap:"Trust each source in proportion to how sure it is."},
+ ar:{title:"دمج الحساسات بفلتر كالمان",tag:"التقدير",body:"كل حساس يخطئ قليلًا: وحدة IMU تنجرف، والـGPS يقفز. ويحتفظ فلتر كالمان بشيئين: أفضل تقدير لديه، ومقدار شكّه فيه. ويعمل بخطوتين متكررتين. التنبؤ: يستخدم نموذج حركة ليتقدم بالتقدير، فيزداد الشك. والتحديث: يقارن القياس الجديد بالتنبؤ، ويصحّح التقدير بمقدار (كسب كالمان × الفرق). وكسب كالمان K = P / (P + R) هو مؤشر الثقة: P هو شكّنا في التقدير، وR هو ضجيج الحساس. فإذا كان الحساس مضطربًا يصغر K ويكاد التقدير لا يتحرك؛ وإذا كان شكّنا كبيرًا يكبر K وتفوز القراءة الجديدة. وكل تحديث يخفض P، فيصغر K كلما تعلّم الفلتر. المثال أحادي البعد في الأسفل يقدّر درجة حرارة ثابتة من قراءات مضطربة: ينخفض الكسب من نحو 0.86 في الخطوة 1 إلى 0.10 في الخطوة 10، ويستقر التقدير قرب 25 درجة الحقيقية. والروبوت الحقيقي يفعل الشيء نفسه بعدة أرقام معًا، مثل الموضع والسرعة، باستخدام مصفوفات بدل القيم المفردة.",cap:"ثق بكل مصدر بقدر يقينه."},
+ code:`# A 1-D Kalman filter: estimate a steady temperature from noisy readings
+import random
+random.seed(1)
+truth = 25.0
+estimate, var = 20.0, 25.0        # first guess and how unsure we are (variance)
+sensor_var = 4.0                  # the sensor noise: standard deviation 2 degrees
+
+for step in range(1, 11):
+    reading = truth + random.gauss(0, 2)
+    gain = var / (var + sensor_var)            # how much to trust the new reading
+    estimate = estimate + gain * (reading - estimate)
+    var = (1 - gain) * var                      # we are now less unsure
+    print(step, round(reading, 1), round(estimate, 2), round(gain, 2))`}],
 space:[
 {en:{title:"Orbital mechanics math: vis-viva and delta-v",tag:"the real equations",body:"Vis-viva, v² = GM(2/r − 1/a), gives the speed at any radius r for an orbit with semi-major axis a. Mission design is delta-v accounting: every manoeuvre spends from a budget set by the rocket equation, where each doubling of delta-v costs far more than double the fuel because you must carry the fuel's fuel."},
  ar:{title:"حساب الميكانيكا المدارية: vis-viva ودلتا-v",tag:"المعادلات الحقيقية",body:"معادلة vis-viva، v² = GM(2/r − 1/a)، تعطيك السرعة عند أي نصف قطر r لمدار نصف محوره a. وتصميم المهمة هو حساب دلتا-v: كل مناورة تصرف من ميزانية تحددها معادلة الصاروخ، وكل مضاعفة في دلتا-v تكلف أكثر من ضعف الوقود لأنك تحمل وقود الوقود."}},

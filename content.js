@@ -95,6 +95,28 @@ void loop() {
     last = now;
     if (now == LOW) Serial.println("pressed");
   }
+}`},
+{en:{title:"Sensors: from voltage to real units",tag:"read, average, calibrate",body:"A sensor turns something in the world into a voltage or a number. Analog sensors, such as a light-dependent resistor in a voltage divider or a TMP36 temperature chip, give a voltage that analogRead turns into 0 to 1023 on a 5 V Uno, about 4.9 mV per step. Digital sensors, such as the DHT22 or the BMP280, do the conversion inside and send a finished number over a bus like I2C. An ultrasonic sensor such as the HC-SR04 sends a pulse, and its echo pin stays HIGH for the round-trip time; the distance in cm is about that time in microseconds divided by 58. Three habits make readings trustworthy. Average several readings, because every reading has noise. Calibrate: compare the sensor with a trusted reference and correct the offset. And convert to real units with the formula from the datasheet, which also tells you the voltage the sensor can safely take.",cap:"Average the noise, calibrate the offset, then convert to real units."},
+ ar:{title:"المستشعرات: من الجهد إلى وحدات حقيقية",tag:"اقرأ وخذ المتوسط وعاير",body:"المستشعر يحوّل شيئًا في العالم إلى جهد أو رقم. المستشعرات التناظرية، مثل مقاومة حساسة للضوء داخل مقسّم جهد أو شريحة الحرارة TMP36، تعطي جهدًا يحوّله analogRead إلى رقم من 0 إلى 1023 على أونو 5 فولت، أي نحو 4.9 ملّي فولت للخطوة. والمستشعرات الرقمية، مثل DHT22 وBMP280، تُجري التحويل بداخلها وترسل رقمًا جاهزًا عبر ناقل مثل I2C. وحساس الموجات فوق الصوتية HC-SR04 يرسل نبضة، ويبقى طرف الصدى HIGH طوال زمن الذهاب والإياب؛ والمسافة بالسنتيمتر تساوي تقريبًا ذلك الزمن بالميكروثانية مقسومًا على 58. وثلاث عادات تجعل القراءات موثوقة. خذ متوسط عدة قراءات لأن كل قراءة فيها ضجيج. ومعايرة: قارن المستشعر بمرجع موثوق وصحّح الانحراف. وحوّل إلى وحدات حقيقية بمعادلة ورقة البيانات، وهي أيضًا تخبرك بالجهد الذي يتحمله المستشعر بأمان.",cap:"خذ متوسط الضجيج، وعاير الانحراف، ثم حوّل إلى وحدات حقيقية."},
+ code:`// Read a TMP36 temperature sensor on A0, averaged, in degrees Celsius
+const int SENSOR_PIN = A0;
+
+float readCelsius() {
+  long total = 0;
+  for (int i = 0; i < 10; i++) {         // average 10 readings to cut noise
+    total += analogRead(SENSOR_PIN);
+    delay(5);
+  }
+  float raw = total / 10.0;
+  float volts = raw * 5.0 / 1023.0;      // 0..1023 -> 0..5 V on an Uno
+  return (volts - 0.5) * 100.0;          // TMP36: 10 mV per degree, 0.5 V at 0 C
+}
+
+void setup() { Serial.begin(9600); }
+
+void loop() {
+  Serial.println(readCelsius());
+  delay(1000);
 }`}
 ];
 
@@ -177,10 +199,48 @@ while True:
         cv2.imwrite("motion.jpg", frame)
         print("Motion!")
     prev = gray`},
-{en:{title:"CanSat-style telemetry probe",tag:"Arduino + Pi · advanced · weekend",body:"A CanSat is a mini satellite the size of a soda can, launched on a rocket or a drone, and you can build its core idea on your desk. An Arduino reads a pressure and temperature sensor (BMP280) and an accelerometer, and sends one line of data every second over a radio module (or Bluetooth for bench testing). A Raspberry Pi on the ground receives each line, checks it, logs it and plots it. Design your packet like the pros: time, pressure, temperature, acceleration, plus a checksum so the receiver can reject corrupted lines. You have now practised sensors, serial protocols, packet design and telemetry: the daily skills of a satellite team.",cap:"Design a packet: time, pressure, temperature, acceleration, and a checksum so the receiver can reject corrupted lines."},
- ar:{title:"مجس قياس عن بعد على طريقة CanSat",tag:"أردوينو + باي · متقدم · أجازة",body:"الـCanSat قمر صناعي صغير بحجم علبة مشروب غازي، يُطلق بصاروخ أو درون، ويمكنك بناء فكرته الأساسية على مكتبك. يقرأ الأردوينو حساس ضغط وحرارة (BMP280) ومقياس تسارع، ويرسل سطر بيانات واحدًا كل ثانية عبر وحدة راديو (أو بلوتوث للتجربة على المكتب). وراسبيري باي على الأرض تستقبل كل سطر وتتحقق منه وتسجله وترسمه. وصمّم حزمتك مثل المحترفين: الوقت والضغط والحرارة والتسارع، ومعها checksum لكي يرفض المستقبِل الأسطر التالفة. هكذا تدربت على الحساسات والبروتوكولات التسلسلية وتصميم الحزم والقياس عن بُعد: مهارات فريق الأقمار اليومية.",cap:"صمّم الحزمة: الوقت والضغط والحرارة والتسارع وchecksum لكي يرفض المستقبِل الأسطر التالفة."},
- code:`# Ground-station side (Raspberry Pi): parse and verify a telemetry line
-# line format:  t,pressure_hpa,temp_c,accel_g*checksum
+{en:{title:"CanSat-style telemetry probe",tag:"Arduino + Pi · advanced · weekend",body:"A CanSat is a mini satellite the size of a soda can, launched on a rocket or a drone, and you can build its core idea on your desk. An Arduino reads a pressure and temperature sensor (BMP280) and an accelerometer, and sends one line of data every second over a radio module (or Bluetooth for bench testing). A Raspberry Pi on the ground receives each line, checks it, logs it and plots it. Design your packet like the pros: time, pressure, temperature, acceleration, plus a checksum so the receiver can reject corrupted lines. You have now practised sensors, serial protocols, packet design and telemetry: the daily skills of a satellite team. The code below has both halves: the Arduino sender and the Raspberry Pi receiver.",cap:"Design a packet: time, pressure, temperature, acceleration, and a checksum so the receiver can reject corrupted lines."},
+ ar:{title:"مجس قياس عن بعد على طريقة CanSat",tag:"أردوينو + باي · متقدم · أجازة",body:"الـCanSat قمر صناعي صغير بحجم علبة مشروب غازي، يُطلق بصاروخ أو درون، ويمكنك بناء فكرته الأساسية على مكتبك. يقرأ الأردوينو حساس ضغط وحرارة (BMP280) ومقياس تسارع، ويرسل سطر بيانات واحدًا كل ثانية عبر وحدة راديو (أو بلوتوث للتجربة على المكتب). وراسبيري باي على الأرض تستقبل كل سطر وتتحقق منه وتسجله وترسمه. وصمّم حزمتك مثل المحترفين: الوقت والضغط والحرارة والتسارع، ومعها checksum لكي يرفض المستقبِل الأسطر التالفة. هكذا تدربت على الحساسات والبروتوكولات التسلسلية وتصميم الحزم والقياس عن بُعد: مهارات فريق الأقمار اليومية. الكود في الأسفل فيه النصفان: مرسل أردوينو ومستقبِل راسبيري باي.",cap:"صمّم الحزمة: الوقت والضغط والحرارة والتسارع وchecksum لكي يرفض المستقبِل الأسطر التالفة."},
+ code:`// ===== PART 1: Arduino sender (upload this to the Uno) =====
+// Packet: seconds,pressure_hpa,temp_c,accel_g*CHECKSUM
+#include <Wire.h>
+#include <Adafruit_BMP280.h>            // Library Manager: "Adafruit BMP280 Library"
+
+Adafruit_BMP280 bmp;                    // pressure + temperature over I2C
+const int ACCEL_PIN = A0;               // one axis of an analog accelerometer
+const float ZERO_G_COUNTS = 512.0;      // calibrate: the raw reading when it lies still
+const float COUNTS_PER_G = 100.0;       // calibrate: counts per 1 g, from the datasheet
+
+void setup() {
+  Serial.begin(9600);                   // to the radio module (or Bluetooth for testing)
+  if (!bmp.begin(0x76)) {               // some boards use address 0x77
+    while (1) {}                        // stop if the sensor is not found
+  }
+}
+
+void loop() {
+  char tb[12], pb[12], cb[12], gb[12], body[56];
+  float g = (analogRead(ACCEL_PIN) - ZERO_G_COUNTS) / COUNTS_PER_G;
+  dtostrf(millis() / 1000.0, 1, 1, tb);
+  dtostrf(bmp.readPressure() / 100.0, 1, 1, pb);
+  dtostrf(bmp.readTemperature(), 1, 1, cb);
+  dtostrf(g, 1, 2, gb);
+  snprintf(body, sizeof(body), "%s,%s,%s,%s", tb, pb, cb, gb);
+
+  byte checksum = 0;
+  for (int i = 0; body[i] != 0; i++) checksum ^= body[i];   // XOR of every character
+
+  Serial.print(body);
+  Serial.print('*');
+  if (checksum < 16) Serial.print('0');                     // always two hex digits
+  Serial.println(checksum, HEX);
+  delay(1000);                                              // one packet per second
+}
+
+# ===== PART 2: Raspberry Pi receiver (run with python3 receiver.py) =====
+# pip install pyserial   (inside your virtual environment)
+import serial
+
 def checksum(text):
     c = 0
     for ch in text:
@@ -188,13 +248,22 @@ def checksum(text):
     return c
 
 def parse(line):
-    body, _, given = line.strip().partition("*")
-    if int(given, 16) != checksum(body):
-        return None                       # corrupted packet
-    t, p, temp, g = body.split(",")
-    return {"t": float(t), "hpa": float(p), "c": float(temp), "g": float(g)}
+    try:
+        body, _, given = line.strip().partition("*")
+        if int(given, 16) != checksum(body):
+            return None                       # corrupted packet
+        t, p, temp, g = body.split(",")
+        return {"t": float(t), "hpa": float(p), "c": float(temp), "g": float(g)}
+    except ValueError:
+        return None                           # half a line, or not a number
 
-print(parse("12.0,1012.5,31.2,1.01*" + format(checksum("12.0,1012.5,31.2,1.01"), "02X")))`}
+# The radio's USB adapter usually appears as /dev/ttyUSB0 (check with: ls /dev/ttyUSB*)
+port = serial.Serial("/dev/ttyUSB0", 9600, timeout=2)
+while True:
+    line = port.readline().decode(errors="ignore")
+    packet = parse(line) if line else None
+    if packet:
+        print(packet)`}
 ];
 
 /* ---------- Space: more concept cards ---------- */
