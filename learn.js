@@ -1,7 +1,7 @@
 /* My Learning: progress per lab, lesson history, certificates placeholder, achievements. localStorage only. */
 (function(){
 "use strict";
-var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",kphys:"#ffd479",mphys:"#56e4ff",wx:"#ff9d5c"};
+var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",kphys:"#ffd479",mphys:"#56e4ff",wx:"#ff9d5c",sdata:"#8bd450"};
 var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9L6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>';
 function ar(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return false}}
 function T(e,a){return ar()?a:e}

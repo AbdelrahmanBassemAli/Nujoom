@@ -1,0 +1,3 @@
+/* Space Data with Python (sdata): adult-only section */
+body.kid-on .areas button[data-area="sdata"]{display:none}
+body.kid-on #bnav button[data-k="sdata"]{display:none}
