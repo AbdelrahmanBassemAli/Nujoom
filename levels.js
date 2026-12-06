@@ -106,6 +106,7 @@ rover:[
 {en:{title:"Path planning with cost maps",tag:"autonomy internals",body:"AutoNav turns stereo images into a cost map: every cell gets a price from slope, roughness and step height, and some cells are simply forbidden. A search like A* then finds the cheapest path to the goal, trading distance against danger. Because the rover reimages as it drives, the map and the plan are rebuilt on board, so it reacts to rocks Earth never saw."},
  ar:{title:"تخطيط المسار بخرايط التكلفة",tag:"مكونات القيادة الذاتية",body:"AutoNav يحوّل صور الستيريو إلى خريطة تكلفة: كل خلية لها سعر من الميل والخشونة وارتفاع الدرجة، وبعض الخلايا ممنوعة تمامًا. وبحث مثل A* يجد أرخص طريق إلى الهدف، موازنًا المسافة مقابل الخطر. ولأن الروفر يعيد التصوير وهو يسير، تُبنى الخريطة والخطة من جديد على المركبة، فيتفاعل مع صخور لم يخططها أحد."}}
 ]};
+try{Object.values(ADV).flat().forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k})}catch(e){}
 try{if(typeof LESSONS!=="undefined")ADV.robotics.forEach(l=>LESSONS.push(l))}catch(e){}
 try{if(typeof CONCEPTS!=="undefined")ADV.space.forEach(l=>CONCEPTS.push(l))}catch(e){}
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
