@@ -43,7 +43,7 @@ if(typeof real==="function")window.askRemote=function(msgs){
 };
 /* Kids mode: grown-up step before the AI privacy notice */
 const T={en:{h:"Ask a grown-up first",p:"NOVA sends what you type or say to other companies' AI services. Is a grown-up with you, and is it OK for you to use it?",ok:"A grown-up says OK",no:"Not now"},
-         ar:{h:"اسأل شخصًا كبيرًا أولًا",p:"يرسل نوفا ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي من شركات أخرى. هل معك شخص كبير، وهل يسمح لك باستخدامه؟",ok:"الشخص الكبير يقول نعم",no:"ليس الآن"}};
+         ar:{h:"اسأل شخصًا كبيرًا أولًا",p:"ترسل نوفا ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي من شركات أخرى. هل معك شخص كبير، وهل يسمح لك باستخدامه؟",ok:"الشخص الكبير يقول نعم",no:"ليس الآن"}};
 let open=null;
 function gate(sel,evt,again){
   document.addEventListener(evt,e=>{

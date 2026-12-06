@@ -27,14 +27,14 @@ if(typeof STR!=="undefined"){
     clTitle:"وضع الفصل",clSub:"ادخل برمز من المعلم، أو أنشئ رمزًا لطلابك.",
     clPrivacy:"دون حسابات ولا خادم: الرمز يحمل كل شيء، ولا يخرج شيء من الجهاز إلا إذا شاركتَ الرمز بنفسك.",
     clTabS:"طالب",clTabT:"معلم",
-    clJoinPh:"الصق كود الفصل (NJC1…)",clJoin:"ادخل الفصل",clBad:"هذا الرمز غير صحيح. تأكد منه وجرّب مرة أخرى.",
-    clMyClass:"فصلي",clLeave:"اخرج من الفصل",clProg:"انسخ كود التقدم",clCopied:"اتنسخ!",
-    clDoneOf:"خلصت {d} من {n} درس",clProgHint:"أرسل هذا الرمز إلى معلمك. هو يبيّن فقط أي الدروس أُنجزت من الفصل.",
-    clNamePh:"اسم الفصل (مثال: تالتة إعدادي – روبوتات)",clPick:"اختار الدروس:",
-    clGen:"أنشئ رمز الفصل",clNeedOne:"اكتب اسم الفصل واختار درس واحد على الأقل.",
+    clJoinPh:"الصق رمز الفصل (NJC1…)",clJoin:"ادخل الفصل",clBad:"هذا الرمز غير صحيح. تأكد منه وجرّب مرة أخرى.",
+    clMyClass:"فصلي",clLeave:"اخرج من الفصل",clProg:"انسخ رمز التقدم",clCopied:"تم النسخ!",
+    clDoneOf:"أنجزتَ {d} من {n} درس",clProgHint:"أرسل هذا الرمز إلى معلمك. يوضّح فقط أي الدروس أُنجزت من الفصل.",
+    clNamePh:"اسم الفصل (مثال: تالتة إعدادي – روبوتات)",clPick:"اختر الدروس:",
+    clGen:"أنشئ رمز الفصل",clNeedOne:"اكتب اسم الفصل واختر درسًا واحدًا على الأقل.",
     clReady:"أرسل هذا الرمز إلى طلابك:",clCopy:"انسخ",
-    clCheckPh:"الصق كود تقدم الطالب (NJP1…)",clCheck:"تحقق من التقدم",clChecked:"أنهيت {d} من {n} درس",
-    clFrom:"كود التقدم",clOpen:"افتح"});
+    clCheckPh:"الصق رمز تقدم الطالب (NJP1…)",clCheck:"تحقق من التقدم",clChecked:"أنهيت {d} من {n} درس",
+    clFrom:"رمز التقدم",clOpen:"افتح"});
 }
 
 const AREA_SHORT={robotics:"r",space:"s",ai:"a",cubesat:"c",rover:"v",rsense:"e",astro:"t",speng:"g",uae:"u",mphys:"m",kphys:"k",wx:"w",sdata:"d",gnav:"n"},SHORT_AREA={r:"robotics",s:"space",a:"ai",c:"cubesat",v:"rover",e:"rsense",t:"astro",g:"speng",u:"uae",m:"mphys",k:"kphys",w:"wx",d:"sdata",n:"gnav"};

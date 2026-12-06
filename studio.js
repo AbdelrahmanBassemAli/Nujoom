@@ -75,7 +75,7 @@ function codeCopy(){
   b.textContent=isAr()?"نسخ":"Copy";
   b.addEventListener("click",()=>{
    const code=pre.querySelector("code");if(!code)return;
-   const done=()=>{b.classList.add("ok");b.textContent=isAr()?"اتنسخ ✓":"Copied ✓";
+   const done=()=>{b.classList.add("ok");b.textContent=isAr()?"تم النسخ ✓":"Copied ✓";
     setTimeout(()=>{b.classList.remove("ok");b.textContent=isAr()?"نسخ":"Copy"},1300)};
    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code.innerText).then(done,done);
    else{const ta=document.createElement("textarea");ta.value=code.innerText;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}

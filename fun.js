@@ -340,7 +340,7 @@ const FACTS=[
  ["The UAE's Hope probe reached Mars orbit in February 2021.","مسبار الأمل الإماراتي وصل لمدار المريخ في فبراير 2021."],
  ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى 4 أقمار على الأقل ليحدد مكانك والوقت."],
  ["Python is named after Monty Python, not the snake.","جاء اسم بايثون من فرقة Monty Python لا من الثعبان."],
- ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان فراشة حقيقية عالقة في مرحّل سنة 1947."],
+ ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان عثة حقيقية عالقة في مرحّل سنة 1947."],
  ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك 1 أُطلق عام 1957 وظل يصفّر حوالي 3 أسابيع."],
  ["Sunlight takes about 8 minutes to reach Earth.","يستغرق ضوء الشمس نحو 8 دقائق ليصل إلى الأرض."],
  ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب طول ضلعه 10 سم فقط."],

@@ -33,12 +33,12 @@ Object.assign(STR.en,{
  lsNotice:"Always check the suggestion. NOVA can be wrong."});
 Object.assign(STR.ar,{
  lsTitle:"وضع الاستماع",lsStart:"ابدأ الاستماع",lsStop:"إيقاف",lsClose:"إغلاق",
- lsHeard:"يستمع الآن",lsQuestion:"السؤال",lsAnswer:"نوفا يقترح",
+ lsHeard:"يستمع الآن",lsQuestion:"السؤال",lsAnswer:"نوفا تقترح",
  lsWaiting:"افتح هذه الصفحة وقت المكالمة. وعندما يسألونك، ستظهر الإجابة المقترحة هنا بخط كبير.",
- lsListening:"يستمع",lsPaused:"الميكروفون متوقف",lsThinking:"نوفا يفكّر…",lsReady:"جاهز للسؤال التالي",
+ lsListening:"يستمع",lsPaused:"الميكروفون متوقف",lsThinking:"نوفا تفكّر…",lsReady:"جاهز للسؤال التالي",
  lsTapStart:"اضغط لتبدأ",
  lsLangLabel:"لغة الكلام",lsEg:"مصري",lsMsa:"فصحى",lsEn:"English",lsAuto:"تلقائي",
- lsNow:"اسأل الآن",lsCopy:"انسخ",lsCopied:"اتنسخ ✓",
+ lsNow:"اسأل الآن",lsCopy:"انسخ",lsCopied:"تم النسخ ✓",
  lsWakeOn:"ستبقى الشاشة مضاءة",lsWakeOff:"قد تنطفئ الشاشة: اجعل القفل التلقائي «أبدًا»",
  lsUnsupported:"هذا المتصفح لا يدعم التعرّف المباشر على الكلام. افتح الصفحة في Chrome على أندرويد، أو اكتب السؤال في الأسفل.",
  lsDenied:"الوصول إلى الميكروفون مغلق. اسمح بالميكروفون لهذا الموقع من إعدادات كروم ثم اضغط على الميكروفون لتبدأ.",
@@ -46,7 +46,7 @@ Object.assign(STR.ar,{
  lsType:"أو اكتب السؤال…",lsAsk:"اسأل",lsOffline:"إجابة بدون إنترنت",lsOnline:"ذكاء اصطناعي مباشر",
  lsTip:"ضع الهاتف بجانب سماعة الحاسوب المحمول واترك هذا التبويب أمامك. الصفحة لا تستمع والشاشة مغلقة.",
  lsFallback:"لم أستطع مطابقة هذا السؤال بإجابة جاهزة. الهيكل: أجب في جملة، وأعطهم مثالًا حقيقيًا واحدًا، واختم بالنتيجة أو بما تعلمته.",
- lsNotice:"راجع الاقتراح دائمًا. قد يخطئ نوفا."});
+ lsNotice:"راجع الاقتراح دائمًا. قد تخطئ نوفا."});
 
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 const DEMO=/[?&#]demo=listen/.test(location.search+location.hash);

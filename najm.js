@@ -22,7 +22,7 @@ function $(s,r){return (r||document).querySelector(s)}
 
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
- home:{i:IC_HOME,ar:"كيف تستخدم المختبر؟",en:"How to use Mission Lab",
+ home:{i:IC_HOME,ar:"كيف تستخدم معمل المهام؟",en:"How to use Mission Lab",
   steps:[["1","اختر مسارًا","Pick a track"],["2","تعلّم درسًا بعد درس ووضع علامة على ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","واجهتك صعوبة؟ اسأل نوفا","Stuck? Ask NOVA"]]},
  robotics:{i:IC_BOT,ar:"مسار الروبوتات",en:"Robotics track",
   steps:[["1","اضغط على أجزاء اللوحة","Tap the parts of the board"],["2","دروس بايثون درسًا بعد درس","Python lesson by lesson"],["3","اختبار قصير","A short quiz"]]},
@@ -131,7 +131,7 @@ var SVG=''
 
 
 var STEPS=[
- ["home",".hero","أهلًا في Mission Lab! هنا تتعلم الروبوتات والفضاء والذكاء الاصطناعي دون أن تشعر أنك تذاكر… تقريبًا 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
+ ["home",".hero","أهلًا في معمل المهام! هنا تتعلم الروبوتات والفضاء والذكاء الاصطناعي دون أن تشعر أنك تذاكر… تقريبًا 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
  ["home",".area-cards","ثلاثة مسارات: روبوتات، ومدارات، وذكاء اصطناعي. اختر ما تريده، وعلى كل مسار عداد يريك كم أنهيت.","Three tracks, each with a progress bar so you can watch yourself win."],
  ["home",".quick","هذه اختصارات سريعة: نوفا، ووضع الاستماع، واختبار. مثل زر الطوارئ لكن للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
  ["robotics","#boards","هنا الأردوينو والراسبيري باي حقًا. اضغط على أي رقم وسيخبرك ماذا يفعل هذا الجزء. لا خطر من الكهرباء 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
@@ -141,7 +141,7 @@ var STEPS=[
  ["ai","#teacher","وهذه نوفا، معلّمتنا. اسألها أي شيء بالعربية أو الإنجليزية، ولن تملّ منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
 ];
 var JOKES=[
- ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],
+ ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده نسخة احتياطية! 😎","Why isn't the robot scared of exams? It has a backup."],
  ["القمر الصناعي يدور طوال اليوم ولا يملّ. وأنت مللت بعد ربع ساعة؟","A satellite orbits all day and never complains. You've been here fifteen minutes."],
  ["هل يتخاصم الأردوينو والراسبيري؟ لا، واحد يفكّر والآخر يتذكّر 😎","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
  ["خطأ في الشيفرة؟ هذا ليس bug، هذه feature لم تُتعلَّم بعد 🐛","A bug in your code? It's a feature that hasn't finished learning."],
@@ -163,7 +163,7 @@ var wrap,bud,bub,pAr,pEn,btns,tourIdx=-1,touring=false,spotEl=null,idleT=null,hi
 function build(){
  wrap=el("div","najm-wrap");
  bud=el("button","najm-bud");bud.type="button";
- bud.setAttribute("aria-label",NAME_AR+" - "+NAME_EN+", your Mission Lab guide");
+ bud.setAttribute("aria-label",NAME_AR+" - "+NAME_EN+", "+(isAr()?"دليلك في معمل المهام":"your Mission Lab guide"));
  bud.innerHTML=SVG;
  bub=el("div","najm-bubble");bub.setAttribute("role","status");bub.setAttribute("aria-live","polite");
  var nm=el("p","name");nm.textContent=NAME_AR+" · "+NAME_EN;bub.appendChild(nm);
@@ -229,7 +229,7 @@ function react(list,gap){
 }
 
 function greet(){
- show("أهلًا بك في Mission Lab! أنا "+NAME_AR+"، دليلك هنا. أشرح لك الأقسام في دقيقة ثم تذاكر وأنت فاهم كل شيء. هيا؟",
+ show("أهلًا بك في معمل المهام! أنا "+NAME_AR+"، دليلك هنا. أشرح لك الأقسام في دقيقة ثم تذاكر وأنت فاهم كل شيء. هيا؟",
   "Welcome to Mission Lab! I'm "+NAME_EN+". One-minute tour of how everything works, then you study knowing where things are. Ready?",
   [["هيا بنا 🚀",startTour],["لاحقًا / Later",function(){hideBubble();idleNudge()},true]]);
 }
@@ -240,7 +240,7 @@ function menu(){
 }
 function joke(){var j=pick(JOKES);show(j[0],j[1],[["نكتة أخرى 😄",joke],["يكفي 👍",hideBubble,true]])}
 function who(){
- show("أنا "+NAME_AR+"، روبوت صغير يسكن في Mission Lab. أشرح لك الأقسام وأشجعك وأنت تذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
+ show("أنا "+NAME_AR+"، روبوت صغير يسكن في معمل المهام. أشرح لك الأقسام وأشجعك وأنت تذاكر.","I'm "+NAME_EN+", a small robot who lives in Mission Lab. I explain sections and cheer you on.",
   [["جولة 🚀",startTour],["تمام 👍",hideBubble,true]]);
 }
 function bye(){hideBubble();sessionStorage.setItem(SS_HIDE,"1");setTimeout(function(){wrap.dataset.hidden="1"},250)}
@@ -298,7 +298,7 @@ var AREA_LINES={
  space:["مدارات! اربط الحزام جيدًا 🛰","Orbits! Buckle up."],
  ai:["الذكاء الاصطناعي… أي سأعلّمك كيف تتعلم الآلة 🧠","AI: teaching machines to learn. Meta, I know."],
  cubesat:["كيوبسات! قمر صناعي في علبة أحذية 📡","CubeSats! A satellite in a shoebox."],
- rover:["روفرز! هيا نقود على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
+ rover:["المركبات الجوالة! هيا نقود على المريخ 🚙","Rovers! Let's go for a drive on Mars."]
 };
 function reactArea(a){
  if(AREA_LINES[a]&&Math.random()<.45)react([AREA_LINES[a]],9000);

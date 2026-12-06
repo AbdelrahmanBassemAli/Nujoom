@@ -90,7 +90,7 @@ R("Breadboard basics","robotics","The middle gap protects chips","الفجوة �
  ["The gap is a tiny hero. Nobody thanks it.","الفجوة بطل صغير. ولا أحد يشكرها.","laugh"]]);
 R("Digital vs analog signals","robotics","Digital: HIGH or LOW","الرقمي: HIGH أو LOW",{k:"wave",kind:"digital",tag:"Digital",sub:"5V or 0V, nothing between"},[
  ["A digital signal has only two states: HIGH, 5 or 3.3 volts, and LOW, zero volts.","للإشارة الرقمية حالتان فقط: HIGH أي 5 أو 3.3 فولت، وLOW أي صفر.","point"],
- ["Buttons, switches and motion sensors are all digital.","الأزر والسويتشات وحساسات الحركة كلها رقمية.","happy"],
+ ["Buttons, switches and motion sensors are all digital.","الأزرار والسويتشات وحساسات الحركة كلها رقمية.","happy"],
  ["Yes or no. No maybe. Like my uncle at dinner.","نعم أو لا. لا يوجد ربما. مثل عمّي على الغداء.","laugh"]]);
 R("Digital vs analog signals","robotics","Analog: any value 0 to 1023","التماثلي: أي قيمة من 0 لـ 1023",{k:"wave",kind:"analog",tag:"Analog",sub:"analogRead(A0): 0 to 1023",hi:"1023",lo:"0"},[
  ["An analog signal is any value in a range, like a light sensor or a potentiometer.","الإشارة التماثلية أي قيمة في مدى، مثل حساس الضوء أو البوتنشيومتر.","point"],
@@ -137,9 +137,9 @@ R("Buttons: pull-ups and debouncing","robotics","Floating pins and pull-ups","ا
  ["A pull-up resistor ties it to HIGH. Pressing the button connects it to ground, which reads LOW.","مقاومة pull-up تربطه على HIGH. وعند ضغط الزر يتصل بالأرضي ويقرأ LOW.","point"],
  ["With INPUT_PULLUP, pressed means LOW. It surprises everyone once.","مع INPUT_PULLUP، الضغط يعني LOW. يفاجئ الجميع مرة.","laugh"]]);
 R("Buttons: pull-ups and debouncing","robotics","Debouncing: one press, one count","Debounce: ضغطة واحدة = عدّة واحدة",{k:"sw",mode:"bounce",tag:["ignore changes for 20–50 ms","تجاهل التغيير 20–50 مللي"]},[
- ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزر الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
+ ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزرار الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
  ["Ignore changes for about 20 to 50 milliseconds, or one press counts as many.","تجاهل التغيير نحو 20 إلى 50 ملي ثانية، وإلا عُدّت الضغطة الواحدة مرات كثيرة.","think"],
- ["Even buttons get nervous when pressed. Relatable.","حتى الأزر تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
+ ["Even buttons get nervous when pressed. Relatable.","حتى الأزرار تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
 
 /* ===== Projects ===== */
 R("Night light with a light sensor","robotics","Night light: LDR + PWM","نور ليلي: LDR وPWM",{k:"gauge",val:["dark → LED fades in","الظلام → الـLED يضيء"],tag:"LDR → A0"},[

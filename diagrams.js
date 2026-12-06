@@ -25,7 +25,7 @@ const DIAG={
  <rect x="170" y="44" width="120" height="22" rx="10" fill="${DG_V}22"/>
  ${dgT(230,60,'wheels',DG_V,12)}
  <text x="230" y="90" fill="${DG_G}" font-size="14" font-family="ui-monospace,monospace" text-anchor="middle">6</text>
- ${dgT(160,140,l==="ar"?"الاسم على العلبة، والقيمة جواها":"name on the box, value inside it",DG_M,11)}`),
+ ${dgT(160,140,l==="ar"?"الاسم على العلبة، والقيمة بداخلها":"name on the box, value inside it",DG_M,11)}`),
 "py-loop":l=>dgWrap(`
  <circle cx="160" cy="92" r="46" fill="none" stroke="${DG_C}55" stroke-width="2" stroke-dasharray="5 6"/>
  <path d="M160 46a46 46 0 0 1 40 23" fill="none" stroke="${DG_C}" stroke-width="3" marker-end="url(#dgAr2)"/>
@@ -72,7 +72,7 @@ const DIAG={
  <path d="M84 90h70" stroke="${DG_C}" stroke-width="2"/>
  ${dgT(130,82,l==="ar"?"الطرف يقرأ":"pin reads",DG_C,10)}
  <rect x="154" y="70" width="70" height="40" rx="9" fill="#071026" stroke="${DG_C}" stroke-width="1.6"/>
- ${dgT(189,94,l==="ar"?"LOW لمضغوط":"LOW when pressed",DG_I,9.5)}
+ ${dgT(189,94,l==="ar"?"LOW عند الضغط":"LOW when pressed",DG_I,9.5)}
  <path d="M60 128v-22h48M60 128h24" stroke="${DG_M}" stroke-width="2" fill="none"/>
  <circle cx="60" cy="128" r="3.5" fill="none" stroke="${DG_M}" stroke-width="2"/>
  <path d="M63 121l21-10" stroke="${DG_M}" stroke-width="2.4"/>
@@ -182,7 +182,7 @@ const DIAG={
  <path d="M108 140h24M113 144h14M117 148h6" stroke="${DG_M}" stroke-width="1.8"/>
  <path d="M226 60a26 26 0 0 1 0 64" fill="${DG_C}18" stroke="${DG_C}" stroke-width="1.6"/>
  ${dgT(258,96,l==="ar"?"ضلمة":"dark",DG_C,9)}
- ${dgT(160,168,l==="ar"?"الضوء يغيّر المقاومة، فيغيّر الجهد القراءة":"light changes resistance, so the voltage changes",DG_M,11)}`),
+ ${dgT(160,168,l==="ar"?"الضوء يغيّر المقاومة، فتتغيّر قراءة الجهد":"light changes resistance, so the voltage changes",DG_M,11)}`),
 "ultrasonic":l=>dgWrap(`
  <rect x="36" y="60" width="64" height="56" rx="10" fill="#071026" stroke="${DG_C}" stroke-width="1.8"/>
  <circle cx="58" cy="88" r="12" fill="none" stroke="${DG_C}" stroke-width="2"/>

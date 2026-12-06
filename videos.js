@@ -286,7 +286,7 @@ const VIDEOS=[
  {id:"vid-btn",area:"robotics",before:"elec",sub:"subVidBtn",land:1,
   src:{en:"media/btn-msa-en.mp4",ar:"media/btn-msa-ar.mp4"},
   poster:{en:"media/btn-msa-en.jpg",ar:"media/btn-msa-ar.jpg"},
-  title:{en:"Watch: buttons, pull-ups and debounce",ar:"شاهد: الأزر والـpull-up والـdebounce"},
+  title:{en:"Watch: buttons, pull-ups and debounce",ar:"شاهد: الأزرار والـpull-up والـdebounce"},
   hint:{en:"Narrated lesson: floating pins, pull-up resistors, why pressed reads low, and debouncing the bounce.",ar:"درس بالشرح الصوتي: الطرف العائم، ومقاومة الـpull-up، ولماذا يعني المضغوط قيمة منخفضة، وكيف تعالج الارتداد debounce."}},
  {id:"vid-nlt",area:"robotics",before:"elec",sub:"subVidNlt",land:1,
   src:{en:"media/nlt-msa-en.mp4",ar:"media/nlt-msa-ar.mp4"},
@@ -482,7 +482,7 @@ const VIDEOS=[
  {id:"vid-v07",area:"rover",before:"roverRoot",sub:"subVidV07",land:1,
   src:{en:"media/v07-msa-en.mp4",ar:"media/v07-msa-ar.mp4"},
   poster:{en:"media/v07-msa-en.jpg",ar:"media/v07-msa-ar.jpg"},
-  title:{en:"Watch: SLAM, mapping while moving",ar:"شاهد: سلام، رسم الخريطة أثناء السير"},
+  title:{en:"Watch: SLAM, mapping while moving",ar:"شاهد: الـSLAM، رسم الخريطة أثناء السير"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"vid-v08",area:"rover",before:"roverRoot",sub:"subVidV08",land:1,
   src:{en:"media/v08-msa-en.mp4",ar:"media/v08-msa-ar.mp4"},
@@ -797,7 +797,7 @@ if(typeof STR!=="undefined"){
  STR.en.subVidBus="Video: buses";STR.ar.subVidBus="فيديو: الناقلات";
  STR.en.subVidMot="Video: motors";STR.ar.subVidMot="فيديو: الموتورات";
  STR.en.subVidPwr="Video: power rules";STR.ar.subVidPwr="فيديو: قواعد الكهرباء";
- STR.en.subVidBtn="Video: buttons";STR.ar.subVidBtn="فيديو: الأزر";
+ STR.en.subVidBtn="Video: buttons";STR.ar.subVidBtn="فيديو: الأزرار";
  STR.en.subVidNlt="Video: night light";STR.ar.subVidNlt="فيديو: المصباح الليلي";
  STR.en.subVidPrn="Video: first program";STR.ar.subVidPrn="فيديو: أول برنامج";
  STR.en.subVidVar="Video: variables";STR.ar.subVidVar="فيديو: المتغيرات";

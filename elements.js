@@ -15,11 +15,11 @@ const TX={
   infa:"infinite",none:"none (it does not return)",min:"min",h:"h",crash:"The periapsis is inside the Earth, so this orbit would crash.",
   note:"First five elements fix the orbit. Only ν changes as time passes."},
  ar:{title:"مختبر العناصر المدارية",hint:"حرّك المنزلقات لتغيّر العناصر المدارية الستة وشاهد المدار يتحرك في ثلاثة أبعاد. اسحب الصورة لتدير زاوية الرؤية. مبني على كيرتس، الفصل 2 والفصل 4.",
-  a:"الحجم a (نصف المحور الأكبر)",rpl:"نصف قطر الحضيض (المدار مفتوح)",e:"اللامركزية e",i:"الميل i",om:"الصعود المستقيم للعقدة Ω",w:"وسيطة الحضيض ω",nu:"الشذوذ الحقيقي ν",
+  a:"الحجم a (نصف المحور الأكبر)",rpl:"نصف قطر الحضيض (المدار مفتوح)",e:"اللامركزية e",i:"الميل i",om:"المطلع المستقيم للعقدة الصاعدة Ω",w:"وسيطة الحضيض ω",nu:"الشذوذ الحقيقي ν",
   pc:"دائري",pi:"مثل المحطة الدولية",pm:"مولنيا",pp:"قطع مكافئ",ph:"قطع زائد",
   type:"نوع المدار",circ:"دائري (e = 0)",ell:"قطع ناقص (0 < e < 1)",par:"قطع مكافئ (e = 1)",hyp:"قطع زائد (e > 1)",
   rp:"نصف قطر الحضيض",ra:"نصف قطر الأوج",per:"زمن الدورة",r:"البعد الآن",en:"الطاقة",bound:"مرتبط (سالبة)",zero:"صفر: سرعة الإفلات",pos:"موجبة: يغادر بسرعة فائضة",
-  infa:"لا نهائي",none:"لا يوجد (لا يعود)",min:"د",h:"h",crash:"الحضيض داخل الأرض، فهذا المدار سيصطدم بها.",
+  infa:"لا نهائي",none:"لا يوجد (لا يعود)",min:"د",h:"س",crash:"الحضيض داخل الأرض، فهذا المدار سيصطدم بها.",
   note:"العناصر الخمسة الأولى تحدد المدار. وحده ν يتغير مع الزمن."}
 };
 const S={a:12000,e:0.3,i:50,om:40,w:60,nu:100,az:-35,el:28};
@@ -142,7 +142,7 @@ const LESS=[
  body:"Six numbers fully describe an orbit and the satellite's place on it; know them and you can predict every future position. Three set the geometry: the size a (semi-major axis, or the specific angular momentum h in Curtis), the shape e (eccentricity), and the tilt i (inclination against the equator). Two orient the orbit in space: Ω (right ascension of the ascending node) turns the plane around Earth's axis, and ω (argument of perigee) rotates the ellipse inside its plane. The last, the true anomaly θ (ν in the lab), is the satellite's position right now, and it is the only one that changes with time. Curtis derives all six from the position and velocity, the state vector, in Ch.4, §4.4.",
  cap:"Try it in the Orbital elements lab above: move each slider and see what turns."},
  ar:{title:"العناصر المدارية الستة",tag:"h, e, i, Ω, ω, θ",
- body:"ستة أرقام تصف المدار ومكان القمر عليه وصفًا كاملًا؛ ومن يعرفها يستطيع التنبؤ بكل موضع قادم. ثلاثة منها تحدد الهندسة: الحجم a (نصف المحور الأكبر، أو الزخم الزاوي النوعي h عند كيرتس)، والشكل e (اللامركزية)، والميل i (ميل مستوى المدار عن خط الاستواء). ورقمان يوجّهان المدار في الفضاء: Ω (الصعود المستقيم للعقدة الصاعدة) يدير المستوى حول محور الأرض، وω (وسيطة الحضيض) تدير القطع الناقص داخل مستواه. والأخير، الشذوذ الحقيقي θ (وهو ν في المختبر)، هو موضع القمر الآن، وهو الوحيد الذي يتغير مع الزمن. ويستنتج كيرتس الأرقام الستة من الموضع والسرعة، أي متجه الحالة، في الفصل 4، القسم 4.4.",
+ body:"ستة أرقام تصف المدار ومكان القمر عليه وصفًا كاملًا؛ ومن يعرفها يستطيع التنبؤ بكل موضع قادم. ثلاثة منها تحدد الهندسة: الحجم a (نصف المحور الأكبر، أو الزخم الزاوي النوعي h عند كيرتس)، والشكل e (اللامركزية)، والميل i (ميل مستوى المدار عن خط الاستواء). ورقمان يوجّهان المدار في الفضاء: Ω (المطلع المستقيم للعقدة الصاعدة الصاعدة) يدير المستوى حول محور الأرض، وω (وسيطة الحضيض) تدير القطع الناقص داخل مستواه. والأخير، الشذوذ الحقيقي θ (وهو ν في المختبر)، هو موضع القمر الآن، وهو الوحيد الذي يتغير مع الزمن. ويستنتج كيرتس الأرقام الستة من الموضع والسرعة، أي متجه الحالة، في الفصل 4، القسم 4.4.",
  cap:"جرّبها في مختبر العناصر المدارية أعلاه: حرّك كل منزلق وانظر ما الذي يدور."}},
 {en:{title:"Eccentricity: how stretched an orbit is",tag:"e = (ra − rp) / (ra + rp)",
  body:"Eccentricity e is a single number that says how stretched an orbit is, from a perfect circle (e = 0) to an ever longer ellipse. It comes straight from the two extreme radii: <bdi dir='ltr'>e = (ra − rp) / (ra + rp)</bdi>, where rp is the perigee radius and ra the apogee radius, both measured from Earth's centre. Invert the idea and you get <bdi dir='ltr'>rp = a (1 − e)</bdi> and <bdi dir='ltr'>ra = a (1 + e)</bdi> from the semi-major axis a. Example: a GEO transfer orbit with rp = 6,578 km and ra = 42,164 km has <bdi dir='ltr'>e = 35,586 / 48,742 ≈ 0.73</bdi>, a very stretched ellipse. Once you have e, the orbit equation <bdi dir='ltr'>r = (h² / μ) / (1 + e cos θ)</bdi> (Curtis, Ch.2, §2.4) gives the distance at any angle, and §2.7 collects the ellipse formulas.",
@@ -155,7 +155,7 @@ const LESS=[
  cap:"Use the presets in the lab: Circular, Parabola and Hyperbola."},
  ar:{title:"أنواع المدار الأربعة حسب اللامركزية",tag:"دائري، قطع ناقص، قطع مكافئ، قطع زائد",
  body:"قيمة e تصنّف كل مدار في واحدة من أربع عائلات. e = 0: دائرة، نصف قطر وسرعة ثابتان (كيرتس، القسم 2.6). 0 < e < 1: قطع ناقص، مسار مغلق يتكرر إلى الأبد (القسم 2.7). e = 1: قطع مكافئ، مسار مفتوح بسرعة الإفلات تمامًا وطاقته الكلية صفر (القسم 2.8). e > 1: قطع زائد، مسار مفتوح طاقته موجبة، فتغادر المركبة وبها سرعة فائضة (القسم 2.9). والطاقة هي الحَكم في من يعود: الطاقة النوعية <bdi dir='ltr'>ε = v²/2 − μ/r</bdi> سالبة في الدائرة والقطع الناقص وتساوي <bdi dir='ltr'>−μ/2a</bdi> (القسم 2.5، قانون الطاقة)، ووحدهما يعودان. وعند سطح الأرض تبلغ سرعة الإفلات نحو 11.2 كم/ث.",
- cap:"استخدم الأزر الجاهزة في المختبر: دائري، قطع مكافئ، قطع زائد."}}
+ cap:"استخدم الأزرار الجاهزة في المختبر: دائري، قطع مكافئ، قطع زائد."}}
 ];
 const SRC={
 "The six orbital elements":[["Curtis, "+CTI+" (4th ed.), Ch.4, §4.4 Orbital elements and the state vector",CURTIS]],

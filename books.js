@@ -20,7 +20,7 @@ const BOOKS=[
   who:{en:"A first book for anyone who loves space, no math needed.",ar:"أول كتاب لكل من يحب الفضاء، دون أي رياضيات."}},
  /* ----- robotics ----- */
  {id:"monk",ti:"Programming the Raspberry Pi: Getting Started with Python",au:"Simon Monk",ed:"3rd ed., 2021 · McGraw-Hill",lv:"starter",tracks:["robotics"],url:"https://www.mhprofessional.com/programming-the-raspberry-pi-third-edition-9781264257355",
-  use:{en:"The friendly path from your first Python line to reading buttons and driving LEDs and motors on real pins - exactly our first robotics lessons.",ar:"الطريق اللطيف من أول سطر بايثون إلى قراءة الأزر وتشغيل الـLED والمحركات على أطراف حقيقية، وهو بالضبط موضوع أولى دروسنا في الروبوتات."},
+  use:{en:"The friendly path from your first Python line to reading buttons and driving LEDs and motors on real pins - exactly our first robotics lessons.",ar:"الطريق اللطيف من أول سطر بايثون إلى قراءة الأزرار وتشغيل الـLED والمحركات على أطراف حقيقية، وهو بالضبط موضوع أولى دروسنا في الروبوتات."},
   who:{en:"Total beginners with a Pi in hand.",ar:"للمبتدئين تمامًا ومعهم راسبيري باي."}},
  {id:"craig",ti:"Introduction to Robotics: Mechanics and Control",au:"John J. Craig",ed:"4th ed., 2018 · Pearson",lv:"advanced",tracks:["robotics"],url:"https://www.pearson.com/en-us/subject-catalog/p/introduction-to-robotics-mechanics-and-control/P200000003304/9780137848744",
   use:{en:"The standard university text on robot arms: kinematics, dynamics and control - the math behind how arms and joints move.",ar:"الكتاب الجامعي المعتمد في أذرع الروبوت: الكينماتيكا والديناميكا والتحكم، أي الرياضيات الكامنة وراء حركة الأذرع والمفاصل."},
@@ -31,13 +31,13 @@ const BOOKS=[
  /* ----- ai ----- */
  {id:"mlkids",ti:"Machine Learning for Kids",au:"Dale Lane",ed:"2021 · No Starch Press",lv:"starter",tracks:["ai"],url:"https://nostarch.com/machine-learning-kids",
   use:{en:"Hands-on AI projects you build in a browser - train text, image and number models with no setup, exactly the spirit of our AI track.",ar:"مشروعات ذكاء اصطناعي عملية تبنيها في المتصفح: درّب نماذج للنصوص والصور والأرقام دون أي تجهيز، بروح مسار الذكاء الاصطناعي لدينا."},
-  who:{en:"Kids and absolute beginners.",ar:"الأطفال والمبتدئين تمامًا."}},
+  who:{en:"Kids and absolute beginners.",ar:"للأطفال والمبتدئين تمامًا."}},
  {id:"handsml",ti:"Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",au:"Aurélien Géron",ed:"3rd ed., 2022 · O'Reilly",lv:"builder",tracks:["ai"],url:"https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/",
   use:{en:"The practical classic: regression, classification, overfitting, evaluation and neural nets, all with real code - the natural next step after our lessons.",ar:"المرجع العملي الكلاسيكي: الانحدار والتصنيف والحفظ الأعمى والتقييم والشبكات العصبية، كله بشيفرة حقيقية، وهو الخطوة الطبيعية بعد دروسنا."},
   who:{en:"Learners who finished our AI track and want to build for real.",ar:"لمن أنهى مسار الذكاء الاصطناعي ويريد أن يبني بجدية."}},
  {id:"aima",ti:"Artificial Intelligence: A Modern Approach",au:"Stuart Russell & Peter Norvig",ed:"4th ed., 2021 · Pearson",lv:"advanced",tracks:["ai"],url:"https://aima.cs.berkeley.edu/",
   use:{en:"The standard AI textbook, from search and logic to learning and probabilistic reasoning - the theory backbone under everything we call AI.",ar:"الكتاب القياسي في الذكاء الاصطناعي، من البحث والمنطق للتعلم والاستدلال الاحتمالي - العمود النظري لكل ما نسميه ذكاء اصطناعي."},
-  who:{en:"University students; heavy but complete.",ar:"طلبة الجامعة؛ تقيل لكنه شامل."}},
+  who:{en:"University students; heavy but complete.",ar:"طلبة الجامعة؛ ثقيل لكنه شامل."}},
  {id:"dl",ti:"Deep Learning",au:"Ian Goodfellow, Yoshua Bengio & Aaron Courville",ed:"2016 · MIT Press",lv:"advanced",tracks:["ai"],url:"https://www.deeplearningbook.org/",
   use:{en:"The deep learning textbook: gradient descent, backpropagation and the math of modern networks. Free to read legally on the official site.",ar:"كتاب التعلم العميق: الانحدار التدريجي والانتشار الخلفي ورياضيات الشبكات الحديثة. متاح للقراءة مجانًا وبشكل قانوني على موقعه الرسمي."},
   who:{en:"Readers comfortable with linear algebra who want the full theory.",ar:"للقارئ المرتاح للجبر الخطي ومن يريد النظرية الكاملة."}},
@@ -57,7 +57,7 @@ const BOOKS=[
   who:{en:"Builders going from teleop to real autonomy.",ar:"لمن يبني ويريد الانتقال من التحكم عن بُعد إلى قيادة ذاتية حقيقية."}},
  {id:"roving",ti:"Roving Mars",au:"Steve Squyres",ed:"2005 · Hachette",lv:"starter",tracks:["rover"],url:"https://www.hachette.co.uk/titles/steven-squyres/roving-mars/9781401308513/",
   use:{en:"The story of Spirit and Opportunity by the scientist who led them - how a rover mission gets proposed, built, landed and driven.",ar:"قصة سبيريت وأوبورتيونيتي بلسان العالم الذي قادهما: كيف تُقترح مهمة الروفر وتُبنى وتهبط وتُقاد."},
-  who:{en:"Everyone; a story first, engineering second.",ar:"لكل من يريد؛ القصة أولًا والهندسة ثانيًا."}}
+  who:{en:"Everyone; a story first, engineering second.",ar:"للجميع؛ القصة أولًا والهندسة ثانيًا."}}
 ];
 const BOOKS_BY_ID={};BOOKS.forEach(b=>BOOKS_BY_ID[b.id]=b);
 const LESSON_BOOKS={

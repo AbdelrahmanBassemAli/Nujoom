@@ -18,7 +18,7 @@ const WORLDS={
   move:{en:["🚀","Mission challenge","Guess the answer in your head first. Then open the simulator or reels and check how close you were."],ar:["🚀","تحدي المهمة","خمّن الإجابة في ذهنك أولًا. ثم افتح المحاكي أو الريلز وانظر كم اقتربت."]},
   rail:{en:["Big picture","The story","The numbers","Fly it"],ar:["الصورة الكبيرة","الحكاية","الأرقام","طيّرها"]},
   lbl:{why:["🌍","The big picture","الصورة الكبيرة"],mist:["🛰","Space myth","خرافة فضائية"],tryit:["🚀","Fly it yourself","طيّرها بنفسك"],fun:["✨","Astro fact","معلومة فلكية"]}},
- cubesat:{i:"📡",en:["The Cleanroom","Design it, budget it, fly it"],ar:["غرفة التجميع","صمّمه، زوّنه، طيّره"],
+ cubesat:{i:"📡",en:["The Cleanroom","Design it, budget it, fly it"],ar:["غرفة التجميع","صمّمه، وازِنه، طيّره"],
   teachEn:["Learn like a satellite designer","Every choice costs mass, power or data. Make the trade, then check the budget closes."],
   teachAr:["تعلّم كمصمم أقمار","لكل اختيار تكلفة من كتلة أو طاقة أو بيانات. أجرِ المقايضة، ثم تأكد أن الميزانية أُغلقت."],
   move:{en:["📡","Budget challenge","Break the power budget on purpose: raise the payload until it goes red, then bring it back to green by changing one thing at a time."],ar:["📡","تحدي الميزانية","اكسر ميزانية الطاقة عمدًا: زد الحمولة حتى تصير حمراء، ثم أعدها خضراء بتغيير شيء واحد في كل مرة."]},

@@ -75,7 +75,7 @@ add(["escape velocity","escape speed","سرعة الإفلات","سرعة الا
 "سرعة الإفلات من سطح الأرض نحو 11.2 كم/ث: السرعة التي تبعدك للأبد دون وقود إضافي. وسرعة المدار المنخفض نحو 7.8 كم/ث، أي أن الوصول إلى المدار هو في أغلبه ركض جانبي لا صعود إلى أعلى فقط.");
 add(["rocket equation","tsiolkovsky","delta v","delta-v","معادلة الصاروخ","دلتا في"],3,
 "The rocket equation says delta-v = Isp x g0 x ln(m0 / mf). It is brutal: to go faster you need more fuel, but more fuel is more mass that needs more fuel. That is why rockets are mostly fuel and why they come in stages.",
-"معادلة الصاروخ: دلتا-ڤي = Isp x g0 x ln(m0 / mf). قاسية: لتذهب أسرع تحتاج وقودًا أكثر، لكن الوقود الإضافي كتلة تحتاج وقودًا أكثر. لهذا أغلب الصاروخ وقود، ولهذا يُقسَّم إلى مراحل.");
+"معادلة الصاروخ: دلتا-في = Isp x g0 x ln(m0 / mf). قاسية: لتذهب أسرع تحتاج وقودًا أكثر، لكن الوقود الإضافي كتلة تحتاج وقودًا أكثر. لهذا أغلب الصاروخ وقود، ولهذا يُقسَّم إلى مراحل.");
 add(["doppler","دوبلر"],3,
 "Doppler shift is the change in frequency when source and listener move toward or away from each other, like an ambulance siren dropping in pitch as it passes. For LEO satellites it can shift a radio signal by tens of kHz, so ground stations retune during a pass.",
 "إزاحة دوبلر هي تغير التردد حين يقترب المصدر والمستمع أو يبتعدان، مثل صفارة الإسعاف حين ينخفض صوتها وهي تمر. في أقمار LEO قد تزحزح الإشارة عشرات الكيلوهرتز، فتضبط محطات الأرض التردد وقت المرور.");
