@@ -122,7 +122,7 @@ long cm() {
 }
 void loop() {
   long d = cm();
-  if (d < 100) { tone(BUZ, 2000, 40); }
+  if (d > 0 && d < 100) { tone(BUZ, 2000, 40); }   // 0 = no echo, stay quiet
   delay(constrain(d * 4, 40, 400));         // closer = faster beeps
 }`},
 {en:{title:"Line-following robot",tag:"Arduino · intermediate · 2 hours",body:"Build a robot that steers itself along a black line. Parts: Arduino Uno, two IR line sensors, an L298N or TB6612 motor driver, two DC motors with wheels, a chassis, a battery pack. The logic is beautifully simple: if the left sensor sees the line, steer left; if the right one does, steer right; if both do, go straight. Start slow so the corrections stay gentle, then upgrade to proportional control, the P in PID, so the steering gets smoother. Power the motors from the battery pack, never from the Arduino's 5 V pin.",cap:"Tip: power the motors from the battery pack, not from the Arduino 5 V pin."},
@@ -225,7 +225,7 @@ def fspl_db(distance_km, freq_mhz):
     return 20 * math.log10(distance_km) + 20 * math.log10(freq_mhz) + 32.44
 
 print(round(fspl_db(36000, 12000), 1))   # GEO, Ku-band: ~205.1 dB
-print(round(fspl_db(550, 2200), 1))      # LEO, S-band: ~153.7 dB`},
+print(round(fspl_db(550, 2200), 1))      # LEO, S-band: ~154.1 dB`},
 {en:{title:"Space weather and radiation",tag:"the Sun affects electronics",body:"The Sun is not quiet: it sends a constant solar wind and sometimes bursts of flares and coronal mass ejections. Charged particles can flip bits in memory (single-event upsets), slowly damage solar cells, and charge a satellite's surface until it discharges like static. Earth's radiation belts (the Van Allen belts) are worse, so orbits and shielding are chosen with them in mind, and the ionosphere delays GNSS signals, which storms make worse. Spacecraft fight back with error-correcting memory, watchdog timers that restart a frozen computer, and radiation-tolerant parts.",cap:"A watchdog timer resets the computer if the software stops responding. Add one to your own robots too."},
  ar:{title:"طقس الفضاء والإشعاع",tag:"الشمس تؤثر في الإلكترونيات",body:"الشمس ليست هادئة: ترسل رياحًا شمسية دائمة وأحيانًا انفجارات من التوهجات والانبعاثات الكتلية الإكليلية. تقلب الجسيمات المشحونة بتات في الذاكرة (اضطرابات الحدث الواحد)، وتتلف الخلايا الشمسية ببطء، وقد تشحن سطح القمر حتى يفرغ شحنته كالكهرباء الساكنة. وأحزمة الإشعاع حول الأرض (أحزمة فان ألين) أشد، فتُختار المدارات والتدريع مع وضعها في الحسبان، ويؤخر الأيونوسفير إشارات الـGNSS وتزيد العواصف هذا التأخير سوءًا. وتدافع المركبات عن نفسها بذاكرة مصححة للأخطاء، ومؤقتات حارسة (watchdog) تعيد تشغيل الحاسوب المتجمد، وقطع تتحمل الإشعاع.",cap:"الـwatchdog يعيد تشغيل الحاسوب إن توقف البرنامج عن الاستجابة. أضفه إلى روبوتاتك أنت أيضًا."}}
 ];
