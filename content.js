@@ -263,7 +263,52 @@ while True:
     line = port.readline().decode(errors="ignore")
     packet = parse(line) if line else None
     if packet:
-        print(packet)`}
+        print(packet)`},
+{en:{title:"Mini-project: obstacle-avoiding car",tag:"end of course",body:"End-of-course mini-project. Build a small car that drives forward and avoids obstacles. It uses everything from this course: safe wiring, an ultrasonic sensor, PWM motors, if/else decisions and testing. Checklist: 1) Read the power and safety lesson and wire with the battery disconnected. 2) Run the Python test first and check that the output matches. 3) Upload the sketch with the wheels off the ground. 4) Hold your hand 40, 25 and 10 cm in front of the sensor and watch the wheels forward, turn and back up. 5) Put the car on the floor and tune the 15 and 30 cm limits. You can now: wire a sensor and a motor driver, turn a sensor reading into a decision, and test logic before you power the hardware.",cap:"Test the logic first, then the wheels."},
+ ar:{title:"مشروع مصغّر: سيارة تتجنب العوائق",tag:"نهاية الكورس",body:"مشروع نهاية الكورس. ابنِ سيارة صغيرة تسير للأمام وتتجنب العوائق. يستعمل المشروع كل ما تعلمته: التوصيل الآمن، ومستشعر الموجات فوق الصوتية، ومحركات PWM، وقرارات if/else، والاختبار. قائمة الخطوات: 1) اقرأ درس الكهرباء والأمان ووصّل والبطارية مفصولة. 2) شغّل اختبار بايثون أولًا وتأكد أن الناتج يطابق المتوقع. 3) ارفع الكود والعجلات مرفوعة عن الأرض. 4) ضع يدك على بعد 40 و25 و10 سم أمام المستشعر وشاهد العجلات تتقدم ثم تدور ثم ترجع. 5) ضع السيارة على الأرض وعدّل حدّي 15 و30 سم. صرت الآن تستطيع: توصيل مستشعر ومشغّل محركات، وتحويل قراءة المستشعر إلى قرار، واختبار المنطق قبل تشغيل العتاد.",cap:"اختبر المنطق أولًا ثم العجلات."},
+ code:`// ===== Mini-project: obstacle-avoiding car (Arduino Uno + HC-SR04 + motor driver) =====
+const int TRIG = 9, ECHO = 10;
+const int LEFT_FWD = 5, LEFT_BACK = 6, RIGHT_FWD = 3, RIGHT_BACK = 11;   // PWM pins to the motor driver
+
+float readCm() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long us = pulseIn(ECHO, HIGH, 30000);           // give up after 30 ms
+  if (us == 0) return 0;                          // 0 means "no echo"
+  return us * 0.0343 / 2.0;                       // sound travels 0.0343 cm per microsecond, there and back
+}
+
+void drive(int lf, int lb, int rf, int rb) {
+  analogWrite(LEFT_FWD, lf);  analogWrite(LEFT_BACK, lb);
+  analogWrite(RIGHT_FWD, rf); analogWrite(RIGHT_BACK, rb);
+}
+
+void setup() {
+  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
+  pinMode(LEFT_FWD, OUTPUT); pinMode(LEFT_BACK, OUTPUT);
+  pinMode(RIGHT_FWD, OUTPUT); pinMode(RIGHT_BACK, OUTPUT);
+}
+
+void loop() {
+  float cm = readCm();
+  if (cm == 0)      drive(0, 0, 0, 0);            // no echo: stop and check the wiring
+  else if (cm < 15) drive(0, 150, 0, 150);        // too close: back up
+  else if (cm < 30) drive(150, 0, 0, 150);        // close: spin to turn
+  else              drive(180, 0, 180, 0);        // clear: drive forward
+  delay(60);
+}
+
+# ===== Test the decision logic on your laptop first (python3 car_test.py) =====
+def decide(cm):
+    if cm <= 0:  return "stop"
+    if cm < 15:  return "back"
+    if cm < 30:  return "turn"
+    return "forward"
+
+readings = [80, 45, 28, 14, 60, 0]
+print([decide(d) for d in readings])
+# expected: ['forward', 'forward', 'turn', 'back', 'forward', 'stop']`}
 ];
 
 /* ---------- Space: more concept cards ---------- */
