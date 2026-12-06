@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "52";
+const VIDEO_V = "53";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -539,6 +539,46 @@ const VIDEOS=[
   poster:{en:"media/m08-msa-en.jpg",ar:"media/m08-msa-ar.jpg"},
   title:{en:"Watch: Probability, statistics and error",ar:"شاهد: الاحتمال والإحصاء والخطأ"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w01",area:"wx",before:"wxRoot",sub:"subVidW01",land:1,
+  src:{en:"media/w01-msa-en.mp4",ar:"media/w01-msa-ar.mp4"},
+  poster:{en:"media/w01-msa-en.jpg",ar:"media/w01-msa-ar.jpg"},
+  title:{en:"Watch: The active Sun",ar:"شاهد: الشمس النشطة"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w02",area:"wx",before:"wxRoot",sub:"subVidW02",land:1,
+  src:{en:"media/w02-msa-en.mp4",ar:"media/w02-msa-ar.mp4"},
+  poster:{en:"media/w02-msa-en.jpg",ar:"media/w02-msa-ar.jpg"},
+  title:{en:"Watch: The solar wind and the heliosphere",ar:"شاهد: الرياح الشمسية والغلاف الشمسي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w03",area:"wx",before:"wxRoot",sub:"subVidW03",land:1,
+  src:{en:"media/w03-msa-en.mp4",ar:"media/w03-msa-ar.mp4"},
+  poster:{en:"media/w03-msa-en.jpg",ar:"media/w03-msa-ar.jpg"},
+  title:{en:"Watch: Earth's magnetosphere",ar:"شاهد: الغلاف المغناطيسي للأرض"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w04",area:"wx",before:"wxRoot",sub:"subVidW04",land:1,
+  src:{en:"media/w04-msa-en.mp4",ar:"media/w04-msa-ar.mp4"},
+  poster:{en:"media/w04-msa-en.jpg",ar:"media/w04-msa-ar.jpg"},
+  title:{en:"Watch: The Van Allen belts",ar:"شاهد: أحزمة فان ألين"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w05",area:"wx",before:"wxRoot",sub:"subVidW05",land:1,
+  src:{en:"media/w05-msa-en.mp4",ar:"media/w05-msa-ar.mp4"},
+  poster:{en:"media/w05-msa-en.jpg",ar:"media/w05-msa-ar.jpg"},
+  title:{en:"Watch: Geomagnetic storms and the aurora",ar:"شاهد: العواصف المغناطيسية الأرضية والشفق"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w06",area:"wx",before:"wxRoot",sub:"subVidW06",land:1,
+  src:{en:"media/w06-msa-en.mp4",ar:"media/w06-msa-ar.mp4"},
+  poster:{en:"media/w06-msa-en.jpg",ar:"media/w06-msa-ar.jpg"},
+  title:{en:"Watch: Radiation versus satellites",ar:"شاهد: الإشعاع في مواجهة الأقمار"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w07",area:"wx",before:"wxRoot",sub:"subVidW07",land:1,
+  src:{en:"media/w07-msa-en.mp4",ar:"media/w07-msa-ar.mp4"},
+  poster:{en:"media/w07-msa-en.jpg",ar:"media/w07-msa-ar.jpg"},
+  title:{en:"Watch: Radiation and the human body",ar:"شاهد: الإشعاع وجسم الإنسان"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-w08",area:"wx",before:"wxRoot",sub:"subVidW08",land:1,
+  src:{en:"media/w08-msa-en.mp4",ar:"media/w08-msa-ar.mp4"},
+  poster:{en:"media/w08-msa-en.jpg",ar:"media/w08-msa-ar.jpg"},
+  title:{en:"Watch: Forecasting space weather",ar:"شاهد: التنبؤ بطقس الفضاء"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"vid-k01",area:"kphys",before:"kphysRoot",sub:"subVidK01",land:1,
   src:{en:"media/k01-kid-en.mp4",ar:"media/k01-kid-ar.mp4"},
   poster:{en:"media/k01-kid-en.jpg",ar:"media/k01-kid-ar.jpg"},
@@ -590,6 +630,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidM06="Video: Waves and light";STR.ar.subVidM06="فيديو: الأمواج والضوء";
  STR.en.subVidM07="Video: Heat and radiation";STR.ar.subVidM07="فيديو: الحرارة والإشعاع";
  STR.en.subVidM08="Video: Probability, statist...";STR.ar.subVidM08="فيديو: الاحتمال والإحصاء وا...";
+ STR.en.subVidW01="Video: The active Sun";STR.ar.subVidW01="فيديو: الشمس النشطة";
+ STR.en.subVidW02="Video: The solar wind and t...";STR.ar.subVidW02="فيديو: الرياح الشمسية وا...";
+ STR.en.subVidW03="Video: Earth\u2019s magnetosphere";STR.ar.subVidW03="فيديو: الغلاف المغناطيسي ل...";
+ STR.en.subVidW04="Video: The Van Allen belts";STR.ar.subVidW04="فيديو: أحزمة فان ألين";
+ STR.en.subVidW05="Video: Geomagnetic storms a...";STR.ar.subVidW05="فيديو: العواصف المغناطيسية...";
+ STR.en.subVidW06="Video: Radiation versus sat...";STR.ar.subVidW06="فيديو: الإشعاع في مواجهة ...";
+ STR.en.subVidW07="Video: Radiation and the hu...";STR.ar.subVidW07="فيديو: الإشعاع وجسم الإنس...";
+ STR.en.subVidW08="Video: Forecasting space we...";STR.ar.subVidW08="فيديو: التنبؤ بطقس الفضاء";
  STR.en.subVidK01="Video: Counting to the stars";STR.ar.subVidK01="فيديو: نعدّ حتى النجوم";
  STR.en.subVidK02="Video: How big is space?";STR.ar.subVidK02="فيديو: ما أكبر الفضاء؟";
  STR.en.subVidK03="Video: Gravity: the invisib...";STR.ar.subVidK03="فيديو: الجاذبية: الشدّ الخفي";
@@ -717,7 +765,7 @@ function addSub(){try{
   if(s&&!s.some(x=>x[0]==="#"+v.id))s.unshift(["#"+v.id,v.sub]);}
 }catch(e){}}
 /* v153: each video shows its own lesson text beside/under it (copied from the lesson below; no new text) */
-const LES={"vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuition-for-motion","vid-m03":"newton-s-laws-and-gravity","vid-m04":"energy-and-momentum","vid-m05":"rotation-and-torque","vid-m06":"waves-and-light","vid-m07":"heat-and-radiation","vid-m08":"probability-statistics-and-error","vid-k01":"counting-to-the-stars","vid-k02":"how-big-is-space","vid-k03":"gravity-the-invisible-pull","vid-k04":"weight-on-other-worlds","vid-k05":"speed-distance-and-time","vid-k06":"light-is-fast-but-not-instant","vid-k07":"push-pull-and-balloon-rockets","vid-k08":"shapes-in-space","vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety",
+const LES={"vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuition-for-motion","vid-m03":"newton-s-laws-and-gravity","vid-m04":"energy-and-momentum","vid-m05":"rotation-and-torque","vid-m06":"waves-and-light","vid-m07":"heat-and-radiation","vid-m08":"probability-statistics-and-error","vid-k01":"counting-to-the-stars","vid-k02":"how-big-is-space","vid-k03":"gravity-the-invisible-pull","vid-k04":"weight-on-other-worlds","vid-k05":"speed-distance-and-time","vid-k06":"light-is-fast-but-not-instant","vid-k07":"push-pull-and-balloon-rockets","vid-k08":"shapes-in-space","vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety","vid-w01":"the-active-sun","vid-w02":"the-solar-wind-and-the-heliosphere","vid-w03":"earth-s-magnetosphere","vid-w04":"the-van-allen-belts","vid-w05":"geomagnetic-storms-and-the-aurora","vid-w06":"radiation-versus-satellites","vid-w07":"radiation-and-the-human-body","vid-w08":"forecasting-space-weather",
 "vid-ohm":"ohm-s-law-and-resistors","vid-brd":"breadboard-basics","vid-pwr":"power-and-safety-rules","vid-sig":"digital-vs-analog-signals","vid-pwm":"pwm-faking-analog-with-a-digital-pin","vid-bus":"talking-to-chips-uart-i2c-and-spi","vid-mot":"motors-and-drivers","vid-btn":"buttons-pull-ups-and-debouncing","vid-nlt":"night-light-with-a-light-sensor",
 "vid-prn":"hello-space-your-first-program","vid-var":"variables-naming-things","vid-loo":"loops-do-it-again","vid-fun":"functions-your-own-commands","vid-gio":"gpio-python-meets-hardware","vid-inp":"button-input-reading-the-world",
 "vid-mlw":"what-is-machine-learning","vid-npy":"data-with-numpy","vid-reg":"your-first-model-linear-regression","vid-knn":"classification-with-k-nn","vid-ovr":"overfitting-memorising-is-not-learning","vid-ano":"space-project-spot-a-bad-sensor-reading","vid-ocv":"seeing-with-opencv","vid-net":"a-tiny-neural-network",
