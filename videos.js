@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "53";
+const VIDEO_V = "54";
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -499,6 +499,46 @@ const VIDEOS=[
   poster:{en:"media/v10-msa-en.jpg",ar:"media/v10-msa-ar.jpg"},
   title:{en:"Watch: science tools and samples",ar:"شاهد: أدوات العلم والعينات"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n01",area:"gnav",before:"gnavRoot",sub:"subVidN01",land:1,
+  src:{en:"media/n01-msa-en.mp4",ar:"media/n01-msa-ar.mp4"},
+  poster:{en:"media/n01-msa-en.jpg",ar:"media/n01-msa-ar.jpg"},
+  title:{en:"Watch: What navigation really is",ar:"شاهد: ما الملاحة حقًا"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n02",area:"gnav",before:"gnavRoot",sub:"subVidN02",land:1,
+  src:{en:"media/n02-msa-en.mp4",ar:"media/n02-msa-ar.mp4"},
+  poster:{en:"media/n02-msa-en.jpg",ar:"media/n02-msa-ar.jpg"},
+  title:{en:"Watch: GNSS signals and codes",ar:"شاهد: إشارات GNSS ورموزها"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n03",area:"gnav",before:"gnavRoot",sub:"subVidN03",land:1,
+  src:{en:"media/n03-msa-en.mp4",ar:"media/n03-msa-ar.mp4"},
+  poster:{en:"media/n03-msa-en.jpg",ar:"media/n03-msa-ar.jpg"},
+  title:{en:"Watch: From signal to position: the pseudorange solution",ar:"شاهد: من الإشارة إلى الموقع: حل المدى الزائف"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n04",area:"gnav",before:"gnavRoot",sub:"subVidN04",land:1,
+  src:{en:"media/n04-msa-en.mp4",ar:"media/n04-msa-ar.mp4"},
+  poster:{en:"media/n04-msa-en.jpg",ar:"media/n04-msa-ar.jpg"},
+  title:{en:"Watch: Centimetre GNSS: differential, RTK and PPP",ar:"شاهد: GNSS بدقة السنتيمترات: التفاضلية وRTK وPPP"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n05",area:"gnav",before:"gnavRoot",sub:"subVidN05",land:1,
+  src:{en:"media/n05-msa-en.mp4",ar:"media/n05-msa-ar.mp4"},
+  poster:{en:"media/n05-msa-en.jpg",ar:"media/n05-msa-ar.jpg"},
+  title:{en:"Watch: Orbit determination: tracking a satellite from the ground",ar:"شاهد: تحديد المدار: تتبع القمر من الأرض"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n06",area:"gnav",before:"gnavRoot",sub:"subVidN06",land:1,
+  src:{en:"media/n06-msa-en.mp4",ar:"media/n06-msa-ar.mp4"},
+  poster:{en:"media/n06-msa-en.jpg",ar:"media/n06-msa-ar.jpg"},
+  title:{en:"Watch: Inertial navigation: gyros and accelerometers",ar:"شاهد: الملاحة القصورية: الجيروسكوبات ومقاييس التسارع"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n07",area:"gnav",before:"gnavRoot",sub:"subVidN07",land:1,
+  src:{en:"media/n07-msa-en.mp4",ar:"media/n07-msa-ar.mp4"},
+  poster:{en:"media/n07-msa-en.jpg",ar:"media/n07-msa-ar.jpg"},
+  title:{en:"Watch: GNSS + inertial fusion and the Kalman filter at work",ar:"شاهد: دمج GNSS والقصورية: مرشح كالمان في العمل"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-n08",area:"gnav",before:"gnavRoot",sub:"subVidN08",land:1,
+  src:{en:"media/n08-msa-en.mp4",ar:"media/n08-msa-ar.mp4"},
+  poster:{en:"media/n08-msa-en.jpg",ar:"media/n08-msa-ar.jpg"},
+  title:{en:"Watch: Star trackers and celestial fixes",ar:"شاهد: متتبعات النجوم والتحديد السماوي"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"vid-m01",area:"mphys",before:"mphysRoot",sub:"subVidM01",land:1,
   src:{en:"media/m01-msa-en.mp4",ar:"media/m01-msa-ar.mp4"},
   poster:{en:"media/m01-msa-en.jpg",ar:"media/m01-msa-ar.jpg"},
@@ -687,6 +727,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidK07="Video: Push, pull and ballo...";STR.ar.subVidK07="فيديو: دفع وشدّ وصواريخ الب...";
  STR.en.subVidK08="Video: Shapes in space";STR.ar.subVidK08="فيديو: أشكال في الفضاء";
  STR.en.subVideo="Video: elements";STR.ar.subVideo="فيديو: العناصر";
+ STR.en.subVidN01="Video: What navigation really is";STR.ar.subVidN01="فيديو: ما الملاحة حقًا";
+ STR.en.subVidN02="Video: GNSS signals and codes";STR.ar.subVidN02="فيديو: إشارات GNSS ورموزها";
+ STR.en.subVidN03="Video: From signal to position";STR.ar.subVidN03="فيديو: من الإشارة إلى الموقع: حل المدى الزائف";
+ STR.en.subVidN04="Video: Centimetre GNSS";STR.ar.subVidN04="فيديو: GNSS بدقة السنتيمترات: التفاضلية وRTK وPPP";
+ STR.en.subVidN05="Video: Orbit determination";STR.ar.subVidN05="فيديو: تحديد المدار: تتبع القمر من الأرض";
+ STR.en.subVidN06="Video: Inertial navigation";STR.ar.subVidN06="فيديو: الملاحة القصورية: الجيروسكوبات ومقاييس التسارع";
+ STR.en.subVidN07="Video: GNSS + inertial fusion and the Kalman filter at work";STR.ar.subVidN07="فيديو: دمج GNSS والقصورية: مرشح كالمان في العمل";
+ STR.en.subVidN08="Video: Star trackers and celestial fixes";STR.ar.subVidN08="فيديو: متتبعات النجوم والتحديد السماوي";
  STR.en.subVidR01="Video: remote sensing";STR.ar.subVidR01="فيديو: الاستشعار عن بعد";
  STR.en.subVidR02="Video: sensors";STR.ar.subVidR02="فيديو: الحساسات";
  STR.en.subVidR03="Video: resolutions";STR.ar.subVidR03="فيديو: الدقات";
@@ -813,7 +861,7 @@ function addSub(){try{
   if(s&&!s.some(x=>x[0]==="#"+v.id))s.unshift(["#"+v.id,v.sub]);}
 }catch(e){}}
 /* v153: each video shows its own lesson text beside/under it (copied from the lesson below; no new text) */
-const LES={"vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuition-for-motion","vid-m03":"newton-s-laws-and-gravity","vid-m04":"energy-and-momentum","vid-m05":"rotation-and-torque","vid-m06":"waves-and-light","vid-m07":"heat-and-radiation","vid-m08":"probability-statistics-and-error","vid-k01":"counting-to-the-stars","vid-k02":"how-big-is-space","vid-k03":"gravity-the-invisible-pull","vid-k04":"weight-on-other-worlds","vid-k05":"speed-distance-and-time","vid-k06":"light-is-fast-but-not-instant","vid-k07":"push-pull-and-balloon-rockets","vid-k08":"shapes-in-space","vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety","vid-w01":"the-active-sun","vid-w02":"the-solar-wind-and-the-heliosphere","vid-w03":"earth-s-magnetosphere","vid-w04":"the-van-allen-belts","vid-w05":"geomagnetic-storms-and-the-aurora","vid-w06":"radiation-versus-satellites","vid-w07":"radiation-and-the-human-body","vid-w08":"forecasting-space-weather",
+const LES={"vid-n01":"what-navigation-really-is","vid-n02":"gnss-signals-and-codes","vid-n03":"from-signal-to-position-the-pseudorange-","vid-n04":"centimetre-gnss-differential-rtk-and-ppp","vid-n05":"orbit-determination-tracking-a-satellite","vid-n06":"inertial-navigation-gyros-and-accelerome","vid-n07":"gnss-inertial-fusion-and-the-kalman-filt","vid-n08":"star-trackers-and-celestial-fixes","vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuition-for-motion","vid-m03":"newton-s-laws-and-gravity","vid-m04":"energy-and-momentum","vid-m05":"rotation-and-torque","vid-m06":"waves-and-light","vid-m07":"heat-and-radiation","vid-m08":"probability-statistics-and-error","vid-k01":"counting-to-the-stars","vid-k02":"how-big-is-space","vid-k03":"gravity-the-invisible-pull","vid-k04":"weight-on-other-worlds","vid-k05":"speed-distance-and-time","vid-k06":"light-is-fast-but-not-instant","vid-k07":"push-pull-and-balloon-rockets","vid-k08":"shapes-in-space","vid-orb":"what-is-an-orbit","vid-kep":"kepler-s-three-laws","orbvideo":"the-six-orbital-elements","vid-leo":"leo-low-earth-orbit","vid-meo":"meo-medium-earth-orbit","vid-geo":"geo-geostationary-orbit","vid-sso":"sso-sun-synchronous-orbit","vid-heo":"heo-molniya-and-other-elliptical-orbits","vid-sat":"anatomy-of-a-satellite","vid-adc":"attitude-control-adcs","vid-hoh":"hohmann-transfer-and-delta-v","vid-dop":"ground-stations-and-doppler","vid-gns":"gnss-constellations-and-accuracy","vid-rel":"relativity-inside-your-phone","vid-nav":"navigation-for-robots-and-spacecraft","vid-deb":"space-debris-and-safety","vid-w01":"the-active-sun","vid-w02":"the-solar-wind-and-the-heliosphere","vid-w03":"earth-s-magnetosphere","vid-w04":"the-van-allen-belts","vid-w05":"geomagnetic-storms-and-the-aurora","vid-w06":"radiation-versus-satellites","vid-w07":"radiation-and-the-human-body","vid-w08":"forecasting-space-weather",
 "vid-ohm":"ohm-s-law-and-resistors","vid-brd":"breadboard-basics","vid-pwr":"power-and-safety-rules","vid-sig":"digital-vs-analog-signals","vid-pwm":"pwm-faking-analog-with-a-digital-pin","vid-bus":"talking-to-chips-uart-i2c-and-spi","vid-mot":"motors-and-drivers","vid-btn":"buttons-pull-ups-and-debouncing","vid-nlt":"night-light-with-a-light-sensor",
 "vid-prn":"hello-space-your-first-program","vid-var":"variables-naming-things","vid-loo":"loops-do-it-again","vid-fun":"functions-your-own-commands","vid-gio":"gpio-python-meets-hardware","vid-inp":"button-input-reading-the-world",
 "vid-mlw":"what-is-machine-learning","vid-npy":"data-with-numpy","vid-reg":"your-first-model-linear-regression","vid-knn":"classification-with-k-nn","vid-ovr":"overfitting-memorising-is-not-learning","vid-ano":"space-project-spot-a-bad-sensor-reading","vid-ocv":"seeing-with-opencv","vid-net":"a-tiny-neural-network",
