@@ -115,6 +115,7 @@ try{if(typeof CONCEPTS!=="undefined"){
   const mv=names.map(n=>CONCEPTS.find(x=>x.en.title===n)).filter(Boolean);
   const ki=CONCEPTS.findIndex(x=>/^Kepler/.test(x.en.title));
   if(ki>=0&&mv.length===3){mv.forEach(x=>CONCEPTS.splice(CONCEPTS.indexOf(x),1));CONCEPTS.splice(ki+1,0,...mv)}
+  {const mp=CONCEPTS.findIndex(x=>/^Mini-project/.test(x.en.title));if(mp>=0)CONCEPTS.push(CONCEPTS.splice(mp,1)[0])}
   CONCEPTS.forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k});
 }}catch(e){}
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}

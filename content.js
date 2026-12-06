@@ -341,7 +341,33 @@ def fspl_db(distance_km, freq_mhz):
 print(round(fspl_db(36000, 12000), 1))   # GEO, Ku-band: ~205.1 dB
 print(round(fspl_db(550, 2200), 1))      # LEO, S-band: ~154.1 dB`},
 {en:{title:"Space weather and radiation",tag:"the Sun affects electronics",body:"The Sun is not quiet: it sends a constant solar wind and sometimes bursts of flares and coronal mass ejections. Charged particles can flip bits in memory (single-event upsets), slowly damage solar cells, and charge a satellite's surface until it discharges like static. Earth's radiation belts (the Van Allen belts) are worse, so orbits and shielding are chosen with them in mind, and the ionosphere delays GNSS signals, which storms make worse. Spacecraft fight back with error-correcting memory, watchdog timers that restart a frozen computer, and radiation-tolerant parts.",cap:"A watchdog timer resets the computer if the software stops responding. Add one to your own robots too."},
- ar:{title:"طقس الفضاء والإشعاع",tag:"الشمس تؤثر في الإلكترونيات",body:"الشمس ليست هادئة: ترسل رياحًا شمسية دائمة وأحيانًا انفجارات من التوهجات والانبعاثات الكتلية الإكليلية. تقلب الجسيمات المشحونة بتات في الذاكرة (اضطرابات الحدث الواحد)، وتتلف الخلايا الشمسية ببطء، وقد تشحن سطح القمر حتى يفرغ شحنته كالكهرباء الساكنة. وأحزمة الإشعاع حول الأرض (أحزمة فان ألين) أشد، فتُختار المدارات والتدريع مع وضعها في الحسبان، ويؤخر الأيونوسفير إشارات الـGNSS وتزيد العواصف هذا التأخير سوءًا. وتدافع المركبات عن نفسها بذاكرة مصححة للأخطاء، ومؤقتات حارسة (watchdog) تعيد تشغيل الحاسوب المتجمد، وقطع تتحمل الإشعاع.",cap:"الـwatchdog يعيد تشغيل الحاسوب إن توقف البرنامج عن الاستجابة. أضفه إلى روبوتاتك أنت أيضًا."}}
+ ar:{title:"طقس الفضاء والإشعاع",tag:"الشمس تؤثر في الإلكترونيات",body:"الشمس ليست هادئة: ترسل رياحًا شمسية دائمة وأحيانًا انفجارات من التوهجات والانبعاثات الكتلية الإكليلية. تقلب الجسيمات المشحونة بتات في الذاكرة (اضطرابات الحدث الواحد)، وتتلف الخلايا الشمسية ببطء، وقد تشحن سطح القمر حتى يفرغ شحنته كالكهرباء الساكنة. وأحزمة الإشعاع حول الأرض (أحزمة فان ألين) أشد، فتُختار المدارات والتدريع مع وضعها في الحسبان، ويؤخر الأيونوسفير إشارات الـGNSS وتزيد العواصف هذا التأخير سوءًا. وتدافع المركبات عن نفسها بذاكرة مصححة للأخطاء، ومؤقتات حارسة (watchdog) تعيد تشغيل الحاسوب المتجمد، وقطع تتحمل الإشعاع.",cap:"الـwatchdog يعيد تشغيل الحاسوب إن توقف البرنامج عن الاستجابة. أضفه إلى روبوتاتك أنت أيضًا."}},
+{en:{title:"Mini-project: LEO to GEO delta-v budget",tag:"end of course",body:"End-of-course mini-project. Work out how much speed change a trip from a 400 km orbit to geostationary orbit costs. Checklist: 1) Read the Hohmann and vis-viva lessons. 2) Run the code and check it prints the expected numbers. 3) Change r1 to 600 km and predict whether the total goes up or down before you run it. 4) Change the target to a 20,200 km GPS-type orbit (r2 = 26578) and compare. You can now: find the speed at any point of an orbit with vis-viva, plan a two-burn transfer, and turn a mission goal into a delta-v number.",cap:"Two burns, one number: your delta-v."},
+ ar:{title:"مشروع مصغّر: ميزانية دلتا-v من LEO إلى GEO",tag:"نهاية الكورس",body:"مشروع نهاية الكورس. احسب كم يكلّف تغيير السرعة في رحلة من مدار ارتفاعه 400 كم إلى المدار الثابت بالنسبة للأرض. الخطوات: 1) اقرأ درسي هومان وvis-viva. 2) شغّل الكود وتأكد أنه يطبع الأرقام المتوقعة. 3) غيّر r1 إلى 600 كم وتوقّع هل يزيد المجموع أم ينقص قبل التشغيل. 4) غيّر الهدف إلى مدار من نوع GPS (r2 = 26578) وقارن. صرت الآن تستطيع: حساب السرعة عند أي نقطة من المدار بمعادلة vis-viva، وتخطيط انتقال بدفعتين، وتحويل هدف المهمة إلى رقم دلتا-v.",cap:"دفعتان ورقم واحد: دلتا-v."},
+ code:`# Mini-project: how much speed change does a trip from low orbit to GEO cost?
+# Run: python3 geo_budget.py
+from math import sqrt, pi
+
+MU = 398600.4418            # Earth's GM in km^3/s^2
+R_EARTH = 6378.137          # km
+r1 = R_EARTH + 400          # start: a 400 km circular orbit
+r2 = 42164.0                # target: geostationary radius
+
+a = (r1 + r2) / 2           # the transfer ellipse's semi-major axis
+v1 = sqrt(MU / r1)                          # circular speed at the start
+vp = sqrt(MU * (2 / r1 - 1 / a))            # vis-viva: speed at the low end of the ellipse
+va = sqrt(MU * (2 / r2 - 1 / a))            # vis-viva: speed at the high end of the ellipse
+v2 = sqrt(MU / r2)                          # circular speed at GEO
+
+burn1 = vp - v1             # first push: stretch the circle into an ellipse
+burn2 = v2 - va             # second push: round it off at GEO
+trip_hours = pi * sqrt(a**3 / MU) / 3600    # half an ellipse
+
+print("burn 1:", round(burn1, 2), "km/s")
+print("burn 2:", round(burn2, 2), "km/s")
+print("total :", round(burn1 + burn2, 2), "km/s")
+print("coast :", round(trip_hours, 1), "hours")
+# expected: burn 1: 2.4, burn 2: 1.46, total: 3.85, coast: 5.3`}
 ];
 
 /* ---------- AI: more lessons ---------- */
