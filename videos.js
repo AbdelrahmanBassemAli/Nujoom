@@ -619,6 +619,46 @@ const VIDEOS=[
   poster:{en:"media/k08-kid-en.jpg",ar:"media/k08-kid-ar.jpg"},
   title:{en:"Watch: Shapes in space",ar:"شاهد: أشكال في الفضاء"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d01",area:"sdata",before:"sdataRoot",sub:"subVidD01",land:1,
+  src:{en:"media/d01-msa-en.mp4",ar:"media/d01-msa-ar.mp4"},
+  poster:{en:"media/d01-msa-en.jpg",ar:"media/d01-msa-ar.jpg"},
+  title:{en:"Watch: where space data lives",ar:"شاهد: أين تعيش بيانات الفضاء"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d02",area:"sdata",before:"sdataRoot",sub:"subVidD02",land:1,
+  src:{en:"media/d02-msa-en.mp4",ar:"media/d02-msa-ar.mp4"},
+  poster:{en:"media/d02-msa-en.jpg",ar:"media/d02-msa-ar.jpg"},
+  title:{en:"Watch: tables and time series with pandas",ar:"شاهد: الجداول والسلاسل الزمنية مع pandas"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d03",area:"sdata",before:"sdataRoot",sub:"subVidD03",land:1,
+  src:{en:"media/d03-msa-en.mp4",ar:"media/d03-msa-ar.mp4"},
+  poster:{en:"media/d03-msa-en.jpg",ar:"media/d03-msa-ar.jpg"},
+  title:{en:"Watch: images are arrays",ar:"شاهد: الصور مصفوفات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d04",area:"sdata",before:"sdataRoot",sub:"subVidD04",land:1,
+  src:{en:"media/d04-msa-en.mp4",ar:"media/d04-msa-ar.mp4"},
+  poster:{en:"media/d04-msa-en.jpg",ar:"media/d04-msa-ar.jpg"},
+  title:{en:"Watch: maps in Python with GeoTIFF",ar:"شاهد: الخرائط في بايثون مع GeoTIFF"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d05",area:"sdata",before:"sdataRoot",sub:"subVidD05",land:1,
+  src:{en:"media/d05-msa-en.mp4",ar:"media/d05-msa-ar.mp4"},
+  poster:{en:"media/d05-msa-en.jpg",ar:"media/d05-msa-ar.jpg"},
+  title:{en:"Watch: FITS and netCDF",ar:"شاهد: FITS وnetCDF"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d06",area:"sdata",before:"sdataRoot",sub:"subVidD06",land:1,
+  src:{en:"media/d06-msa-en.mp4",ar:"media/d06-msa-ar.mp4"},
+  poster:{en:"media/d06-msa-en.jpg",ar:"media/d06-msa-ar.jpg"},
+  title:{en:"Watch: APIs and catalog search",ar:"شاهد: الواجهات البرمجية والبحث في الفهارس"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d07",area:"sdata",before:"sdataRoot",sub:"subVidD07",land:1,
+  src:{en:"media/d07-msa-en.mp4",ar:"media/d07-msa-ar.mp4"},
+  poster:{en:"media/d07-msa-en.jpg",ar:"media/d07-msa-ar.jpg"},
+  title:{en:"Watch: tracking satellites with TLEs",ar:"شاهد: تتبّع الأقمار بعناصر TLE"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-d08",area:"sdata",before:"sdataRoot",sub:"subVidD08",land:1,
+  src:{en:"media/d08-msa-en.mp4",ar:"media/d08-msa-ar.mp4"},
+  poster:{en:"media/d08-msa-en.jpg",ar:"media/d08-msa-ar.jpg"},
+  title:{en:"Watch: project: change detection over the UAE",ar:"شاهد: مشروع: كشف التغيّر فوق الإمارات"},
+  hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
 ];
 const L=()=>(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";
 if(typeof STR!=="undefined"){
@@ -679,6 +719,14 @@ if(typeof STR!=="undefined"){
  STR.en.subVidU06="Video: economy";STR.ar.subVidU06="فيديو: الاقتصاد";
  STR.en.subVidU07="Video: asteroids";STR.ar.subVidU07="فيديو: الكويكبات";
  STR.en.subVidU08="Video: the Moon";STR.ar.subVidU08="فيديو: القمر";
+ STR.en.subVidD01="Video: Where data lives";STR.ar.subVidD01="فيديو: أين تعيش البيانات";
+ STR.en.subVidD02="Video: pandas time series";STR.ar.subVidD02="فيديو: السلاسل الزمنية";
+ STR.en.subVidD03="Video: Images are arrays";STR.ar.subVidD03="فيديو: الصور مصفوفات";
+ STR.en.subVidD04="Video: GeoTIFF maps";STR.ar.subVidD04="فيديو: خرائط GeoTIFF";
+ STR.en.subVidD05="Video: FITS and netCDF";STR.ar.subVidD05="فيديو: FITS وnetCDF";
+ STR.en.subVidD06="Video: APIs and STAC";STR.ar.subVidD06="فيديو: الواجهات وSTAC";
+ STR.en.subVidD07="Video: TLE tracking";STR.ar.subVidD07="فيديو: تتبّع TLE";
+ STR.en.subVidD08="Video: UAE change map";STR.ar.subVidD08="فيديو: خريطة التغيّر";
  STR.en.subVidLeo="Video: LEO";STR.ar.subVidLeo="فيديو: LEO";
  STR.en.subVidMeo="Video: MEO";STR.ar.subVidMeo="فيديو: MEO";
  STR.en.subVidGeo="Video: GEO";STR.ar.subVidGeo="فيديو: GEO";
@@ -775,7 +823,8 @@ const LES={"vid-m01":"vectors-and-coordinate-frames","vid-m02":"calculus-intuiti
 "vid-r01":"what-is-remote-sensing","vid-r02":"sensors-and-platforms","vid-r03":"the-four-resolutions","vid-r04":"bands-and-false-colour-images","vid-r05":"ndvi-and-other-indices","vid-r06":"what-remote-sensing-is-used-for","vid-r07":"getting-real-satellite-data","vid-r08":"reading-a-satellite-image",
 "vid-a01":"mapping-the-night-sky","vid-a02":"the-sun-our-star","vid-a03":"the-moon-and-eclipses","vid-a04":"the-planets-of-the-solar-system","vid-a05":"the-lives-of-stars","vid-a06":"galaxies-and-the-milky-way","vid-a07":"telescopes-how-we-see-farther","vid-a08":"the-expanding-universe",
 "vid-e01":"what-space-engineering-is","vid-e02":"rockets-and-propulsion","vid-e03":"structures-and-materials","vid-e04":"power-systems","vid-e05":"thermal-control","vid-e06":"attitude-determination-and-control","vid-e07":"communications-and-ground-stations","vid-e08":"designing-a-mission",
-"vid-u01":"the-hope-probe-emirates-mars-mission","vid-u02":"the-rashid-rovers","vid-u03":"mbrsc-and-its-satellites","vid-u04":"the-uae-space-agency-and-the-national-sp","vid-u05":"emirati-astronauts","vid-u06":"the-space-economy-and-careers","vid-u07":"beyond-mars-the-asteroid-belt-mission-an","vid-u08":"the-emirates-and-the-moon"};
+"vid-u01":"the-hope-probe-emirates-mars-mission","vid-u02":"the-rashid-rovers","vid-u03":"mbrsc-and-its-satellites","vid-u04":"the-uae-space-agency-and-the-national-sp","vid-u05":"emirati-astronauts","vid-u06":"the-space-economy-and-careers","vid-u07":"beyond-mars-the-asteroid-belt-mission-an","vid-u08":"the-emirates-and-the-moon",
+"vid-d01":"where-space-data-lives","vid-d02":"tables-and-time-series-with-pandas","vid-d03":"images-are-arrays","vid-d04":"maps-in-python-geotiff-and-rasterio","vid-d05":"fits-and-netcdf-astronomy-and-climate-fo","vid-d06":"apis-and-catalog-search","vid-d07":"tracking-satellites-tles-and-pass-predic","vid-d08":"project-change-detection-over-the-uae"};
 const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code",ot:"Lesson objectives",oi:"By the end of this lesson you should be able to:",ck:"Self-check",ckO:"checks objective",show:"Show answer",of:"of"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f",ot:"أهداف الدرس",oi:"في نهاية الدرس تحقق أنك قادر على:",ck:"اختبر نفسك",ckO:"يقيس الهدف",show:"أظهر الإجابة",of:"من"}};
 const ABBR=/(?<!\b(?:e\.g|i\.e|vs|Fig|approx|etc|Ch|No|Dr))(?<=[.!?\u061f])\s+(?=[A-Z\u0600-\u06FF0-9(])/;
 function chunkP(p){
