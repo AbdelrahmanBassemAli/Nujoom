@@ -308,6 +308,6 @@ SC.bread=S=>{const c=S.c,t=S.t,m=S.p.mode,cols=20,x0=-95,dx=10,up=[-38,-29,-20,-
   CN.dline(c,-110,6,110,6,40,1,PAL.pk,.28+gl*.2,-t*.1);
   for(let k=0;k<4;k++){const x=x0+(7+k*2)*dx;CN.line(c,x,-2,x,2,PAL.wh,.8,1);hole(x,-2,PAL.gr,1,3.4);hole(x,14,PAL.gr,1,3.4);CN.line(c,x,12,x,16,PAL.wh,.8,1)}
   CN.txt(S,"IC",0,6,{sz:12,col:"pk"});CN.callout(S,-80,6,rl(["gap = no short","الفجوة تفصل"]),-6,26,"pk",.9)}
- if(m==="strips")CN.callout(S,x0+lit*dx,up[0],rl(["5 holes = 1 wire","٥ فتحات = سلك"]),-10,-22,"cy",.95);
+ if(m==="strips")CN.callout(S,x0+lit*dx,up[0],rl(["5 holes = 1 wire","5 فتحات = سلك"]),-10,-22,"cy",.95);
  S.camT=S.b===1?{z:1.5,x:m==="gap"?0:m==="strips"?x0+lit*dx*.6:-40,y:m==="rails"?10:0}:S.b===2?{z:1.15,x:0,y:0}:{z:1,x:0,y:0};cp(S,S.p.tag)};
 })();

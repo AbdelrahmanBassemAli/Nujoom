@@ -18,7 +18,7 @@ Object.assign(STR.en,{
   rvNote:"Real one-way light time to Mars is 3 to 22 minutes; this slider compresses it to seconds. Rough ground costs more power than smooth ground.",
   rvLessonsTitle:"Rover lessons"});
 Object.assign(STR.ar,{
-  areaRover:"عربات الكواكب",
+  areaRover:"المركبات الجوالة",
   areaDescRover:"قُد روبوتات على عوالم أخرى: الحركة، الحساسات، الملاحة والقيادة الذاتية.",
   rvSimTitle:"قُد روفر على المريخ",
   rvSimHint:"اضغط مطولًا على الأزر (أو أسهم لوحة المفاتيح) لتصل إلى العلَم. زد تأخير الإشارة لتشعر لماذا يستحيل التحكم المباشر من الأرض، أو شغّل AutoNav ودع الروفر يقود وحده.",

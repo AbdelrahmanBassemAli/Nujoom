@@ -27,6 +27,8 @@ for name, url in portals.items():
  ar:{title:"الجداول والسلاسل الزمنية مع pandas",tag:"القياس عن بعد ومنحنيات الضوء",body:"جدول القياسات عبر الزمن هو أكثر بيانات الفضاء شيوعًا: قياسات القمر الصناعي، وقراءات مقياس المغناطيسية، وسطوع نجم. يحمّل pandas ملف CSV في جدول DataFrame، وإذا جعلت عمود الزمن هو الفهرس صار الجدول سلسلة زمنية. وحينها أهم حركتان هما resample التي تغيّر الخطوة الزمنية (مئة قراءة في الثانية تصبح متوسطًا واحدًا كل ساعة)، وrolling التي تنعّم الضوضاء بنافذة متحركة. وتعطي describe فحصًا سريعًا لكل عمود. أما أساسيات التنظيف كالقيم المفقودة والأنواع الخاطئة فهي في قسم الذكاء الاصطناعي ببايثون، وتركيزنا هنا على الزمن. ومشروع كلاسيكي هو منحنى ضوء كوكب خارجي: ينخفض سطوع النجم قليلًا، بنسبة واحد أو اثنين بالمئة، حين يمر الكوكب أمامه.",cap:"اجعل الزمن هو الفهرس أولًا، فيسهل كل ما بعده."},
  code:`import pandas as pd
 
+# Sample file (synthetic teaching data): https://abdelrahmanbassemali.github.io/Nujoom/data/iss_telemetry.csv
+# Download it next to your script, or point read_csv at that URL.
 df = pd.read_csv("iss_telemetry.csv", parse_dates=["time"])
 df = df.set_index("time").sort_index()
 
@@ -40,6 +42,7 @@ hourly.plot(title="ISS battery voltage, hourly mean")`}
  code:`import numpy as np
 import matplotlib.pyplot as plt
 
+# Sample array (synthetic): https://abdelrahmanbassemali.github.io/Nujoom/data/sentinel2_red.npy
 img = np.load("sentinel2_red.npy")   # one band: a 2-D array
 print(img.shape, img.dtype)          # rows, cols and value type
 
@@ -51,6 +54,8 @@ plt.imshow(np.clip((img - lo) / (hi - lo), 0, 1), cmap="gray")`},
  code:`import rasterio
 from rasterio.windows import from_bounds
 
+# Install first: pip install rasterio
+# Example file: any single-band GeoTIFF from Copernicus Data Space or USGS EarthExplorer
 with rasterio.open("S2_dubai_red.tif") as ds:
     print(ds.crs, ds.width, ds.height)   # map grid and size
     win = from_bounds(55.1, 24.9, 55.5, 25.3, ds.transform)
@@ -60,18 +65,22 @@ with rasterio.open("S2_dubai_red.tif") as ds:
  code:`from astropy.io import fits
 import xarray as xr
 
+# Install first: pip install astropy xarray netCDF4
+# Example file names: download any FITS image from MAST (archive.stsci.edu)
+# and any NetCDF file from NOAA or Copernicus Climate (cds.climate.copernicus.eu)
 hdul = fits.open("jwst_image.fits")
 hdul.info()                  # what is inside
 img = hdul[1].data           # the science array
 hdul.close()
 
-ds = xr.open_dataset("sst_2026.nc")
+ds = xr.open_dataset("sst_2026.nc")   # example name: any NetCDF file
 print(ds["sst"].dims)        # time, lat, lon
 dubai = ds["sst"].sel(lat=25.2, lon=55.3, method="nearest")`}
 ,{en:{title:"APIs and catalog search",tag:"ask the archive for exactly what you need",body:"Downloading by clicking does not scale, so archives expose APIs: URLs your code can ask questions with. NASA's open APIs start with a free key, and even the demo key answers simple calls such as the astronomy picture of the day or this week's near-Earth asteroids, returned as JSON. Searching satellite scenes uses a shared standard called STAC: you post a query with a bounding box, a date range and a rule such as cloud cover below ten percent, and the catalog returns matching scenes with download links. The requests library handles all of it in a few lines. The habit that matters is reading the returned metadata before downloading: check the date, the cloud cover and the footprint, and you will not fill your disk with the wrong scenes.",cap:"Let the catalog filter first; download only what survives."},
  ar:{title:"واجهات البرمجة والبحث في الفهارس",tag:"اسأل الأرشيف عمّا تحتاجه بالضبط",body:"التحميل بالنقر لا يتوسع، لذا توفّر الأرشيفات واجهات برمجية: عناوين تسألها شيفرتك أسئلة. تبدأ واجهات ناسا المفتوحة بمفتاح مجاني، وحتى المفتاح التجريبي يجيب عن طلبات بسيطة مثل صورة اليوم الفلكية أو كويكبات الأسبوع القريبة من الأرض، ويرد بصيغة JSON. أما البحث عن مشاهد الأقمار فيستخدم معيارًا مشتركًا اسمه STAC: ترسل استعلامًا بمستطيل إحداثيات ومدى زمني وقاعدة مثل أن يكون الغطاء السحابي أقل من عشرة بالمئة، فيعيد الفهرس المشاهد المطابقة بروابط تحميلها. وتتولى مكتبة requests كل ذلك في أسطر قليلة. والعادة المهمة هي قراءة البيانات الوصفية قبل التحميل: تحقق من التاريخ والغطاء السحابي والبصمة، فلا تملأ قرصك بمشاهد خاطئة.",cap:"دع الفهرس يصفّي أولًا، ولا تحمّل إلا ما يبقى."},
  code:`import requests
 
+# DEMO_KEY works but is rate-limited. Get your own free key at https://api.nasa.gov
 r = requests.get("https://api.nasa.gov/planetary/apod",
                  params={"api_key": "DEMO_KEY"})
 pic = r.json()
@@ -90,6 +99,8 @@ print(len(hits["features"]), "scenes found")`},
  code:`from skyfield.api import load, wgs84
 
 ts = load.timescale()
+# Install first: pip install skyfield
+# Real TLEs: https://abdelrahmanbassemali.github.io/Nujoom/data/stations.txt  (fresh copy: celestrak.org, TLEs go stale in days)
 sat = load.tle_file("stations.txt")[0]     # ISS, from CelesTrak
 dubai = wgs84.latlon(25.2048, 55.2708)
 

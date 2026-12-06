@@ -23,7 +23,7 @@ function $(s,r){return (r||document).querySelector(s)}
 /* ---------------- presentation + navigation polish ---------------- */
 var INTRO={
  home:{i:IC_HOME,ar:"كيف تستخدم المختبر؟",en:"How to use Mission Lab",
-  steps:[["1","اختر مسارًا","Pick a track"],["2","تعلّم درسًا بعد درس وضع علامة على ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","واجهتك صعوبة؟ اسأل NOVA","Stuck? Ask NOVA"]]},
+  steps:[["1","اختر مسارًا","Pick a track"],["2","تعلّم درسًا بعد درس ووضع علامة على ما أنهيته","Learn lesson by lesson, tick what's done"],["3","اختبر نفسك","Quiz yourself"],["✦","واجهتك صعوبة؟ اسأل نوفا","Stuck? Ask NOVA"]]},
  robotics:{i:IC_BOT,ar:"مسار الروبوتات",en:"Robotics track",
   steps:[["1","اضغط على أجزاء اللوحة","Tap the parts of the board"],["2","دروس بايثون درسًا بعد درس","Python lesson by lesson"],["3","اختبار قصير","A short quiz"]]},
  space:{i:IC_SAT,ar:"مسار المدارات والفضاء",en:"Orbits & Space track",
@@ -32,14 +32,14 @@ var INTRO={
   steps:[["1","جرّب الديموهات الحية","Try the live demos"],["2","دروس خطوة خطوة","Lessons step by step"],["3","اختبار","Quiz"]]},
  cubesat:{i:IC_DISH,ar:"مسار تصميم الكيوبسات",en:"CubeSat Design track",
   steps:[["1","صمّم قمرك في المحاكي","Design your satellite in the sim"],["2","دروس من الهيكل للإطلاق","Lessons from frame to launch"],["3","اختبار","Quiz"]]},
- rover:{i:IC_ROVER,ar:"مسار عربات الكواكب",en:"Planetary Rovers track",
+ rover:{i:IC_ROVER,ar:"مسار المركبات الجوالة",en:"Planetary Rovers track",
   steps:[["1","قُد المركبة في المحاكي","Drive the rover in the sim"],["2","دروس من العجلات للقيادة الذاتية","Lessons from wheels to autonomy"],["3","اختبار","Quiz"]]}
 };
 var NEXT={
  robotics:{go:"space",ar:"التالي: المدارات والفضاء",en:"Next: Orbits & Space"},
  space:{go:"ai",ar:"التالي: الذكاء الاصطناعي",en:"Next: AI in Python"},
  ai:{go:"cubesat",ar:"التالي: تصميم الكيوبسات",en:"Next: CubeSat Design"},
- cubesat:{go:"rover",ar:"التالي: عربات الكواكب",en:"Next: Planetary Rovers"},
+ cubesat:{go:"rover",ar:"التالي: المركبات الجوالة",en:"Next: Planetary Rovers"},
  rover:{go:"home",ar:"رجوع للرئيسية",en:"Back to home"}
 };
 function decorate(){
@@ -133,12 +133,12 @@ var SVG=''
 var STEPS=[
  ["home",".hero","أهلًا في Mission Lab! هنا تتعلم الروبوتات والفضاء والذكاء الاصطناعي دون أن تشعر أنك تذاكر… تقريبًا 😅","Welcome to Mission Lab: robotics, space and AI without feeling like homework. Almost."],
  ["home",".area-cards","ثلاثة مسارات: روبوتات، ومدارات، وذكاء اصطناعي. اختر ما تريده، وعلى كل مسار عداد يريك كم أنهيت.","Three tracks, each with a progress bar so you can watch yourself win."],
- ["home",".quick","هذه اختصارات سريعة: NOVA، ووضع الاستماع، واختبار. مثل زر الطوارئ لكن للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
+ ["home",".quick","هذه اختصارات سريعة: نوفا، ووضع الاستماع، واختبار. مثل زر الطوارئ لكن للمذاكرة.","Shortcuts to NOVA, listen mode and the quiz. The emergency buttons of studying."],
  ["robotics","#boards","هنا الأردوينو والراسبيري باي حقًا. اضغط على أي رقم وسيخبرك ماذا يفعل هذا الجزء. لا خطر من الكهرباء 😄","Real Arduino and Raspberry Pi boards. Tap any number to learn that part. No shock risk."],
  ["robotics","#quiz-robotics","بعد الدروس جرّب الاختبار. وسأشجعك إن أخطأت… وسأشجعك أكثر إن أصبت.","After the lessons, take the quiz. I cheer for wrong answers too."],
  ["space","#orbits","محاكي المدارات: غيّر الارتفاع وشاهد ماذا يفعل القمر الصناعي. جرّب أن تجعله يسقط… لعبة فقط طبعًا.","The orbit simulator: change the altitude and watch the satellite react. Try to crash it. It's only a game."],
  ["ai","#aiLessons","الذكاء الاصطناعي في بايثون: عروض حية ترى فيها النموذج يتعلم أمامك.","AI in Python: live demos where you watch a model learn in front of you."],
- ["ai","#teacher","وهذه NOVA، معلّمتنا. اسألها أي شيء بالعربية أو الإنجليزية، ولن تملّ منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
+ ["ai","#teacher","وهذه نوفا، معلّمتنا. اسألها أي شيء بالعربية أو الإنجليزية، ولن تملّ منك.","And this is NOVA, the AI teacher. Ask in Arabic or English. She never gets tired of you."],
 ];
 var JOKES=[
  ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده backup! 😎","Why isn't the robot scared of exams? It has a backup."],

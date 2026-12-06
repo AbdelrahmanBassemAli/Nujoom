@@ -76,7 +76,7 @@ R("Ohm's law and resistors","robotics","Why an LED needs a resistor","لماذا
  ["Once an LED lights, its resistance drops sharply, so it would draw too much current and burn out.","تنخفض مقاومة الـLED بشدة بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
  ["With 5 volts and an LED that drops 2, you need 200 ohms. Use 220.","مع 5 فولت وLED يفقد 2، تحتاج 200 أوم. استخدم 220.","point"],
  ["Higher value, dimmer LED, safer circuit. When unsure, start at 330.","قيمة أكبر، إضاءة أخفت، ودائرة أكثر أمانًا. وإن لم تكن متأكدًا فابدأ بـ 330.","laugh"]]);
-R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: ٥ فتحات موصولة",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من ٥ فتحات موصول"]},[
+R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: 5 فتحات موصولة",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من 5 فتحات موصول"]},[
  ["A breadboard has holes connected by hidden metal strips.","لوحة التجارب فيها فتحات موصولة بشرائح معدنية مخفية.","point"],
  ["In the middle, each short column of five holes is connected together.","في المنتصف، كل عمود قصير من خمس فتحات موصول ببعضه.","happy"],
  ["No soldering, no tears. Breadboards are the best invention ever.","من غير لحام ومن غير عياط. البريدبورد أحسن اختراع.","laugh"]]);
@@ -112,8 +112,8 @@ R("Talking to chips: UART, I2C and SPI","robotics","I2C: one bus, many addresses
  ["I2C uses two shared wires: SDA for data and SCL for the clock.","الـI2C يستخدم سلكين مشتركين: SDA للبيانات وSCL للساعة.","point"],
  ["Every device gets an address, so many sensors can share one bus.","لكل جهاز عنوان، فتتشارك حساسات كثيرة ناقلًا واحدًا.","happy"],
  ["On the Uno it is A4 and A5. On the Pi, GPIO 2 and 3.","على الأونو هو A4 وA5. وعلى الباي GPIO 2 و3.","think"]]);
-R("Talking to chips: UART, I2C and SPI","robotics","SPI: four wires, fast","SPI: ٤ أسلاك وسريع",{k:"chain",nodes:[["🧠","MOSI",C.vi],["⚡","CLK",C.yl],["💾","SD card",C.cy],["🖼️","Display",C.pk]],tag:"4 wires = speed"},[
- ["SPI uses four wires, and it is faster. Think displays and SD cards.","الـSPI يستخدم ٤ أسلاك وهو أسرع. فكّر في الشاشات وبطاقات الذاكرة.","point"],
+R("Talking to chips: UART, I2C and SPI","robotics","SPI: four wires, fast","SPI: 4 أسلاك وسريع",{k:"chain",nodes:[["🧠","MOSI",C.vi],["⚡","CLK",C.yl],["💾","SD card",C.cy],["🖼️","Display",C.pk]],tag:"4 wires = speed"},[
+ ["SPI uses four wires, and it is faster. Think displays and SD cards.","الـSPI يستخدم 4 أسلاك وهو أسرع. فكّر في الشاشات وبطاقات الذاكرة.","point"],
  ["Rule of thumb: UART for modules, I2C for many slow sensors, SPI for speed.","قاعدة سريعة: UART للموديولز، I2C لحساسات كثيرة بطيئة، وSPI للسرعة.","think"],
  ["Four wires is my limit. Five and I am lost.","أربعة أسلاك على الأكثر. خمسة وأضيع.","laugh"]]);
 R("Motors and drivers","robotics","Why a pin can't drive a motor","لماذا لا يستطيع الطرف تشغيل محرك",{k:"bars",bars:[["Pin",.08,C.cy,"20mA"],["Motor",.9,C.pk,"500mA+"]],line:.12,tag:["power gap","فجوة القدرة"]},[
@@ -198,15 +198,15 @@ R("What is an orbit?","space","Why astronauts float","لماذا يطفو روا
  ["Gravity never switches off up there. It is still strong at the station's height.","الجاذبية لا تختفي هناك أبدًا. ما زالت قوية على ارتفاع المحطة.","think"],
  ["Astronauts float because they and the station fall together, in free fall.","يطفو رواد الفضاء لأنهم والمحطة يسقطون معًا، سقوطًا حرًا.","point"],
  ["So it is not zero gravity. It is the longest fall ever. No landing, though.","أي أنه ليس انعدام جاذبية. إنه أطول سقوط في التاريخ. دون هبوط.","laugh"]]);
-R("Kepler's three laws","space","Kepler 1: orbits are ellipses","كبلر ١: المدارات قطع ناقص",{k:"orbit",v:"kep1",rx:104,ry:60,e:.5,n:1,dur:9,er:18,labels:[[150,16,"Earth at one focus",12,C.yl]]},[
+R("Kepler's three laws","space","Kepler 1: orbits are ellipses","كبلر 1: المدارات قطع ناقص",{k:"orbit",v:"kep1",rx:104,ry:60,e:.5,n:1,dur:9,er:18,labels:[[150,16,"Earth at one focus",12,C.yl]]},[
  ["Kepler's first law: orbits are ellipses.","قانون كبلر الأول: المدارات قطع ناقص.","point"],
  ["And the Earth sits at one focus of the ellipse, not in the middle.","والأرض تقف في إحدى بؤرتي القطع، لا في المنتصف.","think"],
  ["Planets are not perfect circles. Nobody is perfect. Not even planets.","الكواكب ليست دوائر مثالية. لا أحد مثالي. حتى الكواكب.","laugh"]]);
-R("Kepler's three laws","space","Kepler 2: equal areas, equal times","كبلر ٢: مساحات متساوية في أزمنة متساوية",{k:"orbit",v:"kep2",rx:104,ry:60,e:.55,n:1,dur:9,er:16,wedge:true,labels:[[150,176,"equal areas",13,C.yl]]},[
+R("Kepler's three laws","space","Kepler 2: equal areas, equal times","كبلر 2: مساحات متساوية في أزمنة متساوية",{k:"orbit",v:"kep2",rx:104,ry:60,e:.55,n:1,dur:9,er:16,wedge:true,labels:[[150,176,"equal areas",13,C.yl]]},[
  ["A line from Earth to the satellite sweeps equal areas in equal times.","الخط من الأرض إلى القمر يمسح مساحات متساوية في أزمنة متساوية.","point"],
  ["So the satellite is fastest at perigee, the closest point, and slowest at apogee, the farthest.","فالقمر أسرع ما يكون عند الحضيض، أقرب نقطة، وأبطأ عند الأوج، أبعد نقطة.","wow"],
  ["Close to Earth it speeds up, like me near a pizza.","القرب من الأرض يسرّع، مثلي أمام البيتزا.","laugh"]]);
-R("Kepler's three laws","space","Kepler 3: the period law","كبلر ٣: قانون زمن الدورة",{k:"bars",bars:[["LEO",.15,C.cy,"1.5 h"],["GPS",.5,C.vi,"12 h"],["GEO",.95,C.or,"24 h"]],tag:["T = 2π √(a³/μ)","T = 2π √(a³/μ)"]},[
+R("Kepler's three laws","space","Kepler 3: the period law","كبلر 3: قانون زمن الدورة",{k:"bars",bars:[["LEO",.15,C.cy,"1.5 h"],["GPS",.5,C.vi,"12 h"],["GEO",.95,C.or,"24 h"]],tag:["T = 2π √(a³/μ)","T = 2π √(a³/μ)"]},[
  ["The period squared is proportional to the semi-major axis cubed.","مربع زمن الدورة يتناسب مع مكعب نصف المحور الأكبر.","point"],
  ["T equals two pi times the square root of a cubed over mu, where mu is 398,600 for Earth.","T تساوي 2 باي في جذر a تكعيب على mu، وmu للأرض 398,600.","think"],
  ["Higher orbit, longer lap. Simple, and it runs every GPS.","مدار أعلى، لفة أطول. بسيطة وبتشغّل كل GPS.","happy"]]);

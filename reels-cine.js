@@ -202,8 +202,8 @@ CN.sc.orbit=S=>{
   const p0=CN.pr(S,...orbPos(s,0,0,a1,0)),p1=CN.pr(S,...orbPos(s,0,PI,(a1+a2)/2,(a2-a1)/(a2+a1)));
   if(u>5.4&&u<7.2)fl(orbPos(s,0,0,a1,0),.9);
   if(u>11.4&&u<13.2)fl(orbPos(s,0,PI,(a1+a2)/2,(a2-a1)/(a2+a1)),.9);
-  CN.callout(S,p0[0],p0[1],rsL(["burn 1","دفعة ١"]),-34,26,"pk",u>5?1:.55);
-  CN.callout(S,p1[0],p1[1],rsL(["burn 2","دفعة ٢"]),30,-26,"pk",u>11?1:.55);
+  CN.callout(S,p0[0],p0[1],rsL(["burn 1","دفعة 1"]),-34,26,"pk",u>5?1:.55);
+  CN.callout(S,p1[0],p1[1],rsL(["burn 2","دفعة 2"]),30,-26,"pk",u>11?1:.55);
   CN.txt(S,rsL(["LOW ORBIT","مدار منخفض"]),-s.a*.8,s.a*.9,{sz:11,col:"cy",a:.8});CN.txt(S,rsL(["HIGH ORBIT","مدار عالٍ"]),s.a*1.1,-s.a*1.35,{sz:11,col:"vi",a:.8})}
  /* camera targets */
  const fx=focusXY[0],fy=focusXY[1];

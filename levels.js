@@ -53,6 +53,8 @@ try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
 try{if(typeof CSL!=="undefined")ADV.cubesat.forEach(l=>CSL.push(l))}catch(e){}
 try{if(typeof RVL!=="undefined")ADV.rover.forEach(l=>RVL.push(l))}catch(e){}
 const ADV_KEYS={};Object.values(ADV).flat().forEach(l=>ADV_KEYS[l.en.title]=1);
+/* university-level lessons that sit early in their track: label honestly */
+["From signal to position: the pseudorange solution","Centimetre GNSS: differential, RTK and PPP","Orbit determination: tracking a satellite from the ground","GNSS + inertial fusion and the Kalman filter at work"].forEach(k=>ADV_KEYS[k]=1);
 
 /* ---------- quiz: tag levels, add advanced questions ---------- */
 if(typeof QUIZ!=="undefined"){

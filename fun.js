@@ -34,25 +34,25 @@ function lvInfo(){const l=lvOf(S.xp),lo=40*(l-1)*(l-1),hi=40*l*l;return{l,lo,hi,
 /* ---------- badges ---------- */
 const B=[
  ["first","🚀","First Launch","أول انطلاقة","Finish your first lesson","أكمل أول درس"],
- ["hunter","📚","Lesson Hunter","صيّاد الدروس","Finish 10 lessons","أكمل ١٠ دروس"],
- ["machine","🧠","Knowledge Machine","ماكينة المعرفة","Finish 25 lessons","أكمل ٢٥ درس"],
+ ["hunter","📚","Lesson Hunter","صيّاد الدروس","Finish 10 lessons","أكمل 10 دروس"],
+ ["machine","🧠","Knowledge Machine","ماكينة المعرفة","Finish 25 lessons","أكمل 25 درس"],
  ["quiz1","🎯","Quiz Rookie","مبتدئ الاختبار","Finish a quiz","أكمل اختبار"],
  ["perfect","🏆","Flawless","علامة كاملة","Score full marks on a quiz","هات الدرجة النهائية في اختبار"],
- ["combo","🔥","On Fire","نار","Answer 5 in a row correctly","أجب عن ٥ أسئلة متتالية بشكل صحيح"],
- ["reel3","🎬","Reel Fan","محب الريلز","Watch 3 reels to the end","شاهد ٣ ريلز حتى النهاية"],
- ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شاهد ٢٠ ريلًا"],
- ["st3","📅","3-Day Streak","٣ أيام متتالية","Learn 3 days in a row","ذاكر ٣ أيام متتالية"],
- ["st7","🌟","Weekly Legend","أسطورة الأسبوع","Learn 7 days in a row","ذاكر ٧ أيام متتالية"],
+ ["combo","🔥","On Fire","نار","Answer 5 in a row correctly","أجب عن 5 أسئلة متتالية بشكل صحيح"],
+ ["reel3","🎬","Reel Fan","محب الريلز","Watch 3 reels to the end","شاهد 3 ريلز حتى النهاية"],
+ ["reel20","🍿","Binge Pilot","طيار الريلز","Watch 20 reels","شاهد 20 ريلًا"],
+ ["st3","📅","3-Day Streak","3 أيام متتالية","Learn 3 days in a row","ذاكر 3 أيام متتالية"],
+ ["st7","🌟","Weekly Legend","أسطورة الأسبوع","Learn 7 days in a row","ذاكر 7 أيام متتالية"],
  ["owl","🦉","Night Owl","بومة الليل","Learn after 10 PM","ذاكر بعد العاشرة ليلًا"],
  ["poly","🌍","Bilingual","ثنائي اللغة","Use both English and Arabic","استخدم الإنجليزي والعربي"],
- ["curious","💬","Curious Mind","عقل فضولي","Ask NOVA a question","اسأل NOVA سؤال"],
+ ["curious","💬","Curious Mind","عقل فضولي","Ask NOVA a question","اسأل نوفا سؤال"],
  ["explore","🧭","Explorer","مستكشف","Visit all four areas","زور الأقسام الأربعة"],
- ["lvl5","👑","Commander","القائد","Reach level 5","وصّل لمستوى ٥"],
+ ["lvl5","👑","Commander","القائد","Reach level 5","وصّل لمستوى 5"],
  ["lucky","🍀","Star Catcher","صائد النجوم","Catch a lucky star","امسك نجمة الحظ"],
  ["najm","✨","Najm's Friend","صديق نجم","Secret","سر"],
  ["konami","🕹","Hyperdrive","السرعة الفائقة","Secret","سر"],
  ["rocket","🛸","Liftoff!","انطلاق!","Secret","سر"],
- ["speed","⚡","Speed Demon","شيطان السرعة","Score 8+ in the Lightning Round","جيب ٨+ في الجولة السريعة"],
+ ["speed","⚡","Speed Demon","شيطان السرعة","Score 8+ in the Lightning Round","جيب 8+ في الجولة السريعة"],
  ["camp","🛰","Mission Commander","قائد المهمة","Finish Najm's mission","أكمل مهمة نجم"]
 ];
 const SECRET={najm:1,konami:1,rocket:1};
@@ -60,7 +60,7 @@ const bdef=id=>B.find(b=>b[0]===id);
 const bname=b=>isAr()?b[3]:b[2];
 
 /* ---------- daily missions ---------- */
-const QDEF=[["l",2,"📖","Finish 2 lessons","أكمل درسين"],["c",5,"✅","Get 5 quiz answers right","أجب عن ٥ أسئلة بشكل صحيح"],["r",3,"🎬","Watch 3 reels","شاهد ٣ ريلز"]];
+const QDEF=[["l",2,"📖","Finish 2 lessons","أكمل درسين"],["c",5,"✅","Get 5 quiz answers right","أجب عن 5 أسئلة بشكل صحيح"],["r",3,"🎬","Watch 3 reels","شاهد 3 ريلز"]];
 function dayRoll(){
  const t=today();
  if(S.q.d!==t)S.q={d:t,l:0,c:0,r:0,done:{},chest:0};
@@ -285,7 +285,7 @@ document.addEventListener("keydown",e=>{
  if(e.key.length===1){
   tbuf=(tbuf+e.key.toLowerCase()).slice(-4);
   if(tbuf==="najm"){tbuf="";setTimeout(()=>{unlock("najm");if(!RM.matches)confetti(innerWidth/2,innerHeight*.45,30,260)},400)}
-  else if(tbuf==="nova"){tbuf="";const c=centerOf();confetti(c.x,c.y,22,200);sfx("pop");note("✦",T("NOVA says hi!","NOVA تسلّم عليك!"),"")}
+  else if(tbuf==="nova"){tbuf="";const c=centerOf();confetti(c.x,c.y,22,200);sfx("pop");note("✦",T("NOVA says hi!","نوفا تسلّم عليك!"),"")}
  }
 });
 function warp(){
@@ -336,16 +336,16 @@ function luckyLoop(){
 /* ---------- chest ---------- */
 const FACTS=[
  ["A day on Venus is longer than its year.","اليوم على الزهرة أطول من سنتها."],
- ["The ISS circles Earth every ~90 minutes: about 16 sunrises a day.","تدور محطة الفضاء حول الأرض كل ٩٠ دقيقة تقريبًا: ١٦ شروقًا في اليوم."],
- ["The UAE's Hope probe reached Mars orbit in February 2021.","مسبار الأمل الإماراتي وصل لمدار المريخ في فبراير ٢٠٢١."],
- ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى ٤ أقمار على الأقل ليحدد مكانك والوقت."],
+ ["The ISS circles Earth every ~90 minutes: about 16 sunrises a day.","تدور محطة الفضاء حول الأرض كل 90 دقيقة تقريبًا: 16 شروقًا في اليوم."],
+ ["The UAE's Hope probe reached Mars orbit in February 2021.","مسبار الأمل الإماراتي وصل لمدار المريخ في فبراير 2021."],
+ ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى 4 أقمار على الأقل ليحدد مكانك والوقت."],
  ["Python is named after Monty Python, not the snake.","جاء اسم بايثون من فرقة Monty Python لا من الثعبان."],
- ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان فراشة حقيقية عالقة في مرحّل سنة ١٩٤٧."],
- ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك ١ أُطلق عام ١٩٥٧ وظل يصفّر حوالي ٣ أسابيع."],
- ["Sunlight takes about 8 minutes to reach Earth.","يستغرق ضوء الشمس نحو ٨ دقائق ليصل إلى الأرض."],
- ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب طول ضلعه ١٠ سم فقط."],
+ ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان فراشة حقيقية عالقة في مرحّل سنة 1947."],
+ ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك 1 أُطلق عام 1957 وظل يصفّر حوالي 3 أسابيع."],
+ ["Sunlight takes about 8 minutes to reach Earth.","يستغرق ضوء الشمس نحو 8 دقائق ليصل إلى الأرض."],
+ ["A 1U CubeSat is just a 10 cm cube.","القمر الصناعي 1U مكعب طول ضلعه 10 سم فقط."],
  ["A Raspberry Pi can run a full Linux desktop for the price of a snack dinner.","يشغّل الراسبيري باي سطح مكتب لينكس كاملًا بسعر رخيص جدًا."],
- ["An Arduino Uno runs at 16 MHz; your phone's clock is over 100 times faster.","يعمل الأردوينو أونو على ١٦ ميغاهرتز؛ وهاتفك أسرع منه بأكثر من ١٠٠ مرة."]
+ ["An Arduino Uno runs at 16 MHz; your phone's clock is over 100 times faster.","يعمل الأردوينو أونو على 16 ميغاهرتز؛ وهاتفك أسرع منه بأكثر من 100 مرة."]
 ];
 function openChest(){
  dayRoll();
@@ -464,7 +464,7 @@ function chestBtn(cls){
 function homeHTML(){
  const i=lvInfo(),st=streakNow();
  return '<div class="fh-top"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div class="fh-info"><small>'+esc(T("Your rank","رتبتك"))+'</small><h2>'+esc(lvName(i.l))+'</h2><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"متبقٍ "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div><div class="fh-stat"><b>'+FLAME+' '+st+'</b><small>'+esc(T("day streak","أيام متتالية"))+'</small></div></div>'
- +'<h3 class="fh-h">'+esc(T("Today's missions","مهام اليوم"))+'</h3><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
+ +'<h3 class="fh-h">'+esc(T("Today's missions","مهام اليوم"))+'</h3><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","10 أسئلة · 9 ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
  +'<button type="button" class="fun-trophy-btn" data-trophy="1">🏆 '+esc(T("Trophy room","غرفة الجوائز"))+' <small>'+Object.keys(S.badges).length+'/'+B.length+'</small></button>';
 }
 function mountHome(){
@@ -494,7 +494,7 @@ function panelHTML(){
  return '<button type="button" class="fm-x" aria-label="'+esc(T("Close","إغلاق"))+'">✕</button>'
  +'<div class="fp-head"><div class="fh-big" style="--p:'+i.p+'"><b>'+i.l+'</b></div><div><h3>'+esc(lvName(i.l))+'</h3><div class="xbar"><b style="width:'+i.p+'%"></b></div><p><bdi dir="ltr">'+S.xp+' XP</bdi> · '+esc(T((i.hi-S.xp)+" to level "+(i.l+1),"متبقٍ "+(i.hi-S.xp)+" للمستوى "+(i.l+1)))+'</p></div></div>'
  +'<div class="fp-streak"><div><b>'+FLAME+' '+st+'</b><small>'+esc(T("current streak","السلسلة الحالية"))+'</small></div><div class="wk">'+weekDots()+'</div><div><b>'+S.best+'</b><small>'+esc(T("best","أفضل"))+'</small></div></div>'
- +'<h4>'+esc(T("Today's missions","مهام اليوم"))+'</h4><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("in-panel")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","١٠ أسئلة · ٩ ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
+ +'<h4>'+esc(T("Today's missions","مهام اليوم"))+'</h4><ul class="fun-quests">'+questRows()+'</ul>'+chestBtn("in-panel")+'<button type="button" class="fun-lightning" data-lightning="1"><i>⚡</i><span><b>'+esc(T("Lightning Round","الجولة السريعة"))+'</b><small>'+esc(T("10 questions · 9 seconds each · beat your record","10 أسئلة · 9 ثوانٍ لكل سؤال · حطّم رقمك"))+'</small></span></button>'
  +'<h4>'+esc(T("Badges","الشارات"))+' <small>'+have+'/'+B.length+'</small></h4><div class="fp-badges">'
  +B.map(b=>{const on=!!S.badges[b[0]],hid=SECRET[b[0]]&&!on;
   return '<button type="button" class="bd'+(on?" on":"")+'" data-bd="'+b[0]+'" aria-label="'+esc(hid?T("Secret badge","شارة سرية"):bname(b)+": "+(isAr()?b[5]:b[4]))+'"><i>'+(hid?"❔":b[1])+'</i><span>'+esc(hid?"???":bname(b))+'</span></button>'}).join("")

@@ -136,7 +136,7 @@ const VIDEOS=[
  {id:"vid-u02",area:"uae",before:"uaeRoot",sub:"subVidU02",land:1,
   src:{en:"media/u02-msa-en.mp4",ar:"media/u02-msa-ar.mp4"},
   poster:{en:"media/u02-msa-en.jpg",ar:"media/u02-msa-ar.jpg"},
-  title:{en:"Watch: the Rashid rovers",ar:"شاهد: المستكشفان راشد"},
+  title:{en:"Watch: the Rashid rovers",ar:"شاهد: مركبتا راشد"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"vid-u03",area:"uae",before:"uaeRoot",sub:"subVidU03",land:1,
   src:{en:"media/u03-msa-en.mp4",ar:"media/u03-msa-ar.mp4"},
@@ -632,7 +632,7 @@ const VIDEOS=[
  {id:"vid-k03",area:"kphys",before:"kphysRoot",sub:"subVidK03",land:1,
   src:{en:"media/k03-kid-en.mp4",ar:"media/k03-kid-ar.mp4"},
   poster:{en:"media/k03-kid-en.jpg",ar:"media/k03-kid-ar.jpg"},
-  title:{en:"Watch: Gravity: the invisible pull",ar:"شاهد: الجاذبية: الشدّ الخفي"},
+  title:{en:"Watch: Gravity: the invisible pull",ar:"شاهد: الجاذبية: قوة الجذب الخفية"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
  {id:"vid-k04",area:"kphys",before:"kphysRoot",sub:"subVidK04",land:1,
   src:{en:"media/k04-kid-en.mp4",ar:"media/k04-kid-ar.mp4"},
@@ -720,7 +720,7 @@ if(typeof STR!=="undefined"){
  STR.en.subVidW08="Video: Forecasting space we...";STR.ar.subVidW08="فيديو: التنبؤ بطقس الفضاء";
  STR.en.subVidK01="Video: Counting to the stars";STR.ar.subVidK01="فيديو: نعدّ حتى النجوم";
  STR.en.subVidK02="Video: How big is space?";STR.ar.subVidK02="فيديو: ما أكبر الفضاء؟";
- STR.en.subVidK03="Video: Gravity: the invisib...";STR.ar.subVidK03="فيديو: الجاذبية: الشدّ الخفي";
+ STR.en.subVidK03="Video: Gravity: the invisib...";STR.ar.subVidK03="فيديو: الجاذبية: قوة الجذب الخفية";
  STR.en.subVidK04="Video: Weight on other worlds";STR.ar.subVidK04="فيديو: الوزن على عوالم أخرى";
  STR.en.subVidK05="Video: Speed, distance and...";STR.ar.subVidK05="فيديو: السرعة والمسافة والزمن";
  STR.en.subVidK06="Video: Light is fast, but n...";STR.ar.subVidK06="فيديو: الضوء سريع لكنه ليس...";
