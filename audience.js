@@ -9,6 +9,7 @@
 const KEY="nj-aud";
 window.audMode=function(){try{return localStorage.getItem(KEY)||"adult"}catch(e){return "adult"}};
 window.kidMode=function(){return audMode()==="kid"};
+window.kidTier=function(){try{return localStorage.getItem("nj-tier")||"explorer"}catch(e){return "explorer"}};
 window.setAudience=function(a){
   try{localStorage.setItem(KEY,a)}catch(e){}
   if(typeof applyLang==="function")applyLang();else paint();
@@ -19,6 +20,7 @@ function paint(){
   if(!k)return;
   k.classList.toggle("on",kidMode());f.classList.toggle("on",!kidMode());
   k.setAttribute("aria-pressed",String(kidMode()));f.setAttribute("aria-pressed",String(!kidMode()));
+  const tb=document.getElementById("tierSw");if(tb){tb.style.display=kidMode()?"inline-flex":"none";const adv=kidTier()==="advanced";tb.querySelector("#tierExp").classList.toggle("on",!adv);tb.querySelector("#tierAdv").classList.toggle("on",adv);tb.querySelector("#tierExp span").textContent=LANG==="ar"?"مستكشف":"Explorer";tb.querySelector("#tierAdv span").textContent=LANG==="ar"?"متقدم":"Advanced"}
   k.querySelector("span").textContent=LANG==="ar"?"أطفال":"Kids";
   f.querySelector("span").textContent=LANG==="ar"?"كبار":"Adults";
 }
@@ -30,6 +32,9 @@ function mount(){
   const AD_IC='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v5"/></svg>';
   w.innerHTML='<button type="button" id="lvlKid">'+KID_IC+' <span></span></button><button type="button" id="lvlFull">'+AD_IC+' <span></span></button>';
   l.after(w);
+  const tw=document.createElement("div");tw.className="lvl-sw";tw.id="tierSw";tw.style.display="none";tw.setAttribute("role","group");tw.setAttribute("aria-label","Kids tier");tw.innerHTML='<button type="button" id="tierExp"><span></span></button><button type="button" id="tierAdv"><span></span></button>';w.after(tw);
+  document.getElementById("tierExp").addEventListener("click",()=>{try{localStorage.setItem("nj-tier","explorer")}catch(e){}if(typeof applyLang==="function")applyLang();else paint()});
+  document.getElementById("tierAdv").addEventListener("click",()=>{try{localStorage.setItem("nj-tier","advanced")}catch(e){}if(typeof applyLang==="function")applyLang();else paint()});
   document.getElementById("lvlKid").addEventListener("click",()=>setAudience("kid"));
   document.getElementById("lvlFull").addEventListener("click",()=>setAudience("adult"));
   paint();

@@ -28,7 +28,8 @@ document.querySelectorAll(".areas button").forEach(b=>b.classList.toggle("on",b.
 function slug(s){return 'c-'+s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)}
 function accHTML(items,openIdx){
   return items.map((L,i)=>{
-    const _kid=(typeof window.kidMode==="function"&&window.kidMode()&&L.kid)?L.kid[LANG]:null;
+    const _adv=(typeof window.kidMode==="function"&&window.kidMode()&&window.kidTier&&kidTier()==="advanced"&&window.KIDADV&&KIDADV[L.en.title])?KIDADV[L.en.title][LANG]:null;
+    const _kid=_adv||((typeof window.kidMode==="function"&&window.kidMode()&&L.kid)?L.kid[LANG]:null);
     const d=_kid?{...L[LANG],..._kid}:L[LANG];
     return `<div class="lesson${i===openIdx?" open":""}${_kid?" kid":""}" id="${slug(L.en.title)}">
       <button type="button" aria-expanded="${i===openIdx}">
