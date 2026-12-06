@@ -7,7 +7,7 @@ tabBoards:"Boards",tabPython:"Python",tabTeacher:"AI Teacher",
 boardsTitle:"Tap a part to learn it",boardsHint:"Every numbered part of the board opens a short explanation: what it is, what it does, and one thing to remember.",
 pickPart:"Pick a numbered part on the board, or use the chips below.",
 whatIs:"What is it?",whatDoes:"What does it do?",remember:"Remember:",
-pyTitle:"Python, lesson by lesson",pyHint:"Short beginner lessons — made for classrooms and self-study. Open a lesson, read it, and try the code.",
+pyTitle:"Python and Arduino, lesson by lesson",pyHint:"Short beginner lessons — made for classrooms and self-study. Before you wire anything, read Power and safety rules at the top of Electronics essentials. Open a lesson, read it, and try the code.",
 teacherTitle:"Ask NOVA, your AI teacher",teacherHint:"Ask about the lesson you are reading, or anything in robotics, space or AI in Python — in English or Arabic — and get a teacher-style explanation.",
 placeholder:"Type your question…",send:"Ask",online:"Live AI teacher online",offline:"Offline mode — built-in teacher answers",
 thinking:"NOVA is thinking…",who:"NOVA",
@@ -18,7 +18,7 @@ tabBoards:"اللوحات",tabPython:"بايثون",tabTeacher:"المعلّم �
 boardsTitle:"اضغط على أي جزء لتتعرف عليه",boardsHint:"كل جزء مرقّم في اللوحة يفتح شرحًا قصيرًا: ما هو، وماذا يفعل، ومعلومة تتذكرها.",
 pickPart:"اختر جزءًا مرقّمًا على اللوحة، أو من الأزر تحت.",
 whatIs:"ما هو؟",whatDoes:"ماذا يفعل؟",remember:"افتكر:",
-pyTitle:"بايثون، درس ورا درس",pyHint:"دروس قصيرة للمبتدئين — مناسبة للفصول والتعلّم الذاتي. افتح الدرس واقرأه وجرّب الكود.",
+pyTitle:"بايثون وأردوينو، درس ورا درس",pyHint:"دروس قصيرة للمبتدئين — مناسبة للفصول والتعلّم الذاتي. قبل أن توصّل أي شيء، اقرأ «قواعد الكهرباء والأمان» في أول أساسيات الإلكترونيات. افتح الدرس واقرأه وجرّب الكود.",
 teacherTitle:"اسأل نوفا، معلّمك الذكي",teacherHint:"اسأل عن الدرس الذي تقرأه، أو عن أي شيء في الروبوتات أو الفضاء أو الذكاء الاصطناعي ببايثون، بالعربية أو بالإنجليزية، وستجد شرحًا بأسلوب المعلّم.",
 placeholder:"اكتب سؤالك…",send:"اسأل",online:"المعلّم الذكي متصل",offline:"وضع عدم الاتصال — إجابات مدمجة",
 thinking:"نوفا تفكّر…",who:"نوفا",
@@ -286,7 +286,26 @@ const LESSONS=[
  code:'from gpiozero import LED\nfrom time import sleep\n\nled = LED(17)\nwhile True:\n    led.on()\n    sleep(1)\n    led.off()\n    sleep(1)'},
 {en:{title:"Button input — reading the world",tag:"events",body:"Output is only half the story. A Button object reads a pin and can trigger functions when pressed — the start of every interactive robot.",cap:"No loop needed: when_pressed calls your function for you."},
  ar:{title:"مدخل الزر — قراءة العالم",tag:"الأحداث",body:"الإخراج نصف الحكاية فقط. كائن Button يقرأ الطرف وينفّذ دوال عند الضغط، وهذه بداية كل روبوت تفاعلي.",cap:"لا تحتاج إلى حلقة: when_pressed تنادي الدالة عنك."},
- code:'from gpiozero import LED, Button\n\nled = LED(17)\nbtn = Button(2)\nbtn.when_pressed = led.toggle\nprint("Press the button!")'}];
+ code:'from gpiozero import LED, Button\n\nled = LED(17)\nbtn = Button(2)\nbtn.when_pressed = led.toggle\nprint("Press the button!")'},
+{en:{title:"Arduino in 15 minutes: setup(), loop() and pins",tag:"C++ for the projects",body:"Four of the six projects run on an Arduino Uno, and Arduino code is C++, not Python. The ideas are the same, only the spelling changes. Every sketch has two parts: setup() runs once at power-up, and loop() runs again and again forever. In setup() you give each pin a job with pinMode(pin, OUTPUT), INPUT or INPUT_PULLUP. Then digitalWrite(pin, HIGH or LOW) switches an output, digitalRead(pin) reads a button, analogRead(pin) reads a sensor as a number from 0 to 1023, and analogWrite(pin, 0 to 255) dims an LED with PWM on the pins marked ~. Serial.begin(9600) and Serial.println(value) print to the Serial Monitor, your window into the program. delay(500) waits half a second, tone(pin, hertz, ms) plays a note on a buzzer, and pulseIn(pin, HIGH) times how long a pin stays HIGH, which is how the ultrasonic sensor measures its echo. map(value, 0, 1023, 0, 255) rescales one range into another, and constrain(value, 0, 255) clamps a number. Three differences from Python: every statement ends with a semicolon, blocks use curly braces instead of indentation, and every variable has a type, so int x = 5; where Python writes x = 5. To run a sketch, open the Arduino IDE, choose your board and port, and press Upload.",cap:"setup() runs once, loop() runs forever. C++ needs ; at the end and { } around blocks."},
+ ar:{title:"أردوينو في 15 دقيقة: setup() وloop() والأطراف",tag:"C++ للمشاريع",body:"أربعة من المشاريع الستة تعمل على أردوينو أونو، وكود أردوينو بلغة C++ وليس بايثون. الأفكار واحدة، والاختلاف في الكتابة فقط. كل سكتش له جزءان: setup() يعمل مرة واحدة عند التشغيل، وloop() يعمل مرارًا وتكرارًا بلا توقف. في setup() تحدد وظيفة كل طرف بالأمر pinMode(pin, OUTPUT) أو INPUT أو INPUT_PULLUP. بعدها digitalWrite(pin, HIGH أو LOW) يشغّل المخرج أو يطفئه، وdigitalRead(pin) يقرأ زرًا، وanalogRead(pin) يقرأ حساسًا كرقم من 0 إلى 1023، وanalogWrite(pin, من 0 إلى 255) يخفّت الـLED بتقنية PWM على الأطراف المعلّمة بعلامة ~. والأمران Serial.begin(9600) وSerial.println(value) يطبعان على Serial Monitor، وهو نافذتك لرؤية ما يحدث في البرنامج. delay(500) ينتظر نصف ثانية، وtone(pin, hertz, ms) يعزف نغمة على الزمّار، وpulseIn(pin, HIGH) يقيس المدة التي يبقى فيها الطرف HIGH، وبهذا يقيس حساس الموجات فوق الصوتية صداه. والأمر map(value, 0, 1023, 0, 255) يحوّل مدى إلى مدى آخر، وconstrain(value, 0, 255) يحصر الرقم داخل حدود. وهناك ثلاثة فروق عن بايثون: كل أمر ينتهي بفاصلة منقوطة، والكتل تُكتب بين أقواس معقوفة بدل المسافات البادئة، ولكل متغير نوع، فنكتب int x = 5; حيث تكتب بايثون x = 5. لتشغيل السكتش افتح Arduino IDE، واختر اللوحة والمنفذ، ثم اضغط Upload.",cap:"setup() مرة واحدة، وloop() للأبد. في C++ فاصلة منقوطة في نهاية الأمر وأقواس { } حول الكتل."},
+ code:`// The shape of every Arduino sketch: read a sensor, dim an LED
+const int LED_PIN = 9;       // a PWM pin (marked ~ on the board)
+const int SENSOR_PIN = A0;   // an analog input
+
+void setup() {               // runs once, at power-up
+  pinMode(LED_PIN, OUTPUT);  // choose the pin's job
+  Serial.begin(9600);        // open the Serial Monitor
+}
+
+void loop() {                // runs again and again, forever
+  int raw = analogRead(SENSOR_PIN);              // 0 to 1023
+  int level = map(raw, 0, 1023, 0, 255);         // rescale to 0..255
+  level = constrain(level, 0, 255);              // never leave the range
+  analogWrite(LED_PIN, level);                   // PWM dimming
+  Serial.println(raw);                           // print it on your computer
+  delay(100);                                    // wait 0.1 second
+}`}];
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function hi(code){
