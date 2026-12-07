@@ -11,6 +11,7 @@ let curArea="home";
 function setArea(a,noHash){
   if(!["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys","books"].includes(a))a="robotics";
 
+  if(["uae","mphys","wx","sdata","gnav"].includes(a)&&typeof window.kidMode==="function"&&window.kidMode())a="home";
   curArea=a;
   document.querySelectorAll(".area").forEach(x=>x.classList.toggle("on",x.id==="area-"+a));
   document.querySelectorAll(".areas button").forEach(b=>{const on=b.dataset.area===a;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
