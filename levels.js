@@ -156,6 +156,17 @@ if(typeof QUIZ!=="undefined"){
   {l:"a",en:{q:"In a cost map, a steep rocky cell gets…",o:["A low cost","A high or forbidden cost","Deleted","A bonus"]},ar:{q:"في خريطة التكلفة، الخلية المائلة المليئة بالصخور تأخذ…",o:["تكلفة قليلة","تكلفة عالية أو ممنوعة","تُمسح","مكافأة"]},a:1},
   {l:"a",en:{q:"An RTG's main advantage over solar is…",o:["It is lighter","Steady power day and night, immune to dust","It is cheaper","It needs no shielding"]},ar:{q:"ميزة الـRTG الأساسية عن الشمسي هي…",o:["أخف","طاقة ثابتة ليلًا ونهارًا ولا يؤثر فيها الغبار","أرخص","لا يحتاج إلى تدريع"]},a:1}]};
   Object.keys(AQ).forEach(a=>{if(QUIZ[a])AQ[a].forEach(q=>QUIZ[a].push(q))});
+  /* Answer index lives on q.a. Some tracks (gnav and the adult tracks) wrote it inside en/ar, so normalise it first. */
+  Object.keys(QUIZ).forEach(a=>{(QUIZ[a]||[]).forEach(q=>{if(q&&q.a===undefined&&q.en&&q.en.a!==undefined)q.a=q.en.a})});
+  /* Deterministic option shuffle: many older questions list the right answer first. Rotates options by a fixed amount per question, EN and AR together, skipping options like "all of the above" that depend on position. */
+  Object.keys(QUIZ).forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{
+    if(!q||q._sh||!q.en||!q.ar||!q.en.o||!q.ar.o||q.en.o.length!==q.ar.o.length)return;q._sh=1;
+    const n=q.en.o.length;if(n<2||typeof q.a!=="number")return;
+    if(q.en.o.concat(q.ar.o).some(x=>/all of the above|none of the above|both|كل ما سبق|جميع ما|كلاهما|الاثنان/i.test(x)))return;
+    const r=(i*3+a.length)%n;if(!r)return;
+    const rot=o=>o.map((_,k)=>o[(k-r+n)%n]);
+    q.en.o=rot(q.en.o);q.ar.o=rot(q.ar.o);q.a=(q.a+r)%n;
+  })});
 }
 
 /* ---------- level picking ---------- */
