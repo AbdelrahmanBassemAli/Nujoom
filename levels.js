@@ -115,6 +115,11 @@ try{if(typeof CONCEPTS!=="undefined"){
   const mv=names.map(n=>CONCEPTS.find(x=>x.en.title===n)).filter(Boolean);
   const ki=CONCEPTS.findIndex(x=>/^Kepler/.test(x.en.title));
   if(ki>=0&&mv.length===3){mv.forEach(x=>CONCEPTS.splice(CONCEPTS.indexOf(x),1));CONCEPTS.splice(ki+1,0,...mv)}
+  /* one logical path through Space: orbits, orbit maths, the satellite, radio, navigation, then applications and the wider world */
+  {const order=["What is an orbit?","Kepler's three laws","The six orbital elements","Eccentricity: how stretched an orbit is","The four types of orbit by eccentricity","Orbital mechanics math: vis-viva and delta-v","Hohmann transfer and delta-v","Hohmann transfers, step by step","Rockets and the rocket equation","Anatomy of a satellite","Attitude control (ADCS)","Radio links and frequency bands","Ground stations and Doppler","Link budgets: will your signal arrive?","GNSS constellations and accuracy","Relativity inside your phone","Navigation for robots and spacecraft","Earth observation and remote sensing","Space weather and radiation","Space debris and safety","The UAE in space"];
+   const pick=order.map(t=>CONCEPTS.find(y=>y.en.title===t)).filter(Boolean);
+   const rest=CONCEPTS.filter(y=>pick.indexOf(y)<0);
+   CONCEPTS.length=0;pick.concat(rest).forEach(y=>CONCEPTS.push(y))}
   {const mp=CONCEPTS.findIndex(x=>/^Mini-project/.test(x.en.title));if(mp>=0)CONCEPTS.push(CONCEPTS.splice(mp,1)[0])}
   CONCEPTS.forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k});
 }}catch(e){}
