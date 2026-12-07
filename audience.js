@@ -12,11 +12,11 @@ window.kidMode=function(){return audMode()==="kid"};
 window.kidTier=function(){try{return localStorage.getItem("nj-tier")||"explorer"}catch(e){return "explorer"}};
 window.setAudience=function(a){
   try{localStorage.setItem(KEY,a)}catch(e){}
-  try{if(a==="kid"&&["uae","mphys","wx","sdata","gnav","orbmech"].includes(curArea))setArea("home")}catch(e){}
+  try{if(a==="kid"&&["uae","mphys","wx","sdata","gnav","ctrlest","orbmech"].includes(curArea))setArea("home")}catch(e){}
   if(typeof applyLang==="function")applyLang();else paint();
 };
 function paint(){
-  try{if(kidMode()&&["uae","mphys","wx","sdata","gnav","orbmech"].includes(curArea))setArea("home")}catch(e){}
+  try{if(kidMode()&&["uae","mphys","wx","sdata","gnav","ctrlest","orbmech"].includes(curArea))setArea("home")}catch(e){}
   document.body.classList.toggle("kid-on",kidMode());
   const k=document.getElementById("lvlKid"),f=document.getElementById("lvlFull");
   if(!k)return;

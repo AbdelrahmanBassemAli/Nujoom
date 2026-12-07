@@ -7,7 +7,7 @@ const area=()=>(typeof curArea!=="undefined"?curArea:"home");
 const clip=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n)+"...":s};
 
 /* ---------- section names ---------- */
-const SEC={home:"Home",robotics:"Robotics",space:"Orbits & Space",ai:"AI in Python",cubesat:"CubeSat",rover:"Rovers",rsense:"Remote sensing",astro:"Astronomy",speng:"Space engineering",uae:"UAE in space",mphys:"Math & physics for space",wx:"Space weather & radiation",sdata:"Space data with Python",gnav:"Navigation & GNSS",orbmech:"Orbital Mechanics",kphys:"Kids: number & force",books:"Library"};
+const SEC={home:"Home",robotics:"Robotics",space:"Orbits & Space",ai:"AI in Python",cubesat:"CubeSat",rover:"Rovers",rsense:"Remote sensing",astro:"Astronomy",speng:"Space engineering",uae:"UAE in space",mphys:"Math & physics for space",wx:"Space weather & radiation",sdata:"Space data with Python",gnav:"Navigation & GNSS",ctrlest:"Control & Estimation",orbmech:"Orbital Mechanics",kphys:"Kids: number & force",books:"Library"};
 
 /* ---------- current-lesson text for NOVA ---------- */
 function lessonEl(){
@@ -164,7 +164,7 @@ function capBars(){$$(".vid-wrap video").forEach(capBar);$$(".vid-wrap video").f
 const GR=[
  {k:"home",en:"Home",ar:"الرئيسية",m:["home"]},
  {k:"rob",en:"Robotics & Engineering",ar:"الروبوتات والهندسة",m:["robotics","rover","cubesat","speng"]},
- {k:"spc",en:"Space & Earth",ar:"الفضاء والأرض",m:["space","astro","rsense","wx","gnav","orbmech","uae"]},
+ {k:"spc",en:"Space & Earth",ar:"الفضاء والأرض",m:["space","astro","rsense","wx","gnav","ctrlest","orbmech","uae"]},
  {k:"aid",en:"AI, Data & Math",ar:"الذكاء والبيانات والرياضيات",m:["ai","sdata","mphys"]},
  {k:"kid",en:"Kids",ar:"الأطفال",m:["kphys"]},
  {k:"lib",en:"Library",ar:"المكتبة",m:["books"]}];

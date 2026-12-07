@@ -19,12 +19,13 @@ const TRACKS={
   wx:{en:"Space Weather & Radiation",lessons:0},
   sdata:{en:"Space Data with Python",lessons:0},
   gnav:{en:"Navigation & GNSS",lessons:0},
+  ctrlest:{en:"Control & Estimation",lessons:0},
   orbmech:{en:"Orbital Mechanics",lessons:0},
 
   kphys:{en:"Number & Force Lab",lessons:0}
 };
 
-const TRACK_AR={robotics:"الروبوتات",space:"المدارات والفضاء",ai:"الذكاء الاصطناعي ببايثون",cubesat:"تصميم الكيوبسات",rover:"المركبات الجوالة",rsense:"الاستشعار عن بعد",astro:"علم الفلك",speng:"هندسة الفضاء",uae:"الفضاء في الإمارات",mphys:"رياضيات وفيزياء الفضاء",wx:"طقس الفضاء والإشعاع",sdata:"بيانات الفضاء ببايثون",gnav:"الملاحة وGNSS",orbmech:"ميكانيكا المدارات",kphys:"معمل الأرقام والقوى"};
+const TRACK_AR={robotics:"الروبوتات",space:"المدارات والفضاء",ai:"الذكاء الاصطناعي ببايثون",cubesat:"تصميم الكيوبسات",rover:"المركبات الجوالة",rsense:"الاستشعار عن بعد",astro:"علم الفلك",speng:"هندسة الفضاء",uae:"الفضاء في الإمارات",mphys:"رياضيات وفيزياء الفضاء",wx:"طقس الفضاء والإشعاع",sdata:"بيانات الفضاء ببايثون",gnav:"الملاحة وGNSS",ctrlest:"التحكم والتقدير",orbmech:"ميكانيكا المدارات",kphys:"معمل الأرقام والقوى"};
 /* the founder's handwritten signature, light ink on the certificate background (JPEG, 465x370) */
 const SIG_B64="";
 /* the Nujoom nova logo on the certificate background (#0a1534, JPEG, 512x512) */
@@ -164,7 +165,7 @@ function stats(a){
 }
 
 function refresh(){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","ctrlest","orbmech","kphys"].forEach(a=>{
 
     const p=$("#cert-"+a);if(!p)return;
     const s=stats(a),btn=$(".cert-go",p),hint=$(".cert-hint",p);
@@ -243,7 +244,7 @@ async function shareCert(a,name,btn){
 window.NJCERT_SHARE={shareCanvas};
 
 function mount(){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys"].forEach(a=>{
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","ctrlest","orbmech","kphys"].forEach(a=>{
 
     const area=$("#area-"+a);if(!area||$("#cert-"+a))return;
     const sec=document.createElement("section");

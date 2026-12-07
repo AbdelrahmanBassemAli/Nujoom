@@ -1,7 +1,7 @@
 /* My Learning: progress per lab, lesson history, certificates placeholder, achievements. localStorage only. */
 (function(){
 "use strict";
-var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",kphys:"#ffd479",mphys:"#56e4ff",wx:"#ff9d5c",sdata:"#8bd450",gnav:"#8ad0ff",orbmech:"#ffb347"};
+var D=document,LABS=["robotics","ai","space","cubesat","rover","books"],HC={robotics:"#56e4ff",ai:"#ffb23d",space:"#ac8bff",cubesat:"#5ef0b8",rover:"#ff7a5c",books:"#c28bff",kphys:"#ffd479",mphys:"#56e4ff",wx:"#ff9d5c",sdata:"#8bd450",gnav:"#8ad0ff",ctrlest:"#ff7ad9",orbmech:"#ffb347"};
 
 var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9L6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>';
 function ar(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return false}}
@@ -10,9 +10,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function done(){try{var d=JSON.parse(localStorage.getItem("lab-done")||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
 function title(k){var b=D.querySelector('.l-done[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"]');if(!b)return k;var l=b.closest(".lesson");if(!l)return k;
  var h=l.querySelector("h3,h4,summary,.l-t,.l-title,b");var t=h?h.textContent.trim():"";return t&&t.length<90?t:k}
-var CN={robotics:["Robotics","الروبوتات"],space:["Orbits & Space","المدارات والفضاء"],ai:["AI in Python","الذكاء الاصطناعي ببايثون"],cubesat:["CubeSat Design","تصميم الكيوبسات"],rover:["Planetary Rovers","المركبات الجوالة"],rsense:["Remote Sensing","الاستشعار عن بعد"],astro:["Astronomy","علم الفلك"],speng:["Space Engineering","هندسة الفضاء"],uae:["Space in the UAE","الفضاء في الإمارات"],mphys:["Space Math & Physics","رياضيات وفيزياء الفضاء"],wx:["Space Weather","طقس الفضاء"],sdata:["Space Data with Python","بيانات الفضاء ببايثون"],gnav:["Navigation & GNSS","الملاحة وGNSS"],orbmech:["Orbital Mechanics","ميكانيكا المدارات"],kphys:["Number & Force Lab","معمل الأرقام والقوى"]};
+var CN={robotics:["Robotics","الروبوتات"],space:["Orbits & Space","المدارات والفضاء"],ai:["AI in Python","الذكاء الاصطناعي ببايثون"],cubesat:["CubeSat Design","تصميم الكيوبسات"],rover:["Planetary Rovers","المركبات الجوالة"],rsense:["Remote Sensing","الاستشعار عن بعد"],astro:["Astronomy","علم الفلك"],speng:["Space Engineering","هندسة الفضاء"],uae:["Space in the UAE","الفضاء في الإمارات"],mphys:["Space Math & Physics","رياضيات وفيزياء الفضاء"],wx:["Space Weather","طقس الفضاء"],sdata:["Space Data with Python","بيانات الفضاء ببايثون"],gnav:["Navigation & GNSS","الملاحة وGNSS"],ctrlest:["Control & Estimation","التحكم والتقدير"],orbmech:["Orbital Mechanics","ميكانيكا المدارات"],kphys:["Number & Force Lab","معمل الأرقام والقوى"]};
 function courses(kid){
- var list=kid?["robotics","space","ai","cubesat","rover","rsense","astro","speng","kphys"]:["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys"],rows="",certs="",nok=0;
+ var list=kid?["robotics","space","ai","cubesat","rover","rsense","astro","speng","kphys"]:["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","ctrlest","orbmech","kphys"],rows="",certs="",nok=0;
  list.forEach(function(a){var p=window.njPaths?njPaths.prog(a):{done:0,total:0},pc=p.total?Math.round(100*p.done/p.total):0,ok=p.total>0&&p.done>=p.total,nm=ar()?CN[a][1]:CN[a][0];
   rows+='<a class="ln-crs" href="#'+a+'" data-ln-go="'+a+'"><b>'+esc(nm)+'</b><small><bdi dir="ltr">'+p.done+'/'+p.total+'</bdi></small><i class="ln-bar" aria-hidden="true"><s style="width:'+pc+'%"></s></i></a>';
   if(ok){nok++;certs+='<a class="ln-crs ok" href="#'+a+'" data-ln-go="'+a+'" data-cert="'+a+'"><b>🏅 '+esc(nm)+'</b><small>'+T("Open to download","افتح للتنزيل")+'</small></a>'}});

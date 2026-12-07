@@ -1,2 +1,6 @@
 
 body.kid-on .areas button[data-area="orbmech"],body.kid-on #bnav button[data-k="orbmech"]{display:none}
+.ce-ck{display:inline-flex;align-items:center;gap:6px;margin:2px 10px;font-size:13px}
+
+body.kid-on .areas button[data-area="ctrlest"],body.kid-on #bnav button[data-k="ctrlest"]{display:none}
+body.kid-on .areas button[data-area="ctrlest"],body.kid-on #bnav button[data-k="ctrlest"]{display:none}
