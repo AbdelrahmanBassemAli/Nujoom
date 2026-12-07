@@ -9,9 +9,9 @@ Object.assign(STR.ar,{subtitle:"الروبوتكس، المدارات والفض
 
 let curArea="home";
 function setArea(a,noHash){
-  if(!["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys","books"].includes(a))a="robotics";
+  if(!["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys","books"].includes(a))a="robotics";
 
-  if(["uae","mphys","wx","sdata","gnav"].includes(a)&&typeof window.kidMode==="function"&&window.kidMode())a="home";
+  if(["uae","mphys","wx","sdata","gnav","orbmech"].includes(a)&&typeof window.kidMode==="function"&&window.kidMode())a="home";
   curArea=a;
   document.querySelectorAll(".area").forEach(x=>x.classList.toggle("on",x.id==="area-"+a));
   document.querySelectorAll(".areas button").forEach(b=>{const on=b.dataset.area===a;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on))});
@@ -20,7 +20,7 @@ function setArea(a,noHash){
   window.dispatchEvent(new Event("areachange"));
 }
 document.querySelectorAll(".areas button").forEach(b=>b.addEventListener("click",()=>setArea(b.dataset.area)));
-{const h=(location.hash||"").slice(1);if(["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys","books"].includes(h))curArea=h}
+{const h=(location.hash||"").slice(1);if(["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys","books"].includes(h))curArea=h}
 
 document.querySelectorAll(".area").forEach(x=>x.classList.toggle("on",x.id==="area-"+curArea));
 document.querySelectorAll(".areas button").forEach(b=>b.classList.toggle("on",b.dataset.area===curArea));
@@ -32,7 +32,7 @@ function accHTML(items,openIdx){
     const _adv=(typeof window.kidMode==="function"&&window.kidMode()&&window.kidTier&&kidTier()==="advanced"&&window.KIDADV&&KIDADV[L.en.title])?KIDADV[L.en.title][LANG]:null;
     const _kid=_adv||((typeof window.kidMode==="function"&&window.kidMode()&&L.kid)?L.kid[LANG]:null);
     const d=_kid?{...L[LANG],..._kid}:L[LANG];
-    return `<div class="lesson${i===openIdx?" open":""}${_kid?" kid":""}" id="${slug(L.en.title)}">
+    return `<div class="lesson${i===openIdx?" open":""}${_kid?" kid":""}" id="${slug(L.en.title)}"${L.lv?` data-level="${L.lv}"`:""}>
       <button type="button" aria-expanded="${i===openIdx}">
         <span class="l-num">${i+1}</span>
         <span><span class="l-title">${d.title}</span><span class="l-tag">${d.tag||""}</span></span>

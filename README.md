@@ -5,7 +5,7 @@ The first product of **Nujoom Space Engineers**: a bilingual (English and Arabic
 
 - 70 written articles that explain each topic simply, in English and Arabic
 - 66 narrated video lessons, each in English and Arabic (132 videos)
-- Four tracks: Orbits and Space, Robotics, Python, AI in Python
+- Advanced adult track: Orbital Mechanics (more on the way). Four tracks: Orbits and Space, Robotics, Python, AI in Python
 - Interactive orbit and GNSS simulators, real Arduino and Raspberry Pi boards, quizzes
 - NOVA, an AI teacher that answers in English and Arabic
 - Najm (نجم, "star"), the lab's mascot guide

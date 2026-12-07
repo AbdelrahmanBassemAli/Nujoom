@@ -375,7 +375,7 @@ function openChest(){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function lightning(){
  if(typeof QUIZ==="undefined")return;
- const P=[];["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
+ const P=[];["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","kphys"].forEach(a=>(QUIZ[a]||[]).forEach(q=>P.push(q)));
 
  if(P.length<4)return;
  const Q=shuffle(P).slice(0,10),DUR=9000;

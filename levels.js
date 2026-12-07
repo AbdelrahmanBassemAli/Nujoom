@@ -132,7 +132,7 @@ const ADV_KEYS={};Object.values(ADV).flat().forEach(l=>ADV_KEYS[l.en.title]=1);
 
 /* ---------- quiz: tag levels, add advanced questions ---------- */
 if(typeof QUIZ!=="undefined"){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
 
   const AQ={
   robotics:[
@@ -159,7 +159,7 @@ if(typeof QUIZ!=="undefined"){
 }
 
 /* ---------- level picking ---------- */
-const TRACKS=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav"];
+const TRACKS=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech"];
 
 const current=()=>{try{return localStorage.getItem("lab-level")||"all"}catch(e){return "all"}};
 window.LEVELS={
