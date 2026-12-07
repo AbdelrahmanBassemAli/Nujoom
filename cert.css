@@ -5,3 +5,6 @@
 .cert-go:disabled{opacity:.45;cursor:not-allowed}
 .cert-latin{margin:10px 0 0;font-size:12.5px}
 html[data-theme="light"] .cert-name{background:#f6f9ff;color:#16213c}
+.cert-share{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #56e4ff88;background:#56e4ff1a;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.cert-share:disabled{opacity:.45;cursor:not-allowed}
+.cert-row{flex-wrap:wrap;gap:8px}

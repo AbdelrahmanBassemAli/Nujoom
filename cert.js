@@ -147,12 +147,12 @@ if(typeof STR!=="undefined"){
     certTitle:"Track certificate",certNamePh:"Your name (Arabic or Latin letters)",
     certBtn:"Download certificate (PDF)",certLocked:"Finish all {n} lessons to unlock ({d} done)",
     certReady:"Track complete! Add your name and download your certificate.",
-    certLatin:"Arabic and Latin names both work on the certificate."});
+    certLatin:"Arabic and Latin names both work on the certificate.",certShare:"Share your certificate"});
   Object.assign(STR.ar,{
     certTitle:"شهادة إتمام المسار",certNamePh:"اسمك (بحروف عربية أو لاتينية)",
     certBtn:"حمّل الشهادة (PDF)",certLocked:"أكمل كل الدروس ({n}) لتفتح الشهادة (أنجزتَ {d})",
     certReady:"اكتمل المسار! اكتب اسمك وحمّل شهادتك.",
-    certLatin:"تعمل الشهادة بالاسم العربي أو اللاتيني."});
+    certLatin:"تعمل الشهادة بالاسم العربي أو اللاتيني.",certShare:"شارك شهادتك"});
 }
 
 function stats(a){
@@ -168,7 +168,7 @@ function refresh(){
     const p=$("#cert-"+a);if(!p)return;
     const s=stats(a),btn=$(".cert-go",p),hint=$(".cert-hint",p);
     const ok=s.total>0&&s.done>=s.total;
-    btn.disabled=!ok;
+    btn.disabled=!ok;const sh=$(".cert-share",p);if(sh)sh.disabled=!ok;
     hint.textContent=ok?t("certReady"):t("certLocked").replace("{n}",s.total).replace("{d}",s.done);
   });
 }
@@ -191,6 +191,56 @@ function textToJpeg(text,o){
 }
 const nameToJpeg=n=>textToJpeg(n);
 
+/* Share image: 1200x630 PNG card drawn with the browser's own text shaping (Arabic joins, RTL). Web Share with a file where supported, else download. */
+function shareCanvas(o){
+  return new Promise(res=>{
+    const W=1200,H=630,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d"),ar=o.ar;
+    g.fillStyle="#0a1534";g.fillRect(0,0,W,H);
+    let seed=7;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff);
+    for(let i=0;i<110;i++){g.globalAlpha=.2+rnd()*.5;g.fillStyle=rnd()>.5?"#fff":"#cfe6ff";g.beginPath();g.arc(rnd()*W,rnd()*H,rnd()*1.5+.4,0,7);g.fill()}
+    g.globalAlpha=1;
+    g.strokeStyle="#56e4ff";g.lineWidth=5;g.strokeRect(22,22,W-44,H-44);
+    g.strokeStyle="#ac8bff";g.lineWidth=2;g.strokeRect(36,36,W-72,H-72);
+    const FF="system-ui,'Segoe UI',Tahoma,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif";
+    const line=(txt,y,font,col,ls)=>{g.font=font+" "+FF;g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.direction=/[\u0590-\u08FF]/.test(txt)?"rtl":"ltr";try{g.letterSpacing=ls||"0px"}catch(e){}g.fillText(txt,W/2,y,W-160);try{g.letterSpacing="0px"}catch(e){}};
+    const finish=()=>{
+      line("NUJOOM",178,"700 34px","#ffd479","10px");
+      line(ar?"شهادة إتمام":"Certificate of Completion",240,"800 58px","#ffffff");
+      line(ar?"تشهد نجوم بأن":"Nujoom certifies that",296,"500 28px","#9fb0e0");
+      let nm=o.name,sz=76;g.font="800 "+sz+"px "+FF;while(g.measureText(nm).width>W-200&&sz>34){sz-=4;g.font="800 "+sz+"px "+FF}
+      line(nm,376,"800 "+sz+"px","#ffd479");
+      line(ar?("أتمّ مسار «"+o.trackAr+"»"):("completed the "+o.track+" path"),450,"600 36px","#eaf0ff");
+      line(o.date,492,"500 26px","#9fb0e0");
+      line("abdelrahmanbassemali.github.io/Nujoom",540,"600 24px","#56e4ff");
+      line(ar?"مشروع تعليمي مستقل. شهادة إتمام وليست مؤهلًا معتمدًا.":"An independent learning project. A completion certificate, not an accredited qualification.",574,"500 18px","#7f90c4");
+      if(cv.toBlob)cv.toBlob(b=>res(b),"image/png");else res(null);
+    };
+    const im=new Image();im.onload=()=>{g.drawImage(im,W/2-62,40,124,124);finish()};im.onerror=finish;
+    im.src="data:image/jpeg;base64,"+LOGO_B64;
+  });
+}
+async function shareCert(a,name,btn){
+  const ar=typeof LANG!=="undefined"&&LANG==="ar";
+  btn.disabled=true;
+  try{
+    const when=new Date();
+    const blob=await shareCanvas({ar,name,track:TRACKS[a].en,trackAr:TRACK_AR[a],
+      date:ar?when.toLocaleDateString("ar-AE-u-nu-latn",{year:"numeric",month:"long",day:"numeric"}):when.toLocaleDateString("en-GB",{year:"numeric",month:"long",day:"numeric"})});
+    if(!blob)return;
+    const fname="nujoom-"+a+"-certificate.png",file=new File([blob],fname,{type:"image/png"});
+    const text=ar?("أتممت مسار "+TRACK_AR[a]+" في مختبر مهام نجوم!"):("I completed the "+TRACKS[a].en+" path in the Nujoom Mission Lab!");
+    const url="https://abdelrahmanbassemali.github.io/Nujoom/";
+    let shared=false;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:"Nujoom",text:text,url:url});shared=true}catch(err){if(err&&err.name==="AbortError")return}
+    }
+    if(!shared){
+      const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=fname;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    }
+  }catch(e){}finally{btn.disabled=stats(a).done<stats(a).total}
+}
+window.NJCERT_SHARE={shareCanvas};
+
 function mount(){
   ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys"].forEach(a=>{
 
@@ -200,12 +250,17 @@ function mount(){
     sec.innerHTML='<h2>🏅 '+t("certTitle")+'</h2>'+
       '<p class="hint cert-hint"></p>'+
       '<div class="cert-row"><input type="text" class="cert-name" maxlength="60" dir="auto" placeholder="'+t("certNamePh")+'">'+
-      '<button type="button" class="primary cert-go" disabled>🏅 '+t("certBtn")+'</button></div>'+
+      '<button type="button" class="primary cert-go" disabled>🏅 '+t("certBtn")+'</button>'+
+      '<button type="button" class="cert-share" disabled>📤 '+t("certShare")+'</button></div>'+
       '<p class="hint cert-latin">'+t("certLatin")+'</p>';
     area.appendChild(sec);
     const inp=$(".cert-name",sec);
     inp.value=localStorage.getItem("lab-cert-name")||"";
     inp.addEventListener("input",()=>localStorage.setItem("lab-cert-name",inp.value.trim()));
+    $(".cert-share",sec).addEventListener("click",()=>{
+      const arUI=typeof LANG!=="undefined"&&LANG==="ar";
+      shareCert(a,inp.value.trim()||(arUI?"خريج مختبر المهام":"Mission Lab Graduate"),$(".cert-share",sec));
+    });
     $(".cert-go",sec).addEventListener("click",()=>{
       const arUI=typeof LANG!=="undefined"&&LANG==="ar";
       const name=(inp.value.trim()||(arUI?"خريج مختبر المهام":"Mission Lab Graduate"));
@@ -243,7 +298,7 @@ new MutationObserver(()=>{/* retranslate static labels on language switch */
   $$(".cert-panel").forEach(p=>{
     $("h2",p).textContent="🏅 "+t("certTitle");
     $(".cert-name",p).placeholder=t("certNamePh");
-    $(".cert-go",p).textContent="🏅 "+t("certBtn");
+    $(".cert-go",p).textContent="🏅 "+t("certBtn");const sb=$(".cert-share",p);if(sb)sb.textContent="📤 "+t("certShare");
     $(".cert-latin",p).textContent=t("certLatin");
   });
   refresh();
