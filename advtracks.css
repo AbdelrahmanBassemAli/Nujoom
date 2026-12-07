@@ -4,3 +4,6 @@ body.kid-on .areas button[data-area="orbmech"],body.kid-on #bnav button[data-k="
 
 body.kid-on .areas button[data-area="ctrlest"],body.kid-on #bnav button[data-k="ctrlest"]{display:none}
 body.kid-on .areas button[data-area="ctrlest"],body.kid-on #bnav button[data-k="ctrlest"]{display:none}
+
+body.kid-on .areas button[data-area="satml"],body.kid-on #bnav button[data-k="satml"]{display:none}
+body.kid-on .areas button[data-area="satml"],body.kid-on #bnav button[data-k="satml"]{display:none}

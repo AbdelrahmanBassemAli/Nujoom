@@ -81,7 +81,7 @@ Object.assign(STR.ar,{
 /* ---------- small helpers ---------- */
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","ctrlest","orbmech","kphys","books"];
+const AREAS=["home","robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","satml","ctrlest","orbmech","kphys","books"];
 
 const IC={
  home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
@@ -96,6 +96,7 @@ const IC={
  mphys:'<path d="M17 4H7l6 8-6 8h10"/><path d="M3 21c3-7 7-11 18-13" stroke-dasharray="2 3"/>',
  orbmech:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
  ctrlest:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+ satml:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
  gnav:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
  sdata:'<path d="M4 20v-7M9 20V9M14 20v-10M19 20v-5"/><circle cx="19" cy="6" r="1.6"/><path d="M17.4 7.4L9 11" stroke-dasharray="1 2"/>',
  wx:'<circle cx="9" cy="10" r="4"/><path d="M9 2v2M9 16v2M1 10h2M15 10h2M3.3 4.3l1.4 1.4M13.3 13.3l1.4 1.4M14.7 4.3l-1.4 1.4M4.7 13.3l-1.4 1.4"/><circle cx="18" cy="18" r="2.4"/><path d="M14.5 17a5 5 0 0 1 7 1M15.5 20.5a3 3 0 0 1 5-1"/>',
@@ -194,9 +195,9 @@ function renderHome(){
   let lastHTML=`<p class="muted">${t("contNone")}</p>`;
   if(last){const el=document.getElementById(last.id);if(el){const ti=$(".l-title",el).textContent;lastHTML=`<button type="button" class="cont-btn" data-go="${last.area}" data-id="${last.id}"><i>${ICON[last.area]}</i><span>${ti}</span><em>→</em></button>`}}
   const kidH=typeof kidMode==="function"&&kidMode();
-  const cards=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].concat(kidH?["kphys"]:["mphys","wx","sdata","gnav","ctrlest","orbmech"]).map(a=>{
+  const cards=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].concat(kidH?["kphys"]:["mphys","wx","sdata","gnav","satml","ctrlest","orbmech"]).map(a=>{
     const key=a[0].toUpperCase()+a.slice(1);
-    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:a==="astro"?ASTRO_IMG:a==="speng"?SPENG_IMG:a==="mphys"?MPHYS_IMG:a==="wx"?WX_IMG:a==="sdata"?SDATA_IMG:a==="gnav"?GNAV_IMG:(window.ADV_IMG&&window.ADV_IMG[a])?window.ADV_IMG[a]:(window.ADV_IMG&&window.ADV_IMG[a])?window.ADV_IMG[a]:a==="kphys"?KPHYS_IMG:a==="uae"?UAE_IMG:NEURAL;
+    const media=AREA_PHOTO[a]?`<img src="${PHOTOS[AREA_PHOTO[a]].src}" alt="" loading="lazy">`:a==="rover"?ROVER_IMG:a==="rsense"?RS_IMG:a==="astro"?ASTRO_IMG:a==="speng"?SPENG_IMG:a==="mphys"?MPHYS_IMG:a==="wx"?WX_IMG:a==="sdata"?SDATA_IMG:a==="gnav"?GNAV_IMG:(window.ADV_IMG&&window.ADV_IMG[a])?window.ADV_IMG[a]:(window.ADV_IMG&&window.ADV_IMG[a])?window.ADV_IMG[a]:(window.ADV_IMG&&window.ADV_IMG[a])?window.ADV_IMG[a]:a==="kphys"?KPHYS_IMG:a==="uae"?UAE_IMG:NEURAL;
 
     const q=store.get("lab-quiz",{})[a];
     return `<article class="area-card ac-${a}" data-go="${a}" tabindex="0" role="link">
@@ -320,6 +321,7 @@ const SUB={
  wx:[["#wxLab","subLabW"],["#wxLessons","subLessons",1],["#quiz-wx","subQuiz"]],
  orbmech:[["#oLab","subLabOrbmech"],["#oLessons","subLessons",1],["#quiz-orbmech","subQuiz"]],
  ctrlest:[["#xLab","subLabCtrlest"],["#xLessons","subLessons",1],["#quiz-ctrlest","subQuiz"]],
+ satml:[["#yLab","subLabSatml"],["#yLessons","subLessons",1],["#quiz-satml","subQuiz"]],
  gnav:[["#gnLab","subLabG"],["#gnLessons","subLessons",1],["#quiz-gnav","subQuiz"]],
  sdata:[["#sdLab","subLabD"],["#sdLessons","subLessons",1],["#quiz-sdata","subQuiz"]],
 
@@ -340,8 +342,8 @@ function renderSubnav(){
 }
 /* bottom nav (mobile) */
 function renderBnav(){
-  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["speng","areaSpeng"],["uae","areaUae"],["mphys","areaMphys"],["wx","areaWx"],["sdata","areaSdata"],["gnav","areaGnav"],["ctrlest","areaCtrlest"],["orbmech","areaOrbmech"],["kphys","areaKphys"],["books","navBooks"],["nova","navNova"]];
-  $("#bnav").innerHTML=items.filter(([k])=>{const kd=typeof kidMode==="function"&&kidMode();return k==="mphys"||k==="wx"||k==="sdata"||k==="gnav"||k==="orbmech"||k==="ctrlest"?!kd:k==="kphys"?kd:k==="uae"?!kd:true}).map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
+  const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["speng","areaSpeng"],["uae","areaUae"],["mphys","areaMphys"],["wx","areaWx"],["sdata","areaSdata"],["gnav","areaGnav"],["satml","areaSatml"],["ctrlest","areaCtrlest"],["orbmech","areaOrbmech"],["kphys","areaKphys"],["books","navBooks"],["nova","navNova"]];
+  $("#bnav").innerHTML=items.filter(([k])=>{const kd=typeof kidMode==="function"&&kidMode();return k==="mphys"||k==="wx"||k==="sdata"||k==="gnav"||k==="orbmech"||k==="ctrlest"||k==="satml"?!kd:k==="kphys"?kd:k==="uae"?!kd:true}).map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
 
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }
