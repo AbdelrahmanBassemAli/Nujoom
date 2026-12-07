@@ -121,6 +121,8 @@ try{if(typeof CONCEPTS!=="undefined"){
   {const mp=CONCEPTS.findIndex(x=>/^Mini-project/.test(x.en.title));if(mp>=0)CONCEPTS.push(CONCEPTS.splice(mp,1)[0])}
   CONCEPTS.forEach(l=>{const k=window.KID3&&window.KID3[l.en.title];if(k&&!l.kid)l.kid=k});
 }}catch(e){}
+/* course order: tools and method first, applications last */
+try{[["RSL",["What is remote sensing?","Sensors and platforms","The four resolutions","Bands and false-colour images","NDVI and other indices","Reading a satellite image","Getting real satellite data","What remote sensing is used for"]],["ASTL",["Mapping the night sky","Telescopes: how we see farther","The Sun, our star","The Moon and eclipses","The planets of the solar system","The lives of stars","Galaxies and the Milky Way","The expanding universe"]]].forEach(([n,o])=>{const A=(n==="RSL"&&typeof RSL!=="undefined")?RSL:(n==="ASTL"&&typeof ASTL!=="undefined")?ASTL:null;if(!A)return;const pk=o.map(t=>A.find(y=>y.en&&y.en.title===t)).filter(Boolean);const rest=A.filter(y=>pk.indexOf(y)<0);A.length=0;pk.concat(rest).forEach(y=>A.push(y))})}catch(e){}
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
 try{if(typeof CSL!=="undefined")ADV.cubesat.forEach(l=>CSL.push(l))}catch(e){}
 try{if(typeof RVL!=="undefined")ADV.rover.forEach(l=>RVL.push(l))}catch(e){}
