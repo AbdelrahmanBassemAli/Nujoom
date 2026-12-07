@@ -35,7 +35,7 @@ function card(p,open){
  var kd=kid(),st=pathStat(p),on=chosen()===p.id;
  var steps=st.steps.map(function(s,i){var pc=s.total?Math.round(100*s.done/s.total):0;
   return '<li class="pt-step'+(s.ok?' ok':'')+(st.next&&st.next.a===s.a?' now':'')+'"><span class="pt-n">'+(s.ok?'✓':(i+1))+'</span><a href="#'+s.a+'" data-go="'+s.a+'"><b>'+esc(nm(s.a,kd))+'</b><small><bdi dir="ltr">'+s.done+'/'+s.total+'</bdi> '+esc(T("lessons","دروس"))+'</small></a><i class="pt-bar" aria-hidden="true"><s style="width:'+pc+'%"></s></i></li>'}).join("");
- var btn=st.complete?'<span class="pt-done">🎓 '+esc(T("Path complete! Get your certificates in each course.","أنهيت المسار! احصل على شهاداتك داخل كل دورة."))+'</span>':
+ var btn=st.complete?'<span class="pt-done">🎓 '+esc(T("Path complete! Badge earned. Get your certificates in each course.","أنهيت المسار! كسبت شارته. احصل على شهاداتك داخل كل دورة."))+'</span>':
   '<button type="button" class="primary pt-go" data-go="'+(st.next?st.next.a:p.steps[0])+'" data-pick="'+p.id+'">'+esc(st.done?T("Continue: ","تابع: "):T("Start: ","ابدأ: "))+esc(nm(st.next?st.next.a:p.steps[0],kd))+'</button>';
  return '<article class="pt-card'+(on?' mine':'')+'" style="--c:'+(on?'#ffd479':'#56e4ff')+'"><button type="button" class="pt-top" data-open="'+p.id+'" aria-expanded="'+(!!open)+'"><i class="pt-ic" aria-hidden="true">'+p.ic+'</i><span><b>'+esc(ar()?p.ar:p.en)+(on?' <em>'+esc(T("my path","مساري"))+'</em>':'')+'</b><small>'+esc(ar()?p.da:p.de)+'</small></span><span class="pt-pct"><bdi dir="ltr">'+st.pct+'%</bdi></span></button>'+
   '<div class="pt-body"'+(open?'':' hidden')+'><p class="pt-meta">'+esc(T(p.steps.length+" courses · about "+p.w,p.steps.length+" دورات · نحو "+p.wa))+'</p><ol class="pt-steps">'+steps+'</ol>'+btn+'</div></article>';
@@ -59,7 +59,10 @@ function mount(){
  }
  paint();
 }
-function paint(){var p=D.getElementById("pathsHome");if(p){p.dir=ar()?"rtl":"ltr";p.innerHTML=html()}}
+var BADGE={maker:"pt-maker",engineer:"pt-engineer",observer:"pt-observer",uae:"pt-uae",ai:"pt-ai",physics:"pt-physics",kexp:"pt-kexp",kbuild:"pt-kbuild",kdata:"pt-kdata"};
+function award(){var F=window.__fun;if(!F||!F.unlock)return;var have=F.state().badges||{};
+ PATHS.forEach(function(p){var id=BADGE[p.id];if(id&&!have[id]&&pathStat(p).complete)F.unlock(id)})}
+function paint(){award();var p=D.getElementById("pathsHome");if(p){p.dir=ar()?"rtl":"ltr";p.innerHTML=html()}}
 (window.EXT_RENDER=window.EXT_RENDER||[]).push(function(){setTimeout(mount,40)});
 D.addEventListener("DOMContentLoaded",function(){setTimeout(mount,150)});
 var hr0=D.getElementById("homeRoot");if(hr0)new MutationObserver(function(){if(hr0.querySelector(".hero")&&!D.getElementById("pathsHome"))setTimeout(mount,40)}).observe(hr0,{childList:true});

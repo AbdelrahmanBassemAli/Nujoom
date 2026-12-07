@@ -53,7 +53,16 @@ const B=[
  ["konami","🕹","Hyperdrive","السرعة الفائقة","Secret","سر"],
  ["rocket","🛸","Liftoff!","انطلاق!","Secret","سر"],
  ["speed","⚡","Speed Demon","شيطان السرعة","Score 8+ in the Lightning Round","جيب 8+ في الجولة السريعة"],
- ["camp","🛰","Mission Commander","قائد المهمة","Finish Najm's mission","أكمل مهمة نجم"]
+ ["camp","🛰","Mission Commander","قائد المهمة","Finish Najm's mission","أكمل مهمة نجم"],
+ ["pt-maker","🤖","Path: Robot maker","مسار: صانع الروبوتات","Finish every course in the Robot maker path","أنهِ كل دورات مسار صانع الروبوتات"],
+ ["pt-engineer","🚀","Path: Space engineer","مسار: مهندس فضاء","Finish every course in the Space engineer path","أنهِ كل دورات مسار مهندس الفضاء"],
+ ["pt-observer","🌍","Path: Earth observer","مسار: راصد الأرض","Finish every course in the Earth observer path","أنهِ كل دورات مسار راصد الأرض"],
+ ["pt-uae","🇦🇪","Path: UAE space story","مسار: قصة الفضاء الإماراتية","Finish every course in the UAE space story path","أنهِ كل دورات مسار قصة الفضاء الإماراتية"],
+ ["pt-ai","🧠","Path: AI and data","مسار: الذكاء الاصطناعي والبيانات","Finish every course in the AI and data path","أنهِ كل دورات مسار الذكاء الاصطناعي والبيانات"],
+ ["pt-physics","📐","Path: Math and physics","مسار: الرياضيات والفيزياء","Finish every course in the Math and physics path","أنهِ كل دورات مسار الرياضيات والفيزياء"],
+ ["pt-kexp","🧑‍🚀","Path: Little astronaut","مسار: رائد الفضاء الصغير","Finish every course in the Little astronaut path","أنهِ كل دورات مسار رائد الفضاء الصغير"],
+ ["pt-kbuild","🛠️","Path: Young builder","مسار: البنّاء الصغير","Finish every course in the Young builder path","أنهِ كل دورات مسار البنّاء الصغير"],
+ ["pt-kdata","🔭","Path: Sky detective","مسار: محقق السماء","Finish every course in the Sky detective path","أنهِ كل دورات مسار محقق السماء"]
 ];
 const SECRET={najm:1,konami:1,rocket:1};
 const bdef=id=>B.find(b=>b[0]===id);

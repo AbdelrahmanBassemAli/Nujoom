@@ -23,6 +23,11 @@ const TRACKS={
   kphys:{en:"Number & Force Lab",lessons:0}
 };
 
+const TRACK_AR={robotics:"الروبوتات",space:"المدارات والفضاء",ai:"الذكاء الاصطناعي ببايثون",cubesat:"تصميم الكيوبسات",rover:"المركبات الجوالة",rsense:"الاستشعار عن بعد",astro:"علم الفلك",speng:"هندسة الفضاء",uae:"الفضاء في الإمارات",mphys:"رياضيات وفيزياء الفضاء",wx:"طقس الفضاء والإشعاع",sdata:"بيانات الفضاء ببايثون",gnav:"الملاحة وGNSS",kphys:"معمل الأرقام والقوى"};
+/* the founder's handwritten signature, cleaned to dark ink on the page tint (JPEG, 465x370) */
+const SIG_B64="";
+function sigImg(){const bin=atob(SIG_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{w:465,h:370,jpeg:u}}
+
 function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
 function winAnsi(s){ /* keep only WinAnsi-safe printable Latin */
   return s.replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7E\xA0-\xFF]/g,"?");
@@ -30,8 +35,9 @@ function winAnsi(s){ /* keep only WinAnsi-safe printable Latin */
 
 function buildCertPDF(o){
   const W=842,H=595; /* A4 landscape */
-  const img=o.nameImg||null;
-  const name=img?"":winAnsi(o.name),track=winAnsi(o.track),date=winAnsi(o.date);
+  const IM=o.imgs||{};           /* canvas-shaped text lines (Arabic) and the signature photo */
+  const imKeys=Object.keys(IM);
+  const name=IM.name?"":winAnsi(o.name),track=winAnsi(o.track),date=winAnsi(o.date);
   const lessons=o.lessons;
   let c="";
   const T=s=>{c+=s+"\n"};
@@ -42,6 +48,13 @@ function buildCertPDF(o){
     T(`${(x-r*K).toFixed(1)} ${(y+r).toFixed(1)} ${(x-r).toFixed(1)} ${(y+r*K).toFixed(1)} ${(x-r).toFixed(1)} ${y.toFixed(1)} c`);
     T(`${(x-r).toFixed(1)} ${(y-r*K).toFixed(1)} ${(x-r*K).toFixed(1)} ${(y-r).toFixed(1)} ${x.toFixed(1)} ${(y-r).toFixed(1)} c`);
     T(`${(x+r*K).toFixed(1)} ${(y-r).toFixed(1)} ${(x+r).toFixed(1)} ${(y-r*K).toFixed(1)} ${(x+r).toFixed(1)} ${y.toFixed(1)} c ${op}`);
+  };
+  /* place an image scaled into a maxW x maxH box; anchor "c" centred on x, "l" left edge at x, "r" right edge at x; y = bottom of box */
+  const put=(key,x,y,maxW,maxH,anchor)=>{
+    const im=IM[key],sc=Math.min(maxW/im.w,maxH/im.h),iw=im.w*sc,ih=im.h*sc;
+    const x0=anchor==="l"?x:anchor==="r"?x-iw:x-iw/2;
+    T("q "+iw.toFixed(1)+" 0 0 "+ih.toFixed(1)+" "+x0.toFixed(1)+" "+(y+(maxH-ih)/2).toFixed(1)+" cm /Im"+(imKeys.indexOf(key)+1)+" Do Q");
+    return iw;
   };
   /* colors: navy #16213c, gold #9a6b10, cyan #0888b8, muted #4d5d85 */
   T("0.96 0.97 1 rg 0 0 "+W+" "+H+" re f");                       /* page tint */
@@ -57,44 +70,52 @@ function buildCertPDF(o){
     const x=(W-w)/2;
     T("BT /"+font+" "+size+" Tf "+spacing+" Tc "+(color||"0.086 0.129 0.235")+" rg 1 0 0 1 "+x.toFixed(1)+" "+y+" Tm ("+pdfEsc(text)+") Tj ET");
   };
-  cx(522,"F2",11,"NUJOOM  SPACE  ENGINEERS","0.604 0.42 0.063",2.5);
-  cx(418,"F1",34,"Certificate of Completion");
-  cx(390,"F3",13,"This certifies that","0.298 0.361 0.522");
+  cx(522,"F2",11,"N U J O O M","0.604 0.42 0.063",2.5);
+  if(IM.title)put("title",W/2,408,520,44,"c"); else cx(418,"F1",34,"Certificate of Completion");
+  if(IM.certifies)put("certifies",W/2,384,300,24,"c"); else cx(390,"F3",13,"This certifies that","0.298 0.361 0.522");
   let nw;
-  if(img){ /* name drawn as an image: fit into 520 x 54 pt box, centred on y=340 */
-    const sc=Math.min(520/img.w,54/img.h),iw=img.w*sc,ih=img.h*sc;
-    T("q "+iw.toFixed(1)+" 0 0 "+ih.toFixed(1)+" "+((W-iw)/2).toFixed(1)+" "+(333).toFixed(1)+" cm /Im1 Do Q");
-    nw=Math.max(iw,160);
+  if(IM.name){ /* name drawn as an image: fit into 520 x 54 pt box, centred on y=340 */
+    nw=Math.max(put("name",W/2,333,520,54,"c"),160);
   }else{
     cx(340,"F1",40,name);
     nw=[...name].reduce((a,ch)=>a+(ch===" "?0.28:0.55),0)*40;
   }
   T("0.604 0.42 0.063 RG 1.2 w "+((W-nw)/2).toFixed(1)+" 322 m "+((W+nw)/2).toFixed(1)+" 322 l S");
-  cx(285,"F2",14,"has completed the "+track+" track of Nujoom Mission Lab","0.086 0.129 0.235");
-  cx(262,"F3",12,lessons+" lessons, English and Arabic","0.298 0.361 0.522");
-  /* footer: date + signature */
-  T("BT /F2 12 Tf 0.298 0.361 0.522 rg 1 0 0 1 70 90 Tm ("+pdfEsc(date)+") Tj ET");
-  /* signature block: script-style rendering until a scanned signature image replaces the Tj below */
-  T("BT /F4 20 Tf 0.086 0.129 0.235 rg 1 0 0 1 622 110 Tm ("+pdfEsc("Abdelrahman Bassem")+") Tj ET"); /* swap for an image XObject when the signature image arrives */
-  T("0.086 0.129 0.235 RG 1 w 620 100 m 772 100 l S");
-  T("BT /F2 11 Tf 0.086 0.129 0.235 rg 1 0 0 1 640 84 Tm (Abdelrahman Bassem) Tj ET");
-  T("BT /F3 10 Tf 0.298 0.361 0.522 rg 1 0 0 1 640 70 Tm (Founder, Nujoom Space Engineers) Tj ET");
+  if(IM.body)put("body",W/2,274,640,30,"c"); else cx(285,"F2",14,"has completed the "+track+" track of Nujoom Mission Lab","0.086 0.129 0.235");
+  if(IM.count)put("count",W/2,252,300,22,"c"); else cx(262,"F3",12,lessons+" lessons, English and Arabic","0.298 0.361 0.522");
+  /* footer: date (left), seal (centre), signature (right) */
+  if(IM.date)put("date",70,84,170,22,"l"); else T("BT /F2 12 Tf 0.298 0.361 0.522 rg 1 0 0 1 70 90 Tm ("+pdfEsc(date)+") Tj ET");
+  T("0.298 0.361 0.522 RG 0.8 w 70 80 m 220 80 l S");
+  /* seal: gold double ring with NUJOOM */
+  T("q 0.604 0.42 0.063 RG 1.6 w"); circle(421,118,36,"S"); T("Q");
+  T("q 0.604 0.42 0.063 RG 0.7 w"); circle(421,118,31,"S"); T("Q");
+  T("q 0.031 0.533 0.722 rg"); circle(421,126,5,"f"); T("Q");
+  T("BT /F1 9 Tf 1.5 Tc 0.604 0.42 0.063 rg 1 0 0 1 401 108 Tm (NUJOOM) Tj ET");
+  T("BT /F2 6 Tf 1 Tc 0.604 0.42 0.063 rg 1 0 0 1 400 98 Tm (MISSION LAB) Tj ET");
+  /* signature */
+  if(IM.sig)put("sig",696,99,200,72,"c");
+  else T("BT /F4 22 Tf 0.086 0.129 0.235 rg 1 0 0 1 626 104 Tm ("+pdfEsc("Abdelrahman Bassem Ali")+") Tj ET");
+  T("0.086 0.129 0.235 RG 1 w 596 98 m 796 98 l S");
+  const ctr=(x,y,font,size,text,color)=>{const w=[...text].reduce((a,ch)=>a+(ch===" "?0.28:/[iljtf.,:;'!]/.test(ch)?0.28:/[MW@]/.test(ch)?0.95:0.55),0)*size;
+    T("BT /"+font+" "+size+" Tf "+color+" rg 1 0 0 1 "+(x-w/2).toFixed(1)+" "+y+" Tm ("+pdfEsc(text)+") Tj ET")};
+  ctr(696,84,"F2",11,"Abdelrahman Bassem Ali","0.086 0.129 0.235");
+  if(IM.role)put("role",696,64,150,16,"c"); else ctr(696,70,"F3",10,"Founder, Nujoom","0.298 0.361 0.522");
+  if(IM.note)put("note",W/2,44,560,14,"c"); else cx(48,"F3",8,"Issued by Nujoom, an independent learning project. A completion certificate, not an accredited qualification.","0.298 0.361 0.522");
   cx(58,"F2",9,"abdelrahmanbassemali.github.io/Nujoom","0.604 0.42 0.063");
 
   const objs=[];
   objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
   objs[2]="<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
-  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >>"+(img?" /XObject << /Im1 9 0 R >>":"")+" >> /Contents 4 0 R >>";
+  objs[3]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R >>"+(imKeys.length?" /XObject << "+imKeys.map((k,n)=>"/Im"+(n+1)+" "+(9+n)+" 0 R").join(" ")+" >>":"")+" >> /Contents 4 0 R >>";
   objs[4]="<< /Length "+c.length+" >>\nstream\n"+c+"endstream";
   objs[5]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
   objs[6]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
   objs[7]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>";
   objs[8]="<< /Type /Font /Subtype /Type1 /BaseFont /ZapfChancery /Encoding /WinAnsiEncoding >>";
-  if(img){
+  imKeys.forEach((k,n)=>{const img=IM[k];
     let bin="";for(let i=0;i<img.jpeg.length;i++)bin+=String.fromCharCode(img.jpeg[i]);
-    objs[9]="<< /Type /XObject /Subtype /Image /Width "+img.w+" /Height "+img.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.jpeg.length+" >>\nstream\n"+bin+"\nendstream";
-  }
-  const N=img?9:8;
+    objs[9+n]="<< /Type /XObject /Subtype /Image /Width "+img.w+" /Height "+img.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+img.jpeg.length+" >>\nstream\n"+bin+"\nendstream";});
+  const N=8+imKeys.length;
   let out="%PDF-1.4\n";
   const off=[0];
   for(let i=1;i<=N;i++){off[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
@@ -145,21 +166,23 @@ function refresh(){
   });
 }
 
-/* Draw a name with the browser's own text shaping (Arabic joins, right-to-left) and return a JPEG on the page tint. */
-function nameToJpeg(name){
-  const sz=96,pad=24,cv=document.createElement("canvas"),g=cv.getContext("2d");
-  const font="700 "+sz+"px system-ui,'Segoe UI',Tahoma,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif";
-  g.font=font;g.direction=/[\u0590-\u08FF]/.test(name)?"rtl":"ltr";
-  const w=Math.min(2400,Math.ceil(g.measureText(name).width)+pad*2),h=sz+pad*2;
+/* Draw text with the browser's own shaping (Arabic joins, right-to-left) and return a JPEG on the page tint. */
+function textToJpeg(text,o){
+  o=o||{};const sz=o.size||96,pad=Math.round(sz/4),cv=document.createElement("canvas"),g=cv.getContext("2d");
+  const font=(o.weight||700)+" "+sz+"px system-ui,'Segoe UI',Tahoma,'Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif";
+  const dir=/[\u0590-\u08FF]/.test(text)?"rtl":"ltr";
+  g.font=font;g.direction=dir;
+  const w=Math.min(3600,Math.ceil(g.measureText(text).width)+pad*2),h=sz+pad*2;
   cv.width=w;cv.height=h;
   g.fillStyle="#f5f7ff";g.fillRect(0,0,w,h);
-  g.font=font;g.direction=/[\u0590-\u08FF]/.test(name)?"rtl":"ltr";
-  g.fillStyle="#16213c";g.textBaseline="middle";g.textAlign="center";
-  g.fillText(name,w/2,h/2+4,w-pad);
+  g.font=font;g.direction=dir;
+  g.fillStyle=o.color||"#16213c";g.textBaseline="middle";g.textAlign="center";
+  g.fillText(text,w/2,h/2+Math.round(sz/24),w-pad);
   const b64=cv.toDataURL("image/jpeg",0.95).split(",")[1],bin=atob(b64),u=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   return {w,h,jpeg:u};
 }
+const nameToJpeg=n=>textToJpeg(n);
 
 function mount(){
   ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","kphys"].forEach(a=>{
@@ -177,11 +200,24 @@ function mount(){
     inp.value=localStorage.getItem("lab-cert-name")||"";
     inp.addEventListener("input",()=>localStorage.setItem("lab-cert-name",inp.value.trim()));
     $(".cert-go",sec).addEventListener("click",()=>{
-      const name=(inp.value.trim()||"Mission Lab Graduate");
+      const arUI=typeof LANG!=="undefined"&&LANG==="ar";
+      const name=(inp.value.trim()||(arUI?"خريج مختبر المهام":"Mission Lab Graduate"));
       const s=stats(a);
-      const nameImg=/[^\x20-\x7E\xA0-\xFF]/.test(name)?nameToJpeg(name):null;
-      const bytes=buildCertPDF({name,nameImg,track:TRACKS[a].en,lessons:s.total,
-        date:new Date().toLocaleDateString("en-GB",{year:"numeric",month:"long",day:"numeric"})});
+      const imgs={sig:sigImg()};
+      if(/[^\x20-\x7E\xA0-\xFF]/.test(name))imgs.name=textToJpeg(name);
+      const when=new Date();
+      if(arUI){
+        const C=(t,o)=>textToJpeg(t,Object.assign({size:64,weight:600,color:"#16213c"},o));
+        imgs.title=C("شهادة إتمام",{size:96,weight:800});
+        imgs.certifies=C("تشهد نجوم بأن",{color:"#4d5d85",weight:500});
+        imgs.body=C("أتمّ مسار «"+TRACK_AR[a]+"» في مختبر مهام نجوم");
+        imgs.count=C(s.total+" درسًا بالعربية والإنجليزية",{color:"#4d5d85",weight:500});
+        imgs.date=C(when.toLocaleDateString("ar-AE-u-nu-latn",{year:"numeric",month:"long",day:"numeric"}),{color:"#4d5d85"});
+        imgs.role=C("المؤسس، نجوم",{color:"#4d5d85",weight:500});
+        imgs.note=C("صادرة عن نجوم، مشروع تعليمي مستقل. شهادة إتمام وليست مؤهلًا معتمدًا.",{size:48,color:"#4d5d85",weight:500});
+      }
+      const bytes=buildCertPDF({name,imgs,track:TRACKS[a].en,lessons:s.total,
+        date:when.toLocaleDateString("en-GB",{year:"numeric",month:"long",day:"numeric"})});
       const blob=new Blob([bytes],{type:"application/pdf"});
       const u=URL.createObjectURL(blob);
       const link=document.createElement("a");
