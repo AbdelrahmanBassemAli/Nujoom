@@ -3,7 +3,10 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "54";
+const VIDEO_V = "55";
+/* Videos and posters are served from the separate nujoom-media Pages site (keeps this repo small). Set MEDIA_BASE="" to use local media/ again. */
+const MEDIA_BASE = "https://abdelrahmanbassemali.github.io/nujoom-media/";
+const mu = s => MEDIA_BASE + s.replace(/^media\//,"");
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
@@ -960,7 +963,7 @@ function mount(v){
  const q="?v="+VIDEO_V;
  const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
-  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l]}${q}" data-src="${kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l]}${q}"></video></div>
+  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${mu(kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mu(kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  lazyVid(sec);fillText(sec,v);
 }
