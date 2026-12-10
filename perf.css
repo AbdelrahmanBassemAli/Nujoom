@@ -14,3 +14,7 @@
 html.lite *:not(.rl-wrap *):not(.rl-wrap),html.lite *:not(.rl-wrap *)::before,html.lite *:not(.rl-wrap *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.lite body::before,html.lite body::after{display:none!important}
 html.lite .g-shoot{display:none!important}
+
+/* Calm mode (Settings): no animated backgrounds, no looping animation */
+html.calm canvas.nj-const,html.calm #worldCv,html.calm .hero-cv,html.calm .stars,html.calm .stars-2{display:none!important}
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;scroll-behavior:auto!important}

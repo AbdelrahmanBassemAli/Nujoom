@@ -6,7 +6,7 @@
   const root=document.documentElement;
   const mq=window.matchMedia("(prefers-color-scheme: light)");
   const COLORS={dark:"#050b1b",light:"#eef2fb",emerald:"#0b4a33",mars:"#662b1a",nebula:"#3d2080",ocean:"#0b4a63",desert:"#5e4824"};
-  const ALT=["emerald","mars","nebula","ocean","desert"];const ORDER=["space"].concat(ALT);
+  const ALT=["emerald","mars","nebula","ocean","desert"];const ORDER=["space","light"].concat(ALT);
   const PREV="nj-theme-prev";
 
   function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
@@ -37,7 +37,8 @@
 
   function choose(n){
     const c=current();
-    if(ALT.indexOf(n)>-1){
+    if(n==="light"||n==="dark"){try{localStorage.setItem(KEY,n)}catch(e){}apply(n)}
+    else if(ALT.indexOf(n)>-1){
       if(ALT.indexOf(c)===-1){try{localStorage.setItem(PREV,c)}catch(e){}}
       try{localStorage.setItem(KEY,n)}catch(e){}
       apply(n);
@@ -51,9 +52,9 @@
   }
   window.NJTHEME={
     choose,
-    name(){const c=current();return ALT.indexOf(c)>-1?c:"space"},
+    name(){const c=current();return c==="light"?"light":ALT.indexOf(c)>-1?c:"space"},
     order:ORDER,
-    cycle(){const n=window.NJTHEME.name();choose(ORDER[(ORDER.indexOf(n)+1)%ORDER.length])},
+    cycle(){const n=window.NJTHEME.name();choose(ORDER[(ORDER.indexOf(n)+1)%ORDER.length]==="space"?"dark":ORDER[(ORDER.indexOf(n)+1)%ORDER.length])},
     emerald(on){choose(on?"emerald":"space")},
     isEmerald(){return current()==="emerald"},
     isMars(){return current()==="mars"},

@@ -49,7 +49,7 @@ function heroFx(){
  let t0=0;
  (function loop(ts){
   if(!cv.isConnected)return;
-  if(on&&!document.hidden)draw((ts-(t0||(t0=ts)))/1000);
+  if(on&&!document.hidden&&!document.documentElement.classList.contains("calm"))draw((ts-(t0||(t0=ts)))/1000);
   requestAnimationFrame(loop);
  })(performance.now());
 }

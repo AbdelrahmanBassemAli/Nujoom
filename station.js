@@ -18,9 +18,15 @@ row.appendChild(tools);
 /* Theme choice: Space (default), Emerald or Mars */
 var trow=D.createElement("div");trow.className="st-theme";
 var tl=D.createElement("span");tl.className="st-theme-l";
-var TH=["space","emerald","mars","nebula","ocean","desert"];var tbs={};TH.forEach(function(k){var b=D.createElement("button");b.type="button";b.className="st-tb";b.dataset.t=k;b.addEventListener("click",function(){setT(k)});tbs[k]=b});
+var TH=["space","light","emerald","mars","nebula","ocean","desert"];var tbs={};TH.forEach(function(k){var b=D.createElement("button");b.type="button";b.className="st-tb";b.dataset.t=k;b.addEventListener("click",function(){setT(k)});tbs[k]=b});
 trow.appendChild(tl);TH.forEach(function(k){trow.appendChild(tbs[k])});inner.appendChild(trow);
-var NM={space:["Space","\u0641\u0636\u0627\u0626\u064a"],emerald:["Emerald","\u0632\u0645\u0631\u062f\u064a"],mars:["Mars","\u0627\u0644\u0645\u0631\u064a\u062e"],nebula:["Nebula","\u0633\u062f\u064a\u0645\u064a"],ocean:["Ocean","\u0645\u062d\u064a\u0637\u064a"],desert:["Desert","\u0635\u062d\u0631\u0627\u0648\u064a"]};
+/* Calm mode: stops the animated backgrounds (saves battery on phones, easier on the eyes) */
+var crow=D.createElement("div");crow.className="st-theme st-calm-row";var cb=D.createElement("button");cb.type="button";cb.className="st-tb st-calm";
+function calmOn(){return D.documentElement.classList.contains("calm")}
+function clab(){var a=ar();cb.textContent=(a?"\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0647\u0627\u062f\u0626 (\u0628\u062f\u0648\u0646 \u062d\u0631\u0643\u0629)":"Calm mode (no animation)");cb.setAttribute("aria-pressed",calmOn()?"true":"false")}
+cb.addEventListener("click",function(){var on=!calmOn();D.documentElement.classList.toggle("calm",on);try{localStorage.setItem("nj-calm",on?"1":"0")}catch(e){}clab();try{window.dispatchEvent(new Event("nj-calm"))}catch(e){}});
+crow.appendChild(cb);inner.appendChild(crow);clab();
+var NM={space:["Space","\u0641\u0636\u0627\u0626\u064a"],light:["Light","\u0641\u0627\u062a\u062d"],emerald:["Emerald","\u0632\u0645\u0631\u062f\u064a"],mars:["Mars","\u0627\u0644\u0645\u0631\u064a\u062e"],nebula:["Nebula","\u0633\u062f\u064a\u0645\u064a"],ocean:["Ocean","\u0645\u062d\u064a\u0637\u064a"],desert:["Desert","\u0635\u062d\u0631\u0627\u0648\u064a"]};
 function cur(){return window.NJTHEME&&NJTHEME.name?NJTHEME.name():"space"}
 function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Theme";var c=cur();
  TH.forEach(function(k){tbs[k].textContent=NM[k][a?1:0];tbs[k].setAttribute("aria-pressed",k===c?"true":"false")});
@@ -28,7 +34,7 @@ function tlab(){var a=ar();tl.textContent=a?"\u0627\u0644\u062b\u064a\u0645":"Th
   var nx=TH[(TH.indexOf(c)+1)%TH.length];
   var lbl=(a?"\u0627\u0644\u062b\u064a\u0645: ":"Theme: ")+NM[c][a?1:0]+(a?" \u2190 ":" \u2192 ")+NM[nx][a?1:0];
   qb.setAttribute("aria-label",lbl);qb.title=lbl}}
-function setT(k){if(window.NJTHEME&&NJTHEME.choose)NJTHEME.choose(k);tlab()}
+function setT(k){if(window.NJTHEME&&NJTHEME.choose)NJTHEME.choose(k==="space"?"dark":k);tlab()}
 D.body.appendChild(sheet);
 var gear=mk("st-gear",G,"Settings"),prof=mk("st-prof",U,"Profile");
 var Q='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 2.2 6.5 5.4 6.5 9a6.5 6.5 0 0 1-13 0c0-3.6 2-6.8 6.5-9z"/><path d="M12 8v13"/></svg>';
@@ -36,7 +42,7 @@ var qb=mk("st-emr",Q,"Theme");qb.addEventListener("click",function(){if(window.N
 var wrap=D.createElement("div");wrap.className="st-hbtns";wrap.appendChild(qb);wrap.appendChild(gear);wrap.appendChild(prof);top.appendChild(wrap);
 function lab(){hb.textContent=ar()?"\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a":"Settings";gear.setAttribute("aria-label",hb.textContent);prof.setAttribute("aria-label",ar()?"\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u0634\u062e\u0635\u064a":"Profile")}
 lab();tlab();
-function open(){lab();tlab();sheet.classList.add("on")}function close(){sheet.classList.remove("on")}
+function open(){lab();tlab();clab();sheet.classList.add("on")}function close(){sheet.classList.remove("on")}
 gear.addEventListener("click",open);x.addEventListener("click",close);
 sheet.addEventListener("click",function(e){if(e.target===sheet)close()});
 D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});

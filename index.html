@@ -7,7 +7,7 @@
 <title>Nujoom Mission Lab: Robotics, Space &amp; AI in Python</title>
 <meta name="description" content="Mission Lab: 70 written articles and 138 narrated video lessons in English and Arabic on robotics, space and AI in Python, with live simulators, quizzes and NOVA the AI teacher. By Nujoom Space Engineers.">
 <meta name="theme-color" content="#050b1b">
-<script>(function(){try{var t=new URLSearchParams(location.search).get("theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t=localStorage.getItem("nj-theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t="nebula";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+<script>(function(){try{var t=new URLSearchParams(location.search).get("theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t=localStorage.getItem("nj-theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t=localStorage.getItem("nj-aud")==="kid"?"nebula":"dark";document.documentElement.dataset.theme=t;if(localStorage.getItem("nj-calm")==="1")document.documentElement.classList.add("calm")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
 <meta name="application-name" content="Nujoom Mission Lab">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,7 +66,7 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <link rel="stylesheet" href="cert.css?v=46">
 <link rel="stylesheet" href="paths-live.css?v=1">
 <link rel="stylesheet" href="class.css?v=48">
-<link rel="stylesheet" href="perf.css?v=3">
+<link rel="stylesheet" href="perf.css?v=4">
 <link rel="stylesheet" href="uae.css?v=1">
 <link rel="stylesheet" href="kids.css?v=5">
 <link rel="stylesheet" href="station.css?v=3">
@@ -248,6 +248,6 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <div id="listenRoot"></div>
 <div id="reelsRoot"></div>
 <div id="modalRoot"></div>
-<script src="bundle.js?v=248" defer></script>
+<script src="bundle.js?v=249" defer></script>
 </body>
 </html>
