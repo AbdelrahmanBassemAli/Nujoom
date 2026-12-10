@@ -88,6 +88,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".la
     x.globalAlpha=Math.min(1,grow*env);x.fillStyle="#fffdf3";x.beginPath();x.arc(g.x,g.y,Math.max(.8,r*.16),0,6.3);x.fill();x.globalAlpha=1}
   function frame(now){
     if(!RM){requestAnimationFrame(frame)}
+    if(document.documentElement.classList.contains("calm"))return;
     const dt=Math.min(.1,(now-last)/1000||.016);
     if(!RM&&MOBILE()){acc+=dt;if(acc<.033)return;}   /* ~30 fps on phones */
     const step=RM?0:Math.max(dt,acc||dt);acc=0;last=now;const tm=(now-t0)/1000;

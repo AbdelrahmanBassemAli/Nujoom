@@ -98,7 +98,7 @@ function drawScene(dt,t,still){
 }
 function loop(ts){
   raf=requestAnimationFrame(loop);
-  if(document.hidden||!scene)return;
+  if(document.hidden||!scene||document.documentElement.classList.contains("calm"))return;
   const dtm=ts-last;if(dtm<32)return;last=ts;
   const dt=Math.min(.08,dtm/1000);
   if(!lite){frames++;if(dtm>55)slow++;if(frames===90){if(slow>20){lite=true;build(world)}frames=0;slow=0}}
