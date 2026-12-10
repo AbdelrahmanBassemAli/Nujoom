@@ -45,7 +45,7 @@ var openId="";
 function html(){
  var kd=kid(),ls=list(),mine=chosen();
  if(!openId||!ls.some(function(p){return p.id===openId}))openId=(ls.filter(function(p){return p.id===mine})[0]||{}).id||"";
- return '<div class="pt-h"><h2>🧭 '+esc(kd?T("Where should I start?","من أين أبدأ؟"):T("Start here: pick your path","ابدأ من هنا: اختر مسارك"))+'</h2></div>'+
+ return '<div class="pt-h"><h2>🧭 '+esc(kd?T("Where should I start?","من أين أبدأ؟"):T("Start here: pick your path","ابدأ من هنا: اختر مسارك"))+'</h2><button type="button" class="pt-find" data-find="1">🎯 '+esc(T("Find my path (1 minute)","اعثر على مساري (دقيقة)"))+'</button></div>'+
   '<p class="hint">'+esc(kd?T("Pick a goal. We will show which course to do first, second and third.","اختر هدفًا. سنريك أي دورة تبدأ بها ثم التي بعدها."):T("Pick a goal and follow the courses in order. Your progress counts from the lessons you tick as done.","اختر هدفًا وتابع الدورات بالترتيب. يُحسب تقدمك من الدروس التي تعلّمها كمكتملة."))+'</p>'+
   '<div class="pt-grid">'+ls.map(function(p){return card(p,p.id===openId)}).join("")+'</div>';
 }
@@ -54,6 +54,7 @@ function mount(){
  var p=D.getElementById("pathsHome");
  if(!p){p=D.createElement("section");p.id="pathsHome";p.className="panel paths-home";var a=D.getElementById("funHome")||hr.querySelector(".hero");a.insertAdjacentElement("afterend",p);
   p.addEventListener("click",function(e){
+   if(e.target.closest("[data-find]")){if(window.njPlace)njPlace.open();return}
    var o=e.target.closest("[data-open]");if(o){var id=o.dataset.open;openId=openId===id?"":id;paint();return}
    var g=e.target.closest("[data-pick]");if(g){try{localStorage.setItem(KEY,g.dataset.pick)}catch(x){}}
    var go=e.target.closest("[data-go]");if(go){e.preventDefault();location.hash="#"+go.dataset.go;setTimeout(function(){var t=D.getElementById("area-"+go.dataset.go);if(t&&t.scrollIntoView)window.scrollTo({top:0,behavior:"smooth"})},60)}});
@@ -71,5 +72,7 @@ var _k="";function key(){return(ar()?"a":"e")+(kid()?"k":"d")}
 function chk(){var k=key();if(k!==_k){_k=k;paint()}}
 new MutationObserver(function(){setTimeout(chk,50)}).observe(D.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
 D.addEventListener("click",function(e){setTimeout(chk,80);if(e.target.closest&&e.target.closest(".l-done"))setTimeout(paint,80)});
-window.njPaths={paint:paint,prog:prog};
+function info(id){for(var i=0;i<PATHS.length;i++)if(PATHS[i].id===id){var x=PATHS[i];return{id:x.id,ic:x.ic,name:ar()?x.ar:x.en,desc:ar()?x.da:x.de,steps:x.steps.map(function(a){return{a:a,name:nm(a,kid())}})}}return null}
+function pick(id){try{localStorage.setItem(KEY,id)}catch(e){}openId=id;paint()}
+window.njPaths={paint:paint,prog:prog,info:info,pick:pick,chosen:chosen};
 })();

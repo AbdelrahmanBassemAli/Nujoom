@@ -1,0 +1,26 @@
+html.pl2-open{overflow:hidden}
+#pl2Lab{position:fixed;inset:0;z-index:9450;display:none;align-items:center;justify-content:center;background:#050a1ccc;backdrop-filter:blur(6px);font-family:"DM Sans",system-ui,sans-serif;color:#e8eefc;color-scheme:dark;padding:12px}
+#pl2Lab.on{display:flex}
+#pl2Lab .pl2-in{width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1px solid #ffffff2a;border-radius:22px;background:radial-gradient(700px 360px at 15% -10%,#1d2a63 0,#0a1128 65%)}
+#pl2Lab .pl2-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #ffffff1a}
+#pl2Lab .pl2-top b{flex:1;font-size:17px}
+#pl2Lab .pl2-prog{color:#9fb4d8;font-size:13px}
+#pl2Lab .pl2-x{width:44px;min-height:44px;border-radius:22px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:24px;cursor:pointer}
+#pl2Lab button:focus-visible{outline:3px solid #56e4ff;outline-offset:2px}
+#pl2Lab .pl2-body{padding:16px 18px 20px}
+#pl2Lab h3{margin:2px 0 12px;font-size:20px}
+#pl2Lab .pl2-opts{display:flex;flex-direction:column;gap:9px}
+#pl2Lab .pl2-opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid #ffffff26;background:#ffffff0c;color:inherit;font:600 16px/1.4 inherit;font-family:inherit;text-align:start;cursor:pointer}
+#pl2Lab .pl2-opt:hover{border-color:#56e4ff;background:#56e4ff14}
+#pl2Lab .pl2-opt i{font-style:normal;font-size:26px}
+#pl2Lab .pl2-res{text-align:center}
+#pl2Lab .pl2-ic{font-size:46px}
+#pl2Lab .pl2-res small{color:#ffd166;font-weight:700}
+#pl2Lab .pl2-res p{margin:6px 0;color:#c9d6f2;line-height:1.6}
+#pl2Lab .pl2-why{color:#9fb4d8;font-size:14px}
+#pl2Lab .pl2-steps{display:inline-block;text-align:start;margin:8px 0 14px;padding-inline-start:22px;line-height:1.9}
+#pl2Lab .pl2-go{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffd166,#ff8fab);color:#1a1030;font:700 16px inherit;font-family:inherit;cursor:pointer}
+#pl2Lab .pl2-again{margin-top:10px;min-height:44px;background:none;border:0;color:#9fb4d8;text-decoration:underline;cursor:pointer;font:inherit}
+.pt-find{margin-inline-start:auto;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffd166aa;background:#ffd16618;color:#ffd166;font:700 14px inherit;font-family:inherit;cursor:pointer}
+.pt-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:no-preference){#pl2Lab.on .pl2-in{animation:pl2in .22s ease-out}@keyframes pl2in{from{opacity:0;transform:translateY(10px)}}}
