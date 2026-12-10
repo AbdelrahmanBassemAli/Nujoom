@@ -32,7 +32,8 @@ function urlsFor(a){
   const vids=(window.NJVIDEOS||[]).filter(v=>v.area===a);
   const u=[];
   vids.forEach(v=>{u.push(v.src.en,v.src.ar);if(v.poster){u.push(v.poster.en,v.poster.ar)}});
-  return [...new Set(u)];
+  const mu=window.njMediaUrl||(s=>s);
+  return [...new Set(u.map(mu))];
 }
 
 async function totalSize(a){
@@ -61,7 +62,7 @@ async function download(a){
   const btn=$(".dl-go",p),st=$(".dl-state",p),bar=$(".dl-bar b",p);
   const urls=urlsFor(a);if(!urls.length)return;
   abort[a]=true;btn.hidden=true;
-  let done=0,bytes=0;
+  let done=0,bytes=0,failed=false;
   try{
     const cache=await caches.open(cacheName(a));
     for(const u of urls){
@@ -69,16 +70,17 @@ async function download(a){
       const r=await fetch(u);
       if(!r.ok)throw new Error("http "+r.status);
       bytes+=+r.headers.get("content-length")||0;
-      await cache.put(u,r);
+      await cache.put(u.split("?")[0],r); /* key without ?v= so the service worker finds it */
       done++;
       bar.style.width=Math.round(done/urls.length*100)+"%";
       st.textContent=t("dlProgress").replace("{n}",done).replace("{t}",urls.length);
     }
     localStorage.setItem("lab-dl-"+a,JSON.stringify({bytes,files:done,date:Date.now()}));
   }catch(err){
-    if(err.message!=="cancel")st.textContent=t("dlErr");
+    if(err.message!=="cancel"){failed=true;try{console.warn("offline download failed:",err&&err.message,done+"/"+urls.length)}catch(x){}}
   }
   abort[a]=null;paint(a);
+  if(failed)st.textContent=t("dlErr"); /* paint() resets the text, so show the error after it */
 }
 
 async function remove(a){

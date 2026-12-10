@@ -1,0 +1,2 @@
+Videos and posters now live in the nujoom-media repo (GitHub Pages): https://abdelrahmanbassemali.github.io/nujoom-media/
+videos.js reads them through MEDIA_BASE.
