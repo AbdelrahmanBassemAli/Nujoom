@@ -877,7 +877,7 @@ const LES={"vid-n01":"what-navigation-really-is","vid-n02":"gnss-signals-and-cod
 "vid-e01":"what-space-engineering-is","vid-e02":"rockets-and-propulsion","vid-e03":"structures-and-materials","vid-e04":"power-systems","vid-e05":"thermal-control","vid-e06":"attitude-determination-and-control","vid-e07":"communications-and-ground-stations","vid-e08":"designing-a-mission",
 "vid-u01":"the-hope-probe-emirates-mars-mission","vid-u02":"the-rashid-rovers","vid-u03":"mbrsc-and-its-satellites","vid-u04":"the-uae-space-agency-and-the-national-sp","vid-u05":"emirati-astronauts","vid-u06":"the-space-economy-and-careers","vid-u07":"beyond-mars-the-asteroid-belt-mission-an","vid-u08":"the-emirates-and-the-moon",
 "vid-d01":"where-space-data-lives","vid-d02":"tables-and-time-series-with-pandas","vid-d03":"images-are-arrays","vid-d04":"maps-in-python-geotiff-and-rasterio","vid-d05":"fits-and-netcdf-astronomy-and-climate-fo","vid-d06":"apis-and-catalog-search","vid-d07":"tracking-satellites-tles-and-pass-predic","vid-d08":"project-change-detection-over-the-uae"};
-const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code",ot:"Lesson objectives",oi:"By the end of this lesson you should be able to:",ck:"Self-check",ckO:"checks objective",show:"Show answer",of:"of"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f",ot:"أهداف الدرس",oi:"في نهاية الدرس تحقق أنك قادر على:",ck:"اختبر نفسك",ckO:"يقيس الهدف",show:"أظهر الإجابة",of:"من"}};
+const TX={en:{lt:"Lesson text",rem:"Remember",toc:"Lessons in this section",top:"Contents",prev:"\u2190 Previous",next:"Next \u2192",code:"Code",ot:"Lesson objectives",oi:"By the end of this lesson you should be able to:",ck:"Self-check",ckO:"checks objective",show:"Show answer",of:"of",wt:"Write it in your own words",wh:"Explain this lesson in 2 or 3 sentences, as if to a friend. Writing it yourself is the best way to remember it. Saved on this device only.",wp:"Your note",wc:"Compare with the model answer",wm:"Model answer",wk:"Did your note cover these points?",wd:"Download all my notes",wn:"Saved"},ar:{lt:"\u0646\u0635 \u0627\u0644\u062f\u0631\u0633",rem:"\u062a\u0630\u0643\u0651\u0631",toc:"\u062f\u0631\u0648\u0633 \u0647\u0630\u0627 \u0627\u0644\u0642\u0633\u0645",top:"\u0627\u0644\u0645\u062d\u062a\u0648\u064a\u0627\u062a",prev:"\u2192 \u0627\u0644\u0633\u0627\u0628\u0642",next:"\u0627\u0644\u062a\u0627\u0644\u064a \u2190",code:"\u0643\u0648\u062f",ot:"أهداف الدرس",oi:"في نهاية الدرس تحقق أنك قادر على:",ck:"اختبر نفسك",ckO:"يقيس الهدف",show:"أظهر الإجابة",of:"من",wt:"اكتبها بكلماتك",wh:"اشرح هذا الدرس في جملتين أو ثلاث كأنك تشرحه لصديق. الكتابة بنفسك أفضل طريقة للتذكّر. تُحفظ على هذا الجهاز فقط.",wp:"ملاحظتك",wc:"قارن بالإجابة النموذجية",wm:"الإجابة النموذجية",wk:"هل غطّت ملاحظتك هذه النقاط؟",wd:"نزّل كل ملاحظاتي",wn:"تم الحفظ"}};
 const ABBR=/(?<!\b(?:e\.g|i\.e|vs|Fig|Figs|approx|etc|Ch|No|Nos|Dr|St|Mr|Mrs|Ms|Prof|Jr|Sr|Inc|Ltd|Co|Vol|pp|ca|cf|Eq|Sec|U\.S|U\.K|U\.A\.E|[A-Z])\.)(?<=[.!?\u061f])\s+(?=[A-Z\u0600-\u06FF0-9(])/;
 function chunkP(p){
  const out=[];const bd=p.children.length>0&&[...p.children].every(c=>c.tagName==="BDI");const t=(bd?p.innerHTML:p.textContent).trim();
@@ -918,8 +918,34 @@ function fillText(sec,v){
   const kh=document.createElement("h3");kh.textContent=T.ck+" \u00b7 "+T.ckO+" "+O.n.join(", ");ck.appendChild(kh);
   const q=document.createElement("p");q.className="vc-q";q.textContent=O.q;ck.appendChild(q);
   const d=document.createElement("details");const sm=document.createElement("summary");sm.textContent=T.show;const an=document.createElement("p");an.className="vc-a";an.textContent=O.a;d.appendChild(sm);d.appendChild(an);ck.appendChild(d);
-  box.appendChild(ck)}
+  box.appendChild(ck);
+  const wr=document.createElement("div");wr.className="vid-write";
+  const wh=document.createElement("h3");wh.textContent=T.wt;wr.appendChild(wh);
+  const wp=document.createElement("p");wp.className="vw-hint";wp.textContent=T.wh;wr.appendChild(wp);
+  const ta=document.createElement("textarea");ta.className="vw-ta";ta.rows=4;ta.maxLength=1200;ta.setAttribute("aria-label",T.wp);ta.dir="auto";ta.value=noteGet(v.id,l);wr.appendChild(ta);
+  const st=document.createElement("span");st.className="vw-st";st.setAttribute("aria-live","polite");
+  let tm=0;ta.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{noteSet(v.id,l,ta.value);st.textContent="\u2713 "+T.wn;setTimeout(()=>{st.textContent=""},1500)},500)});
+  const row=document.createElement("div");row.className="vw-row";
+  const cb=document.createElement("button");cb.type="button";cb.className="vw-cmp";cb.textContent=T.wc;row.appendChild(cb);
+  const dl=document.createElement("button");dl.type="button";dl.className="vw-dl";dl.textContent=T.wd;dl.addEventListener("click",()=>{noteSet(v.id,l,ta.value);njNotes.download()});row.appendChild(dl);row.appendChild(st);wr.appendChild(row);
+  const mo=document.createElement("div");mo.className="vw-model";mo.hidden=true;
+  const mh=document.createElement("b");mh.textContent=T.wm;mo.appendChild(mh);const mp=document.createElement("p");mp.textContent=O.a;mo.appendChild(mp);
+  const kh2=document.createElement("b");kh2.textContent=T.wk;mo.appendChild(kh2);const ul=document.createElement("ul");O.o.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});mo.appendChild(ul);wr.appendChild(mo);
+  cb.addEventListener("click",()=>{noteSet(v.id,l,ta.value);mo.hidden=!mo.hidden;cb.setAttribute("aria-expanded",String(!mo.hidden))});
+  box.appendChild(wr)}
 }
+function noteGet(id,l){try{return localStorage.getItem("nj-note-"+id+"-"+l)||""}catch(e){return ""}}
+function noteSet(id,l,t){try{t&&t.trim()?localStorage.setItem("nj-note-"+id+"-"+l,t):localStorage.removeItem("nj-note-"+id+"-"+l)}catch(e){}}
+/* All notes on this device, exported as one printable HTML file (nothing is uploaded) */
+window.njNotes={
+ all:function(){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),m=/^nj-note-(vid-[a-z0-9]+)-(en|ar)$/.exec(k||"");if(m){const t=localStorage.getItem(k);if(t&&t.trim()){const vd=(window.NJVIDEOS||[]).find(x=>x.id===m[1]);r.push({id:m[1],l:m[2],area:vd?vd.area:"",title:vd?vd.title[m[2]]:m[1],text:t})}}}}catch(e){}return r},
+ count:function(){return this.all().length},
+ download:function(){
+  const n=this.all();if(!n.length)return;const ar=L()==="ar";const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const rows=n.map(x=>'<section dir="'+(x.l==="ar"?"rtl":"ltr")+'"><h2>'+esc(x.title.replace(/^(Watch: |شاهد: )/,""))+'</h2><p>'+esc(x.text).replace(/\n/g,"<br>")+'</p></section>').join("");
+  const html='<!doctype html><html lang="'+(ar?"ar":"en")+'" dir="'+(ar?"rtl":"ltr")+'"><meta charset="utf-8"><title>Nujoom Mission Lab: my notes</title><style>body{font:16px/1.7 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:22px}section{border-top:1px solid #ccc;padding:8px 0}h2{font-size:17px;margin:6px 0}</style><h1>'+(ar?"ملاحظاتي من معمل مهام نجوم":"My notes from Nujoom Mission Lab")+'</h1><p>'+new Date().toISOString().slice(0,10)+' \u00b7 '+n.length+'</p>'+rows;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="nujoom-my-notes.html";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+};
 function objGet(id,i){try{return localStorage.getItem("nj-obj-"+id+"-"+i)==="1"}catch(e){return false}}
 function objSet(id,i,v){try{v?localStorage.setItem("nj-obj-"+id+"-"+i,"1"):localStorage.removeItem("nj-obj-"+id+"-"+i)}catch(e){}}
 function objDone(id){const o=window.LOBJ&&window.LOBJ[id];if(!o||!o.en||!o.en.o)return false;const n=o.en.o.length;for(let i=0;i<n;i++)if(!objGet(id,i))return false;return true}
