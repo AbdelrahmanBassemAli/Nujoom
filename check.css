@@ -1,0 +1,21 @@
+html.ck-open-html{overflow:hidden}
+#ckLab{position:fixed;inset:0;z-index:9460;display:none;align-items:center;justify-content:center;background:#050a1ccc;backdrop-filter:blur(6px);font-family:"DM Sans",system-ui,sans-serif;color:#e8eefc;color-scheme:dark;padding:12px}
+#ckLab.on{display:flex}
+#ckLab .ck-in{width:100%;max-width:580px;max-height:92vh;overflow:auto;border:1px solid #ffffff2a;border-radius:22px;background:radial-gradient(700px 360px at 15% -10%,#1d2a63 0,#0a1128 65%)}
+#ckLab .ck-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #ffffff1a}
+#ckLab .ck-top b{flex:1;font-size:16px}#ckLab .ck-prog{color:#9fb4d8;font-size:13px}
+#ckLab .ck-x{width:44px;min-height:44px;border-radius:22px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:24px;cursor:pointer}
+#ckLab button:focus-visible{outline:3px solid #56e4ff;outline-offset:2px}
+#ckLab .ck-body{padding:16px 18px 20px}
+#ckLab .ck-lesson{margin:0 0 4px;color:#ffd166;font-size:13px;font-weight:700}
+#ckLab h3{margin:2px 0 12px;font-size:20px;line-height:1.5}
+#ckLab .ck-hint,#ckLab .ck-ask{color:#9fb4d8;font-size:14px}
+#ckLab .ck-ans{padding:10px 14px;border-radius:12px;background:#56e4ff14;border:1px solid #56e4ff55}#ckLab .ck-ans p{margin:4px 0 0;line-height:1.6}
+#ckLab button.ck-reveal,#ckLab .ck-btns button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff10;color:inherit;font:700 15px inherit;font-family:inherit;cursor:pointer}
+#ckLab .ck-reveal{width:100%;border-color:#ffd166aa;color:#ffd166}
+#ckLab .ck-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#ckLab .ck-yes{border-color:#4cd48aaa;color:#7ee0a5}#ckLab .ck-no{border-color:#ff8fabaa;color:#ff8fab}
+#ckLab .ck-res{text-align:center}#ckLab .ck-score{font-size:48px;font-weight:800}#ckLab .ck-score small{font-size:22px;color:#9fb4d8}
+#ckLab .ck-miss{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:start}
+#ckLab .ck-go{width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid #ff8fab88;background:#ff8fab14;color:inherit;font:600 15px inherit;font-family:inherit;text-align:start;cursor:pointer}
+.ck-open{margin-top:10px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ffd166aa;background:#ffd16618;color:#ffd166;font:700 14px inherit;font-family:inherit;cursor:pointer}
