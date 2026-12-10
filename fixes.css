@@ -86,3 +86,15 @@ body.nova-open .najm-fab,body.nova-open #najm{z-index:1}
 /* ---- v2: Najm bubble vs back-to-top, tap targets ---- */
 body:has(.najm-bubble.on) .g-top{visibility:hidden;pointer-events:none}   /* arrow used to sit on top of the bubble's buttons */
 @media (pointer:coarse){.ls-chip{min-height:44px}}
+
+.vid-write{margin:14px 0;padding:12px 16px;border:1px solid var(--line,#3a4a7e);border-radius:12px;background:rgba(255,209,102,.06)}
+.vid-write h3{margin:0 0 4px;font-size:1rem}
+.vid-write .vw-hint{margin:0 0 8px;opacity:.8;font-size:.9rem}
+.vid-write .vw-ta{width:100%;box-sizing:border-box;min-height:96px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#3a4a7e);background:rgba(0,0,0,.25);color:inherit;font:inherit;line-height:1.6;resize:vertical}
+.vid-write .vw-ta:focus-visible{outline:3px solid #56e4ff;outline-offset:2px}
+.vid-write .vw-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.vid-write button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line,#3a4a7e);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.vid-write .vw-cmp{border-color:#ffd166aa;color:#ffd166;font-weight:700}
+.vid-write .vw-st{color:#7ee0a5;font-size:.85rem}
+.vid-write .vw-model{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(86,228,255,.08)}
+.vid-write .vw-model p{margin:4px 0 8px}.vid-write .vw-model ul{margin:4px 0 0;padding-inline-start:20px}

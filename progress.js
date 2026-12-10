@@ -43,7 +43,7 @@ function build(){
  root.innerHTML='<div class="pg-in"><div class="pg-top"><b>'+T("My Progress","تقدمي")+'</b><button type="button" class="pg-x" aria-label="'+T("Close","إغلاق")+'">×</button></div><div class="pg-body">'+
  '<section class="pg-card pg-next"><small>'+T("Do this next","افعل هذا الآن")+'</small><p>'+esc(ad.t)+'</p>'+(ad.r?'<button type="button" class="pg-go" data-a="'+ad.r.a+'">'+T("Go to ","اذهب إلى ")+esc(ad.r.name)+'</button>':"")+'</section>'+
  '<div class="pg-stats"><div><b>'+dn+'/'+tot+'</b><span>'+T("lessons done","دروس منجزة")+'</span></div><div><b>'+due+'</b><span>'+T("cards to review","بطاقات للمراجعة")+'</span></div><div><b>'+mk+'</b><span>'+T("mistakes saved","أخطاء محفوظة")+'</span></div><div><b>'+cap+'/'+capN+'</b><span>'+T("Capstone missions","مهمات Capstone")+'</span></div></div>'+
- '<div class="pg-row">'+(due?'<button type="button" class="pg-act" data-act="review">🧠 '+T("Review now","راجع الآن")+' ('+due+')</button>':'')+'<button type="button" class="pg-act" data-act="cap">🚀 '+T("Mission Capstone","مشروع المهمة")+'</button></div>'+
+ '<div class="pg-row">'+(due?'<button type="button" class="pg-act" data-act="review">🧠 '+T("Review now","راجع الآن")+' ('+due+')</button>':'')+'<button type="button" class="pg-act" data-act="cap">🚀 '+T("Mission Capstone","مشروع المهمة")+'</button>'+(window.njNotes&&njNotes.count()?'<button type="button" class="pg-act" data-act="notes">📝 '+T("Download my notes","نزّل ملاحظاتي")+' ('+njNotes.count()+')</button>':'')+'</div>'+
  '<section class="pg-card"><h3>'+T("Mastery by area","الإتقان لكل مجال")+'</h3><p class="pg-note">'+T("Mastery = half lessons done + half best quiz score. No quiz yet means lessons only.","الإتقان = نصف الدروس المنجزة + نصف أفضل نتيجة اختبار. دون اختبار يُحسب من الدروس فقط.")+'</p>'+
  sorted.map(function(r){var c=r.m>=80?"hi":r.m>=40?"mid":"lo";return '<button type="button" class="pg-r pg-go" data-a="'+r.a+'"><span class="pg-n">'+esc(r.name)+'</span><span class="pg-b '+c+'" role="img" aria-label="'+r.m+'%"><i style="width:'+r.m+'%"></i></span><span class="pg-v" dir="ltr">'+r.m+'%</span><small>'+r.d+'/'+r.tot+' '+T("lessons","دروس")+(r.qa?' · '+T("quiz","اختبار")+' '+r.qp+'%':' · '+T("no quiz yet","لا اختبار بعد"))+'</small></button>'}).join("")+'</section></div></div>';
 }
@@ -63,7 +63,8 @@ document.addEventListener("click",function(e){
  if(!root||!root.classList.contains("on"))return;var t=e.target;if(!t.closest||!root.contains(t)&&!t.closest(".pg-x"))return;
  if(t.closest(".pg-x")){close();return}
  var g=t.closest(".pg-go");if(g){close(g.dataset.a);return}
- var a=t.closest(".pg-act");if(a){close();if(a.dataset.act==="review"&&window.njFlashOpen)njFlashOpen();else if(a.dataset.act==="cap"&&window.njCapstone)njCapstone.open()}
+ var a=t.closest(".pg-act");if(a&&a.dataset.act==="notes"){window.njNotes&&njNotes.download();return}
+ if(a){close();if(a.dataset.act==="review"&&window.njFlashOpen)njFlashOpen();else if(a.dataset.act==="cap"&&window.njCapstone)njCapstone.open()}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&root&&root.classList.contains("on"))close()});
 try{(window.EXT_RENDER=window.EXT_RENDER||[]).push(function(){if(root&&root.classList.contains("on"))build()})}catch(e){}
