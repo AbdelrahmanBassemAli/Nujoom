@@ -44,7 +44,7 @@ function build(){
  '<section class="pg-card pg-next"><small>'+T("Do this next","افعل هذا الآن")+'</small><p>'+esc(ad.t)+'</p>'+(ad.r?'<button type="button" class="pg-go" data-a="'+ad.r.a+'">'+T("Go to ","اذهب إلى ")+esc(ad.r.name)+'</button>':"")+'</section>'+
  '<div class="pg-stats"><div><b>'+dn+'/'+tot+'</b><span>'+T("lessons done","دروس منجزة")+'</span></div><div><b>'+due+'</b><span>'+T("cards to review","بطاقات للمراجعة")+'</span></div><div><b>'+mk+'</b><span>'+T("mistakes saved","أخطاء محفوظة")+'</span></div><div><b>'+cap+'/'+capN+'</b><span>'+T("Capstone missions","مهمات Capstone")+'</span></div></div>'+
  '<div class="pg-row">'+(due?'<button type="button" class="pg-act" data-act="review">🧠 '+T("Review now","راجع الآن")+' ('+due+')</button>':'')+'<button type="button" class="pg-act" data-act="cap">🚀 '+T("Mission Capstone","مشروع المهمة")+'</button>'+(window.njNotes&&njNotes.count()?'<button type="button" class="pg-act" data-act="notes">📝 '+T("Download my notes","نزّل ملاحظاتي")+' ('+njNotes.count()+')</button>':'')+'</div>'+
- '<section class="pg-card"><h3>'+T("Mastery by area","الإتقان لكل مجال")+'</h3><p class="pg-note">'+T("Mastery = half lessons done + half best quiz score. No quiz yet means lessons only.","الإتقان = نصف الدروس المنجزة + نصف أفضل نتيجة اختبار. دون اختبار يُحسب من الدروس فقط.")+'</p>'+
+ (function(){var w=[];try{w=window.njCheck?njCheck.weak():[]}catch(e){}if(!w.length)return '';return '<section class="pg-card"><h3>'+T("Lessons to review","دروس تحتاج مراجعة")+'</h3><p class="pg-note">'+T("You marked these \"not yet\" in a Course check.","علّمتها \"ليس بعد\" في فحص الكورس.")+'</p>'+w.slice(0,6).map(function(x){return '<button type="button" class="pg-r pg-go" data-a="'+x.area+'" data-l="'+x.id+'"><span class="pg-n">'+esc(x.title)+'</span><small>'+esc(nameOf(x.area))+'</small></button>'}).join("")+'</section>'})()+'<section class="pg-card"><h3>'+T("Mastery by area","الإتقان لكل مجال")+'</h3><p class="pg-note">'+T("Mastery = half lessons done + half best quiz score. No quiz yet means lessons only.","الإتقان = نصف الدروس المنجزة + نصف أفضل نتيجة اختبار. دون اختبار يُحسب من الدروس فقط.")+'</p>'+
  sorted.map(function(r){var c=r.m>=80?"hi":r.m>=40?"mid":"lo";return '<button type="button" class="pg-r pg-go" data-a="'+r.a+'"><span class="pg-n">'+esc(r.name)+'</span><span class="pg-b '+c+'" role="img" aria-label="'+r.m+'%"><i style="width:'+r.m+'%"></i></span><span class="pg-v" dir="ltr">'+r.m+'%</span><small>'+r.d+'/'+r.tot+' '+T("lessons","دروس")+(r.qa?' · '+T("quiz","اختبار")+' '+r.qp+'%':' · '+T("no quiz yet","لا اختبار بعد"))+'</small></button>'}).join("")+'</section></div></div>';
 }
 function open(){
@@ -62,7 +62,7 @@ function close(go){
 document.addEventListener("click",function(e){
  if(!root||!root.classList.contains("on"))return;var t=e.target;if(!t.closest||!root.contains(t)&&!t.closest(".pg-x"))return;
  if(t.closest(".pg-x")){close();return}
- var g=t.closest(".pg-go");if(g){close(g.dataset.a);return}
+ var g=t.closest(".pg-go");if(g){var lid=g.dataset.l;close(g.dataset.a);if(lid)setTimeout(function(){var el=document.getElementById(lid);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})},450);return}
  var a=t.closest(".pg-act");if(a&&a.dataset.act==="notes"){window.njNotes&&njNotes.download();return}
  if(a){close();if(a.dataset.act==="review"&&window.njFlashOpen)njFlashOpen();else if(a.dataset.act==="cap"&&window.njCapstone)njCapstone.open()}
 });
