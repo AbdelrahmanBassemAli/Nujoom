@@ -82,3 +82,7 @@ body.nova-open .najm-fab,body.nova-open #najm{z-index:1}
 .l-watch button{background:#6a3fb022;border-color:#6a3fb066;color:var(--ink,#20103a)}
 .vc-box{display:block;width:100%}
 .vc-box video{width:100%}
+
+/* ---- v2: Najm bubble vs back-to-top, tap targets ---- */
+body:has(.najm-bubble.on) .g-top{visibility:hidden;pointer-events:none}   /* arrow used to sit on top of the bubble's buttons */
+@media (pointer:coarse){.ls-chip{min-height:44px}}

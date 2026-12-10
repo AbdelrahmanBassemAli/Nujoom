@@ -12,7 +12,7 @@ function render(){
 
  if(!o){o=D.createElement("div");o.id="njLabs";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");D.body.appendChild(o)}
  o.dir=ar()?"rtl":"ltr";
- o.innerHTML='<div class="lb-in"><div class="pf-h"><b>'+T("Labs","المعامل")+'</b><button type="button" class="pf-x" aria-label="'+T("Close","إغلاق")+'">\u00d7</button></div><p class="fc-sub">'+T("Choose your mission","اختر مهمتك")+'</p><div class="lb-grid">'+
+ o.innerHTML='<div class="lb-in"><div class="pf-h"><b>'+T("Labs","المعامل")+'</b><button type="button" class="pf-x" aria-label="'+T("Close","إغلاق")+'">\u00d7</button></div><p class="fc-sub">'+T("Choose your mission","اختر مهمتك")+'</p><button type="button" class="lb-cap"><i aria-hidden="true">🚀</i><span><b>'+T("Mission Capstone","مشروع المهمة")+'</b><small>'+T("Design a CubeSat and launch it. Orbit, power, data.","صمّم قمراً صغيراً وأطلقه. مدار وطاقة وبيانات.")+'</small></span></button><button type="button" class="lb-code"><i aria-hidden="true">{ }</i><span><b>'+T("Code Lab","معمل الكود")+'</b><small>'+T("Run real Python. 12 space and robotics challenges.","شغّل بايثون حقيقية. 12 تحدياً في الفضاء والروبوتات.")+'</small></span></button><div class="lb-grid">'+
  labs.map(function(k){var p=0;try{p=window.njLabProg?njLabProg(k):0}catch(e){}var nm=window.njLabName?njLabName(k,kid):k;
   return '<button type="button" class="lb-card" style="--c:'+HC[k]+'" data-lab="'+k+'"><i>'+(window.njLabArt?njLabArt(k):"")+'</i><b>'+esc(nm)+'</b><span class="ln-st">'+[0,1,2,3,4].map(function(i){return '<span class="'+(i<p?'on':'')+'">'+STAR+'</span>'}).join("")+'</span></button>'}).join("")+'</div></div>';
  o.classList.add("on");
@@ -20,6 +20,8 @@ function render(){
 function close(){var o=D.getElementById("njLabs");if(o)o.classList.remove("on")}
 D.addEventListener("click",function(e){var o=D.getElementById("njLabs");if(!o||!o.classList.contains("on"))return;var t=e.target;
  if(t===o||t.closest(".pf-x")){close();return}
+ if(t.closest(".lb-cap")){close();if(window.njCapstone)njCapstone.open();return}
+ if(t.closest(".lb-code")){close();if(window.njPyLab)njPyLab.open();return}
  var b=t.closest(".lb-card");if(!b)return;var k=b.dataset.lab;close();
  var h=D.querySelector('.st-lab[data-g="'+k+'"]');if(h)setTimeout(function(){h.click()},60)});
 D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});

@@ -201,10 +201,13 @@ function dizzy(){
  toast(pick([["أشعر بالدوار! رفقًا بي 😵","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
 function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
-var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","يكفي 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","تمّ ✨":"Done ✨","إنهاء الجولة":"Stop tour","تمام 👌":"OK 👌"};
+var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","يكفي 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","تمّ ✨":"Done ✨","إنهاء الجولة":"Stop tour","تمام 👌":"OK 👌","← عُد":"Back","هيا نذاكر 💪":"Let's study 💪"};
 function lbl(t){
  if(t.indexOf(" / ")>0){var p=t.split(" / ");return isAr()?p[0]:p[p.length-1]}
- return isAr()?t:(BTN_EN[t]||t);
+ if(isAr())return t;
+ if(BTN_EN[t])return BTN_EN[t];
+ var m=/^التالي \((\d+)\/(\d+)\)$/.exec(t);if(m)return "Next ("+m[1]+"/"+m[2]+")";
+ return t;
 }
 function show(ar,en,list){
  clearTimeout(hideT);
@@ -276,6 +279,7 @@ function endTour(){
  confetti();
  show("هكذا عرفت كل شيء! اضغط عليّ في أي وقت إن تهت أو أردت نكتة.","That's the full tour! Tap me anytime if you get lost or need a joke.",
   [["هيا نذاكر 💪",function(){hideBubble();idleNudge()}]]);
+ hideT=setTimeout(hideBubble,9000);
 }
 
 function confetti(){

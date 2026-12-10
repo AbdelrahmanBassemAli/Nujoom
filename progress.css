@@ -1,0 +1,29 @@
+html.pg-open{overflow:hidden}
+#pgLab{position:fixed;inset:0;z-index:9420;display:none;background:radial-gradient(900px 500px at 20% -10%,#1d2a63 0,#060b1c 60%);color:#e8eefc;font-family:"DM Sans",system-ui,sans-serif;color-scheme:dark;overflow:auto}
+#pgLab.on{display:block}
+#pgLab .pg-in{max-width:760px;margin:0 auto}
+#pgLab .pg-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;position:sticky;top:0;background:#0b1230ee;border-bottom:1px solid #ffffff1a;z-index:2}
+#pgLab .pg-top b{font-size:18px}
+#pgLab .pg-x{width:44px;min-height:44px;border-radius:22px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:24px;cursor:pointer}
+#pgLab button:focus-visible{outline:3px solid #56e4ff;outline-offset:2px}
+#pgLab .pg-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+#pgLab .pg-card{border:1px solid #ffffff22;border-radius:18px;background:#ffffff0b;padding:14px 16px}
+#pgLab .pg-card h3{margin:0 0 4px;font-size:16px}
+#pgLab .pg-note{margin:0 0 8px;color:#9fb4d8;font-size:12.5px}
+#pgLab .pg-next{border-color:#ffd166aa;background:linear-gradient(135deg,#ffd16620,#ff8fab18)}
+#pgLab .pg-next small{color:#ffd166;font-weight:700}#pgLab .pg-next p{margin:4px 0 10px;font-size:17px;line-height:1.55}
+#pgLab .pg-go{min-height:44px;border-radius:12px}
+#pgLab .pg-next .pg-go{padding:0 16px;border:0;background:linear-gradient(135deg,#ffd166,#ff8fab);color:#1a1030;font:700 15px inherit;font-family:inherit;cursor:pointer}
+#pgLab .pg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#pgLab .pg-stats div{background:#ffffff0d;border-radius:12px;padding:10px;text-align:center}
+#pgLab .pg-stats b{display:block;font-size:20px}#pgLab .pg-stats span{font-size:11.5px;color:#9fb4d8}
+#pgLab .pg-row{display:flex;gap:8px;flex-wrap:wrap}
+#pgLab .pg-act{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #5ef0b8;background:#5ef0b822;color:#fff;font:inherit;cursor:pointer}
+#pgLab .pg-r{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:2px 10px;align-items:center;width:100%;text-align:start;padding:8px 6px;border:0;border-bottom:1px solid #ffffff12;background:none;color:inherit;font:inherit;cursor:pointer}
+#pgLab .pg-r:hover{background:#ffffff0a}
+#pgLab .pg-n{font-size:14px;font-weight:600}
+#pgLab .pg-b{height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden}#pgLab .pg-b i{display:block;height:100%}
+#pgLab .pg-b.hi i{background:#5ef0b8}#pgLab .pg-b.mid i{background:#ffd166}#pgLab .pg-b.lo i{background:#ff8fab}
+#pgLab .pg-v{font-size:13px;text-align:end}#pgLab .pg-r small{grid-column:1/-1;color:#9fb4d8;font-size:12px}
+@media(max-width:560px){#pgLab .pg-stats{grid-template-columns:repeat(2,1fr)}#pgLab .pg-r{grid-template-columns:minmax(0,1fr) 80px 40px}}
+@media(prefers-reduced-motion:reduce){#pgLab *{transition:none!important}}
