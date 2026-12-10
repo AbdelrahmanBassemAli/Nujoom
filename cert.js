@@ -168,9 +168,12 @@ function refresh(){
 
     const p=$("#cert-"+a);if(!p)return;
     const s=stats(a),btn=$(".cert-go",p),hint=$(".cert-hint",p);
-    const ok=s.total>0&&s.done>=s.total;
+    const lessonsOk=s.total>0&&s.done>=s.total;
+    /* CubeSat track: the certificate also needs one launched Mission Capstone mission (apply what you learned) */
+    let cap=true;if(a==="cubesat"){try{cap=Object.keys((JSON.parse(localStorage.getItem("nj-capstone"))||{}).done||{}).length>0}catch(e){cap=false}}
+    const ok=lessonsOk&&cap;
     btn.disabled=!ok;const sh=$(".cert-share",p);if(sh)sh.disabled=!ok;
-    hint.textContent=ok?t("certReady"):t("certLocked").replace("{n}",s.total).replace("{d}",s.done);
+    hint.textContent=ok?t("certReady"):(lessonsOk&&!cap?(typeof LANG!=="undefined"&&LANG==="ar"?"أتممت الدروس! الخطوة الأخيرة: صمّم قمراً وأطلقه في «مشروع المهمة» (من الصفحة الرئيسية أو المعامل).":"Lessons done! Last step: design a satellite and launch it in Mission Capstone (from Home or Labs)."):t("certLocked").replace("{n}",s.total).replace("{d}",s.done));
   });
 }
 
@@ -295,6 +298,7 @@ function mount(){
 document.addEventListener("DOMContentLoaded",()=>{mount()});
 /* keep unlocked state in sync when lessons are toggled or language changes */
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".l-done"))setTimeout(refresh,30)});
+window.addEventListener("nj-capstone",()=>setTimeout(refresh,30));
 new MutationObserver(()=>{/* retranslate static labels on language switch */
   $$(".cert-panel").forEach(p=>{
     $("h2",p).textContent="🏅 "+t("certTitle");

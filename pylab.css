@@ -1,0 +1,70 @@
+/* Code Lab overlay. Always dark (IDE look), independent of the site theme. */
+html.pl-open{overflow:hidden}
+#pyLab{position:fixed;inset:0;z-index:9400;display:none;background:#060b1c;color:#e8eefc;font-family:"DM Sans",system-ui,sans-serif;color-scheme:dark}
+#pyLab.on{display:block}
+#pyLab .pl-in{display:flex;flex-direction:column;height:100%;max-width:1200px;margin:0 auto}
+#pyLab .pl-top{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #ffffff1a;background:linear-gradient(90deg,#0d1636,#150f33)}
+#pyLab .pl-brand{display:flex;align-items:center;gap:10px;min-width:0}
+#pyLab .pl-brand b{display:block;font-size:17px}
+#pyLab .pl-brand small{display:block;color:#9fb4d8;font-size:12px}
+#pyLab .pl-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#56e4ff,#ac8bff);color:#071026;font:700 15px ui-monospace,Menlo,Consolas,monospace;flex:none}
+#pyLab .pl-prog{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#9fb4d8}
+#pyLab .pl-bar-bg{width:96px;height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden}
+#pyLab .pl-bar-fg{height:100%;background:linear-gradient(90deg,#5ef0b8,#56e4ff);transition:width .4s}
+#pyLab .pl-x{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+#pyLab .pl-body{display:grid;grid-template-columns:260px 1fr;flex:1;min-height:0}
+#pyLab .pl-list{overflow:auto;padding:12px;border-inline-end:1px solid #ffffff14;background:#0a1128}
+#pyLab .pl-lv{margin:14px 6px 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7f93bb}
+#pyLab .pl-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer}
+#pyLab .pl-item:hover{background:#ffffff0d}
+#pyLab .pl-item.on{background:#56e4ff1c;border-color:#56e4ff66}
+#pyLab .pl-item i{font-style:normal;width:20px;text-align:center;color:#7f93bb}
+#pyLab .pl-item.done i{color:#5ef0b8;font-weight:700}
+#pyLab .pl-main{overflow:auto;padding:16px 18px 28px;min-width:0}
+#pyLab .pl-chip{display:inline-block;padding:3px 10px;border-radius:99px;background:#ac8bff26;color:#cdbcff;font-size:12px}
+#pyLab .pl-head h2{margin:8px 0 6px;font-size:22px}
+#pyLab .pl-head p{margin:0 0 12px;color:#c4d2ee;line-height:1.6;font-size:15px}
+#pyLab .pl-code{display:block;width:100%;min-height:240px;height:34vh;resize:vertical;box-sizing:border-box;padding:14px;border-radius:12px;border:1px solid #ffffff26;background:#0b1330;color:#e6f1ff;font:15px/1.55 ui-monospace,Menlo,Consolas,"Courier New",monospace;tab-size:4;white-space:pre;overflow:auto;direction:ltr;text-align:left}
+#pyLab .pl-code:focus{outline:2px solid #56e4ff;outline-offset:1px}
+#pyLab .pl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+#pyLab .pl-bar button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff2a;background:#ffffff10;color:#e8eefc;font:inherit;font-size:14px;cursor:pointer}
+#pyLab .pl-bar button:disabled{opacity:.5;cursor:default}
+#pyLab .pl-bar .pl-run{background:linear-gradient(135deg,#5ef0b8,#56e4ff);color:#04202a;font-weight:700;border:none}
+#pyLab .pl-bar .pl-run i{font-style:normal;font-weight:400;font-size:11px;opacity:.7;margin-inline-start:6px}
+#pyLab .pl-bar .pl-stop{background:#ff5a5f33;border-color:#ff5a5f88}
+#pyLab .pl-sp{flex:1}
+#pyLab .pl-tests{display:grid;gap:4px;margin:4px 0 8px;font-size:14px}
+#pyLab .pl-t{display:flex;gap:8px;align-items:flex-start;color:#c4d2ee}
+#pyLab .pl-t i{font-style:normal;width:18px;flex:none;text-align:center}
+#pyLab .pl-t.ok{color:#8ff5c8}#pyLab .pl-t.bad{color:#ff9aa0}
+#pyLab .pl-msg{margin:8px 0}
+#pyLab .pl-m{padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;border:1px solid #ffffff22;background:#ffffff0c}
+#pyLab .pl-m p{margin:6px 0 0}
+#pyLab .pl-m.err{border-color:#ff5a5f77;background:#ff5a5f14}
+#pyLab .pl-m.warn{border-color:#ffd47977;background:#ffd47912}
+#pyLab .pl-m.win{border-color:#5ef0b8aa;background:#5ef0b816;animation:plPop .45s ease}
+#pyLab .pl-m.hint{border-color:#ac8bff77;background:#ac8bff14}
+#pyLab .pl-m code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#ffd6d8}
+#pyLab .pl-next{margin-inline-start:8px;min-height:40px;padding:0 14px;border-radius:99px;border:none;background:#5ef0b8;color:#04202a;font:inherit;font-weight:700;cursor:pointer}
+#pyLab .pl-out{margin:8px 0 0;padding:12px 14px;min-height:56px;max-height:30vh;overflow:auto;border-radius:12px;background:#02050f;border:1px solid #ffffff1a;color:#cfe3ff;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;text-align:left}
+#pyLab .pl-out[hidden]{display:none}
+#pyLab .pl-status{margin:10px 0 0;font-size:12.5px;color:#8da1c9}
+#pyLab .pl-status .ok{color:#5ef0b8}#pyLab .pl-status .bad{color:#ff9aa0}
+@keyframes plPop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media (max-width:820px){
+ #pyLab .pl-body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ #pyLab .pl-list{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 10px;border-inline-end:none;border-bottom:1px solid #ffffff14;scrollbar-width:thin}
+ #pyLab .pl-lv{display:none}
+ #pyLab .pl-item{flex:none;width:auto;white-space:nowrap;border-color:#ffffff1f}
+ #pyLab .pl-brand small{display:none}
+ #pyLab .pl-bar-bg{width:56px}
+ #pyLab .pl-code{font-size:16px;min-height:200px;height:30vh}
+ #pyLab .pl-main{padding:12px 12px 24px}
+ #pyLab .pl-bar .pl-run i{display:none}
+}
+@media (prefers-reduced-motion:reduce){#pyLab .pl-m.win{animation:none}#pyLab .pl-bar-fg{transition:none}}
+/* entry points */
+.quick button[data-qa=code]{border-color:#5ef0b8aa}
+.lb-code{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid #5ef0b8aa;background:linear-gradient(135deg,#5ef0b822,#56e4ff1c);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.lb-code b{display:block;font-size:15px}.lb-code small{display:block;opacity:.75;font-size:12px}
+.lb-code i{font-style:normal;font:700 15px ui-monospace,Menlo,Consolas,monospace;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#56e4ff,#ac8bff);color:#071026;flex:none}

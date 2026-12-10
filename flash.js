@@ -1,4 +1,5 @@
-/* Flashcards: Q&A flip cards, "Got it" / "Again", per track, kid wording in Kids mode. localStorage only (nj-fc-<track>). */
+/* Flashcards with spaced repetition (Leitner boxes 1-5, review after 1/3/7/16/35 days). "Got it" moves a card up a box, "Again" sends it back to box 1.
+   Per-card state in localStorage nj-fcs-<track> ({index:[box,dueDay]}); nj-fc-<track> keeps the list of mastered cards (box 3+) for older code. */
 (function(){
 "use strict";
 var D=document;
@@ -51,12 +52,31 @@ rover:{c:"#ff7a5c",en:"Rovers",ar:"الروفرات",k:["Rover Garage","مرآب
 ["What does Perseverance do with rock samples?","Seals them in tubes to be collected on a future trip back to Earth.","ماذا يفعل بيرسيفيرانس بعينات الصخور؟","يغلقها في أنابيب لتُجمع في رحلة قادمة إلى الأرض.","Where do the rock samples go?","Into tubes, waiting for a trip back to Earth.","أين تذهب عينات الصخور؟","إلى أنابيب تنتظر رحلة إلى الأرض."]]}
 };
 var ORDER=["robotics","space","ai","cubesat","rover"];
+/* "My mistakes": every quiz question answered wrong is added (append-only, max 80) as a card: question on the front, right answer on the back. */
+var MK="nj-mistakes";
+function mget(){try{var a=JSON.parse(localStorage.getItem(MK));return Array.isArray(a)?a:[]}catch(e){return[]}}
+window.njMistake=function(q){try{if(!q||!q.en||!q.ar)return;var a=mget(),k=q.en.q;if(a.length>=80||a.some(function(x){return x[0]===k}))return;
+ var ai=typeof q.a==="number"?q.a:(q.en.a|0);a.push([q.en.q,q.en.o[ai],q.ar.q,q.ar.o[ai]]);localStorage.setItem(MK,JSON.stringify(a))}catch(e){}};
+function syncM(){var a=mget();DECKS.mistakes={c:"#ff8fab",en:"My mistakes",ar:"أخطائي",k:["My mistakes","أخطائي"],cards:a.map(function(x){return[x[0],x[1],x[2],x[3],x[0],x[1],x[2],x[3]]})}}
+function deckIds(){syncM();return DECKS.mistakes.cards.length?ORDER.concat("mistakes"):ORDER}
 function ar(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return false}}
 function kid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
 function T(e,a){return ar()?a:e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function known(t){try{var a=JSON.parse(localStorage.getItem("nj-fc-"+t)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
 function save(t,a){try{localStorage.setItem("nj-fc-"+t,JSON.stringify(a))}catch(e){}}
+var INT=[0,1,3,7,16,35];
+function today(){return Math.floor(Date.now()/864e5)}
+function sget(t){var o=null;try{o=JSON.parse(localStorage.getItem("nj-fcs-"+t))}catch(e){}
+ if(!o||typeof o!=="object"||Array.isArray(o)){o={};known(t).forEach(function(i){o[i]=[3,today()+INT[3]]})}  /* migrate old "known" cards */
+ return o}
+function sput(t,o){try{localStorage.setItem("nj-fcs-"+t,JSON.stringify(o))}catch(e){}
+ var m=[];for(var k in o)if(o[k][0]>=3)m.push(+k);save(t,m)}
+function dueList(t){var o=sget(t),d=today(),n=DECKS[t].cards.length,a=[];
+ for(var i=0;i<n;i++){var c=o[i];if(!c)a.push([i,1e9]);else if(c[1]<=d)a.push([i,c[1]])}
+ a.sort(function(x,y){return x[1]-y[1]});return a.map(function(x){return x[0]})}   /* overdue first, new cards last */
+function dueAll(){return deckIds().reduce(function(s,t){return s+dueList(t).length},0)}
+function nextDue(t){var o=sget(t),d=today(),m=null;for(var k in o)if(o[k][1]>d&&(m===null||o[k][1]<m))m=o[k][1];return m===null?null:m-d}
 function txt(c,i){var k=kid(),a=ar();var base=a?2:0;return k?c[(a?6:4)+i]:c[base+i]}
 function dname(t){var d=DECKS[t];return ar()?(kid()?d.k[1]:d.ar):(kid()?d.k[0]:d.en)}
 var st={deck:null,i:0,flip:false,queue:[]};
@@ -65,16 +85,16 @@ function head(t){return '<div class="pf-h"><b>'+t+'</b><button type="button" cla
 function menu(){
  var o=ov();
  o.innerHTML='<div class="pf-in">'+head(T("Flashcards","البطاقات"))+'<p class="fc-sub">'+T(kid()?"Flip a card, then tell Najm if you got it.":"Flip the card, then mark whether you knew it.",kid()?"اقلب البطاقة ثم أخبر نجم هل عرفتها.":"اقلب البطاقة ثم حدّد هل كنت تعرفها.")+'</p>'+
- ORDER.map(function(t){var d=DECKS[t],n=d.cards.length,g=known(t).length;return '<button type="button" class="fc-deck" style="--c:'+d.c+'" data-deck="'+t+'"><i>'+(window.njLabArt?njLabArt(t):"")+'</i><span><b>'+esc(dname(t))+'</b><small>'+g+'/'+n+' '+T("known","معروفة")+'</small><u><s style="width:'+Math.round(100*g/n)+'%"></s></u></span></button>'}).join("")+
+ deckIds().map(function(t){var d=DECKS[t],n=d.cards.length,g=known(t).length,du=dueList(t).length;return '<button type="button" class="fc-deck" style="--c:'+d.c+'" data-deck="'+t+'"><i>'+(t==="mistakes"?"✎":window.njLabArt?njLabArt(t):"")+'</i><span><b>'+esc(dname(t))+'</b><small>'+g+'/'+n+' '+T("mastered","متقنة")+' · '+(du?du+' '+T("to review","للمراجعة"):T("all reviewed","كلها مُراجَعة"))+'</small><u><s style="width:'+Math.round(100*g/n)+'%"></s></u></span></button>'}).join("")+
  '</div>';
 }
-function start(t){var k=known(t);st.deck=t;st.queue=[];DECKS[t].cards.forEach(function(c,i){if(k.indexOf(i)<0)st.queue.push(i)});st.flip=false;card()}
+function start(t){syncM();st.deck=t;st.queue=dueList(t).slice(0,12);st.total=st.queue.length;st.lapsed={};st.flip=false;card()}
 function card(){
  var t=st.deck,d=DECKS[t],o=ov();
- if(!st.queue.length){var all=known(t).length===d.cards.length;
-  o.innerHTML='<div class="pf-in">'+head(esc(dname(t)))+'<div class="fc-done"><b>'+(all?T("All cards known!","عرفت كل البطاقات!"):T("Round finished","انتهت الجولة"))+'</b><p>'+known(t).length+'/'+d.cards.length+' '+T("known","معروفة")+'</p></div><button type="button" class="pf-btn" data-act="restart">'+T("Start over","ابدأ من جديد")+'</button><button type="button" class="pf-btn" data-act="menu">'+T("Back to decks","العودة إلى المجموعات")+'</button></div>';return}
+ if(!st.queue.length){var left=dueList(t).length,nd=nextDue(t);
+  o.innerHTML='<div class="pf-in">'+head(esc(dname(t)))+'<div class="fc-done"><b>'+(st.total?T("Review done!","انتهت المراجعة!"):T("Nothing to review today","لا شيء للمراجعة اليوم"))+'</b><p>'+known(t).length+'/'+d.cards.length+' '+T("mastered","متقنة")+'</p><p>'+(left?left+' '+T("more cards are waiting. Take a short break, then continue.","بطاقات أخرى تنتظر. خذ استراحة قصيرة ثم تابع."):(nd?T("Your next review is in "+nd+(nd===1?" day":" days")+". Spacing the reviews is what moves it into long-term memory.","مراجعتك التالية بعد "+nd+(nd===1?" يوم":" أيام")+". المراجعة على فترات هي ما ينقل المعلومة إلى الذاكرة طويلة المدى."):""))+'</p></div>'+(left?'<button type="button" class="pf-btn" data-act="more">'+T("Continue","تابع")+'</button>':'')+'<button type="button" class="pf-btn" data-act="restart">'+T("Reset this deck","إعادة ضبط المجموعة")+'</button><button type="button" class="pf-btn" data-act="menu">'+T("Back to decks","العودة إلى المجموعات")+'</button></div>';return}
  var c=d.cards[st.queue[0]],n=d.cards.length;
- o.innerHTML='<div class="pf-in">'+head(esc(dname(t)))+'<p class="fc-sub">'+T("Card","بطاقة")+' '+(n-st.queue.length+1)+'/'+n+'</p>'+
+ o.innerHTML='<div class="pf-in">'+head(esc(dname(t)))+'<p class="fc-sub">'+T("Card","بطاقة")+' '+(st.total-st.queue.length+1)+'/'+st.total+'</p>'+
  '<button type="button" class="fc-card'+(st.flip?' flip':'')+'" style="--c:'+d.c+'" data-act="flip" aria-live="polite"><span class="fc-f">'+esc(txt(c,0))+'<small>'+T("Tap to flip","اضغط للقلب")+'</small></span><span class="fc-b">'+esc(txt(c,1))+'</span></button>'+
  '<div class="fc-row"><button type="button" class="pf-btn fc-again" data-act="again">'+T("Again","مرة أخرى")+'</button><button type="button" class="pf-btn fc-got" data-act="got">'+T("Got it","عرفتها")+'</button></div></div>';
 }
@@ -85,11 +105,12 @@ D.addEventListener("click",function(e){var o=D.getElementById("njFlash");if(!o||
  if(b.dataset.deck){start(b.dataset.deck);return}
  var a=b.dataset.act;
  if(a==="flip"){st.flip=!st.flip;b.classList.toggle("flip",st.flip)}
- if(a==="got"){var k=known(st.deck),i=st.queue.shift();if(k.indexOf(i)<0)k.push(i);save(st.deck,k);st.flip=false;card()}
- if(a==="again"){st.queue.push(st.queue.shift());st.flip=false;card()}
- if(a==="restart"){save(st.deck,[]);start(st.deck)}
+ if(a==="got"){var i=st.queue.shift(),so=sget(st.deck),c=so[i]||[0,0],bx=st.lapsed[i]?1:Math.min(5,c[0]+1);so[i]=[bx,today()+INT[bx]];sput(st.deck,so);st.flip=false;card()}
+ if(a==="again"){var j=st.queue.shift();st.lapsed[j]=1;var so2=sget(st.deck);so2[j]=[1,today()];sput(st.deck,so2);st.queue.push(j);st.flip=false;card()}
+ if(a==="more")start(st.deck);
+ if(a==="restart"){try{localStorage.removeItem("nj-fcs-"+st.deck)}catch(e){}save(st.deck,[]);start(st.deck)}
  if(a==="menu")menu();
 });
 D.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-window.njFlashOpen=menu;
+window.njFlashOpen=menu;window.njFlashDue=dueAll;
 })();

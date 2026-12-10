@@ -16,7 +16,7 @@ const FACTS={
 function fact(){const d=Math.floor(Date.now()/864e5),l=lang();return '<div class="ach-f"><i aria-hidden="true">✦</i><div><small>'+FACTS.t[l]+'</small><p>'+FACTS[l][d%FACTS[l].length]+'</p></div></div>'}
 function lang(){try{return LANG==="ar"?"ar":"en"}catch(e){return "en"}}
 function nArt(){let n=0;for(const k of ["LESSONS","ELEC","PROJECTS","ORBTYPES","CONCEPTS","SPACE_MORE","AI_MORE","AILESS"]){try{const a=eval(k);if(a&&a.length)n+=a.length}catch(e){}}return n||70}
-function nVid(){const n=document.querySelectorAll("[id^=vid-],#orbvideo").length;return n>=66?n:66}
+function nVid(){const d=window.NJVIDEOS&&window.NJVIDEOS.length;if(d)return d;const n=document.querySelectorAll("[id^=vid-],#orbvideo").length;return n>=66?n:138}
 function build(){
   const L=TXT[lang()],n=nVid();
   const root=document.getElementById("homeRoot");

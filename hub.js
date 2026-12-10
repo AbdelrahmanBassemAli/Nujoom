@@ -11,7 +11,7 @@ Object.assign(STR.en,{
  areaDescRobotics:"Tap the real Arduino Uno and Raspberry Pi 4, learn electronics, build projects, and code in Python.",
  areaDescSpace:"Orbit and GNSS simulators, satellite photos, and the ideas behind navigation, launch and communication.",
  areaDescAi:"Machine learning from zero: live regression and k-NN demos, and Python lessons you can run.",
- qaNova:"Ask NOVA",qaListen:"Listen mode",qaQuiz:"Quick quiz",
+ qaNova:"Ask NOVA",qaListen:"Listen mode",qaQuiz:"Quick quiz",qaCode:"Code Lab",qaCap:"Mission Capstone",qaProg:"My progress",
  contTitle:"Continue where you stopped",contNone:"Open any lesson and it will appear here.",
  factTitle:"Did you know?",
  installTitle:"Use it like an app",installBody:"Install Mission Lab on your phone: it opens full screen from its own icon and the lessons and photos still work without internet. NOVA's live answers need internet.",
@@ -39,7 +39,7 @@ Object.assign(STR.ar,{
  areaDescRobotics:"اضغط على صورة أردوينو أونو وراسبيري باي 4 الحقيقية، وتعلّم الإلكترونيات، وابني مشاريع، وبرمج ببايثون.",
  areaDescSpace:"محاكيات للمدارات والـGNSS، وصور أقمار حقيقية، وأفكار الملاحة والإطلاق والاتصالات.",
  areaDescAi:"تعلّم الآلة من الصفر: عروض حية للانحدار وk-NN، ودروس بايثون يمكنك تشغيلها.",
- qaNova:"اسأل نوفا",qaListen:"وضع الاستماع",qaQuiz:"اختبار سريع",
+ qaNova:"اسأل نوفا",qaListen:"وضع الاستماع",qaQuiz:"اختبار سريع",qaCode:"معمل الكود",qaCap:"مشروع المهمة",qaProg:"تقدمي",
  contTitle:"أكمل من حيث توقفت",contNone:"افتح أي درس وسيظهر هنا.",
  factTitle:"هل تعلم؟",
  installTitle:"استخدمه مثل أي تطبيق",installBody:"ثبّت معمل المهام على هاتفك: يفتح بملء الشاشة من أيقونته، وتعمل الدروس والصور دون إنترنت. أما إجابات نوفا الحية فتحتاج إلى إنترنت.",
@@ -207,6 +207,7 @@ function renderHome(){
       ${q!=null?`<small class="qbest">${t("bestQuiz")}: ${q}${store.get("lab-quiz-n",{})[a]?"/"+store.get("lab-quiz-n",{})[a]:""}</small>`:""}
       <span class="ac-go">${t("startArea")} →</span></div></article>`}).join("");
   let nReels=89;try{nReels=REELS.length}catch(e){/* reels data not ready yet (declared later in the bundle) */}
+  const nVids=()=>(window.NJVIDEOS&&window.NJVIDEOS.length)||138;
   const nLess=[typeof LESSONS!=="undefined"?LESSONS:0,typeof ELEC!=="undefined"?ELEC:0,typeof PROJECTS!=="undefined"?PROJECTS:0,typeof ORBTYPES!=="undefined"?ORBTYPES:0,typeof CONCEPTS!=="undefined"?CONCEPTS:0,typeof SPACE_MORE!=="undefined"?SPACE_MORE:0,typeof AI_MORE!=="undefined"?AI_MORE:0,typeof AILESS!=="undefined"?AILESS:0,typeof RVL!=="undefined"?RVL:0].reduce((s,a)=>s+(a&&a.length?a.length:0),0);
   $("#homeRoot").innerHTML=`
   <section class="hero">
@@ -216,8 +217,8 @@ function renderHome(){
     <p class="hero-kicker">${t("heroKicker")}</p>
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
-    <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button></div>
-    <div class="hero-stats"><div><b data-cv="66">66</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">${nReels}</b><span>${t("hsReels")}</span></div><div><b data-cv="5">5</b><span>${t("hsTracks")}</span></div></div>
+    <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button><button type="button" data-qa="code"><span class="ic" aria-hidden="true" style="font:700 14px ui-monospace,monospace">{ }</span> ${t("qaCode")}</button><button type="button" data-qa="cap"><span class="ic" aria-hidden="true">🚀</span> ${t("qaCap")}</button><button type="button" data-qa="prog"><span class="ic" aria-hidden="true">📈</span> ${t("qaProg")}</button></div>
+    <div class="hero-stats"><div><b data-cv="${nVids()}">${nVids()}</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">${nReels}</b><span>${t("hsReels")}</span></div><div><b data-cv="5">5</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
@@ -232,7 +233,7 @@ function renderHome(){
   });
   $$("[data-qa]",$("#homeRoot")).forEach(b=>b.addEventListener("click",()=>{
     const q=b.dataset.qa;
-    if(q==="nova")gotoNova();else if(q==="listen")$("#listenOpen").click();
+    if(q==="nova")gotoNova();else if(q==="listen")$("#listenOpen").click();else if(q==="code"){if(window.njPyLab)njPyLab.open()}else if(q==="cap"){if(window.njCapstone)njCapstone.open()}else if(q==="prog"){if(window.njProgress)njProgress.open()}
     else{const la=store.get("lab-last",null),qa=(la&&la.area&&document.getElementById("quiz-"+la.area))?la.area:"robotics";setArea(qa);const jump=()=>{const el=document.getElementById("quiz-"+qa)||$("#quiz-robotics");const sn=$("#subnav");const y=el.getBoundingClientRect().top+scrollY-((sn?sn.offsetHeight:0)+16);window.scrollTo({top:Math.max(0,y),behavior:"instant"})};/* content-visibility panels change height as they render: re-aim a few times */[120,500,1000].forEach(ms=>setTimeout(jump,ms))}
   }));
   $("#installNow").addEventListener("click",doInstall);
@@ -292,7 +293,7 @@ function renderQuiz(root){
    <div class="q-fb" role="status"></div><div class="q-nav"></div>`;
   const opts=$$(".q-opts button",root);
   const pick=i=>{
-    if(st.picked!=null)return;st.picked=i;const ok=i===Q[st.i].a;if(ok)st.score++;
+    if(st.picked!=null)return;st.picked=i;const ok=i===Q[st.i].a;if(ok)st.score++;else{try{window.njMistake&&njMistake(Q[st.i])}catch(e){}}
     opts.forEach((b,j)=>{b.disabled=true;if(j===Q[st.i].a)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
     $(".q-fb",root).textContent=ok?t("quizCorrect"):t("quizWrong");
     const last=st.i===Q.length-1;
