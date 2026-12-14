@@ -30,10 +30,8 @@ let abort={};
 
 function urlsFor(a){
   const vids=(window.NJVIDEOS||[]).filter(v=>v.area===a);
-  const u=[];
-  vids.forEach(v=>{u.push(v.src.en,v.src.ar);if(v.poster){u.push(v.poster.en,v.poster.ar)}});
-  const mu=window.njMediaUrl||(s=>s);
-  return [...new Set(u.map(mu))];
+  const url=window.njVideoMediaUrl||((v,s)=>(window.njMediaUrl||((x)=>x))(s));
+  return [...new Set(vids.flatMap(v=>[v.src.en,v.src.ar,...(v.poster?[v.poster.en,v.poster.ar]:[])].map(s=>url(v,s))))];
 }
 
 async function totalSize(a){

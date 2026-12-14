@@ -252,6 +252,12 @@ const VIDEOS=[
   poster:{en:"media/s16-msa-en.jpg",ar:"media/s16-msa-ar.jpg"},
   title:{en:"Watch: space debris and safety",ar:"شاهد: حطام الفضاء والأمان"},
   hint:{en:"A short narrated lesson with Najm.",ar:"درس قصير بالشرح الصوتي مع نجم."}},
+ {id:"vid-robotintro",area:"robotics",before:"elec",sub:"subVidRobotIntro",land:1,kidsOnly:1,localMedia:1,
+  src:{en:"robotintro-kid-en.mp4",ar:"robotintro-kid-ar.mp4"},
+  poster:{en:"robotintro-kid-en.jpg",ar:"robotintro-kid-ar.jpg"},
+  title:{en:"Watch: What is a robot?",ar:"شاهد: ما هو الروبوت؟"},
+  hint:{en:"Start here. Meet a robot vacuum and see how it gets around a chair.",ar:"ابدأ من هنا. تعرّف على المكنسة الروبوتية واكتشف كيف تلتف حول الكرسي."},
+  recap:{en:["A robot is a machine people build to do a job. Robots can clean a room, move boxes or explore Mars.","A sensor notices the chair. The robot follows its instructions: stop and turn. Its motors move the wheels.","What tells the vacuum that a chair is in the way?","Its sensor notices the chair. Its program tells it what to do next."],ar:["الروبوت آلة يصنعها الناس لتؤدي مهمة. قد ينظّف الغرفة أو ينقل الصناديق أو يستكشف المريخ.","يلاحظ الحساس الكرسي. تتبع المكنسة تعليماتها: توقّفي وغيّري الاتجاه. وتحرّك المحركات العجلات.","كيف عرفت المكنسة أن هناك كرسياً أمامها؟","لاحظ الحساس الكرسي. وتحدد تعليمات المكنسة ما تفعله بعد ذلك."]}},
  {id:"vid-ohm",area:"robotics",before:"elec",sub:"subVidOhm",land:1,
   src:{en:"media/ohm-msa-en.mp4",ar:"media/ohm-msa-ar.mp4"},
   poster:{en:"media/ohm-msa-en.jpg",ar:"media/ohm-msa-ar.jpg"},
@@ -706,6 +712,7 @@ const VIDEOS=[
 ];
 const L=()=>(typeof LANG!=="undefined"&&LANG==="ar")?"ar":"en";
 if(typeof STR!=="undefined"){
+ STR.en.subVidRobotIntro="Start here: What is a robot?";STR.ar.subVidRobotIntro="ابدأ هنا: ما هو الروبوت؟";
  STR.en.subVidM01="Video: Vectors and coordina...";STR.ar.subVidM01="فيديو: المتجهات وأُطر الإحد...";
  STR.en.subVidM02="Video: Calculus intuition f...";STR.ar.subVidM02="فيديو: حدس التفاضل والتكامل...";
  STR.en.subVidM03="Video: Newton's laws and gr...";STR.ar.subVidM03="فيديو: قوانين نيوتن والجاذبية";
@@ -850,18 +857,21 @@ const ORD={
  space:["vid-orb","vid-kep","orbvideo","vid-leo","vid-meo","vid-geo","vid-sso","vid-heo","vid-sat","vid-adc","vid-hoh","vid-dop","vid-gns","vid-rel","vid-nav","vid-deb"],
  cubesat:["vid-c01","vid-c02","vid-c05","vid-c03","vid-c04","vid-c08","vid-c06","vid-c07","vid-c09"],
  ai:["vid-mlw","vid-npy","vid-reg","vid-knn","vid-ovr","vid-ano","vid-ocv","vid-net"],
- elec:["vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"]
+ elec:["vid-robotintro","vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"]
 };
 (function(){const key=v=>v.area==="space"||v.area==="cubesat"||v.area==="ai"?v.area:v.before;
  for(const k in ORD){const idx=[];VIDEOS.forEach((v,i)=>{if(key(v)===k)idx.push(i)});
   const items=ORD[k].map(id=>VIDEOS.find(v=>v.id===id)).filter(Boolean);
   if(items.length!==idx.length)continue;idx.forEach((i,n)=>{VIDEOS[i]=items[n]})}})();
-function seqInfo(v){const g=VIDEOS.filter(x=>x.area===v.area&&x.before===v.before);const i=g.indexOf(v);return{n:i+1,N:g.length,next:g[i+1]||null}}
+function activeVideos(){return VIDEOS.filter(v=>!v.kidsOnly||isKid())}
+function seqInfo(v){const g=activeVideos().filter(x=>x.area===v.area&&x.before===v.before);const i=g.indexOf(v);return{n:i+1,N:g.length,next:g[i+1]||null}}
 const clean=t=>t.replace(/^(Watch|Video):\s*/i,"").replace(/^(شاهد|فيديو):\s*/,"");
 (function(){const st=document.createElement("style");st.textContent=".vid-seq{margin:2px 0 8px;font-size:.85em;opacity:.8;font-weight:700}";document.head.appendChild(st)})();
 function addSub(){try{
  if(typeof SUB==="undefined")return;
- for(let i=VIDEOS.length-1;i>=0;i--){const v=VIDEOS[i];const s=SUB[v.area];
+ const intro=VIDEOS.find(v=>v.kidsOnly);const r=intro&&SUB[intro.area];if(r){const i=r.findIndex(x=>x[0]==="#"+intro.id);if(i>=0)r.splice(i,1)}
+ const active=activeVideos();
+ for(let i=active.length-1;i>=0;i--){const v=active[i];const s=SUB[v.area];
   if(s&&!s.some(x=>x[0]==="#"+v.id))s.unshift(["#"+v.id,v.sub]);}
 }catch(e){}}
 /* v153: each video shows its own lesson text beside/under it (copied from the lesson below; no new text) */
@@ -952,9 +962,11 @@ function objDone(id){const o=window.LOBJ&&window.LOBJ[id];if(!o||!o.en||!o.en.o)
 /* v154: contents list per section, previous/next bar per lesson, robotics lessons in teaching order */
 function go(el){if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function organise(){
+ const intro=document.getElementById("vid-robotintro"),ohm=document.getElementById("vid-ohm");
+ if(intro&&ohm&&intro.parentNode===ohm.parentNode&&intro.nextElementSibling!==ohm)ohm.before(intro);
  const rb=document.getElementById("area-robotics");const pr=document.getElementById("vid-prn"),el=document.getElementById("elec");
  if(rb&&pr&&el&&(pr.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)){
-  const ids=["vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"];
+  const ids=["vid-robotintro","vid-ohm","vid-brd","vid-pwr","vid-sig","vid-pwm","vid-bus","vid-mot","vid-btn","vid-nlt"];
   const rows=[...rb.querySelectorAll(".vid-panel")].filter(x=>ids.includes(x.id));
   rows.forEach(x=>pr.parentNode.insertBefore(x,pr));pr.parentNode.insertBefore(el,pr)}
  const l=L();const T=TX[l]||TX.en;
@@ -977,21 +989,25 @@ function organise(){
     p.appendChild(nv)})})})}
 /* only one video plays at a time */
 document.addEventListener("play",e=>{if(!e.target||e.target.tagName!=="VIDEO")return;document.querySelectorAll("video").forEach(x=>{if(x!==e.target&&!x.paused)x.pause()})},true);
+function mediaUrl(v,s){return v.localMedia?s:mu(s)}
+window.njVideoMediaUrl=mediaUrl;
 function mount(v){
  const area=document.getElementById("area-"+v.area);if(!area)return;
  let sec=document.getElementById(v.id);
+ if(v.kidsOnly&&!isKid()){if(sec)sec.remove();return}
  if(!sec){
   sec=document.createElement("section");sec.className="panel vid-panel";sec.id=v.id;
   const ref=document.getElementById(v.before);
   if(ref&&ref.parentNode)ref.parentNode.insertBefore(sec,ref);else area.firstElementChild&&area.firstElementChild.prepend(sec);
  }
- const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
+ const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(isKid()&&v.area==="robotics"?"k":kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
  const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
-  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${mu(kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mu(kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
+  <div class="vid-wrap"><video controls playsinline preload="none" data-poster="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
+ if(v.recap){const [p1,p2,q,a]=v.recap[l];const T=TX[l];sec.insertAdjacentHTML("beforeend",`<div class="vid-text"><h3>${T.lt}</h3><p>${p1}</p><p>${p2}</p><div class="vid-chk"><h3>${T.ck}</h3><p class="vc-q">${q}</p><details><summary>${T.show}</summary><p class="vc-a">${a}</p></details></div></div>`)}
  lazyVid(sec);fillText(sec,v);
 }
 /* load poster + source only when the panel is near the screen; preload none = no video bytes until Play */
@@ -1002,8 +1018,8 @@ function lazyVid(sec){const vid=sec.querySelector("video");if(!vid)return;
  IO=IO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);e.target._go()}}),{rootMargin:"400px 0px"});
  vid._go=go;IO.observe(vid);
 }
-window.NJVIDEOS=VIDEOS;
-function run(){addSub();VIDEOS.forEach(mount);organise();setTimeout(()=>{VIDEOS.forEach(v=>{const sec=document.getElementById(v.id);if(sec)fillText(sec,v)});organise()},120)}
+Object.defineProperty(window,"NJVIDEOS",{get:activeVideos,configurable:true});
+function run(){addSub();VIDEOS.forEach(mount);if(typeof renderSubnav==="function")renderSubnav();organise();setTimeout(()=>{VIDEOS.forEach(v=>{const sec=document.getElementById(v.id);if(sec)fillText(sec,v)});organise()},120)}
 (window.EXT_RENDER=window.EXT_RENDER||[]).push(run);
 run();
 })();
