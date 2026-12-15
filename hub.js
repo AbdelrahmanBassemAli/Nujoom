@@ -266,9 +266,13 @@ function runSearch(q){
   if(!window.NJTRANSCRIPTS&&window.njLoadTranscripts)
     window.njLoadTranscripts().then(()=>{const si=$("#hubSearch");if(si&&nrm(si.value.trim())===q)runSearch(si.value)}).catch(()=>{});
   const hits=[];
+  /* advanced areas redirect to home in kids mode (see setArea), so a search
+     hit pointing there would dump a kid back on the home page; hide those
+     hits in kids mode — the kids version of the topic still shows. */
+  const kidBlocked=a=>["mphys","wx","sdata","gnav","satml","ctrlest","orbmech"].includes(a)&&typeof window.kidMode==="function"&&window.kidMode();
   $$(".lesson").forEach(l=>{
     const title=$(".l-title",l).textContent,txt=nrm(title+" "+$(".l-tag",l).textContent+" "+$(".l-body p",l).textContent);
-    if(qs.some(x=>txt.includes(x))){const a=l.closest(".area").id.replace("area-","");hits.push({kind:"lesson",id:l.id,area:a,title,score:qs.some(x=>nrm(title).includes(x))?2:1})}
+    if(qs.some(x=>txt.includes(x))){const a=l.closest(".area").id.replace("area-","");if(!kidBlocked(a))hits.push({kind:"lesson",id:l.id,area:a,title,score:qs.some(x=>nrm(title).includes(x))?2:1})}
   });
   ["uno","rpi"].forEach(b=>BOARDS[b].parts.forEach((p,i)=>{
     const L=p[LANG],O=p[LANG==="ar"?"en":"ar"],txt=nrm(L.name+" "+L.what+" "+L.does+" "+O.name+" "+O.what+" "+O.does);
@@ -284,6 +288,7 @@ function runSearch(q){
     trIndex.forEach(x=>{
       if(x.e.les&&lessonHitIds.has("c-"+x.e.les))return; /* already found as its lesson */
       if(!document.getElementById(x.id))return; /* kids-only panel not mounted */
+      if(kidBlocked(x.e.area))return; /* advanced-area video, unreachable in kids mode */
       if(!x.txt.includes(q))return;
       const raw=((x.e.title&&x.e.title[LANG])||x.id).replace(/^(Watch|Video):\s*/i,"").replace(/^(شاهد|فيديو):\s*/,"");
       const title=raw.charAt(0).toUpperCase()+raw.slice(1);
@@ -295,7 +300,13 @@ function runSearch(q){
   box.hidden=false;
   box.innerHTML=top.length?top.map((h,i)=>`<button type="button" data-i="${i}"><i>${ICON[h.area]}</i><span>${h.title}</span><small>${h.kind==="part"?t("resPart"):h.kind==="video"?t("resVideo"):t("resLesson")}</small></button>`).join(""):`<p>${t("noRes")}</p>`;
   $$("button",box).forEach(b=>b.addEventListener("click",()=>{
-    const h=top[+b.dataset.i];setArea(h.area);
+    const h=top[+b.dataset.i];
+    /* kids mode: an advanced-area hit must never dump the kid on home
+       (setArea redirects those areas to home) — land on the nearest
+       kids-visible area instead. Hits are already filtered above; this
+       guards stale results rendered before an audience switch. */
+    if(kidBlocked(h.area)){const fb={ctrlest:"robotics",gnav:"robotics",orbmech:"space",satml:"ai",mphys:"kphys",wx:"space",sdata:"space"}[h.area]||"home";setArea(fb);window.scrollTo({top:0,behavior:"smooth"});return}
+    setArea(h.area);
     if(h.kind==="lesson")openLesson(h.id);
     else if(h.kind==="video"){const el=document.getElementById(h.id);if(el)setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});const tb=el.querySelector(".vid-tr-btn");if(tb&&tb.getAttribute("aria-expanded")!=="true")tb.click()},80)}
     else{switchBoard(h.board);selectPart(h.id,false);setTimeout(()=>$("#boards").scrollIntoView({behavior:"smooth"}),80)}
