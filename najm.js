@@ -144,7 +144,7 @@ var JOKES=[
  ["لماذا لا يخاف الروبوت من الامتحان؟ لأن عنده نسخة احتياطية! 😎","Why isn't the robot scared of exams? It has a backup."],
  ["القمر الصناعي يدور طوال اليوم ولا يملّ. وأنت مللت بعد ربع ساعة؟","A satellite orbits all day and never complains. You've been here fifteen minutes."],
  ["هل يتخاصم الأردوينو والراسبيري؟ لا، واحد يفكّر والآخر يتذكّر 😎","Arduino thinks fast, Raspberry Pi remembers a lot. Teamwork."],
- ["خطأ في الشيفرة؟ هذا ليس bug، هذه feature لم تُتعلَّم بعد 🐛","A bug in your code? It's a feature that hasn't finished learning."],
+ ["خطأ في الشيفرة؟ هذا ليس bug ، هذه feature لم تُتعلَّم بعد 🐛","A bug in your code? It's a feature that hasn't finished learning."],
  ["قهوة ☕ + درس واحد + نجم يشجعك = معادلة النجاح","Coffee + one lesson + a cheering robot = the success formula."],
  ["أنا لا أنام، لكن تعال نذاكر قبل أن تنتهي البطارية 🔋","I never sleep. Let's study before my battery dies."],
  ["الجاذبية ليست مسؤولة عن تأجيلك المذاكرة… هذه إرادتك الحرة 😌","Gravity isn't why you're procrastinating. That's all you."]

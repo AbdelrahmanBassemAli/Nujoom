@@ -27,7 +27,7 @@ try{ENDPOINTS.forEach(e=>{e.body.max_tokens=650;e.body.temperature=.55})}catch(e
 const add=(keys,boost,en,ar)=>KB.push({keys,boost,en,ar});
 add(["ohms law","ohm's law","v=ir","قانون اوم","قانون أوم"],3,
 "Ohm's law is V = I x R: voltage pushes, resistance resists, current is what flows. Picture water in a pipe: voltage is the pressure, resistance is how narrow the pipe is. Example: a 5 V pin and a 220 ohm resistor give about 14 mA (the LED drops about 2 V, so (5 - 2) / 220 = 13.6 mA), so a small LED stays alive. Quick check: what current do 10 V and 1000 ohms give? (10 mA.)",
-"قانون أوم: V = I x R. الفولت يدفع، والمقاومة تقاوم، والتيار هو الذي يجري. تخيّل الماء في أنبوب: الفولت هو الضغط والمقاومة هي ضيق الأنبوب. مثال: طرف 5 فولت ومقاومة 220 أوم يعطيان نحو 14 ملي أمبير (بعد طرح نحو 2 فولت يفقدها الـLED: (5 - 2) ÷ 220 ≈ 13.6)، فيعيش الـLED الصغير. اختبار سريع: 10 فولت و1000 أوم يعطيان كم من التيار؟ (10 ملي أمبير.)");
+"قانون أوم: V = I x R. الفولت يدفع، والمقاومة تقاوم، والتيار هو الذي يجري. تخيّل الماء في أنبوب: الفولت هو الضغط والمقاومة هي ضيق الأنبوب. مثال: طرف 5 فولت ومقاومة 220 أوم يعطيان نحو 14 ملي أمبير (بعد طرح نحو 2 فولت يفقدها الـ LED: (5 - 2) ÷ 220 ≈ 13.6)، فيعيش الـ LED الصغير. اختبار سريع: 10 فولت و1000 أوم يعطيان كم من التيار؟ (10 ملي أمبير.)");
 add(["capacitor","capacitors","مكثف","مكثفات","كاباسيتور"],2,
 "A capacitor is a tiny rechargeable bucket for electricity: it fills up, then gives the charge back fast. Engineers use it to smooth noisy power and to give a motor a quick gulp when it starts. Rule of thumb: put a small 0.1 uF one right next to every chip's power pin.",
 "المكثف مثل دلو صغير يمتلئ بالكهرباء ويعيدها بسرعة. يستخدمه المهندسون لتنعيم الكهرباء المشوشة، ولإعطاء المحرك دفعة سريعة عند بدء التشغيل. قاعدة سريعة: ضع مكثفًا صغيرًا 0.1 ميكروفاراد بجانب طرف الكهرباء لكل شريحة.");
@@ -36,13 +36,13 @@ add(["transistor","transistors","ترانزستور"],2,
 "الترانزستور مفتاح إلكتروني تتحكم فيه إشارة صغيرة. طرف ضعيف من الأردوينو يفتح الترانزستور، والترانزستور يترك تيارًا كبيرًا يشغّل محركًا أو شريط LED. لهذا يستطيع طرف صغير أن يتحكم في شيء أقوى منه بكثير.");
 add(["pull up","pull-up","pull down","pull-down","floating","بول اب","بول داون"],3,
 "A button pin that is not connected to anything 'floats' and reads random noise. A pull-up resistor gently ties the pin to 3.3 V or 5 V, so it reads HIGH until the button connects it to ground. On Arduino use INPUT_PULLUP; in gpiozero Button() does it for you.",
-"طرف الزر إن لم يكن متصلًا بشيء يصبح عائمًا ويقرأ ضجيجًا عشوائيًا. مقاومة pull-up تربطه بلطف على 3.3 أو 5 فولت، فيقرأ HIGH حتى يوصله الزر بالأرضي. في الأردوينو استخدم INPUT_PULLUP، وفي gpiozero يفعل Button() ذلك تلقائيًا.");
+"طرف الزر إن لم يكن متصلًا بشيء يصبح عائمًا ويقرأ ضجيجًا عشوائيًا. مقاومة pull-up تربطه بلطف على 3.3 أو 5 فولت، فيقرأ HIGH حتى يوصله الزر بالأرضي. في الأردوينو استخدم INPUT_PULLUP ، وفي gpiozero يفعل Button() ذلك تلقائيًا.");
 add(["debounce","debouncing","ارتداد الزر"],3,
 "A real button does not switch cleanly: for a few milliseconds it chatters on and off, and your code may count one press as five. Debouncing means ignoring changes for about 20-50 ms after the first one. In gpiozero, Button(pin, bounce_time=0.05) handles it.",
-"الزر الحقيقي لا ينقلب نظيفًا: لبضعة أجزاء من الثانية يرتعش بين التشغيل والإطفاء، وقد يعدّ الكود الضغطة الواحدة خمسًا. الـdebouncing يعني أن تتجاهل التغييرات نحو 20-50 ملي ثانية بعد أول تغيير. في gpiozero اكتب Button(pin, bounce_time=0.05).");
+"الزر الحقيقي لا ينقلب نظيفًا: لبضعة أجزاء من الثانية يرتعش بين التشغيل والإطفاء، وقد يعدّ الكود الضغطة الواحدة خمسًا. الـ debouncing يعني أن تتجاهل التغييرات نحو 20-50 ملي ثانية بعد أول تغيير. في gpiozero اكتب Button(pin, bounce_time=0.05).");
 add(["python list","lists","array","arrays","قائمة","قوائم","ليست"],2,
 "A Python list is an ordered row of boxes: readings = [21.5, 22.0, 21.8]. readings[0] is the first item (counting starts at 0), append() adds one, len() counts them, and a for loop walks through them. Perfect for storing sensor readings.",
-"القائمة في بايثون صف مرتب من العلب: readings = [21.5, 22.0, 21.8]. readings[0] هو العنصر الأول (العد يبدأ من صفر)، وappend() تضيف عنصرًا، وlen() تعدّها، وحلقة for تمر عليها. ممتازة لتخزين قراءات الحساسات.");
+"القائمة في بايثون صف مرتب من العلب: readings = [21.5, 22.0, 21.8]. readings[0] هو العنصر الأول (العد يبدأ من صفر)، و append() تضيف عنصرًا، و len() تعدّها، وحلقة for تمر عليها. ممتازة لتخزين قراءات الحساسات.");
 add(["dictionary","dictionaries","قاموس","ديكشنري"],2,
 "A dictionary stores pairs, like a phone book: sat = {'name': 'Altair', 'alt_km': 508}. sat['name'] gives 'Altair'. Use it when each value has a label instead of a position.",
 "القاموس يخزّن أزواجًا مثل دفتر الهاتف: sat = {'name': 'Altair', 'alt_km': 508}. sat['name'] تعطي 'Altair'. استخدمه حين يكون لكل قيمة اسم بدل رقم موضع.");
@@ -51,13 +51,13 @@ add(["if statement","if else","elif","conditional","شرط","الشرط","جمل
 "if تجعل الكود يختار. if distance < 20: stop() else: go(). بايثون تقرر بفحص الشرط، والأسطر المزاحة تتبع الفرع. انتبه: == للمقارنة و= للتخزين.");
 add(["error message","got an error","debug","debugging","traceback","syntaxerror","اخطاء","ايرور","باج","مش شغال","not working","doesn't work","doesnt work"],2,
 "Bugs are normal, even for pros. Debug like a detective: 1) read the LAST line of the error, it names the problem; 2) check the line number it points to and the line above; 3) print() the values; 4) change one thing at a time. Most beginner errors are a missing colon, wrong indentation, or a typo in a name.",
-"الأخطاء البرمجية طبيعية حتى للمحترفين. تصرّف مثل المحقق: 1) اقرأ آخر سطر في رسالة الخطأ، فهو الذي يسمّي المشكلة؛ 2) انظر إلى رقم السطر الذي يشير إليه والسطر الذي فوقه؛ 3) اطبع القيم بـprint()؛ 4) غيّر شيئًا واحدًا في كل مرة. أغلب أخطاء المبتدئين نقطتان ناقصتان أو مسافات خاطئة أو خطأ إملائي في اسم.");
+"الأخطاء البرمجية طبيعية حتى للمحترفين. تصرّف مثل المحقق: 1) اقرأ آخر سطر في رسالة الخطأ، فهو الذي يسمّي المشكلة؛ 2) انظر إلى رقم السطر الذي يشير إليه والسطر الذي فوقه؛ 3) اطبع القيم بـ print()؛ 4) غيّر شيئًا واحدًا في كل مرة. أغلب أخطاء المبتدئين نقطتان ناقصتان أو مسافات خاطئة أو خطأ إملائي في اسم.");
 add(["import statement","library","libraries","modules","pip install","مكتبة","مكتبات","استيراد"],2,
 "A library is code somebody else already wrote and tested. import math gives you math.sqrt(); pip install numpy installs a new one. Good engineers reuse good libraries instead of reinventing the wheel, except when the goal is to learn how the wheel works.",
-"المكتبة كود كتبه شخص آخر وجرّبه. import math تعطيك math.sqrt()، وpip install numpy تنزّل مكتبة جديدة. المهندس الماهر يستخدم مكتبات جيدة بدل أن يخترع العجلة، إلا إذا كان هدفك أن تفهم كيف تدور العجلة.");
+"المكتبة كود كتبه شخص آخر وجرّبه. import math تعطيك math.sqrt()، و pip install numpy تنزّل مكتبة جديدة. المهندس الماهر يستخدم مكتبات جيدة بدل أن يخترع العجلة، إلا إذا كان هدفك أن تفهم كيف تدور العجلة.");
 add(["strings","f-string","fstring","نص","نصوص","ستر نج"],1,
 "A string is text in quotes. f-strings are the friendly way to mix text and values: print(f'Speed is {speed} km/h'). The curly braces are replaced by the value. Strings can be sliced too: 'ORBIT'[0:2] gives 'OR'.",
-"الـstring نص بين علامتي تنصيص. والـf-string طريقة ودودة لخلط النص مع القيم: print(f'Speed is {speed} km/h'). الأقواس المعقوفة تُستبدل بالقيمة. ويمكنك قص النص: 'ORBIT'[0:2] تعطي 'OR'.");
+"الـ string نص بين علامتي تنصيص. والـf-string طريقة ودودة لخلط النص مع القيم: print(f'Speed is {speed} km/h'). الأقواس المعقوفة تُستبدل بالقيمة. ويمكنك قص النص: 'ORBIT'[0:2] تعطي 'OR'.");
 add(["pid","control loop","بي اي دي","بي آي دي"],3,
 "A PID controller steers by looking at the error (target minus actual). P pushes in proportion to the error now, I corrects the error that has been building up, D calms things down by watching how fast the error changes. Think of a driver holding a car in the lane: P is the steering, I fixes a steady drift, D stops the wobble.",
 "متحكم PID يوجّه بالنظر إلى الخطأ (المطلوب ناقص الفعلي). الـP يدفع بنسبة الخطأ الآن، والـI يصحّح الخطأ المتراكم، والـD يهدّئ الأمور بمراقبة سرعة تغير الخطأ. تخيّل سائقًا يمسك السيارة في الحارة: P هو المقود، وI يصحّح الانجراف الثابت، وD يوقف الاهتزاز.");
@@ -87,7 +87,7 @@ add(["sun synchronous","sun-synchronous","sso orbit","مدار شمسي","متز
 "المدار الشمسي المتزامن (SSO) مدار شبه قطبي بميل نحو 97-98 درجة، ويدور مستواه نحو درجة في اليوم تماشيًا مع دورة الأرض حول الشمس. يعبر القمر كل خط عرض في الوقت الشمسي المحلي نفسه كل يوم، فتكون الظلال متشابهة في كل الصور. والرصد الأرضي يحبه.");
 add(["gps","gnss","trilateration","how does gps work","جي بي اس","نظام تحديد المواقع"],2,
 "GPS in one breath: each satellite broadcasts its position and the exact time. Your phone measures how late each signal arrives, converts the delays to distances, and finds the point that fits them. It needs four satellites because the fourth fixes your phone's cheap clock. A 1 microsecond clock error is about 300 m of position error.",
-"الـGPS في نَفَس واحد: كل قمر يذيع موقعه والوقت بدقة. هاتفك يقيس تأخر كل إشارة ويحوّل التأخير إلى مسافة ويجد النقطة التي تناسبها كلها. يحتاج أربعة أقمار لأن الرابع يصحّح ساعة الهاتف الرخيصة. خطأ ميكروثانية واحدة في الساعة يساوي نحو 300 متر خطأ في الموقع.");
+"الـ GPS في نَفَس واحد: كل قمر يذيع موقعه والوقت بدقة. هاتفك يقيس تأخر كل إشارة ويحوّل التأخير إلى مسافة ويجد النقطة التي تناسبها كلها. يحتاج أربعة أقمار لأن الرابع يصحّح ساعة الهاتف الرخيصة. خطأ ميكروثانية واحدة في الساعة يساوي نحو 300 متر خطأ في الموقع.");
 add(["kalman","kalman filter","كالمان","فلتر كالمان"],3,
 "A Kalman filter blends a prediction with a measurement, trusting each by how uncertain it is. Predict where the thing should be, measure where it seems to be, and weigh the two: noisy sensor, trust the prediction; noisy model, trust the sensor. It is the workhorse of navigation.",
 "مرشح كالمان يدمج توقعًا مع قياس، ويثق في كل واحد بنسبة عدم يقينه. توقّع أين يجب أن يكون الشيء، وقِس أين يبدو أنه، ثم زِن الاثنين: الحساس كثير الضجيج، ثق في التوقع؛ النموذج غير دقيق، ثق في الحساس. هو حصان العمل في الملاحة.");
@@ -96,13 +96,13 @@ add(["neural network","neural networks","neuron","شبكة عصبية","الشب
 "النيورون آلة حاسبة صغيرة: تضرب كل مدخل في وزن، وتجمع، ثم تعصر النتيجة بدالة تنشيط. والشبكة تكدّس طبقات منها. التدريب يعني أنك تزحزح الأوزان آلاف المرات حتى تقل أخطاء المخرجات.");
 add(["overfitting","over fitting","overfit","حفظ بدل الفهم","فرط التخصيص"],3,
 "Overfitting is memorising instead of learning: great score on training data, bad score on new data. Fixes: more data, a simpler model, and always testing on data the model has never seen. If training accuracy is 99 percent and test accuracy is 60, that is your alarm bell.",
-"الـoverfitting هو الحفظ بدل الفهم: درجة عالية على بيانات التدريب ودرجة سيئة على بيانات جديدة. العلاج: بيانات أكثر ونموذج أبسط، والاختبار دائمًا على بيانات لم يرها النموذج. إن كانت دقة التدريب 99 والاختبار 60 فهذا جرس الإنذار.");
+"الـ overfitting هو الحفظ بدل الفهم: درجة عالية على بيانات التدريب ودرجة سيئة على بيانات جديدة. العلاج: بيانات أكثر ونموذج أبسط، والاختبار دائمًا على بيانات لم يرها النموذج. إن كانت دقة التدريب 99 والاختبار 60 فهذا جرس الإنذار.");
 add(["knn","k-nn","k nearest","nearest neighbor","nearest neighbour","اقرب جار","أقرب جار"],3,
 "k-NN classifies a new point by asking its k closest neighbours to vote. Like asking the three people sitting nearest you what they think. Small k is sensitive to noise, large k blurs boundaries, so try odd values like 3, 5 and 7.",
 "k-NN تصنّف نقطة جديدة بأن تسأل أقرب k جيران ليصوّتوا. مثل أن تسأل أقرب ثلاثة أشخاص يجلسون بجانبك عن رأيهم. k الصغيرة حساسة للضجيج والكبيرة تفسد الحدود، فجرّب أرقامًا فردية مثل 3 و5 و7.");
 add(["numpy","pandas","dataframe","نمباي","باندا"],2,
 "NumPy is fast maths on whole arrays at once: np.array([1,2,3]) * 2 doubles everything without a loop. pandas builds on it with tables (DataFrames) for loading CSVs, cleaning missing values and summarising data. Together they are the toolbox for any data project.",
-"NumPy تجري حسابات سريعة على مصفوفات كاملة دفعة واحدة: np.array([1,2,3]) * 2 تضاعف الكل دون حلقة. وpandas تبني عليها جداول (DataFrames) لتحميل ملفات CSV وتنظيف القيم الناقصة وتلخيص البيانات. معًا هما عدة أي مشروع بيانات.");
+"NumPy تجري حسابات سريعة على مصفوفات كاملة دفعة واحدة: np.array([1,2,3]) * 2 تضاعف الكل دون حلقة. و pandas تبني عليها جداول (DataFrames) لتحميل ملفات CSV وتنظيف القيم الناقصة وتلخيص البيانات. معًا هما عدة أي مشروع بيانات.");
 add(["opencv","computer vision","camera","رؤية حاسوبية","الرؤية الحاسوبية","اوبن سي في"],2,
 "OpenCV is the standard library for teaching computers to see. A picture is just a grid of numbers; you can blur it, find edges, detect colours, or track motion. A first project: grab a frame from the Pi camera, convert to grey, subtract the previous frame, and if lots of pixels changed, shout 'motion!'.",
 "OpenCV هي المكتبة القياسية لتعليم الحاسوب أن يرى. الصورة مجرد شبكة أرقام؛ يمكنك تمويهها وإيجاد الحواف وكشف الألوان وتتبع الحركة. أول مشروع: خذ إطارًا من كاميرا الباي، حوّله إلى رمادي، اطرح الإطار السابق، وإن تغيّرت بكسلات كثيرة فقل 'motion!'.");
@@ -127,20 +127,20 @@ const JOKES={en:[
 "My robot said it needed space. So I sent it to orbit.",
 "An LED walks into a bar. The bartender says, 'You look resistant.'"],
 ar:[
-"لماذا ذهب القمر الصناعي إلى الطبيب النفسي؟ لأن عنده مشاكل كثيرة في الـorbit.",
+"لماذا ذهب القمر الصناعي إلى الطبيب النفسي؟ لأن عنده مشاكل كثيرة في الـ orbit.",
 "لماذا يحب المبرمجون الوضع الداكن؟ لأن النور يجذب الأخطاء البرمجية.",
 "هناك 10 أنواع من الناس: من يفهم النظام الثنائي ومن لا يفهمه.",
 "قال روبوتي إنه يحتاج إلى مساحته. فأرسلته إلى المدار.",
 "سأل الأردوينو الباي: لماذا تأكل هذا القدر من الرام؟ قال: لأفكر مثل العقل."]};
 const QUIZ=[
-["What does GPIO stand for?","General Purpose Input Output.","GPIO اختصار لماذا؟","General Purpose Input Output، أي أطراف إدخال وإخراج عامة."],
-["How many satellites does a GPS fix need at minimum, and why?","Four: three for position and one to correct the receiver clock.","ما أقل عدد أقمار لتحديد موقع GPS، ولماذا؟","أربعة: ثلاثة للموقع وواحد لتصحيح ساعة المستقبِل."],
+["What does GPIO stand for?","General Purpose Input Output.","GPIO اختصار لماذا؟","General Purpose Input Output ، أي أطراف إدخال وإخراج عامة."],
+["How many satellites does a GPS fix need at minimum, and why?","Four: three for position and one to correct the receiver clock.","ما أقل عدد أقمار لتحديد موقع GPS ، ولماذا؟","أربعة: ثلاثة للموقع وواحد لتصحيح ساعة المستقبِل."],
 ["What is the difference between = and == in Python?","= stores a value, == compares two values.","ما الفرق بين = و== في بايثون؟","= تخزّن قيمة، و== تقارن قيمتين."],
-["Why does an LED need a resistor?","To limit the current so the LED does not burn out.","لماذا يحتاج الـLED إلى مقاومة؟","لتحدّ من التيار فلا يحترق الـLED."],
+["Why does an LED need a resistor?","To limit the current so the LED does not burn out.","لماذا يحتاج الـ LED إلى مقاومة؟","لتحدّ من التيار فلا يحترق الـ LED."],
 ["Does a higher orbit mean a faster or slower satellite?","Slower. Higher orbits have lower speed and a longer period.","المدار الأعلى يعني قمرًا أسرع أم أبطأ؟","أبطأ. المدارات الأعلى سرعتها أقل وزمنها أطول."],
 ["What does PWM do on a digital pin?","It switches on and off very fast; the on-time ratio acts like an analog level.","ماذا تفعل PWM على طرف رقمي؟","تفتح وتغلق بسرعة كبيرة، ونسبة وقت التشغيل تعمل كمستوى تماثلي."],
 ["What does for i in range(3) print if you print(i)?","0, 1, 2.","ماذا سيُطبع لو طبعت i في for i in range(3)؟","0 و1 و2."],
-["What is overfitting?","A model that memorised the training data and fails on new data.","ماذا يعني overfitting؟","نموذج حفظ بيانات التدريب ويفشل على بيانات جديدة."],
+["What is overfitting?","A model that memorised the training data and fails on new data.","ماذا يعني overfitting ؟","نموذج حفظ بيانات التدريب ويفشل على بيانات جديدة."],
 ["Which orbit lets a satellite hover over one spot on Earth?","Geostationary orbit, about 35,786 km up.","أي مدار يجعل القمر ثابتًا فوق نقطة على الأرض؟","المدار الثابت بالنسبة للأرض GEO على ارتفاع نحو 35,786 كم."],
 ["Arduino or Raspberry Pi: which one runs a full operating system?","The Raspberry Pi.","أردوينو أم راسبيري باي: من يشغّل نظام تشغيل كاملًا؟","الراسبيري باي."]];
 let quizLast=null;
@@ -173,7 +173,7 @@ kbAnswer=function(q){
   const fallbacks=[typeof NOMATCH==="object"&&NOMATCH.en,typeof NOMATCH==="object"&&NOMATCH.ar];
   const ctxMsg=typeof a==="string"&&/^(Just to make sure|عشان أتأكد|للتأكد من فهمي)/.test(a);
   if(a===fallbacks[0]||a===fallbacks[1]||(ctxMsg&&q.trim().split(/\s+/).length>=4)){
-    return ar?"هذا خارج الكتالوج المدمج عندي بعد 😅 لكن اسألني عن: الأردوينو، الباي، GPIO، PWM، حلقات بايثون، المدارات، GPS، أو الذكاء الاصطناعي، أو اكتب 'اختبرني' ونلعب. وحين أكون متصلًا بالإنترنت أجيب أي شيء في هذه المواضيع بتفصيل أكثر."
+    return ar?"هذا خارج الكتالوج المدمج عندي بعد 😅 لكن اسألني عن: الأردوينو، الباي، GPIO ، PWM ، حلقات بايثون، المدارات، GPS ، أو الذكاء الاصطناعي، أو اكتب 'اختبرني' ونلعب. وحين أكون متصلًا بالإنترنت أجيب أي شيء في هذه المواضيع بتفصيل أكثر."
       :"That one is outside my built-in notebook 😅 but I know a lot about: Arduino, the Pi, GPIO, PWM, Python loops, orbits, GPS and AI. Or type 'quiz me' and we play. When I'm online I can go much deeper on all of these.";
   }
   if(typeof a==="string"&&a.length>40&&!/^(Just to make sure|عشان أتأكد|للتأكد من فهمي)/.test(a)){const s=pick(STARTS[ar?"ar":"en"]);return s+a}

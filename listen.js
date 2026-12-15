@@ -60,8 +60,8 @@ let MOCKN=0; /* session counter is shared across mock instances: each restart
    silence -> silence) must advance across restarts like a real conversation */
 function MockRec(){this.continuous=true;this.interimResults=true;this.maxAlternatives=1;
   const qs={
-    "ar-EG":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين الأردوينو والراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي بالـGPS؟","ما هي الشبكة العصبية؟"],
-    "ar-SA":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين أردوينو وراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي عبر GPS؟","ما هي الشبكة العصبية؟"],
+    "ar-EG":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين الأردوينو والراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي بالـ GPS ؟","ما هي الشبكة العصبية؟"],
+    "ar-SA":["ما هو المدار الجغرافي الثابت؟","ما الفرق بين أردوينو وراسبيري باي؟","كيف تحدد الأقمار الصناعية موقعي عبر GPS ؟","ما هي الشبكة العصبية؟"],
     "en-US":["what is the difference between arduino and raspberry pi","what is a geostationary orbit","how do gps satellites know where I am","what is a neural network"]};
   let timers=[];
   const later=(fn,ms)=>{timers.push(setTimeout(fn,ms))};

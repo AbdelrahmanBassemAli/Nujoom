@@ -21,7 +21,7 @@ R(PY,"python","Indentation is grammar","المسافات في أول السطر 
 R("Variables — naming things","python","A variable is a labeled box","المتغير علبة عليها اسم",{k:"box",items:[["robot",'"ORBIT"',C.cy,"string"],["wheels","6",C.vi,"int"]],tag:["robot = 'ORBIT'","robot = 'ORBIT'"]},[
  ["A variable is a box with a label. It stores a value for you.","المتغير علبة عليها اسم. تخزّن لك قيمة بداخلها.","point"],
  ["You pick the name, and Python figures out the type on its own.","أنت تختار الاسم، ويعرف بايثون النوع وحده.","happy"],
- ["Good names are half of good code. Please don't call everything x.","الأسماء الكويسة نص الكود الكويس. بلاش تسمي كله x.","laugh"]]);
+ ["Good names are half of good code. Please don't call everything x.","الأسماء الجيدة نصف الكود الجيد. لا تسمِّ كل شيء x.","laugh"]]);
 R("Variables — naming things","python","Four types: str, int, float, bool","أربع أنواع: نص، صحيح، كسر، صح/غلط",{k:"box",items:[["str",'"ORBIT"',C.cy,"text"],["int","6",C.vi,"whole"],["float","3.3",C.or,"decimal"],["bool","True",C.gr,"yes/no"]]},[
  ["Text is a string. Whole numbers are int. Decimals are float.","النص اسمه string. الأرقام الصحيحة int. والكسور float.","point"],
  ["And True or False is a bool. That is every basic type you need today.","والصح أو الخطأ اسمه bool. هذه كل الأنواع الأساسية التي تحتاجها.","wow"],
@@ -64,7 +64,7 @@ R("Button input — reading the world","python","Button: reading the world","But
  ["Press the button, the robot notices. Finally someone listens to me.","اضغط الزر والروبوت يحس. أخيرًا أحد يسمعني.","laugh"]]);
 R("Button input — reading the world","python","when_pressed: events","when_pressed: الأحداث",{k:"code",lines:['led = LED(17)','btn = Button(2)','btn.when_pressed = led.toggle','print("Press the button!")'],out:"💡 toggles",hi:2},[
  ["No loop needed. when_pressed calls your function for you.","لا تحتاج إلى حلقة. when_pressed تنادي الدالة عنك.","point"],
- ["Every press toggles the LED. You just wait for the event to happen.","كل ضغطة تقلب الـLED. وأنت فقط تنتظر وقوع الحدث.","happy"],
+ ["Every press toggles the LED. You just wait for the event to happen.","كل ضغطة تقلب الـ LED. وأنت فقط تنتظر وقوع الحدث.","happy"],
  ["I love events. They do the work and I take the credit.","أحب الأحداث. هي تعمل وأنا آخذ الفضل.","laugh"]]);
 
 /* ===== Electronics ===== */
@@ -72,9 +72,9 @@ R("Ohm's law and resistors","robotics","Ohm's law: V = I × R","قانون أو�
  ["Voltage pushes current through resistance. Ohm's law links them: V equals I times R.","الجهد يدفع التيار في مقاومة. ويربط بينهما قانون أوم: V تساوي I في R.","point"],
  ["Same push, more resistance, and less current gets through.","الدفعة نفسها مع مقاومة أكبر يعني تيارًا أقل يمر.","think"],
  ["Three letters holding up all of electronics. No pressure.","ثلاثة حروف تحمل الإلكترونيات كلها. دون ضغط.","laugh"]]);
-R("Ohm's law and resistors","robotics","Why an LED needs a resistor","لماذا يحتاج الـLED إلى مقاومة",{k:"flow",r:2,v:"5V",rl:"220Ω",i:"≈ 14 mA"},[
- ["Once an LED lights, its resistance drops sharply, so it would draw too much current and burn out.","تنخفض مقاومة الـLED بشدة بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
- ["With 5 volts and an LED that drops 2, you need 200 ohms. Use 220.","مع 5 فولت وLED يفقد 2، تحتاج 200 أوم. استخدم 220.","point"],
+R("Ohm's law and resistors","robotics","Why an LED needs a resistor","لماذا يحتاج الـ LED إلى مقاومة",{k:"flow",r:2,v:"5V",rl:"220Ω",i:"≈ 14 mA"},[
+ ["Once an LED lights, its resistance drops sharply, so it would draw too much current and burn out.","تنخفض مقاومة الـ LED بشدة بعد أن يضيء، فسيسحب تيارًا كبيرًا ويحترق.","wow"],
+ ["With 5 volts and an LED that drops 2, you need 200 ohms. Use 220.","مع 5 فولت و LED يفقد 2، تحتاج 200 أوم. استخدم 220.","point"],
  ["Higher value, dimmer LED, safer circuit. When unsure, start at 330.","قيمة أكبر، إضاءة أخفت، ودائرة أكثر أمانًا. وإن لم تكن متأكدًا فابدأ بـ 330.","laugh"]]);
 R("Breadboard basics","robotics","Hidden strips: 5 holes connected","شرايح مخفية: 5 فتحات موصولة",{k:"bread",mode:"strips",tag:["each column of 5 is connected","كل عمود من 5 فتحات موصول"]},[
  ["A breadboard has holes connected by hidden metal strips.","لوحة التجارب فيها فتحات موصولة بشرائح معدنية مخفية.","point"],
@@ -89,7 +89,7 @@ R("Breadboard basics","robotics","The middle gap protects chips","الفجوة �
  ["So a chip straddling the gap does not short its pins together.","فالشريحة المركّبة على الفجوة لن تُحدث ماسًا كهربائيًا بين أرجلها.","wow"],
  ["The gap is a tiny hero. Nobody thanks it.","الفجوة بطل صغير. ولا أحد يشكرها.","laugh"]]);
 R("Digital vs analog signals","robotics","Digital: HIGH or LOW","الرقمي: HIGH أو LOW",{k:"wave",kind:"digital",tag:"Digital",sub:"5V or 0V, nothing between"},[
- ["A digital signal has only two states: HIGH, 5 or 3.3 volts, and LOW, zero volts.","للإشارة الرقمية حالتان فقط: HIGH أي 5 أو 3.3 فولت، وLOW أي صفر.","point"],
+ ["A digital signal has only two states: HIGH, 5 or 3.3 volts, and LOW, zero volts.","للإشارة الرقمية حالتان فقط: HIGH أي 5 أو 3.3 فولت، و LOW أي صفر.","point"],
  ["Buttons, switches and motion sensors are all digital.","الأزرار والسويتشات وحساسات الحركة كلها رقمية.","happy"],
  ["Yes or no. No maybe. Like my uncle at dinner.","نعم أو لا. لا يوجد ربما. مثل عمّي على الغداء.","laugh"]]);
 R("Digital vs analog signals","robotics","Analog: any value 0 to 1023","التماثلي: أي قيمة من 0 لـ 1023",{k:"wave",kind:"analog",tag:"Analog",sub:"analogRead(A0): 0 to 1023",hi:"1023",lo:"0"},[
@@ -97,7 +97,7 @@ R("Digital vs analog signals","robotics","Analog: any value 0 to 1023","التم
  ["The Uno reads it on A0 to A5, with a 10-bit converter that gives 0 to 1023.","يقرؤها الأونو على A0 إلى A5، بمحوّل 10 بت يعطي 0 إلى 1023.","think"],
  ["The Raspberry Pi has no analog inputs. Add an ADC chip, like the MCP3008.","الراسبيري باي ليس فيه مداخل تماثلية. أضف شريحة ADC مثل MCP3008.","wow"]]);
 R("PWM: faking analog with a digital pin","robotics","Duty cycle: how long it stays ON","دورة التشغيل: كم يبقى ON",{k:"wave",kind:"pwm",duty:25,tag:"25% duty",sub:"ON a quarter of the time"},[
- ["PWM switches a pin on and off very fast. The share of time it is ON is the duty cycle.","الـPWM يفتح الطرف ويغلقه بسرعة كبيرة جدًا. ونسبة وقت الـON تسمى duty cycle.","point"],
+ ["PWM switches a pin on and off very fast. The share of time it is ON is the duty cycle.","الـ PWM يفتح الطرف ويغلقه بسرعة كبيرة جدًا. ونسبة وقت الـ ON تسمى duty cycle.","point"],
  ["25 percent duty looks like a dim LED or a slow motor. 100 percent is full power.","25 في المية تبان LED خافت أو موتور بطيء. و100 في المية قوة كاملة.","happy"],
  ["Blinking fast enough to fool your eyes. Magic, but with math.","يومض بسرعة تخدع عينك. سحر، لكنه رياضيات فقط.","laugh"]]);
 R("PWM: faking analog with a digital pin","robotics","analogWrite and servo pulses","analogWrite ونبضات السيرفو",{k:"wave",kind:"pwm",duty:50,tag:"analogWrite(9, 128)",sub:"≈ 50% duty",hi:"255",lo:"0"},[
@@ -105,46 +105,46 @@ R("PWM: faking analog with a digital pin","robotics","analogWrite and servo puls
  ["analogWrite takes 0 to 255. A value of 128 is about half power.","analogWrite تأخذ من 0 إلى 255. والقيمة 128 تقريبًا نصف القوة.","think"],
  ["A servo is different: a pulse every 20 milliseconds, one to two wide, sets its angle.","السيرفو مختلف: نبضة كل 20 ملّي ثانية، عرضها من 1 إلى 2، يحدد الزاوية.","wow"]]);
 R("Talking to chips: UART, I2C and SPI","robotics","UART: two wires, two devices","UART: سلكين وجهازين",{k:"chain",nodes:[["🖥️","PC",C.vi],["↔️","TX / RX",C.yl],["🤖","Arduino",C.cy]],tag:"2 wires"},[
- ["UART uses two wires, TX and RX, between two devices.","الـUART يستخدم سلكين، TX وRX، بين جهازين.","point"],
- ["Like your Arduino talking to the PC over USB, or to a GPS module.","مثل الأردوينو وهو يخاطب الحاسوب عبر USB، أو وحدة GPS.","happy"],
+ ["UART uses two wires, TX and RX, between two devices.","الـ UART يستخدم سلكين، TX و RX ، بين جهازين.","point"],
+ ["Like your Arduino talking to the PC over USB, or to a GPS module.","مثل الأردوينو وهو يخاطب الحاسوب عبر USB ، أو وحدة GPS.","happy"],
  ["I talk, you listen. Then we swap. Polite wires.","أنا أتكلم وأنت تسمع. ثم نتبادل. أسلاك مؤدبة.","laugh"]]);
 R("Talking to chips: UART, I2C and SPI","robotics","I2C: one bus, many addresses","I2C: ناقل واحد وعناوين كثيرة",{k:"chain",nodes:[["🧠","Master",C.vi],["🌡️","0x76",C.cy],["🧭","0x1E",C.gr],["📟","0x3C",C.or]],tag:"SDA + SCL"},[
- ["I2C uses two shared wires: SDA for data and SCL for the clock.","الـI2C يستخدم سلكين مشتركين: SDA للبيانات وSCL للساعة.","point"],
+ ["I2C uses two shared wires: SDA for data and SCL for the clock.","الـI2C يستخدم سلكين مشتركين: SDA للبيانات و SCL للساعة.","point"],
  ["Every device gets an address, so many sensors can share one bus.","لكل جهاز عنوان، فتتشارك حساسات كثيرة ناقلًا واحدًا.","happy"],
  ["On the Uno it is A4 and A5. On the Pi, GPIO 2 and 3.","على الأونو هو A4 وA5. وعلى الباي GPIO 2 و3.","think"]]);
 R("Talking to chips: UART, I2C and SPI","robotics","SPI: four wires, fast","SPI: 4 أسلاك وسريع",{k:"chain",nodes:[["🧠","MOSI",C.vi],["⚡","CLK",C.yl],["💾","SD card",C.cy],["🖼️","Display",C.pk]],tag:"4 wires = speed"},[
- ["SPI uses four wires, and it is faster. Think displays and SD cards.","الـSPI يستخدم 4 أسلاك وهو أسرع. فكّر في الشاشات وبطاقات الذاكرة.","point"],
- ["Rule of thumb: UART for modules, I2C for many slow sensors, SPI for speed.","قاعدة سريعة: UART للموديولز، I2C لحساسات كثيرة بطيئة، وSPI للسرعة.","think"],
+ ["SPI uses four wires, and it is faster. Think displays and SD cards.","الـ SPI يستخدم 4 أسلاك وهو أسرع. فكّر في الشاشات وبطاقات الذاكرة.","point"],
+ ["Rule of thumb: UART for modules, I2C for many slow sensors, SPI for speed.","قاعدة سريعة: UART للموديولز، I2C لحساسات كثيرة بطيئة، و SPI للسرعة.","think"],
  ["Four wires is my limit. Five and I am lost.","أربعة أسلاك على الأكثر. خمسة وأضيع.","laugh"]]);
 R("Motors and drivers","robotics","Why a pin can't drive a motor","لماذا لا يستطيع الطرف تشغيل محرك",{k:"bars",bars:[["Pin",.08,C.cy,"20mA"],["Motor",.9,C.pk,"500mA+"]],line:.12,tag:["power gap","فجوة القدرة"]},[
- ["A GPIO pin gives only about 20 milliamps. A small motor needs hundreds.","طرف الـGPIO يعطي نحو 20 مللي أمبير فقط. والمحرك الصغير يحتاج مئات.","wow"],
+ ["A GPIO pin gives only about 20 milliamps. A small motor needs hundreds.","طرف الـ GPIO يعطي نحو 20 مللي أمبير فقط. والمحرك الصغير يحتاج مئات.","wow"],
  ["Never drive a motor directly from a pin. Use a driver, like a transistor.","لا تشغّل محركًا من الطرف مباشرة. استخدم مشغّلًا، مثل ترانزستور.","point"],
  ["Asking a pin to run a motor is like asking a mouse to pull a truck.","أن تطلب من الطرف تشغيل محرك كأن تطلب من فأر أن يسحب شاحنة.","laugh"]]);
 R("Motors and drivers","robotics","H-bridge: reverse and speed","H-bridge: عكس الاتجاه والسرعة",{k:"motor",tag:"H-bridge + PWM",sub:"L298N"},[
- ["An H-bridge, like the L298N, reverses the motor direction.","الـH-bridge، مثل L298N، يعكس اتجاه المحرك.","point"],
+ ["An H-bridge, like the L298N, reverses the motor direction.","الـH-bridge ، مثل L298N، يعكس اتجاه المحرك.","point"],
  ["Add PWM and you control the speed too. Give the motor its own supply, share the ground, and add a diode.","زد PWM وتتحكم في السرعة أيضًا. أعطِ المحرك مصدره، واشتركوا في الأرضي، وضع دايودًا.","think"],
  ["Servos have the driver built in. Steppers need their own driver.","السيرفو فيه درايفر داخله. والستيبر يحتاج درايفر خاصًا.","happy"]]);
 R("Power and safety rules","robotics","3.3V Pi vs 5V Uno","باي 3.3 فولت وأونو 5 فولت",{k:"duel",a:["🤖","Uno 5V",1],b:["🍓","Pi 3.3V",.66],tag:["Pi is NOT 5V tolerant","الباي لا يتحمل 5 فولت"]},[
- ["The Arduino Uno works at 5 volts. The Raspberry Pi GPIO works at 3.3 volts.","يعمل الأردوينو أونو بـ 5 فولت. وGPIO الراسبيري باي يعمل بـ 3.3 فولت.","point"],
+ ["The Arduino Uno works at 5 volts. The Raspberry Pi GPIO works at 3.3 volts.","يعمل الأردوينو أونو بـ 5 فولت. و GPIO الراسبيري باي يعمل بـ 3.3 فولت.","point"],
  ["The Pi is not 5-volt tolerant. A 5-volt signal can destroy it. Use a level shifter or a voltage divider.","الباي لا يتحمل 5 فولت. إشارة 5 فولت قد تحرقه. استخدم level shifter أو مقسّم جهد.","wow"],
  ["Most dead boards come from wrong voltage or a short. Not from code.","أغلب اللوحات الميتة سببها جهد خاطئ أو ماس كهربائي. لا الشيفرة.","laugh"]]);
 R("Power and safety rules","robotics","Polarity, shorts and clean power","القطبية والشورت والطاقة النظيفة",{k:"chain",nodes:[["➕➖","Polarity",C.cy],["⚡","No short",C.pk],["🔌","Power off",C.yl],["🔋","5V / 3A",C.gr]],tag:["check, then power","تأكد ثم شغّل"]},[
  ["Check polarity before powering on. Never short 5 volts to ground.","تأكد من القطبية قبل التشغيل. ولا تصنع ماسًا بين 5 فولت والأرضي أبدًا.","point"],
  ["Disconnect power before changing wires. Feed the Pi a proper 5 volt, 3 amp supply.","افصل الطاقة قبل ما تغيّر الأسلاك. وادّي الباي شاحن 5 فولت 3 أمبير مظبوط.","think"],
  ["A weak supply gives random reboots and a lightning bolt. Dramatic.","شاحن ضعيف يعني إعادة تشغيل عشوائية وصاعقة. دراما.","laugh"]]);
-R("Buttons: pull-ups and debouncing","robotics","Floating pins and pull-ups","الأطراف العايمة والـpull-up",{k:"sw",mode:"float",tag:["floating = random readings","عائم = قراءات عشوائية"]},[
+R("Buttons: pull-ups and debouncing","robotics","Floating pins and pull-ups","الأطراف العايمة والـ pull-up",{k:"sw",mode:"float",tag:["floating = random readings","عائم = قراءات عشوائية"]},[
  ["A button pin connected to nothing floats, and reads random values.","طرف الزر الذي لا يتصل بشيء يعوم ويقرأ قيمًا عشوائية.","wow"],
  ["A pull-up resistor ties it to HIGH. Pressing the button connects it to ground, which reads LOW.","مقاومة pull-up تربطه على HIGH. وعند ضغط الزر يتصل بالأرضي ويقرأ LOW.","point"],
- ["With INPUT_PULLUP, pressed means LOW. It surprises everyone once.","مع INPUT_PULLUP، الضغط يعني LOW. يفاجئ الجميع مرة.","laugh"]]);
+ ["With INPUT_PULLUP, pressed means LOW. It surprises everyone once.","مع INPUT_PULLUP ، الضغط يعني LOW. يفاجئ الجميع مرة.","laugh"]]);
 R("Buttons: pull-ups and debouncing","robotics","Debouncing: one press, one count","Debounce: ضغطة واحدة = عدّة واحدة",{k:"sw",mode:"bounce",tag:["ignore changes for 20–50 ms","تجاهل التغيير 20–50 مللي"]},[
  ["Real buttons bounce. They flicker for a few milliseconds when pressed.","الأزرار الحقيقية ترتعش. تومض بضعة ملّي ثوانٍ عند الضغط.","point"],
  ["Ignore changes for about 20 to 50 milliseconds, or one press counts as many.","تجاهل التغيير نحو 20 إلى 50 ملي ثانية، وإلا عُدّت الضغطة الواحدة مرات كثيرة.","think"],
  ["Even buttons get nervous when pressed. Relatable.","حتى الأزرار تتوتر عندما يضغط عليها أحد. مفهوم.","laugh"]]);
 
 /* ===== Projects ===== */
-R("Night light with a light sensor","robotics","Night light: LDR + PWM","نور ليلي: LDR وPWM",{k:"gauge",val:["dark → LED fades in","الظلام → الـLED يضيء"],tag:"LDR → A0"},[
+R("Night light with a light sensor","robotics","Night light: LDR + PWM","نور ليلي: LDR و PWM",{k:"gauge",val:["dark → LED fades in","الظلام → الـ LED يضيء"],tag:"LDR → A0"},[
  ["An LDR and a 10 kilo-ohm resistor make a voltage divider. Its middle point goes to A0.","LDR ومقاومة 10 كيلو أوم تصنعان مقسّم جهد. نقطة المنتصف تذهب إلى A0.","point"],
- ["When the room gets dark, the reading changes, and the LED on pin 9 fades in with PWM.","عندما تُظلم الغرفة تتغير القراءة، فيضيء الـLED على الطرف 9 تدريجيًا بـPWM.","happy"],
+ ["When the room gets dark, the reading changes, and the LED on pin 9 fades in with PWM.","عندما تُظلم الغرفة تتغير القراءة، فيضيء الـ LED على الطرف 9 تدريجيًا بـ PWM.","happy"],
  ["Stretch goal: a button to switch between auto and always on.","هدف إضافي: زر يبدّل بين التلقائي والتشغيل الدائم.","laugh"]]);
 R("Parking sensor with ultrasonic distance","robotics","Parking sensor: sound time-of-flight","حساس ركن: زمن ذهاب وإياب الصوت",{k:"bot",mode:"park"},[
  ["The HC-SR04 sends a 40 kilohertz ping and times the echo.","الحساس HC-SR04 يرسل نبضة 40 كيلوهرتز ويقيس زمن الصدى.","point"],
@@ -159,7 +159,7 @@ R("Pi temperature and humidity logger","robotics","Logger: sense, stamp, store",
  ["Later, plot it with Python. Sense, timestamp, store, analyse.","ثم ارسمه ببايثون. حس، وقّت، خزّن، حلّل.","happy"],
  ["This is the seed of every telemetry system. Even NASA started small.","هذه بذرة أي نظام قياس عن بُعد. حتى ناسا بدأت صغيرة.","laugh"]]);
 R("Pi camera motion alarm","robotics","Motion alarm: frame differencing","إنذار حركة: طرح الفريمات",{k:"bot",mode:"motion",tag:["changed pixels = motion","بكسلات اتغيّرت = حركة"]},[
- ["Grab frames with OpenCV, subtract the previous frame, and count the pixels that changed.","خذ إطارات بـOpenCV، واطرح الإطار السابق، وعدّ البكسلات التي تغيّرت.","point"],
+ ["Grab frames with OpenCV, subtract the previous frame, and count the pixels that changed.","خذ إطارات بـ OpenCV ، واطرح الإطار السابق، وعدّ البكسلات التي تغيّرت.","point"],
  ["Many changed? Something moved. Save a photo and turn on an LED or buzzer.","تغيّر الكثير؟ هناك شيء تحرك. احفظ صورة وشغّل LED أو بازرًا.","wow"],
  ["Lighting changes also trigger it. Raise the threshold if it is too jumpy.","تغيّر الإضاءة يشغّله أيضًا. ارفع الحد إن كان حساسًا أكثر من اللازم.","laugh"]]);
 R("CanSat-style telemetry probe","space","CanSat: a satellite in a soda can","كان سات: قمر صناعي في علبة صودا",{k:"chain",nodes:[["🥫","CanSat",C.or],["📡","Radio",C.cy],["🛰️","Packet",C.vi],["💻","Ground Pi",C.gr]],tag:"BMP280 + accel"},[
@@ -173,8 +173,8 @@ R("LEO — Low Earth Orbit","space","LEO: close, fast, crowded","LEO: قريب �
  ["Great for Earth imaging, the ISS, CubeSats and Starlink at about 550 kilometres.","ممتاز لتصوير الأرض ومحطة الفضاء والكيوبسات وستارلينك على حوالي 550 كم.","happy"],
  ["Low means low delay, but each satellite sees a small patch, so you need many. And thin air slowly drags them down.","المنخفض يعني تأخيرًا قليلًا، لكن كل قمر يرى مساحة صغيرة فنحتاج أقمارًا كثيرة. والهواء الرقيق يسحبها إلى الأسفل ببطء.","think"]]);
 R("MEO — Medium Earth Orbit","space","MEO: the navigation neighbourhood","MEO: حي أنظمة الملاحة",{k:"orbit",v:"meo",rx:96,ry:96,n:4,spread:90,dur:12,er:20,labels:[[150,20,"~20,200 km · GPS",13,C.yl]]},[
- ["MEO is the home of navigation. GPS flies at about 20,200 kilometres, with a period near 11 hours 58 minutes.","MEO موطن الملاحة. الـGPS يطير على نحو 20,200 كم، وزمن دورته قرابة 11 ساعة و58 دقيقة.","point"],
- ["Galileo is at about 23,200 kilometres, and GLONASS at about 19,100.","Galileo على حوالي 23,200 كم، وGLONASS على حوالي 19,100.","think"],
+ ["MEO is the home of navigation. GPS flies at about 20,200 kilometres, with a period near 11 hours 58 minutes.","MEO موطن الملاحة. الـ GPS يطير على نحو 20,200 كم، وزمن دورته قرابة 11 ساعة و58 دقيقة.","point"],
+ ["Galileo is at about 23,200 kilometres, and GLONASS at about 19,100.","Galileo على حوالي 23,200 كم، و GLONASS على حوالي 19,100.","think"],
  ["Higher orbit means each satellite covers more. About 24 give worldwide coverage, with at least 4 visible almost anywhere.","مدار أعلى يعني أن القمر يغطي أكثر. نحو 24 قمرًا تغطي العالم، و4 على الأقل ظاهرة تقريبًا في أي مكان.","wow"]]);
 R("GEO — Geostationary Orbit","space","GEO: hanging over one spot","GEO: واقف فوق نقطة واحدة",{k:"orbit",v:"geo",rx:104,ry:104,n:1,dur:22,er:18,ground:true,labels:[[150,14,"35,786 km",13,C.yl]]},[
  ["At exactly 35,786 kilometres above the equator, one lap takes a sidereal day, the same as Earth's spin.","على 35,786 كم بالضبط فوق خط الاستواء، تستغرق الدورة يومًا نجميًا، مثل دوران الأرض.","point"],
@@ -184,8 +184,8 @@ R("SSO — Sun-synchronous orbit","space","SSO: same light every pass","SSO: ن�
  ["SSO is a slightly retrograde, nearly polar LEO, at about 600 to 800 kilometres.","SSO مدار LEO شبه قطبي ورجعي قليلًا، على نحو 600 إلى 800 كم.","point"],
  ["Earth's bulge turns the orbit plane about one degree a day, matching the Sun.","انتفاخ الأرض يدير مستوى المدار نحو درجة في اليوم، مثل الشمس.","think"],
  ["So the satellite passes each place at the same local time. Perfect for imaging, with consistent shadows.","فيمرّ القمر فوق كل مكان في الوقت المحلي نفسه. مثالي للتصوير، والظلال ثابتة.","happy"]]);
-R("HEO — Molniya and other elliptical orbits","space","Molniya: a stretched ellipse","مولنيا: قطع ناقص مستطيل",{k:"orbit",v:"mol",rx:110,ry:52,e:.72,n:1,dur:9,er:16,wedge:false,labels:[[150,16,"63.4° · 12 h",13,C.yl]]},[
- ["A very stretched ellipse: low perigee, very high apogee.","قطع ناقص مستطيل جدا: حضيض منخفض وأوج عالي جدا.","point"],
+R("HEO — Molniya and other elliptical orbits","space","Molniya: a stretched ellipse","مولنيا: قطع ناقص ممتد",{k:"orbit",v:"mol",rx:110,ry:52,e:.72,n:1,dur:9,er:16,wedge:false,labels:[[150,16,"63.4° · 12 h",13,C.yl]]},[
+ ["A very stretched ellipse: low perigee, very high apogee.","قطع ناقص ممتد جدا: حضيض منخفض وأوج عالي جدا.","point"],
  ["The satellite crawls near apogee, Kepler's second law, so it hangs over high latitudes for hours.","يزحف القمر قرب الأوج، قانون كبلر الثاني، فيبقى فوق خطوط العرض العالية ساعات.","wow"],
  ["Russia used Molniya orbits because GEO covers its far north poorly. And 63.4 degrees is the special tilt where the ellipse does not rotate.","استخدمت روسيا مولنيا لأن GEO يغطي أقصى شمالها تغطية ضعيفة. و63.4 درجة هي الميل الخاص الذي لا يدور عنده القطع.","think"]]);
 
@@ -193,7 +193,7 @@ R("HEO — Molniya and other elliptical orbits","space","Molniya: a stretched el
 R("What is an orbit?","space","Falling that keeps missing","سقوط دائم يخطئ الأرض",{k:"orbit",v:"fall",rx:70,ry:70,n:1,dur:6,er:30,labels:[[150,16,"7.7 km/s",14,C.yl]]},[
  ["An orbit is falling that keeps missing the ground.","المدار سقوط دائم يخطئ الأرض.","point"],
  ["The satellite moves sideways so fast, about 7.7 kilometres a second, that as it falls, Earth's surface curves away beneath it.","يتحرك القمر جانبيًا بسرعة كبيرة، نحو 7.7 كم في الثانية، فكلما سقط انحنى سطح الأرض من تحته.","wow"],
- ["One sentence to remember: an orbit is a balance between sideways speed and gravity.","جملة تتذكرها: المدار توازن بين السرعة الجانبية والجاذبية.","happy"]]);
+ ["One sentence to remember: an orbit is falling toward Earth while moving sideways fast enough to keep missing it.","جملة تتذكرها: المدار سقوط نحو الأرض مع حركة جانبية سريعة بما يكفي لتخطئها دائمًا.","happy"]]);
 R("What is an orbit?","space","Why astronauts float","لماذا يطفو رواد الفضاء",{k:"duel",a:["👩‍🚀","Astronaut",null],b:["🛰️","Station",null],tag:["both in free fall","الاتنين في سقوط حر"]},[
  ["Gravity never switches off up there. It is still strong at the station's height.","الجاذبية لا تختفي هناك أبدًا. ما زالت قوية على ارتفاع المحطة.","think"],
  ["Astronauts float because they and the station fall together, in free fall.","يطفو رواد الفضاء لأنهم والمحطة يسقطون معًا، سقوطًا حرًا.","point"],
@@ -208,11 +208,11 @@ R("Kepler's three laws","space","Kepler 2: equal areas, equal times","كبلر 2
  ["Close to Earth it speeds up, like me near a pizza.","القرب من الأرض يسرّع، مثلي أمام البيتزا.","laugh"]]);
 R("Kepler's three laws","space","Kepler 3: the period law","كبلر 3: قانون زمن الدورة",{k:"bars",bars:[["LEO",.15,C.cy,"1.5 h"],["GPS",.5,C.vi,"12 h"],["GEO",.95,C.or,"24 h"]],tag:["T = 2π √(a³/μ)","T = 2π √(a³/μ)"]},[
  ["The period squared is proportional to the semi-major axis cubed.","مربع زمن الدورة يتناسب مع مكعب نصف المحور الأكبر.","point"],
- ["T equals two pi times the square root of a cubed over mu, where mu is 398,600 for Earth.","T تساوي 2 باي في جذر a تكعيب على mu، وmu للأرض 398,600.","think"],
+ ["T equals two pi times the square root of a cubed over mu, where mu is 398,600 for Earth.","T تساوي 2 باي في جذر a تكعيب على mu ، و mu للأرض 398,600.","think"],
  ["Higher orbit, longer lap. Simple, and it runs every GPS.","مدار أعلى، لفة أطول. بسيطة وبتشغّل كل GPS.","happy"]]);
-R("Anatomy of a satellite","space","Payload and bus","الحمولة والـbus",{k:"chain",nodes:[["📷","Payload",C.pk],["🔋","Power",C.gr],["🧠","OBC",C.vi],["📡","Comms",C.cy]],tag:"the bus keeps it alive"},[
+R("Anatomy of a satellite","space","Payload and bus","الحمولة والـ bus",{k:"chain",nodes:[["📷","Payload",C.pk],["🔋","Power",C.gr],["🧠","OBC",C.vi],["📡","Comms",C.cy]],tag:"the bus keeps it alive"},[
  ["The payload, a camera, a radio or a navigation signal, is the reason for the mission.","الحمولة، كاميرا أو راديو أو إشارة ملاحة، هي سبب المهمة.","point"],
- ["The bus keeps it alive: power from solar panels and a battery, the on-board computer, and communications.","الـbus يُبقيها عاملة: طاقة من ألواح شمسية وبطارية، والحاسوب على المتن، والاتصالات.","happy"],
+ ["The bus keeps it alive: power from solar panels and a battery, the on-board computer, and communications.","الـ bus يُبقيها عاملة: طاقة من ألواح شمسية وبطارية، والحاسوب على المتن، والاتصالات.","happy"],
  ["Also attitude control, thermal control, structure, and sometimes propulsion. A satellite is a tiny flying team.","وكذلك التحكم في الاتجاه والحرارة والهيكل، وأحيانًا الدفع. القمر فريق صغير طائر.","laugh"]]);
 R("Anatomy of a satellite","space","CubeSat: 10 cm units","كيوبسات: وحدات 10 سم",{k:"duel",a:["❄️","1U",.3],b:["❄️❄️❄️","3U",.7],tag:["standard 10 cm cubes","مكعبات قياسية 10 سم"]},[
  ["A CubeSat is a standard small satellite built from 10 centimetre cubes called units.","الكيوبسات قمر صغير قياسي مبني من مكعبات 10 سم اسمها وحدات.","point"],
@@ -252,22 +252,22 @@ R("Ground stations and Doppler","space","Link budget","ميزانية الوصل
  ["It is basically a bank account for signals.","هي حساب بنكي للإشارات بالضبط.","laugh"]]);
 R("GNSS constellations and accuracy","space","GNSS: a family of constellations","GNSS: عيلة كوكبات",{k:"chain",nodes:[["🇺🇸","GPS",C.cy],["🇷🇺","GLONASS",C.pk],["🇪🇺","Galileo",C.vi],["🇨🇳","BeiDou",C.or]],tag:"+ NavIC · QZSS"},[
  ["GNSS is the family name: GPS from the USA, GLONASS from Russia, Galileo from Europe, BeiDou from China.","GNSS اسم العيلة: GPS أمريكا، GLONASS روسيا، Galileo أوروبا، BeiDou الصين.","point"],
- ["Plus regional systems: NavIC for India and QZSS for Japan.","وأنظمة إقليمية: NavIC للهند وQZSS لليابان.","happy"],
+ ["Plus regional systems: NavIC for India and QZSS for Japan.","وأنظمة إقليمية: NavIC للهند و QZSS لليابان.","happy"],
  ["Your phone talks to all of them. It is popular.","هاتفك يخاطبها كلها. شعبيته عالية.","laugh"]]);
 R("GNSS constellations and accuracy","space","What spoils the accuracy","ما الذي يفسد الدقة",{k:"bars",bars:[["Iono",.55,C.pk,""],["Tropo",.35,C.or,""],["Multipath",.7,C.vi,""],["Clock",.25,C.cy,""],["DOP",.5,C.gr,""]],tag:["phone: 3–5 m in open sky","التليفون: 3–5 متر في السما المفتوحة"]},[
  ["A phone gets 3 to 5 metres in open sky. Errors come from the ionosphere and the troposphere.","يحصل الهاتف على 3 إلى 5 أمتار في السماء المفتوحة. وتأتي الأخطاء من الأيونوسفير والتروبوسفير.","point"],
  ["Multipath, when the signal bounces off buildings. Satellite clock and orbit errors. And poor geometry, called DOP.","الانعكاس لما الإشارة ترتد من المباني. وأخطاء ساعة ومدار القمر. وهندسة ضعيفة اسمها DOP.","think"],
- ["Tall buildings are GPS's worst enemy. Skyscrapers, sorry.","المباني العالية أكبر عدو للـGPS. نعتذر يا ناطحات السحاب.","laugh"]]);
-R("GNSS constellations and accuracy","space","Fixes: dual-frequency, SBAS, RTK","الحلول: ثنائي التردد وSBAS وRTK",{k:"gnss",n:4,err:6,tag:"RTK → centimetres"},[
- ["Fixes exist: dual-frequency receivers, SBAS, and DGPS.","هناك حلول: مستقبِلات ثنائية التردد، وSBAS، وDGPS.","point"],
- ["RTK goes to centimetre level, using a nearby base station.","الـRTK يصل إلى مستوى السنتيمتر، باستخدام محطة قاعدة قريبة.","wow"],
+ ["Tall buildings are GPS's worst enemy. Skyscrapers, sorry.","المباني العالية أكبر عدو للـ GPS. نعتذر يا ناطحات السحاب.","laugh"]]);
+R("GNSS constellations and accuracy","space","Fixes: dual-frequency, SBAS, RTK","الحلول: ثنائي التردد و SBAS و RTK",{k:"gnss",n:4,err:6,tag:"RTK → centimetres"},[
+ ["Fixes exist: dual-frequency receivers, SBAS, and DGPS.","هناك حلول: مستقبِلات ثنائية التردد، و SBAS ، و DGPS.","point"],
+ ["RTK goes to centimetre level, using a nearby base station.","الـ RTK يصل إلى مستوى السنتيمتر، باستخدام محطة قاعدة قريبة.","wow"],
  ["From 5 metres to 2 centimetres. That is a glow-up.","من 5 أمتار إلى 2 سنتيمتر. هذه ترقية حقيقية.","laugh"]]);
 R("Relativity inside your phone","space","Relativity fixes GPS clocks","النسبية تضبط ساعات GPS",{k:"bars",bars:[["Gravity",.8,C.gr,"+45µs"],["Speed",.15,C.pk,"−7µs"],["Net",.7,C.yl,"+38µs"]],tag:"per day"},[
  ["GPS clocks run fast by about 45 microseconds a day, because gravity is weaker up there.","تجري ساعات GPS أسرع بنحو 45 ميكروثانية في اليوم، لأن الجاذبية أضعف هناك.","point"],
  ["And slow by about 7, because of their speed. Net: plus 38 microseconds a day.","وتتأخر نحو 7 بسبب سرعتها. الصافي: زائد 38 ميكروثانية في اليوم.","think"],
  ["Uncorrected, that is about 11 kilometres of error every day. So the clocks are tuned before launch.","ومن دون تصحيح يكون هذا نحو 11 كم خطأ كل يوم. فتُضبط الساعات قبل الإطلاق.","wow"]]);
 R("Navigation for robots and spacecraft","space","Sensor fusion: no single sensor","دمج الحساسات: لا يكفي حساس واحد",{k:"chain",nodes:[["🌀","IMU",C.cy],["🛰️","GNSS",C.vi],["📷","Camera",C.pk],["🧠","Kalman",C.gr]],tag:["fuse them","ادمجهم"]},[
- ["Inertial sensors are fast but they drift. GNSS is absolute, but slow and can be blocked.","حساسات القصور سريعة لكنها تنحرف. والـGNSS مطلق لكنه بطيء وقد يُحجب.","point"],
+ ["Inertial sensors are fast but they drift. GNSS is absolute, but slow and can be blocked.","حساسات القصور سريعة لكنها تنحرف. والـ GNSS مطلق لكنه بطيء وقد يُحجب.","point"],
  ["Cameras and lidar see the surroundings. A Kalman filter fuses them all.","الكاميرات والليدار ترى المحيط. ومرشح كالمان يدمجها كلها.","think"],
  ["Same maths for a rover and a robot vacuum. Space is just fancier.","الرياضيات نفسها لروفر ولمكنسة روبوتية. الفضاء فقط أنيق أكثر.","laugh"]]);
 R("Navigation for robots and spacecraft","space","SLAM: map while you locate","SLAM: ارسم الخريطة وأنت تحدد مكانك",{k:"bot",mode:"line",tag:"SLAM"},[
@@ -301,12 +301,12 @@ R("Earth observation and remote sensing","space","Bands: seeing more than light"
  ["Near-infrared reflects strongly from healthy plants. Thermal infrared shows heat.","الأشعة تحت الحمراء القريبة تنعكس بقوة من النباتات الصحية. والحرارية تُظهر الحرارة.","think"],
  ["Radar, called SAR, sees through clouds and at night. Superhero vision.","الرادار SAR يرى من خلال السحاب وفي الليل. رؤية خارقة.","wow"]]);
 R("Earth observation and remote sensing","space","NDVI and resolution","NDVI والدقة",{k:"gauge",val:"NDVI → 1 = healthy plants",tag:"(NIR − Red) / (NIR + Red)"},[
- ["NDVI equals NIR minus Red, over NIR plus Red. Close to 1 means dense healthy vegetation.","NDVI تساوي NIR ناقص Red، على NIR زائد Red. قريب من 1 يعني نباتًا كثيفًا وصحيًا.","point"],
+ ["NDVI equals NIR minus Red, over NIR plus Red. Close to 1 means dense healthy vegetation.","NDVI تساوي NIR ناقص Red ، على NIR زائد Red. قريب من 1 يعني نباتًا كثيفًا وصحيًا.","point"],
  ["Near 0 means bare ground. Compare satellites by resolution, metres per pixel, and revisit time.","قريب من 0 يعني أرضًا فارغة. قارن الأقمار بالدقة، متر لكل بكسل، وزمن إعادة الزيارة.","think"],
  ["Sentinel-2 sees about 10 metres per pixel and revisits every few days.","يرى Sentinel-2 نحو 10 أمتار لكل بكسل ويعود كل بضعة أيام.","happy"]]);
 R("Radio links and frequency bands","space","Bands: low carries, high carries more","النطاقات: المنخفض يعبر والعالي ينقل أكثر",{k:"duel",a:["🌧️","L / S",.4],b:["📶","X Ku Ka",.9],tag:["weather vs data","الطقس مقابل البيانات"]},[
- ["Lower bands, L and S, pass through weather easily. GPS L1 is 1575.42 megahertz.","النطاقات المنخفضة، L وS، تعبر الطقس بسهولة. وGPS L1 هو 1575.42 ميغاهرتز.","point"],
- ["Higher bands, X, Ku and Ka, carry far more data but suffer in heavy rain.","النطاقات العالية، X وKu وKa، تنقل بيانات أكثر بكثير لكنها تتأثر بالمطر الشديد.","think"],
+ ["Lower bands, L and S, pass through weather easily. GPS L1 is 1575.42 megahertz.","النطاقات المنخفضة، L وS، تعبر الطقس بسهولة. و GPS L1 هو 1575.42 ميغاهرتز.","point"],
+ ["Higher bands, X, Ku and Ka, carry far more data but suffer in heavy rain.","النطاقات العالية، X و Ku و Ka ، تنقل بيانات أكثر بكثير لكنها تتأثر بالمطر الشديد.","think"],
  ["Rain hates high frequencies. Bring an umbrella for your signal.","المطر يكره الترددات العالية. خذ مظلة لإشارتك.","laugh"]]);
 R("Radio links and frequency bands","space","Path loss: 6 dB per doubling","فقد المسار: 6 ديسيبل لكل ضعف",{k:"bars",bars:[["1×",.3,C.cy,"0 dB"],["2×",.5,C.vi,"+6"],["4×",.7,C.or,"+12"],["8×",.9,C.pk,"+18"]],tag:"distance or frequency"},[
  ["Signals weaken with distance. Free-space path loss grows with distance and frequency.","الإشارات تضعف مع المسافة. والفقد في المسار الحر في الفضاء يزيد مع المسافة والتردد.","point"],
@@ -318,21 +318,21 @@ R("Space weather and radiation","space","Solar wind, flares and CMEs","الري�
  ["The Sun is basically a moody neighbour with a very big speaker.","الشمس جار متقلب المزاج ومعاه سماعة كبيرة.","laugh"]]);
 R("Space weather and radiation","space","Van Allen belts and protection","أحزمة فان ألين والحماية",{k:"sun",v:"belts",tag:["shield: ECC · watchdog","حماية: ECC · watchdog"]},[
  ["Earth's radiation belts, the Van Allen belts, are dangerous for electronics, so orbits and shielding are chosen carefully.","أحزمة الإشعاع حول الأرض، فان ألين، خطر على الإلكترونيات، فبنختار المدارات والتدريع بحذر.","point"],
- ["Spacecraft use error-correcting memory, watchdog timers and radiation-tolerant parts.","تستخدم المركبات ذاكرة بتصحيح الأخطاء، ومؤقتات watchdog، وقطعًا تتحمل الإشعاع.","think"],
- ["A watchdog resets the computer if the software freezes. Add one to your own robots too.","الـwatchdog يعيد تشغيل الحاسوب إن توقف البرنامج. ضع واحدًا في روبوتاتك أيضًا.","happy"]]);
+ ["Spacecraft use error-correcting memory, watchdog timers and radiation-tolerant parts.","تستخدم المركبات ذاكرة بتصحيح الأخطاء، ومؤقتات watchdog ، وقطعًا تتحمل الإشعاع.","think"],
+ ["A watchdog resets the computer if the software freezes. Add one to your own robots too.","الـ watchdog يعيد تشغيل الحاسوب إن توقف البرنامج. ضع واحدًا في روبوتاتك أيضًا.","happy"]]);
 
 /* ===== AI ===== */
 R("What is machine learning?","ai","Rules vs examples","قواعد مقابل أمثلة",{k:"duel",a:["📏","You write rules",.3],b:["🧪","Give examples",.9],tag:"ML"},[
- ["In normal programming, you write the rules. In machine learning, you give examples and the computer finds the rules.","في البرمجة العادية تكتب أنت القواعد. وفي الـmachine learning تعطي أمثلة ويجد الحاسوب القواعد.","point"],
+ ["In normal programming, you write the rules. In machine learning, you give examples and the computer finds the rules.","في البرمجة العادية تكتب أنت القواعد. وفي الـ machine learning تعطي أمثلة ويجد الحاسوب القواعد.","point"],
  ["Supervised learning has answers, like photos labelled cat or dog. Unsupervised finds groups with no answers.","التعلم الموجّه فيه إجابات، مثل صور عليها قطة أو كلب. وغير الموجّه يجد مجموعات دون إجابات.","think"],
  ["And reinforcement learning is trial and reward, like a robot learning to walk. Falling is part of it.","والتعلم بالتعزيز تجربة ومكافأة، مثل روبوت يتعلم المشي. السقوط جزء من الموضوع.","laugh"]]);
 R("Data with NumPy","ai","NumPy arrays: many numbers at once","مصفوفات NumPy: أرقام كثيرة دفعة واحدة",{k:"table",rows:[["2","4","6"],["8","10","12"],["14","16","18"]],fixed:[["","",""],["","",""],["","",""]],tag:"",sub:"arr * 2  →  no loop!"},[
- ["Almost all AI in Python starts with NumPy. An array holds many numbers and works on all of them at once.","تقريبًا كل الـAI في بايثون يبدأ بـNumPy. المصفوفة تحمل أرقامًا كثيرة وتعمل عليها كلها دفعة واحدة.","point"],
+ ["Almost all AI in Python starts with NumPy. An array holds many numbers and works on all of them at once.","تقريبًا كل الـ AI في بايثون يبدأ بـ NumPy. المصفوفة تحمل أرقامًا كثيرة وتعمل عليها كلها دفعة واحدة.","point"],
  ["No loops needed. Mean, standard deviation, slicing and reshaping, you will use them all the time.","بلا حلقات. المتوسط والانحراف المعياري والقص وإعادة التشكيل ستستخدمها دائمًا.","think"],
  ["Pandas builds tables on top of it. NumPy is the foundation. Respect the foundation.","Pandas تبني جداول فوقها. NumPy هو الأساس. احترم الأساس.","laugh"]]);
 R("Your first model: linear regression","ai","Linear regression: predict a number","الانحدار الخطي: توقّع رقم",{k:"bars",bars:[["1h",.2,C.cy,"40"],["2h",.4,C.cy,"55"],["3h",.6,C.cy,"70"],["4h",.8,C.gr,"?"]],tag:["hours studied → score","ساعات المذاكرة → الدرجة"]},[
  ["Regression predicts a number. You give it inputs, like hours studied, and answers, like scores.","الانحدار يتوقع رقمًا. تعطيه مدخلات مثل ساعات المذاكرة، وإجابات مثل الدرجات.","point"],
- ["fit finds the best line. predict uses that line on new inputs.","fit تجد أفضل خط. وpredict تستخدمه على مدخلات جديدة.","happy"],
+ ["fit finds the best line. predict uses that line on new inputs.","fit تجد أفضل خط. و predict تستخدمه على مدخلات جديدة.","happy"],
  ["More hours, higher score. Sadly, the line cannot study for you.","ساعات أكثر، درجة أعلى. للأسف الخط لن يذاكر عنك.","laugh"]]);
 R("Classification with k-NN","ai","k-NN: let the neighbours vote","k-NN: الجيران يصوّتون",{k:"net",v:"knn",layers:[4,3,1],tag:["nearest k points vote","أقرب k نقاط تصوّت"]},[
  ["Classification predicts a label. k-Nearest Neighbours is the friendliest algorithm.","التصنيف يتوقع تسمية. k-Nearest Neighbours أطيب خوارزمية.","point"],
@@ -341,35 +341,35 @@ R("Classification with k-NN","ai","k-NN: let the neighbours vote","k-NN: الج�
 R("Overfitting: memorising is not learning","ai","Overfitting: memorising isn't learning","Overfitting: الحفظ ليس فهمًا",{k:"bars",bars:[["Train",.98,C.gr,"99%"],["Test",.55,C.pk,"58%"]],tag:["big gap = overfit","فجوة كبيرة = overfit"]},[
  ["A model that is too flexible memorises the training data, noise included, then fails on new data.","نموذج مرن أكثر من اللازم يحفظ بيانات التدريب، بالتشويش أيضًا، ثم يفشل على بيانات جديدة.","point"],
  ["The warning sign: a very high training score, but a much lower test score.","علامة التحذير: درجة تدريب عالية جدا، ودرجة اختبار أقل بكتير.","wow"],
- ["Fixes: more data, a simpler model, or stopping earlier. In k-NN, k equals 1 hugs every mistake.","الحلول: بيانات أكثر، أو نموذج أبسط، أو توقف مبكر. وفي k-NN، k بواحد يحتضن كل الأخطاء.","think"]]);
-R("A tiny neural network","ai","Neuron: weights, bias, activation","النيورون: أوزان وbias وactivation",{k:"net",v:"neuron",layers:[3,1],tag:"Σ w·x + b → ReLU"},[
- ["An artificial neuron multiplies each input by a weight, adds them up with a bias, then applies an activation.","النيورون الصناعي يضرب كل مدخل في وزن، ويجمعها مع bias، ثم يطبّق activation.","point"],
+ ["Fixes: more data, a simpler model, or stopping earlier. In k-NN, k equals 1 hugs every mistake.","الحلول: بيانات أكثر، أو نموذج أبسط، أو توقف مبكر. وفي k-NN ، k بواحد يحتضن كل الأخطاء.","think"]]);
+R("A tiny neural network","ai","Neuron: weights, bias, activation","النيورون: أوزان و bias و activation",{k:"net",v:"neuron",layers:[3,1],tag:"Σ w·x + b → ReLU"},[
+ ["An artificial neuron multiplies each input by a weight, adds them up with a bias, then applies an activation.","النيورون الصناعي يضرب كل مدخل في وزن، ويجمعها مع bias ، ثم يطبّق activation.","point"],
  ["ReLU keeps positives and turns negatives into zero. Super simple, super useful.","ReLU تُبقي الموجب وتجعل السالب صفرًا. بسيطة جدًا ومفيدة جدًا.","happy"],
  ["One neuron is a tiny calculator with opinions.","النيورون الواحد آلة حاسبة صغيرة لها رأي.","laugh"]]);
 R("A tiny neural network","ai","Layers and training","الطبقات والتدريب",{k:"net",v:"train",layers:[3,4,4,2],tag:["gradient descent: step downhill","gradient descent: خطوة نحو الأسفل"]},[
  ["A layer is many neurons side by side. A network stacks layers.","الطبقة نيورونات كثيرة متجاورة. والشبكة تكدّس طبقات.","point"],
- ["Training adjusts all the weights to reduce the error, using gradient descent: small steps downhill, many times.","التدريب يضبط كل الأوزان ليقلل الخطأ، بـgradient descent: خطوات صغيرة إلى الأسفل، مرات كثيرة.","think"],
- ["Deep learning is just many layers. The idea per neuron stays this simple.","الـdeep learning مجرد طبقات كثيرة. وفكرة كل نيورون تبقى بسيطة هكذا.","laugh"]]);
-R("Is the model any good? Accuracy, precision, recall","ai","Accuracy can fool you","الـaccuracy ممكن تضحك عليك",{k:"bars",bars:[["Accuracy",.99,C.gr,"99%"],["Recall",.0,C.pk,"0%"]],tag:["1% faults, model says 'normal'","1% أعطال، والنموذج يقول طبيعي"]},[
- ["Accuracy alone can fool you. If only one percent of readings are faults, a model that always says normal is 99 percent accurate.","الـaccuracy وحدها قد تخدعك. إن كان 1 في المئة فقط أعطالًا، فنموذج يقول طبيعي دائمًا دقته 99 في المئة.","wow"],
+ ["Training adjusts all the weights to reduce the error, using gradient descent: small steps downhill, many times.","التدريب يضبط كل الأوزان ليقلل الخطأ، بـ gradient descent: خطوات صغيرة إلى الأسفل، مرات كثيرة.","think"],
+ ["Deep learning is just many layers. The idea per neuron stays this simple.","الـ deep learning مجرد طبقات كثيرة. وفكرة كل نيورون تبقى بسيطة هكذا.","laugh"]]);
+R("Is the model any good? Accuracy, precision, recall","ai","Accuracy can fool you","الـ accuracy ممكن تضحك عليك",{k:"bars",bars:[["Accuracy",.99,C.gr,"99%"],["Recall",.0,C.pk,"0%"]],tag:["1% faults, model says 'normal'","1% أعطال، والنموذج يقول طبيعي"]},[
+ ["Accuracy alone can fool you. If only one percent of readings are faults, a model that always says normal is 99 percent accurate.","الـ accuracy وحدها قد تخدعك. إن كان 1 في المئة فقط أعطالًا، فنموذج يقول طبيعي دائمًا دقته 99 في المئة.","wow"],
  ["And it is useless, because it never catches a fault.","وهو عديم الفائدة، لأنه لا يلتقط عطلًا أبدًا.","point"],
- ["A confusion matrix counts true and false positives and negatives. Always test on unseen data.","الـconfusion matrix تعدّ الإيجابيات والسلبيات الصحيحة والخاطئة. واختبر دائمًا على بيانات لم يرها النموذج.","think"]]);
-R("Is the model any good? Accuracy, precision, recall","ai","Precision and recall","Precision وrecall",{k:"duel",a:["🔔","Precision",.7],b:["🎯","Recall",.5],tag:["alarms real? / faults caught?","الإنذارات حقيقية؟ / الأعطال اتمسكت؟"]},[
- ["Precision asks: of the alarms it raised, how many were real?","الـprecision تسأل: من الإنذارات التي رفعها، كم كان حقيقيًا؟","point"],
- ["Recall asks: of the real faults, how many did it catch?","والـrecall تسأل: من الأعطال الحقيقية، كم التقط؟","think"],
+ ["A confusion matrix counts true and false positives and negatives. Always test on unseen data.","الـ confusion matrix تعدّ الإيجابيات والسلبيات الصحيحة والخاطئة. واختبر دائمًا على بيانات لم يرها النموذج.","think"]]);
+R("Is the model any good? Accuracy, precision, recall","ai","Precision and recall","Precision و recall",{k:"duel",a:["🔔","Precision",.7],b:["🎯","Recall",.5],tag:["alarms real? / faults caught?","الإنذارات حقيقية؟ / الأعطال اتمسكت؟"]},[
+ ["Precision asks: of the alarms it raised, how many were real?","الـ precision تسأل: من الإنذارات التي رفعها، كم كان حقيقيًا؟","point"],
+ ["Recall asks: of the real faults, how many did it catch?","والـ recall تسأل: من الأعطال الحقيقية، كم التقط؟","think"],
  ["In safety systems, missing a real fault is usually worse than a false alarm.","في أنظمة الأمان، تفويت عطل حقيقي غالبا أسوأ من إنذار كاذب.","wow"]]);
-R("Cleaning data with pandas","ai","Cleaning data with pandas","تنظيف البيانات بـpandas",{k:"table",tag:"NaN → clean",sub:"df.fillna(df.mean())"},[
- ["Most of an AI project is data work. pandas gives you tables, called DataFrames.","أغلب مشروع الـAI عمل على البيانات. pandas تعطيك جداول اسمها DataFrames.","point"],
- ["Load a CSV, look at it with head and describe, then handle missing values: drop or fill.","حمّل CSV، وانظر فيه بـhead وdescribe، ثم تعامل مع القيم الناقصة: احذف أو املأ.","think"],
+R("Cleaning data with pandas","ai","Cleaning data with pandas","تنظيف البيانات بـ pandas",{k:"table",tag:"NaN → clean",sub:"df.fillna(df.mean())"},[
+ ["Most of an AI project is data work. pandas gives you tables, called DataFrames.","أغلب مشروع الـ AI عمل على البيانات. pandas تعطيك جداول اسمها DataFrames.","point"],
+ ["Load a CSV, look at it with head and describe, then handle missing values: drop or fill.","حمّل CSV ، وانظر فيه بـ head و describe ، ثم تعامل مع القيم الناقصة: احذف أو املأ.","think"],
  ["Fix types, remove obvious errors, scale numbers. Good data beats a fancier model.","صحّح الأنواع، وأزل الأخطاء الواضحة، وقِس الأرقام بمقياس واحد. البيانات الجيدة تغلب نموذجًا أنيقًا.","happy"]]);
 R("Cleaning data with pandas","ai","Garbage in, garbage out","Garbage in, garbage out",{k:"table",rows:[["???","NaN","999"],["12","4","NaN"],["NaN","???","7"]],fixed:[["10","8","9"],["12","4","6"],["11","5","7"]],tag:"",sub:"plot it before you trust it"},[
  ["Garbage in, garbage out. Always plot the data before you trust it.","Garbage in, garbage out. ارسم البيانات دائمًا قبل أن تثق بها.","point"],
  ["A weird spike or a missing block shows up in one plot, and saves you hours.","قيمة شاذة أو جزء ناقص يظهر في رسمة واحدة، ويوفر عليك ساعات.","wow"],
  ["I plotted my lunch budget once. Never again.","رسمت ميزانية الغداء مرة. لن أفعلها ثانية.","laugh"]]);
 R("Seeing with OpenCV","ai","OpenCV: how a robot sees","OpenCV: كيف يرى الروبوت",{k:"chain",nodes:[["📷","Frame",C.cy],["⬜","Grey",C.vi],["🌫️","Blur",C.gr],["✏️","Edges",C.pk]],tag:["then shapes","ثم الأشكال"]},[
- ["OpenCV reads camera frames as NumPy arrays, so everything you learned still applies.","OpenCV تقرأ إطارات الكاميرا كمصفوفات NumPy، فكل ما تعلمته ما زال ينفع.","point"],
+ ["OpenCV reads camera frames as NumPy arrays, so everything you learned still applies.","OpenCV تقرأ إطارات الكاميرا كمصفوفات NumPy ، فكل ما تعلمته ما زال ينفع.","point"],
  ["Classic steps: convert to grey, blur, find edges, then find shapes.","الخطوات الكلاسيكية: حوّل لرمادي، بلّر، دوّر على الحواف، ثم الأشكال.","think"],
- ["Deep-learning detection runs on a Pi with TensorFlow Lite. This is how a robot sees.","الكشف بالـdeep learning يعمل على الباي بـTensorFlow Lite. وهكذا يرى الروبوت.","wow"]]);
+ ["Deep-learning detection runs on a Pi with TensorFlow Lite. This is how a robot sees.","الكشف بالـ deep learning يعمل على الباي بـ TensorFlow Lite. وهكذا يرى الروبوت.","wow"]]);
 R("Space project: spot a bad sensor reading","ai","z-score: spot a bad reading","z-score: اكتشف القراءة الغلط",{k:"bars",bars:[["t1",.4,C.cy,""],["t2",.45,C.cy,""],["t3",.42,C.cy,""],["t4",.95,C.pk,"z>3"],["t5",.44,C.cy,""]],line:.7,tag:"anomaly"},[
  ["Satellites send telemetry: temperatures, voltages, currents. How do you spot a bad reading?","ترسل الأقمار قياسات عن بُعد: حرارة وجهد وتيار. كيف تكتشف قراءة خاطئة؟","point"],
  ["Use the z-score: how many standard deviations a reading is from the average. Beyond 2 or 3 deserves a look.","استخدم الـz-score: القراءة بعيدة بكم انحرافًا معياريًا عن المتوسط. أكثر من 2 أو 3 تستحق النظر.","think"],

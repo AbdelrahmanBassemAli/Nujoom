@@ -52,7 +52,7 @@ var CH=[
  start:'def mars_weight(kg):\n    return 0\n',
  hint:['Multiply the weight by 0.38.','اضرب الوزن في 0.38.'],
  sol:'def mars_weight(kg):\n    return kg * 0.38',
- tests:[["100 kg feels like 38 kg","100 كغ تصبح 38 كغ",'abs(mars_weight(100)-38)<0.01'],["70 kg feels like 26.6 kg","70 كغ تصبح 26.6 كغ",'abs(mars_weight(70)-26.6)<0.01']]},
+ tests:[["100 kg weighs like 38 kg on Earth","كتلة 100 كغ وزنها على المريخ كوزن 38 كغ على الأرض",'abs(mars_weight(100)-38)<0.01'],["70 kg weighs like 26.6 kg on Earth","كتلة 70 كغ وزنها على المريخ كوزن 26.6 كغ على الأرض",'abs(mars_weight(70)-26.6)<0.01']]},
 {id:"speed",lv:2,t:["Orbit speed","سرعة المدار"],
  task:["A satellite on a circular orbit moves at v = sqrt(MU / r), with r measured from Earth's centre in km. Finish circular_speed(r_km). The result is in km/s.","القمر الصناعي في مدار دائري يتحرك بسرعة v = sqrt(MU / r) حيث r من مركز الأرض بالكيلومتر. أكمل الدالة circular_speed(r_km). الناتج بالكيلومتر في الثانية."],
  start:'import math\nMU = 398600  # km^3/s^2 for Earth\n\ndef circular_speed(r_km):\n    return 0\n',

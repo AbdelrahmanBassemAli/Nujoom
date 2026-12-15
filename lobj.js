@@ -331,12 +331,12 @@ window.LOBJ={
   },
   "ar": {
    "o": [
-    "سمِّ أنظمة GNSS (GPS وGLONASS وGalileo وBeiDou وNavIC وQZSS)",
+    "سمِّ أنظمة GNSS (GPS و GLONASS و Galileo و BeiDou و NavIC و QZSS)",
     "عدّد مصادر الخطأ الرئيسية",
-    "سمِّ طرق التصحيح (ثنائي التردد وSBAS وDGPS وRTK)"
+    "سمِّ طرق التصحيح (ثنائي التردد و SBAS و DGPS و RTK)"
    ],
    "q": "أيّ طريقة تصل إلى دقة بالسنتيمتر؟",
-   "a": "RTK، وهي تستخدم محطة أساس قريبة.",
+   "a": "RTK ، وهي تستخدم محطة أساس قريبة.",
    "n": [
     3
    ]
@@ -361,7 +361,7 @@ window.LOBJ={
     "اشرح لماذا تُضبط الساعات قبل الإطلاق",
     "اذكر حجم الخطأ دون تصحيح (نحو 11 كم يوميًا)"
    ],
-   "q": "ماذا يحدث لو لم تُصحَّح ساعات GPS؟",
+   "q": "ماذا يحدث لو لم تُصحَّح ساعات GPS ؟",
    "a": "سيزداد خطأ الموقع بنحو 11 كم كل يوم.",
    "n": [
     3
@@ -387,8 +387,8 @@ window.LOBJ={
     "وضّح ما يفعله مرشّح كالمان بها",
     "سمِّ ما تستخدمه المركبات حيث لا يوجد GNSS"
    ],
-   "q": "ماذا تستخدم المركبة على المريخ حيث لا يوجد GNSS؟",
-   "a": "الملاحة البصرية (visual odometry) وتتبّعات النجوم وSLAM.",
+   "q": "ماذا تستخدم المركبة على المريخ حيث لا يوجد GNSS ؟",
+   "a": "الملاحة البصرية (visual odometry) وتتبّعات النجوم و SLAM.",
    "n": [
     3
    ]
@@ -436,10 +436,10 @@ window.LOBJ={
   "ar": {
    "o": [
     "اذكر قانون أوم V = I × R",
-    "اشرح لماذا يحتاج الـLED إلى مقاومة",
-    "احسب المقاومة من جهد التغذية وجهد الـLED والتيار"
+    "اشرح لماذا يحتاج الـ LED إلى مقاومة",
+    "احسب المقاومة من جهد التغذية وجهد الـ LED والتيار"
    ],
-   "q": "طرف 5 فولت وLED يفقد نحو 2 فولت ويريد 15 مللي أمبير: أي مقاومة نستخدم؟",
+   "q": "طرف 5 فولت و LED يفقد نحو 2 فولت ويريد 15 مللي أمبير: أي مقاومة نستخدم؟",
    "a": "R = (5 − 2) / 0.015 = 200 أوم، أي نستخدم 220 أوم.",
    "n": [
     3
@@ -565,12 +565,12 @@ window.LOBJ={
   },
   "ar": {
    "o": [
-    "صف UART وI2C وSPI",
+    "صف UART وI2C و SPI",
     "اختر الناقل المناسب لكل مهمة",
-    "اذكر أطراف I2C في أونو (A4 وA5) وفي الباي (GPIO2 وGPIO3)"
+    "اذكر أطراف I2C في أونو (A4 وA5) وفي الباي (GPIO2 و GPIO3)"
    ],
    "q": "أيّ ناقل يسمح لحساسات بطيئة كثيرة بمشاركة سلكين؟",
-   "a": "ناقل I2C. يستخدم SDA وSCL ولكل جهاز عنوان.",
+   "a": "ناقل I2C. يستخدم SDA و SCL ولكل جهاز عنوان.",
    "n": [
     2
    ]
@@ -592,7 +592,7 @@ window.LOBJ={
   "ar": {
    "o": [
     "اشرح لماذا لا يجوز لطرف أن يشغّل محركًا مباشرة",
-    "سمِّ أنواع الـDriver (ترانزستور وH-bridge)",
+    "سمِّ أنواع الـ Driver (ترانزستور وH-bridge)",
     "عدّد خطوات الحماية (مصدر مستقل وأرضي مشترك وثنائي)"
    ],
    "q": "لماذا نضيف ثنائيًا على طرفي المحرك؟",
@@ -621,7 +621,7 @@ window.LOBJ={
     "اشرح ارتداد الزر وتخطّيه (نحو 20 إلى 50 ملي ثانية)",
     "اقرأ زرًا باستخدام INPUT_PULLUP"
    ],
-   "q": "مع INPUT_PULLUP، ماذا يقرأ الطرف عند ضغط الزر؟",
+   "q": "مع INPUT_PULLUP ، ماذا يقرأ الطرف عند ضغط الزر؟",
    "a": "LOW (منخفض).",
    "n": [
     3
@@ -803,7 +803,7 @@ window.LOBJ={
     "استخدم when_pressed لتشغيل دالة",
     "اشرح لماذا لا نحتاج حلقة"
    ],
-   "q": "هل نحتاج حلقة مع when_pressed؟",
+   "q": "هل نحتاج حلقة مع when_pressed ؟",
    "a": "لا. فهي تنادي الدالة بنفسها.",
    "n": [
     3
@@ -852,7 +852,7 @@ window.LOBJ={
   "ar": {
    "o": [
     "اذكر ماذا يتيح لك مصفوف NumPy",
-    "استخدم mean وmax على مصفوف",
+    "استخدم mean و max على مصفوف",
     "ثبّت المكتبات باستخدام pip"
    ],
    "q": "ماذا يتيح لك مصفوف NumPy دون حلقات؟",
@@ -878,11 +878,11 @@ window.LOBJ={
   "ar": {
    "o": [
     "اذكر ما يتنبأ به الانحدار (رقم)",
-    "استخدم fit() وpredict()",
+    "استخدم fit() و predict()",
     "اقرأ الخط y = m·x + b"
    ],
-   "q": "ماذا تفعل fit() وpredict()؟",
-   "a": "fit() تجد أفضل خط، وpredict() تستخدمه على مدخلات جديدة.",
+   "q": "ماذا تفعل fit() و predict()؟",
+   "a": "fit() تجد أفضل خط، و predict() تستخدمه على مدخلات جديدة.",
    "n": [
     2
    ]
@@ -985,7 +985,7 @@ window.LOBJ={
     "عدّد الخطوات التقليدية (رمادي وتمويه وحواف وأشكال)",
     "سمِّ ما يشغّل الكشف بالتعلم العميق على الباي (TensorFlow Lite)"
    ],
-   "q": "ما الخطوات التقليدية للرؤية باستخدام OpenCV؟",
+   "q": "ما الخطوات التقليدية للرؤية باستخدام OpenCV ؟",
    "a": "التحويل إلى رمادي، ثم التمويه، ثم إيجاد الحواف، ثم إيجاد الأشكال.",
    "n": [
     2
@@ -1322,10 +1322,10 @@ window.LOBJ={
   "ar": {
    "o": [
     "سمِّ الأجزاء الستة الرئيسية للكيوبسات",
-    "اذكر معنى كل اختصار (OBC وEPS وADCS وCOMMS)",
+    "اذكر معنى كل اختصار (OBC و EPS و ADCS و COMMS)",
     "اربط كل جزء بمهمته"
    ],
-   "q": "ماذا يفعل نظام الطاقة EPS؟",
+   "q": "ماذا يفعل نظام الطاقة EPS ؟",
    "a": "يجمع الطاقة ويوزّعها.",
    "n": [
     3
@@ -1426,10 +1426,10 @@ window.LOBJ={
   "ar": {
    "o": [
     "عدّد حالات برنامج الطيران (آمن وخمول ومهمة وإنزال بيانات)",
-    "اشرح ما يفعله الـwatchdog",
+    "اشرح ما يفعله الـ watchdog",
     "اذكر ما تحافظ عليه الحالة الآمنة"
    ],
-   "q": "ماذا يفعل الـwatchdog العتادي؟",
+   "q": "ماذا يفعل الـ watchdog العتادي؟",
    "a": "يعيد تشغيل الحاسوب إذا توقف عن الاستجابة.",
    "n": [
     2
@@ -1583,12 +1583,12 @@ window.LOBJ={
   },
   "ar": {
    "o": [
-    "عدّد حواس المركبة (كاميرات الملاحة وكاميرات الأخطار وIMU وعدّ دورات العجلات)",
+    "عدّد حواس المركبة (كاميرات الملاحة وكاميرات الأخطار و IMU وعدّ دورات العجلات)",
     "اشرح لماذا كل حاسة ناقصة ومشوشة",
     "اذكر ما يبدأ منه الاستقلال الذاتي"
    ],
    "q": "لماذا تحتاج المركبة إلى عدة حواس؟",
-   "a": "لا يمكن الوثوق بأي منها وحدها: الكاميرات لا ترى في الظلام، وعدّاد العجلات ينزلق في الرمل، والـIMU ينحرف.",
+   "a": "لا يمكن الوثوق بأي منها وحدها: الكاميرات لا ترى في الظلام، وعدّاد العجلات ينزلق في الرمل، والـ IMU ينحرف.",
    "n": [
     2
    ]
@@ -1639,7 +1639,7 @@ window.LOBJ={
     "اشرح مشكلة البيضة والدجاجة التي تحلها",
     "اذكر أين يُستخدم أيضًا (المكانس الروبوتية وروبوتات المستودعات)"
    ],
-   "q": "ما مشكلة البيضة والدجاجة في SLAM؟",
+   "q": "ما مشكلة البيضة والدجاجة في SLAM ؟",
    "a": "تحتاج إلى خريطة لتعرف مكانك، وتحتاج إلى معرفة مكانك لتبني الخريطة.",
    "n": [
     2
@@ -1727,9 +1727,9 @@ window.LOBJ={
 "vid-r02":{"en":{"o":["Tell passive sensors from active sensors, with an example of each.","Name the three kinds of platforms that carry sensors.","Explain one advantage of satellites over aircraft."],"q":"A camera is a passive sensor. What does it need to take a picture?","a":"Light coming from the scene, usually sunlight.","n":[1]},"ar":{"o":["أن تميّز بين المستشعرات السلبية والنشطة مع مثال لكل منهما.","أن تذكر الأنواع الثلاثة من المنصات التي تحمل المستشعرات.","أن تشرح ميزة واحدة للأقمار الصناعية على الطائرات."],"q":"الكاميرا مستشعر سلبي. ما الذي تحتاجه لتلتقط صورة؟","a":"ضوء قادم من المشهد، وعادة ضوء الشمس."}},
 "vid-r03":{"en":{"o":["Name the four resolutions of a satellite image.","Say what a 30 m pixel means on the ground.","Explain why no satellite has the best of all four."],"q":"MODIS revisits daily but its pixels are 250-1000 m. What trade-off is that?","a":"It trades sharp detail for seeing everywhere, every day.","n":[1]},"ar":{"o":["أن تسمّي الدقات الأربع للصور الفضائية.","أن تقول ماذا تعني بكسل بعرض 30 مترًا على الأرض.","أن تشرح لماذا لا يستطيع قمر واحد أن يكون الأفضل في الدقات الأربع معًا."],"q":"يقوم موديس بتغطية الأرض يوميًا لكن بكسلاته 250-1000 متر. ما هذه المقايضة؟","a":"إنه يضحّي بالتفاصيل الدقيقة مقابل رؤية كل الأرض كل يوم."}},
 "vid-r04":{"en":{"o":["Say what a band is.","Explain why a false-colour image is not a fake image.","Describe how healthy plants look in near-infrared."],"q":"A Landsat pixel stores several numbers. What does each number mean?","a":"How bright the ground is in one band of light.","n":[1]},"ar":{"o":["أن تقول ما هو النطاق الطيفي.","أن تشرح لماذا الصورة بالألوان الزائفة ليست صورة مزيّفة.","أن تصف كيف تبدو النباتات السليمة في الأشعة تحت الحمراء القريبة."],"q":"كل بكسل في لاندسات يخزّن عدة أرقام. ماذا يعني كل رقم؟","a":"مدى سطوع الأرض في نطاق واحد من الضوء."}},
-"vid-r05":{"en":{"o":["Write the NDVI formula and say what it measures.","Tell high NDVI from low NDVI on a map.","Name one other index and what it tracks."],"q":"A pixel has red 0.1 and near-infrared 0.5. What is its NDVI?","a":"(0.5-0.1)/(0.5+0.1) = 0.67, dense healthy vegetation.","n":[1]},"ar":{"o":["أن تكتب معادلة NDVI وتقول ماذا تقيس.","أن تميّز بين NDVI المرتفع والمنخفض على الخريطة.","أن تذكر مؤشرًا آخر وماذا يتتبع."],"q":"بكسل قيمته في الأحمر 0.1 وفي الأشعة تحت الحمراء القريبة 0.5. ما قيمة NDVI؟","a":"‎(0.5-0.1)/(0.5+0.1) = 0.67، غطاء نباتي كثيف وسليم."}},
+"vid-r05":{"en":{"o":["Write the NDVI formula and say what it measures.","Tell high NDVI from low NDVI on a map.","Name one other index and what it tracks."],"q":"A pixel has red 0.1 and near-infrared 0.5. What is its NDVI?","a":"(0.5-0.1)/(0.5+0.1) = 0.67, dense healthy vegetation.","n":[1]},"ar":{"o":["أن تكتب معادلة NDVI وتقول ماذا تقيس.","أن تميّز بين NDVI المرتفع والمنخفض على الخريطة.","أن تذكر مؤشرًا آخر وماذا يتتبع."],"q":"بكسل قيمته في الأحمر 0.1 وفي الأشعة تحت الحمراء القريبة 0.5. ما قيمة NDVI ؟","a":"‎(0.5-0.1)/(0.5+0.1) = 0.67، غطاء نباتي كثيف وسليم."}},
 "vid-r06":{"en":{"o":["Name four fields that use remote sensing every day.","Give one example of remote sensing helping after a disaster.","Say how farmers use satellite images."],"q":"A city wants to know where it is hottest in summer. Which satellite data helps?","a":"Thermal band data, which shows surface temperature.","n":[1]},"ar":{"o":["أن تذكر أربعة مجالات تستخدم الاستشعار عن بعد يوميًا.","أن تعطي مثالًا واحدًا لمساعدة الاستشعار عن بعد بعد كارثة.","أن تقول كيف يستخدم المزارعون الصور الفضائية."],"q":"تريد مدينة أن تعرف أين تكون أشد حرارة في الصيف. أي بيانات فضائية تساعد؟","a":"بيانات النطاق الحراري التي تُظهر درجة حرارة السطح."}},
-"vid-r07":{"en":{"o":["Name two free sources of real satellite images.","Say what KhalifaSat and MBZ-SAT are.","Describe the basic steps to download a Landsat scene."],"q":"Where can you download Landsat images for free?","a":"USGS EarthExplorer, or NASA Earthdata.","n":[1]},"ar":{"o":["أن تذكر مصدرين مجانيين لصور الأقمار الصناعية الحقيقية.","أن تقول ما هما خليفة سات وMBZ-SAT.","أن تصف الخطوات الأساسية لتنزيل مشهد من لاندسات."],"q":"من أين يمكنك تنزيل صور لاندسات مجانًا؟","a":"من موقع USGS EarthExplorer أو NASA Earthdata."}},
+"vid-r07":{"en":{"o":["Name two free sources of real satellite images.","Say what KhalifaSat and MBZ-SAT are.","Describe the basic steps to download a Landsat scene."],"q":"Where can you download Landsat images for free?","a":"USGS EarthExplorer, or NASA Earthdata.","n":[1]},"ar":{"o":["أن تذكر مصدرين مجانيين لصور الأقمار الصناعية الحقيقية.","أن تقول ما هما خليفة سات و MBZ-SAT.","أن تصف الخطوات الأساسية لتنزيل مشهد من لاندسات."],"q":"من أين يمكنك تنزيل صور لاندسات مجانًا؟","a":"من موقع USGS EarthExplorer أو NASA Earthdata."}},
 "vid-r08":{"en":{"o":["Read a satellite image step by step: where, when, which bands.","Spot water, vegetation and desert in a false-colour image.","Use NDVI to check if vegetation is healthy."],"q":"In a false-colour image a dark area sits next to red farmland. What is the dark area likely to be?","a":"Water, which absorbs near-infrared.","n":[1]},"ar":{"o":["أن تقرأ صورة قمر صناعي خطوة بخطوة: أين، ومتى، وأي نطاقات.","أن تميّز الماء والنباتات والصحراء في صورة بالألوان الزائفة.","أن تستخدم NDVI لتتحقق من صحة الغطاء النباتي."],"q":"في صورة بالألوان الزائفة توجد منطقة داكنة بجوار أراضٍ زراعية حمراء. ما هذه المنطقة الداكنة غالبًا؟","a":"الماء، الذي يمتص الأشعة تحت الحمراء القريبة."}},
 "vid-a01":{"en": {"o": ["Use constellations and coordinates to describe where a star is", "Explain why the sky seems to rotate once a day", "Say why Polaris has guided travellers"], "q": "Why do stars rise and set each night?", "a": "Because Earth rotates on its axis.", "n": [2]}, "ar": {"o": ["أن تصف موقع نجم باستخدام الكوكبات والإحداثيات", "أن تشرح لماذا تبدو السماء وكأنها تدور مرة في اليوم", "أن تذكر لماذا هدى النجم القطبي المسافرين"], "q": "لماذا تشرق النجوم وتغرب كل ليلة؟", "a": "لأن الأرض تدور حول محورها."}},
 "vid-a02":{"en": {"o": ["Say how old the Sun is and how much of the solar system it holds", "Describe the fusion in the Sun's core", "Explain how solar eruptions can affect Earth"], "q": "What fuel does the Sun burn, and into what?", "a": "It fuses hydrogen into helium in its core.", "n": [2]}, "ar": {"o": ["أن تذكر عمر الشمس وحصتها من كتلة المجموعة الشمسية", "أن تصف الاندماج النووي في مركز الشمس", "أن تشرح كيف تؤثر الانفجارات الشمسية في الأرض"], "q": "ما الوقود الذي تحرقه الشمس، وإلى ماذا يتحول؟", "a": "تدمج الهيدروجين إلى هيليوم في مركزها."}},
@@ -1753,7 +1753,7 @@ window.LOBJ={
 "vid-u04":{"en": {"o": ["Say when the UAE Space Agency was created", "State two aims of the National Space Strategy 2031", "Say when the Cabinet approved the strategy"], "q": "What does the strategy aim to do to the number of national space companies?", "a": "Double it.", "n": [2]}, "ar": {"o": ["أن تقول متى أُنشئت وكالة الإمارات للفضاء", "أن تذكر هدفين للاستراتيجية الوطنية للفضاء 2031", "أن تقول متى اعتمد مجلس الوزراء الاستراتيجية"], "q": "ماذا تهدف الاستراتيجية أن تفعل بعدد الشركات الوطنية للفضاء؟", "a": "أن تضاعفه."}},
 "vid-u05":{"en": {"o": ["Name the first Emirati in space and the date", "Describe Sultan AlNeyadi's mission", "Name the second group of Emirati astronauts"], "q": "Who was the first Arab to walk in space?", "a": "Sultan AlNeyadi, for 7 hours and 1 minute.", "n": [2]}, "ar": {"o": ["أن تسمّي أول إماراتي في الفضاء والتاريخ", "أن تصف مهمة سلطان النيادي", "أن تسمّي الدفعة الثانية من الرواد الإماراتيين"], "q": "من أول عربي مشى في الفضاء؟", "a": "سلطان النيادي، لمدة 7 ساعات ودقيقة واحدة."}},
 "vid-u06":{"en": {"o": ["Give two numbers that show the sector is growing", "Say where commercial spending comes from", "Explain why a student can build a space career at home"], "q": "What share of space spending came from the commercial sector?", "a": "48 percent.", "n": [1]}, "ar": {"o": ["أن تذكر رقمين يدلان على نمو القطاع", "أن تقول من أين يأتي الإنفاق التجاري", "أن تشرح لماذا يستطيع الطالب بناء مسار فضائي في بلده"], "q": "ما حصة القطاع التجاري من إنفاق الفضاء؟", "a": "48 بالمئة."}},
-"vid-u07":{"en": {"o": ["Say how many asteroids the MBR Explorer will study", "Give the planned launch period and rocket", "Name one other Arab space milestone of 2026"], "q": "How many asteroids will the MBR Explorer study?", "a": "Seven.", "n": [1]}, "ar": {"o": ["أن تقول كم كويكبًا سيدرس MBR Explorer", "أن تذكر فترة الإطلاق المخططة والصاروخ", "أن تسمّي إنجازًا فضائيًا عربيًا آخر في 2026"], "q": "كم كويكبًا سيدرس MBR Explorer؟", "a": "سبعة."}},
+"vid-u07":{"en": {"o": ["Say how many asteroids the MBR Explorer will study", "Give the planned launch period and rocket", "Name one other Arab space milestone of 2026"], "q": "How many asteroids will the MBR Explorer study?", "a": "Seven.", "n": [1]}, "ar": {"o": ["أن تقول كم كويكبًا سيدرس MBR Explorer", "أن تذكر فترة الإطلاق المخططة والصاروخ", "أن تسمّي إنجازًا فضائيًا عربيًا آخر في 2026"], "q": "كم كويكبًا سيدرس MBR Explorer ؟", "a": "سبعة."}},
 "vid-u08":{"en": {"o": ["Describe the 2024 airlock agreement", "Say what NASA announced on 24 March 2026", "Say what MBRSC said it would continue"], "q": "What did NASA pause in March 2026?", "a": "Gateway as a standalone station.", "n": [2]}, "ar": {"o": ["أن تصف اتفاق حجرة العبور لعام 2024", "أن تقول ما أعلنته ناسا يوم 24 مارس 2026", "أن تقول ما قال المركز إنه سيواصله"], "q": "ماذا أوقفت ناسا في مارس 2026؟", "a": "غيتواي بوصفها محطة مستقلة."}},
  "vid-w01":{"en":{"o":["Describe the Sun's eleven-year cycle and what sunspots track","Tell a flare from a CME, and how fast each reaches Earth","Recall a CME's speed range and travel time to Earth"],"q":"How long does a fast CME need to reach Earth?","a":"One to four days, travelling at 300 to 3,000 km/s.","n":[3]},"ar":{"o":["أن تصف دورة الشمس ذات الأعوام الأحد عشر وماذا تتبع البقع الشمسية","أن تميّز التوهج من الانبعاث الكتلي وسرعة وصول كل منهما إلى الأرض","أن تذكر مدى سرعة الانبعاث الكتلي وزمن عبوره إلى الأرض"],"q":"كم يحتاج انبعاث كتلي سريع ليبلغ الأرض؟","a":"من يوم إلى أربعة أيام، بسرعة 300 إلى 3,000 كم/ث.","n":[3]}},
  "vid-w02":{"en":{"o":["Say what the solar wind is and how fast it blows","Explain how the Sun's rotation winds its field into a spiral","Recall where Voyager 1 crossed the heliopause"],"q":"When did Voyager 1 cross the heliopause, and how far out?","a":"In 2012, about 122 astronomical units from the Sun.","n":[3]},"ar":{"o":["أن تقول ما الرياح الشمسية وبأي سرعة تهب","أن تشرح كيف يلوي دوران الشمس مجالها حلزونًا","أن تذكر أين عبر فوياجر 1 الغلاف الساكن"],"q":"متى عبر فوياجر 1 الغلاف الساكن وعلى أي بعد؟","a":"عام 2012، على بعد نحو 122 وحدة فلكية من الشمس.","n":[3]}},
@@ -1762,7 +1762,7 @@ window.LOBJ={
  "vid-w05":{"en":{"o":["Read the Kp index and the NOAA G scale","Explain what makes the aurora glow green, red and purple","Connect big storms to power-grid and radio impacts"],"q":"What do G1 and G5 mean on the NOAA scale?","a":"G1 is a minor storm and G5 an extreme one; the scale grades geomagnetic storms.","n":[1]},"ar":{"o":["أن تقرأ مؤشر Kp ومقياس G الأمريكي","أن تشرح ما الذي يجعل الشفق يتوهج أخضر وأحمر وبنفسجيًا","أن تربط العواصف الكبرى بتأثيرات الشبكات الكهربائية والراديو"],"q":"ماذا تعني G1 وG5 على المقياس الأمريكي؟","a":"G1 عاصفة صغيرة وG5 شديدة؛ فالمقياس يدرّج العواصف المغناطيسية الأرضية.","n":[1]}},
  "vid-w06":{"en":{"o":["List the ways radiation bills satellites: upsets, latch-ups, charging, degradation","Explain a single-event upset and a latch-up","Say how designers harden spacecraft"],"q":"What is a single-event upset?","a":"One energetic ion flipping a memory bit in a satellite's electronics.","n":[2]},"ar":{"o":["أن تعدد طرق محاسبة الإشعاع للأقمار: الاضطرابات والقفل والشحن والتدهور","أن تشرح اضطراب الحدث الواحد والقفل latch-up","أن تقول كيف يحصّن المصممون المركبات الفضائية"],"q":"ما اضطراب الحدث الواحد؟","a":"أيون نشط واحد يقلب بتًّا في ذاكرة إلكترونيات القمر.","n":[2]}},
  "vid-w07":{"en":{"o":["Compare doses: a CT scan, six months on the ISS, a Mars trip","Explain why hydrogen-rich materials shield best","Describe a storm shelter and warning-time strategy"],"q":"About how much dose do six months on the ISS add?","a":"About 80 millisieverts, versus about 7 for a chest CT scan.","n":[1]},"ar":{"o":["أن تقارن الجرعات: صورة مقطعية، وستة أشهر على المحطة، ورحلة إلى المريخ","أن تشرح لماذا تدريع المواد الغنية بالهيدروجين أفضل","أن تصف ملاذ العاصفة واستراتيجية زمن الإنذار"],"q":"كم تضيف ستة أشهر على المحطة الدولية من جرعة تقريبًا؟","a":"نحو 80 مللي سيفرت، مقابل نحو 7 لصورة مقطعية للصدر.","n":[1]}},
- "vid-w08":{"en":{"o":["Say where ACE and DSCOVR sit and how much warning they give","Explain what coronagraphs and sunspot watching add to forecasts","Recall what the NOAA scales forecast"],"q":"How much warning do L1 monitors give before a solar-wind change arrives?","a":"Fifteen to sixty minutes, from 1.5 million km sunward of Earth.","n":[1]},"ar":{"o":["أن تذكر أين يجلس ACE وDSCOVR وكم يعطيان من إنذار","أن تشرح ما تضيفه كاميرات الإكليل ومراقبة البقع إلى التنبؤ","أن تذكر بماذا تتنبأ المقاييس الأمريكية"],"q":"كم إنذارًا تعطي مراصد L1 قبل وصول تغير الرياح الشمسية؟","a":"من 15 إلى 60 دقيقة، من مسافة 1.5 مليون كم نحو الشمس.","n":[1]}},
+ "vid-w08":{"en":{"o":["Say where ACE and DSCOVR sit and how much warning they give","Explain what coronagraphs and sunspot watching add to forecasts","Recall what the NOAA scales forecast"],"q":"How much warning do L1 monitors give before a solar-wind change arrives?","a":"Fifteen to sixty minutes, from 1.5 million km sunward of Earth.","n":[1]},"ar":{"o":["أن تذكر أين يجلس ACE و DSCOVR وكم يعطيان من إنذار","أن تشرح ما تضيفه كاميرات الإكليل ومراقبة البقع إلى التنبؤ","أن تذكر بماذا تتنبأ المقاييس الأمريكية"],"q":"كم إنذارًا تعطي مراصد L1 قبل وصول تغير الرياح الشمسية؟","a":"من 15 إلى 60 دقيقة، من مسافة 1.5 مليون كم نحو الشمس.","n":[1]}},
  "vid-n01":{"en":{"o":["Name the three questions navigation answers: where, how fast, what time","Contrast dead reckoning (adds up moves, error grows) with a fix (measures against references)","Say why real systems blend the two, and why the choice of frame matters"],"q":"Why does dead reckoning get worse the longer you travel, while a fix does not?","a":"Every small error stays in the running sum, so it grows with time. A fix measures against an outside reference, so its error does not depend on travel time.","n":[1]},"ar":{"o":["أن تذكر أسئلة الملاحة الثلاثة: أين أنا وبأي سرعة وكم الوقت","أن تقارن بين الحساب التقديري (يجمع الحركات فيكبر الخطأ) والتثبيت (يقيس بالنسبة لمراجع خارجية)","أن توضّح لماذا تمزج الأنظمة الحقيقية بينهما، ولماذا يهم اختيار إطار القياس"],"q":"لماذا يسوء الحساب التقديري كلما طالت الرحلة بينما لا يسوء التثبيت؟","a":"لأن كل خطأ صغير يبقى في المجموع المتراكم فيكبر مع الوقت. أما التثبيت فيقيس بالنسبة لمرجع خارجي، فلا يتأثر خطؤه بمدة السفر.","n":[1]}},
  "vid-n02":{"en":{"o":["Say what a GNSS satellite broadcasts: a carrier, a unique pseudo-random code and a navigation message","Explain how a receiver measures travel time by sliding its own copy of the code until it matches","Explain why many satellites can share the same frequencies (CDMA)"],"q":"How does a receiver find a signal's travel time?","a":"It generates the satellite's code itself and slides it in time until it lines up with what arrives; the shift with the strongest match is the travel time.","n":[2]},"ar":{"o":["أن تذكر ما يبثه قمر GNSS: موجة حاملة ورمزًا شبه عشوائي فريدًا ورسالة ملاحية","أن تشرح كيف يقيس المستقبِل زمن الانتقال بإزاحة نسخته من الرمز حتى يتطابق","أن تشرح لماذا تستطيع أقمار كثيرة مشاركة الترددات نفسها (CDMA)"],"q":"كيف يجد المستقبِل زمن انتقال الإشارة؟","a":"يولّد رمز القمر بنفسه ويزيحه في الزمن حتى يتطابق مع الواصل؛ والإزاحة التي تعطي أقوى تطابق هي زمن الانتقال.","n":[2]}},
  "vid-n03":{"en":{"o":["Explain why a measured range is only a pseudorange (receiver clock bias)","Say why a 3D fix needs four satellites: three coordinates plus the clock bias","Convert a timing error to a range error: 10 ns is about 3 m"],"q":"A receiver's clock is 20 nanoseconds off. About how big is the range error?","a":"About 6 m, because light covers about 30 cm per nanosecond (20 x 0.3 m).","n":[3]},"ar":{"o":["أن تشرح لماذا يكون المدى المقاس مدىً زائفًا فقط (انحياز ساعة المستقبِل)","أن توضّح لماذا يحتاج التحديد ثلاثي الأبعاد أربعة أقمار: ثلاثة إحداثيات مع انحياز الساعة","أن تحوّل خطأ الزمن إلى خطأ مدى: 10 نانوثانية تساوي نحو 3 أمتار"],"q":"ساعة المستقبِل متأخرة 20 نانوثانية. فكم يبلغ خطأ المدى تقريبًا؟","a":"نحو 6 أمتار، لأن الضوء يقطع نحو 30 سم في النانوثانية (20 × 0.3 م).","n":[3]}},
@@ -1787,12 +1787,12 @@ window.LOBJ={
  "vid-k06":{"en":{"o":["Say how fast light is: about 300,000 km every second","Tell that light still takes time over space distances: about 1 second from the Moon, 8 minutes from the Sun","Explain why looking at the Sun shows how it was 8 minutes ago"],"q":"How long does sunlight take to reach us?","a":"About 8 minutes.","n":[6]},"ar":{"o":["أن تذكر سرعة الضوء: نحو 300,000 كم كل ثانية","أن تقول إن الضوء يستغرق وقتًا عبر مسافات الفضاء: نحو ثانية من القمر و8 دقائق من الشمس","أن تشرح لماذا نرى الشمس كما كانت قبل 8 دقائق"],"q":"كم يستغرق ضوء الشمس ليصل إلينا؟","a":"نحو 8 دقائق.","n":[6]}},
  "vid-k07":{"en":{"o":["Say that when you push something it pushes back with the same strength","Explain a balloon rocket: air goes one way, the balloon goes the other","Say why a heavy thing moves less than a light thing for the same push"],"q":"How does a balloon rocket fly?","a":"The air rushes out one way and the balloon shoots the other way, like a rocket throwing hot gas down to go up.","n":[7]},"ar":{"o":["أن تقول إنك حين تدفع شيئًا يدفعك بالقوة نفسها","أن تشرح صاروخ البالون: الهواء يخرج في اتجاه والبالون يندفع في الاتجاه المعاكس","أن تقول لماذا يتحرك الثقيل أقل من الخفيف لنفس الدفعة"],"q":"كيف يطير صاروخ البالون؟","a":"يندفع الهواء إلى جهة فيندفع البالون إلى الجهة المعاكسة، مثل الصاروخ الذي يقذف الغاز الساخن للأسفل ليصعد.","n":[7]}},
  "vid-k08":{"en":{"o":["Say why planets and stars are spheres: gravity pulls evenly toward the middle","Name the shapes in space: circles (craters), ellipses (orbits), rings and a hexagon on Saturn","Spot a shape in the night sky and name it"],"q":"Why are planets and stars round?","a":"Gravity pulls evenly toward the middle, which makes a sphere.","n":[8]},"ar":{"o":["أن تقول لماذا الكواكب والنجوم كروية: الجاذبية تشدّ بالتساوي نحو المركز","أن تسمّي أشكالًا في الفضاء: دوائر (فوهات) وأشكالًا بيضاوية (مدارات) وحلقات وسداسيًا عند زحل","أن تلاحظ شكلًا في سماء الليل وتسمّيه"],"q":"لماذا الكواكب والنجوم مستديرة؟","a":"لأن الجاذبية تشدّ بالتساوي نحو المركز، فيتكوّن شكل كروي.","n":[8]}},
- "vid-d01":{"en":{"o":["Name open data portals: NASA Earthdata, Copernicus Data Space, USGS EarthExplorer, CelesTrak","Say why you check each dataset's licence","Match common formats to uses: CSV/JSON tables, GeoTIFF imagery, FITS astronomy, netCDF/HDF climate cubes"],"q":"Name one place to find open space data.","a":"For example NASA Earthdata, Copernicus Data Space (Sentinel), USGS EarthExplorer (Landsat) or CelesTrak (orbit elements).","n":[1]},"ar":{"o":["أن تسمّي بوابات بيانات مفتوحة: NASA Earthdata وCopernicus Data Space وUSGS EarthExplorer وCelesTrak","أن توضّح لماذا تفحص رخصة كل مجموعة بيانات","أن تطابق الصيغ الشائعة مع استخداماتها: CSV/JSON للجداول وGeoTIFF للصور وFITS للفلك وnetCDF/HDF لمكعبات المناخ"],"q":"اذكر مكانًا واحدًا تجد فيه بيانات فضاء مفتوحة.","a":"مثل NASA Earthdata أو Copernicus Data Space (سنتينل) أو USGS EarthExplorer (لاندسات) أو CelesTrak (عناصر المدار).","n":[1]}},
- "vid-d02":{"en":{"o":["Load a CSV into a pandas DataFrame and make the time column the index to get a time series","Use resample to change the time step and rolling to smooth noise","Use describe as a quick health check, and recognise an exoplanet light-curve dip"],"q":"What is a time series?","a":"A table of measurements indexed by time; in pandas, make the time column the index.","n":[2]},"ar":{"o":["أن تحمّل CSV في DataFrame من pandas وتجعل عمود الزمن الفهرس لتحصل على سلسلة زمنية","أن تستخدم resample لتغيير الخطوة الزمنية وrolling لتنعيم الضجيج","أن تستخدم describe كفحص سريع، وأن تتعرّف على هبوط منحنى ضوء كوكب خارجي"],"q":"ما السلسلة الزمنية؟","a":"جدول قياسات مفهرس بالزمن؛ وفي pandas تجعل عمود الزمن هو الفهرس.","n":[2]}},
- "vid-d03":{"en":{"o":["Explain that one band of an image is a 2D NumPy array, one number per pixel","Use shape, dtype, slicing and a histogram to inspect it","Do a contrast stretch with the 2nd and 98th percentiles"],"q":"What shape is a colour image array?","a":"Rows by columns by three bands (height, width, 3).","n":[3]},"ar":{"o":["أن تشرح أن نطاقًا واحدًا من الصورة مصفوفة NumPy ثنائية الأبعاد، رقم لكل بكسل","أن تستخدم shape وdtype والتقطيع والمدرّج التكراري لفحصها","أن تجري تمديد تباين بالمئين 2 والمئين 98"],"q":"ما شكل مصفوفة الصورة الملوّنة؟","a":"صفوف × أعمدة × ثلاثة نطاقات (الارتفاع، العرض، 3).","n":[3]}},
+ "vid-d01":{"en":{"o":["Name open data portals: NASA Earthdata, Copernicus Data Space, USGS EarthExplorer, CelesTrak","Say why you check each dataset's licence","Match common formats to uses: CSV/JSON tables, GeoTIFF imagery, FITS astronomy, netCDF/HDF climate cubes"],"q":"Name one place to find open space data.","a":"For example NASA Earthdata, Copernicus Data Space (Sentinel), USGS EarthExplorer (Landsat) or CelesTrak (orbit elements).","n":[1]},"ar":{"o":["أن تسمّي بوابات بيانات مفتوحة: NASA Earthdata و Copernicus Data Space و USGS EarthExplorer و CelesTrak","أن توضّح لماذا تفحص رخصة كل مجموعة بيانات","أن تطابق الصيغ الشائعة مع استخداماتها: CSV/JSON للجداول و GeoTIFF للصور و FITS للفلك و netCDF/HDF لمكعبات المناخ"],"q":"اذكر مكانًا واحدًا تجد فيه بيانات فضاء مفتوحة.","a":"مثل NASA Earthdata أو Copernicus Data Space (سنتينل) أو USGS EarthExplorer (لاندسات) أو CelesTrak (عناصر المدار).","n":[1]}},
+ "vid-d02":{"en":{"o":["Load a CSV into a pandas DataFrame and make the time column the index to get a time series","Use resample to change the time step and rolling to smooth noise","Use describe as a quick health check, and recognise an exoplanet light-curve dip"],"q":"What is a time series?","a":"A table of measurements indexed by time; in pandas, make the time column the index.","n":[2]},"ar":{"o":["أن تحمّل CSV في DataFrame من pandas وتجعل عمود الزمن الفهرس لتحصل على سلسلة زمنية","أن تستخدم resample لتغيير الخطوة الزمنية و rolling لتنعيم الضجيج","أن تستخدم describe كفحص سريع، وأن تتعرّف على هبوط منحنى ضوء كوكب خارجي"],"q":"ما السلسلة الزمنية؟","a":"جدول قياسات مفهرس بالزمن؛ وفي pandas تجعل عمود الزمن هو الفهرس.","n":[2]}},
+ "vid-d03":{"en":{"o":["Explain that one band of an image is a 2D NumPy array, one number per pixel","Use shape, dtype, slicing and a histogram to inspect it","Do a contrast stretch with the 2nd and 98th percentiles"],"q":"What shape is a colour image array?","a":"Rows by columns by three bands (height, width, 3).","n":[3]},"ar":{"o":["أن تشرح أن نطاقًا واحدًا من الصورة مصفوفة NumPy ثنائية الأبعاد، رقم لكل بكسل","أن تستخدم shape و dtype والتقطيع والمدرّج التكراري لفحصها","أن تجري تمديد تباين بالمئين 2 والمئين 98"],"q":"ما شكل مصفوفة الصورة الملوّنة؟","a":"صفوف × أعمدة × ثلاثة نطاقات (الارتفاع، العرض، 3).","n":[3]}},
  "vid-d04":{"en":{"o":["Say what a GeoTIFF adds to a normal image: a coordinate reference system and a transform","Read a file with rasterio and ask for its grid, size and bounds, reading only the window you need","Explain why you reproject before combining rasters"],"q":"What does a GeoTIFF add to a normal image?","a":"A coordinate reference system and a transform, so each pixel's row and column becomes a place on Earth.","n":[4]},"ar":{"o":["أن تقول ما تضيفه GeoTIFF على الصورة العادية: نظام إحداثيات مرجعي وتحويلًا","أن تقرأ ملفًا بـ rasterio وتسأل عن شبكته وحجمه وحدوده، وتقرأ النافذة التي تحتاجها فقط","أن تشرح لماذا تعيد الإسقاط قبل دمج الصور الشبكية"],"q":"ما الذي تضيفه GeoTIFF إلى الصورة العادية؟","a":"نظام إحداثيات مرجعيًا وتحويلًا يجعل صف كل بكسل وعموده موقعًا على الأرض.","n":[4]}},
  "vid-d05":{"en":{"o":["Say that FITS is the astronomy format: images plus headers with filter, exposure and pointing","Open a FITS file with astropy and read the headers first","Explain how xarray keeps labels on netCDF/HDF cubes so you select by coordinates"],"q":"Which field mostly uses FITS?","a":"Astronomy: telescope images with headers full of metadata.","n":[5]},"ar":{"o":["أن تقول إن FITS هي صيغة الفلك: صور مع ترويسات فيها المرشح والتعريض والتوجيه","أن تفتح ملف FITS بـ astropy وتقرأ الترويسات أولًا","أن تشرح كيف يحافظ xarray على التسميات في مكعبات netCDF/HDF لتختار بالإحداثيات"],"q":"أي مجال يستخدم FITS غالبًا؟","a":"الفلك: صور التلسكوبات مع ترويسات مليئة بالبيانات الوصفية.","n":[5]}},
- "vid-d06":{"en":{"o":["Say what an API is: a URL your code can question, answering with JSON","Describe a STAC search: a bounding box, a date range and a cloud-cover rule","Follow the habit of reading metadata before downloading"],"q":"What is an API?","a":"A URL your code can send questions to, which answers with data such as JSON.","n":[6]},"ar":{"o":["أن تقول ما الواجهة البرمجية API: عنوان يستطيع كودك أن يسأله فيجيب بصيغة JSON","أن تصف بحث STAC: مربّعًا حدوديًا ومدى تواريخ وشرط غيوم","أن تتبع عادة قراءة البيانات الوصفية قبل التنزيل"],"q":"ما الواجهة البرمجية API؟","a":"عنوان يمكن لكودك أن يرسل إليه أسئلة فيردّ ببيانات مثل JSON.","n":[6]}},
- "vid-d07":{"en":{"o":["Say what a TLE contains: short numbers describing an orbit at one moment","Explain that SGP4 turns a TLE into a position at any time, and skyfield wraps it","Say why TLEs go stale (drag) and should be refreshed often"],"q":"What does a TLE contain?","a":"Two lines of numbers that describe a satellite's orbit at one moment in time.","n":[7]},"ar":{"o":["أن تقول ما يحويه TLE: أرقام قصيرة تصف مدارًا في لحظة واحدة","أن تشرح أن SGP4 يحوّل TLE إلى موضع في أي وقت، وأن skyfield يغلّفه","أن تقول لماذا يتقادم TLE (السحب) وينبغي تحديثه كثيرًا"],"q":"ماذا يحوي TLE؟","a":"سطرين من الأرقام يصفان مدار القمر في لحظة زمنية واحدة.","n":[7]}},
+ "vid-d06":{"en":{"o":["Say what an API is: a URL your code can question, answering with JSON","Describe a STAC search: a bounding box, a date range and a cloud-cover rule","Follow the habit of reading metadata before downloading"],"q":"What is an API?","a":"A URL your code can send questions to, which answers with data such as JSON.","n":[6]},"ar":{"o":["أن تقول ما الواجهة البرمجية API: عنوان يستطيع كودك أن يسأله فيجيب بصيغة JSON","أن تصف بحث STAC: مربّعًا حدوديًا ومدى تواريخ وشرط غيوم","أن تتبع عادة قراءة البيانات الوصفية قبل التنزيل"],"q":"ما الواجهة البرمجية API ؟","a":"عنوان يمكن لكودك أن يرسل إليه أسئلة فيردّ ببيانات مثل JSON.","n":[6]}},
+ "vid-d07":{"en":{"o":["Say what a TLE contains: short numbers describing an orbit at one moment","Explain that SGP4 turns a TLE into a position at any time, and skyfield wraps it","Say why TLEs go stale (drag) and should be refreshed often"],"q":"What does a TLE contain?","a":"Two lines of numbers that describe a satellite's orbit at one moment in time.","n":[7]},"ar":{"o":["أن تقول ما يحويه TLE: أرقام قصيرة تصف مدارًا في لحظة واحدة","أن تشرح أن SGP4 يحوّل TLE إلى موضع في أي وقت، وأن skyfield يغلّفه","أن تقول لماذا يتقادم TLE (السحب) وينبغي تحديثه كثيرًا"],"q":"ماذا يحوي TLE ؟","a":"سطرين من الأرقام يصفان مدار القمر في لحظة زمنية واحدة.","n":[7]}},
  "vid-d08":{"en":{"o":["Compute NDVI from the red and near-infrared bands of two dates","Subtract old from new to read a change map: positive growth, negative loss","Match grids, mask clouds and water, and plot both dates before trusting the difference"],"q":"What is change detection?","a":"Comparing the same place at two dates, for example subtracting an older NDVI from a newer one; positive means growth, negative means loss.","n":[8]},"ar":{"o":["أن تحسب NDVI من النطاقين الأحمر وتحت الأحمر القريب لتاريخين","أن تطرح القديم من الجديد لتقرأ خريطة التغيّر: موجب نمو وسالب فقد","أن تطابق الشبكات وتحجب الغيوم والماء وترسم التاريخين قبل الوثوق بالفرق"],"q":"ما كشف التغيّر؟","a":"مقارنة المكان نفسه في تاريخين، كطرح NDVI القديم من الجديد؛ الموجب يعني نموًا والسالب فقدًا.","n":[8]}}
 };
