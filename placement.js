@@ -14,13 +14,16 @@ function recommend(a){
  if(a.know==="math")return "physics";
  var strong=a.know==="strong";
  if(a.like==="sat")return strong?"advanced":"engineer";
- if(a.like==="ai")return strong?"advanced":"ai";
+ /* interest wins over strength: a strong AI learner gets the AI/data path
+    (then Deep Learning for Satellites), not orbits + control. */
+ if(a.like==="ai")return "ai";
  return {robot:"maker",earth:"observer",uae:"uae"}[a.like]||"engineer";
 }
 function reason(a,id){
  if(a.who==="kid")return T("Short steps, kid versions of the lessons, and things you can try.","خطوات قصيرة، ونسخ للأطفال من الدروس، وأشياء تجرّبها بنفسك.");
  if(id==="physics")return T("You asked for the maths and physics first, so this path builds that base before the space courses.","طلبت أساس الرياضيات والفيزياء أولاً، فهذا المسار يبني الأساس قبل دورات الفضاء.");
  if(id==="advanced")return T("You are comfortable with the basics, so this goes straight to university-level orbits, control and machine learning.","أنت مرتاح مع الأساسيات، فهذا المسار ينتقل مباشرة إلى المدارات والتحكم وتعلّم الآلة بمستوى جامعي.");
+ if(id==="ai"&&a.know==="strong")return T("AI is what excites you, so this stays on the AI and data path. With your maths, move fast through it, then take Deep Learning for Satellites, the advanced AI lab (its prerequisites are declared there).","الذكاء الاصطناعي هو ما يحمّسك، فهذا المسار يبقى على طريق الذكاء الاصطناعي والبيانات. برياضياتك تقدّم فيه بسرعة، ثم خذ التعلم العميق للأقمار، معمل الذكاء الاصطناعي المتقدم (متطلباته معلنة هناك).");
  return T("It matches what excites you, and the courses come in the order that makes each one easier.","يناسب ما يحمّسك، والدورات مرتبة بحيث تسهّل كل واحدة التي بعدها.");
 }
 var Q={

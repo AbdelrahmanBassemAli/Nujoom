@@ -9,8 +9,8 @@ const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const t=k=>(typeof STR!=="undefined"&&STR[LANG]&&STR[LANG][k])||k;
 
-Object.assign(STR.en,{lvAll:"All levels",lvB:"Beginner",lvI:"Intermediate",lvA:"Advanced",lvPick:"Level:"});
-Object.assign(STR.ar,{lvAll:"كل المستويات",lvB:"مبتدئ",lvI:"متوسط",lvA:"متقدم",lvPick:"المستوى:"});
+Object.assign(STR.en,{lvAll:"All levels",lvB:"Beginner",lvI:"Intermediate",lvA:"Advanced",lvPick:"Level:",lvNote:"Levels reflect each lesson's actual difficulty. Picking one dims the others — lessons stay in course order."});
+Object.assign(STR.ar,{lvAll:"كل المستويات",lvB:"مبتدئ",lvI:"متوسط",lvA:"متقدم",lvPick:"المستوى:",lvNote:"المستويات تعكس صعوبة كل درس الفعلية. اختيار مستوى يُخفت الباقي — وتبقى الدروس بترتيب الكورس."});
 
 /* ---------- advanced lessons, appended to each track's source array ---------- */
 const ADV={
@@ -126,13 +126,26 @@ try{[["RSL",["What is remote sensing?","Sensors and platforms","The four resolut
 try{if(typeof AILESS!=="undefined")ADV.ai.forEach(l=>AILESS.push(l))}catch(e){}
 try{if(typeof CSL!=="undefined")ADV.cubesat.forEach(l=>CSL.push(l))}catch(e){}
 try{if(typeof RVL!=="undefined")ADV.rover.forEach(l=>RVL.push(l))}catch(e){}
+/* Robotics display order (ids/completion keys are the lesson titles, unchanged):
+   safety + electronics theory first (panel order in hub.js), board setup before
+   GPIO/button wiring, Arduino C++ before the advanced Python-hardware lesson,
+   projects by their stated difficulty. Kids use the same lists. */
+try{
+  const reorder=(A,order)=>{if(!A)return;const pk=order.map(t=>A.find(y=>y.en&&y.en.title===t)).filter(Boolean);const rest=A.filter(y=>pk.indexOf(y)<0);A.length=0;pk.concat(rest).forEach(y=>A.push(y))};
+  reorder(typeof ELEC!=="undefined"?ELEC:null,["Power and safety rules","Breadboard basics","Ohm's law and resistors","Digital vs analog signals","Buttons: pull-ups and debouncing","PWM: faking analog with a digital pin","Sensors: from voltage to real units","Motors and drivers","Talking to chips: UART, I2C and SPI"]);
+  reorder(typeof LESSONS!=="undefined"?LESSONS:null,["Hello, Space! — your first program","Variables — naming things","Loops — do it again","Functions — your own commands","Raspberry Pi setup: first boot, libraries and the camera","GPIO — Python meets hardware","Button input — reading the world","Arduino in 15 minutes: setup(), loop() and pins","Python for hardware projects: files, imports and try/except","PID control: making motors behave","Interrupts and timers","Sensor fusion with a Kalman filter"]);
+  reorder(typeof PROJECTS!=="undefined"?PROJECTS:null,["Night light with a light sensor","Pi temperature and humidity logger","Parking sensor with ultrasonic distance","Line-following robot","Pi camera motion alarm","Mini-project: obstacle-avoiding car","CanSat-style telemetry probe"]);
+}catch(e){}
 const ADV_KEYS={};Object.values(ADV).flat().forEach(l=>ADV_KEYS[l.en.title]=1);
 /* university-level lessons that sit early in their track: label honestly */
 ["From signal to position: the pseudorange solution","Centimetre GNSS: differential, RTK and PPP","Orbit determination: tracking a satellite from the ground","GNSS + inertial fusion and the Kalman filter at work"].forEach(k=>ADV_KEYS[k]=1);
 
 /* ---------- quiz: tag levels, add advanced questions ---------- */
 if(typeof QUIZ!=="undefined"){
-  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","satml","ctrlest","orbmech"].forEach(a=>{(QUIZ[a]||[]).forEach((q,i)=>{if(!q.l)q.l=i<3?"b":"i"})});
+  /* quiz difficulty from the question's content, not its position in the list */
+  const QH=/kalman|pseudorange|\bRTK\b|vis-viva|hohmann|link budget|gradient|convolution|eigen|lagrange|patched|observability|LQR|state feedback|stability margin|interrupts?\b|PID\b/i;
+  const QM=/overfitting|precision|recall|regression|neural|pandas|numpy|opencv|PWM|UART|I2C|SPI|ohm|doppler|NDVI|resolutions?|vectors?|calculus|probability|statistics|torque|momentum|radiation|magnetosphere|van allen|geomagnetic|SLAM|odometry|thermal|propulsion|delta-v|eccentricity|inclination|apogee|perigee/i;
+  ["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","satml","ctrlest","orbmech"].forEach(a=>{(QUIZ[a]||[]).forEach(q=>{if(!q.l){const txt=(q.en&&q.en.q)||"";q.l=(a==="orbmech"||a==="ctrlest"||a==="satml"||QH.test(txt))?"a":QM.test(txt)?"i":"b"}})});
 
   const AQ={
   robotics:[
@@ -181,12 +194,28 @@ window.LEVELS={
     return m.length>=3?m:QUIZ[a];
   }
 };
-function levelOf(a,i,n,el){
-  const k=(el.querySelector(".l-done")||{}).dataset?el.querySelector(".l-done").dataset.k:"";
+/* Difficulty from content, not position: lab tier + title keywords + body length,
+   with explicit overrides where length/keywords would mislead (setup and safety
+   lessons are long but beginner; project tags state their own difficulty).
+   The completion key (English title) is language-proof, so Arabic/kid titles
+   classify the same. */
+const LAB_BASE={orbmech:"a",ctrlest:"a",satml:"a",gnav:"i",mphys:"i",sdata:"i"};
+const LV_HARD=/kalman|\bEKF\b|\bLQR\b|state feedback|pole placement|poles, stability|frequency response|stability margins|observability|pseudorange|\bRTK\b|orbit determination|patched conics|lagrange|relative motion|rendezvous|perturbations|kepler's equation|convolution|U-Net|segmentation|tensors|gradient descent|vis-viva|link budget|hohmann|sensor fusion|\bPID\b|interrupts|visual odometry|cost maps|ADCS control loop/i;
+const LV_MID=/neural network|overfitting|regression|k-NN|numpy|pandas|opencv|precision, recall|neuron|PWM|UART|motors and drivers|sensors: from voltage|buttons: pull-ups|vectors|calculus|rotation and torque|probability|matrices|bayes|NDVI|resolutions|false-colour|doppler|attitude|thermal|power: panels|power systems|orbits and lifetime|rocket equation|propulsion|relativity|navigation for robots|GNSS constellations|SLAM|odometry|autonomy|inertial navigation|star trackers|geotiff|rasterio|FITS|netCDF|TLEs|change detection|getting real satellite data|communications|designing a mission|magnetosphere|van allen|geomagnetic|mini-project|anomaly|bad sensor|orbital elements|eccentricity/i;
+const LV_OVER={"Power and safety rules":"b","Raspberry Pi setup: first boot, libraries and the camera":"b","What is machine learning?":"b","Night light with a light sensor":"b","Pi temperature and humidity logger":"b","Parking sensor with ultrasonic distance":"b","Arduino in 15 minutes: setup(), loop() and pins":"i","Python for hardware projects: files, imports and try/except":"i","Line-following robot":"i","Pi camera motion alarm":"i","Mini-project: obstacle-avoiding car":"i","CanSat-style telemetry probe":"a"};
+function levelOf(a,el){
+  const done=el.querySelector(".l-done");
+  const k=done&&done.dataset?done.dataset.k:"";
   if(ADV_KEYS[k])return "a";
-  if(i<Math.ceil(n*0.5))return "b";
-  if(i<Math.ceil(n*0.8))return "i";
-  return "a";
+  if(LV_OVER[k])return LV_OVER[k];
+  if(LAB_BASE[a]==="a")return "a";
+  if(LV_HARD.test(k))return "a";
+  if(LV_MID.test(k))return "i";
+  const body=el.querySelector(".l-body > p");
+  const words=body?body.textContent.trim().split(/\s+/).length:0;
+  if(LAB_BASE[a]==="i")return words>185?"a":"i";
+  if(words>200)return "i";
+  return "b";
 }
 function apply(){
   const f=current();
@@ -198,7 +227,7 @@ function apply(){
     if(!bar){
       const panel=area.querySelector(".lessons")&&area.querySelector(".lessons").closest(".panel");
       bar=document.createElement("div");bar.className="presets lv-bar";bar.id="lvbar-"+a;
-      bar.innerHTML=`<span class="lv-lab">${t("lvPick")}</span>`+["all","b","i","a"].map(v=>`<button type="button" data-v="${v}">${t(v==="all"?"lvAll":"lv"+v.toUpperCase())}</button>`).join("");
+      bar.innerHTML=`<span class="lv-lab">${t("lvPick")}</span>`+["all","b","i","a"].map(v=>`<button type="button" data-v="${v}">${t(v==="all"?"lvAll":"lv"+v.toUpperCase())}</button>`).join("")+`<span class="lv-note" style="flex-basis:100%;font-size:.85em;opacity:.75"></span>`;
       if(panel)panel.insertBefore(bar,panel.children[1]||null);else area.insertBefore(bar,area.firstChild);
       $$("button",bar).forEach(b=>b.addEventListener("click",()=>{
         try{localStorage.setItem("lab-level",b.dataset.v)}catch(e){}
@@ -207,14 +236,17 @@ function apply(){
       }));
     }
     $(".lv-lab",bar).textContent=t("lvPick");
+    const note=$(".lv-note",bar);if(note)note.textContent=t("lvNote");
     $$("button",bar).forEach(b=>{b.classList.toggle("on",b.dataset.v===f);b.textContent=t(b.dataset.v==="all"?"lvAll":"lv"+b.dataset.v.toUpperCase())});
-    ls.forEach((el,i)=>{
-      const lv=el.dataset.level||levelOf(a,i,ls.length,el);
+    ls.forEach(el=>{
+      const lv=levelOf(a,el);
       el.dataset.level=lv;
       const holder=el.querySelector(".l-tag");
       if(holder&&!el.querySelector(".lv"))holder.insertAdjacentHTML("afterend",` <em class="lv lv-${lv}">${t("lv"+lv.toUpperCase())}</em>`);
       const chip=el.querySelector(".lv");if(chip){chip.className="lv lv-"+lv;chip.textContent=t("lv"+lv.toUpperCase())}
-      el.style.display=(f==="all"||lv===f)?"":"none";
+      /* dim non-matching levels instead of hiding them, so the course sequence stays visible */
+      el.style.display="";
+      el.style.opacity=(f==="all"||lv===f)?"":"0.45";
     });
   });
 }

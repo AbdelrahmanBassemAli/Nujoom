@@ -14,20 +14,36 @@ window.ADV_OBJ.satml={a:{en:["Frame a satellite ML task with the right labels, m
 /* Per-course level strip: a clear label for every adult course. */
 (function(){
 const D={
-orbmech:{lv:"a",en:"Needs: vectors, calculus and basic Python. About 8 to 10 hours with the lab and practice.",ar:"يلزم: المتجهات والتفاضل والتكامل وبايثون الأساسية. نحو 8 إلى 10 ساعات مع المعمل والتمارين."},
-ctrlest:{lv:"a",en:"Needs: calculus, basic linear algebra and Python. Orbital mechanics helps. About 8 to 10 hours with the lab and practice.",ar:"يلزم: التفاضل والتكامل وأساسيات الجبر الخطي وبايثون. ومفيد معرفة ميكانيكا المدارات. نحو 8 إلى 10 ساعات مع المعمل والتمارين."},
-satml:{lv:"a",en:"Needs: basic Python, probability and a little linear algebra. About 8 to 10 hours with the lab and practice.",ar:"يلزم: بايثون الأساسية والاحتمالات وقليل من الجبر الخطي. نحو 8 إلى 10 ساعات مع المعمل والتمارين."}};
+/* Declared prerequisites per lab. Advanced labs name what is NOT taught here and
+   point at the primer lessons in Space Math & Physics (matrices/eigenvalues, Bayes). */
+robotics:{en:"Prerequisites: none. Safety and electronics come first; an Arduino Uno or Raspberry Pi is optional, only for the build projects.",ar:"المتطلبات السابقة: لا شيء. السلامة والإلكترونيات أولًا؛ وأردوينو أونو أو راسبيري باي اختياري، لمشاريع البناء فقط."},
+space:{en:"Prerequisites: school maths. No coding needed.",ar:"المتطلبات السابقة: رياضيات مدرسية. لا حاجة إلى برمجة."},
+ai:{en:"Prerequisites: basic Python helps (the first Robotics lessons cover it) and school maths.",ar:"المتطلبات السابقة: تفيد بايثون الأساسية (تغطيها دروس الروبوتات الأولى) ورياضيات مدرسية."},
+cubesat:{en:"Prerequisites: Orbits & Space helps; school maths.",ar:"المتطلبات السابقة: يفيد قسم المدارات والفضاء؛ ورياضيات مدرسية."},
+rover:{en:"Prerequisites: none.",ar:"المتطلبات السابقة: لا شيء."},
+rsense:{en:"Prerequisites: none; school maths for the index formulas.",ar:"المتطلبات السابقة: لا شيء؛ ورياضيات مدرسية لمعادلات المؤشرات."},
+astro:{en:"Prerequisites: none.",ar:"المتطلبات السابقة: لا شيء."},
+speng:{en:"Prerequisites: Orbits & Space or CubeSat Design helps; school physics.",ar:"المتطلبات السابقة: يفيد قسما المدارات والفضاء أو تصميم الكيوبسات؛ وفيزياء مدرسية."},
+uae:{en:"Prerequisites: none.",ar:"المتطلبات السابقة: لا شيء."},
+mphys:{lv:"i",en:"Prerequisites: school algebra. Vectors, calculus, matrices/eigenvalues and Bayes are taught here as intuition — this lab is the bridge to the advanced labs.",ar:"المتطلبات السابقة: جبر مدرسي. تُدرَّس هنا المتجهات والتفاضل والتكامل والمصفوفات والقيم الذاتية وبايز كحدس — هذا المعمل هو الجسر إلى المعامل المتقدمة."},
+wx:{en:"Prerequisites: none; Orbits & Space helps.",ar:"المتطلبات السابقة: لا شيء؛ ويفيد قسم المدارات والفضاء."},
+sdata:{lv:"i",en:"Prerequisites: basic Python (pandas is introduced here). The AI in Python lab first helps.",ar:"المتطلبات السابقة: بايثون الأساسية (تُقدَّم pandas هنا). ويفيد معمل الذكاء الاصطناعي ببايثون أولًا."},
+gnav:{lv:"i",en:"Prerequisites: school maths and vectors. Honest warning: the pseudorange, RTK/PPP and Kalman lessons are university-level and labelled Advanced.",ar:"المتطلبات السابقة: رياضيات مدرسية ومتجهات. تحذير صريح: دروس المدى الزائف وRTK/PPP وكالمان بمستوى جامعي وموسومة متقدم."},
+orbmech:{lv:"a",go:"mphys",en:"Prerequisites (external, not taught in full here): vectors, calculus and basic Python. The primer lessons in Space Math & Physics cover matrices/eigenvalues intuition; beyond that, bring university maths from outside. About 8 to 10 hours with the lab and practice.",ar:"المتطلبات السابقة (خارجية، لا تُدرَّس كاملة هنا): المتجهات والتفاضل والتكامل وبايثون الأساسية. دروس التمهيد في رياضيات وفيزياء الفضاء تغطي حدس المصفوفات والقيم الذاتية؛ وما بعد ذلك أحضره من رياضيات جامعية خارجية. نحو 8 إلى 10 ساعات مع المعمل والتمارين."},
+ctrlest:{lv:"a",go:"mphys",en:"Prerequisites (external, not taught in full here): calculus, linear algebra and Python; orbital mechanics helps. The primer lessons in Space Math & Physics cover matrices/eigenvalues and Bayes intuition only — full linear algebra and probability are university material to bring from outside. About 8 to 10 hours with the lab and practice.",ar:"المتطلبات السابقة (خارجية، لا تُدرَّس كاملة هنا): التفاضل والتكامل والجبر الخطي وبايثون؛ وتفيد ميكانيكا المدارات. دروس التمهيد في رياضيات وفيزياء الفضاء تغطي حدس المصفوفات والقيم الذاتية وبايز فقط — والجبر الخطي والاحتمالات الكاملة مادة جامعية تُحضر من الخارج. نحو 8 إلى 10 ساعات مع المعمل والتمارين."},
+satml:{lv:"a",go:"mphys",en:"Prerequisites (external, not taught in full here): Python, probability and linear algebra. The primer lessons in Space Math & Physics cover matrices/eigenvalues and Bayes intuition only — full probability and linear algebra are university material to bring from outside. About 8 to 10 hours with the lab and practice.",ar:"المتطلبات السابقة (خارجية، لا تُدرَّس كاملة هنا): بايثون والاحتمالات والجبر الخطي. دروس التمهيد في رياضيات وفيزياء الفضاء تغطي حدس المصفوفات والقيم الذاتية وبايز فقط — والاحتمالات والجبر الخطي الكاملان مادة جامعية تُحضر من الخارج. نحو 8 إلى 10 ساعات مع المعمل والتمارين."}};
 const ALL=["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae","mphys","wx","sdata","gnav","orbmech","ctrlest","satml"];
 function strip(){
   const ar=typeof LANG!=="undefined"&&LANG==="ar",kid=typeof window.kidMode==="function"&&window.kidMode();
   const T=(k,d)=>(STR[LANG]&&STR[LANG][k])||d;
   ALL.forEach(a=>{const area=document.getElementById("area-"+a);if(!area)return;
     const old=area.querySelector(".course-lv");if(old)old.remove();
-    const d=D[a];const adv=!!d;
-    const label=adv?T("lvA","Advanced"):T("lvB","Beginner")+" \u2192 "+T("lvA","Advanced");
-    const txt=adv?d[ar?"ar":"en"]:(ar?"دروس بمستويات متدرجة. اختر المستوى من الأزرار أسفل.":"Lessons grow from beginner to advanced. Pick a level with the buttons below.");
+    const d=D[a];if(!d)return;
+    const adv=d.lv==="a";
+    const label=adv?T("lvA","Advanced"):d.lv==="i"?T("lvI","Intermediate")+" \u2192 "+T("lvA","Advanced"):T("lvB","Beginner")+" \u2192 "+T("lvA","Advanced");
+    const txt=d[ar?"ar":"en"];
     const el=document.createElement("div");el.className="course-lv";
-    el.innerHTML="<b>"+(ar?"مستوى الكورس: ":"Course level: ")+"</b><em class=\"lv lv-"+(adv?"a":"i")+"\">"+label+"</em> <span>"+txt+"</span>";
+    el.innerHTML="<b>"+(ar?"مستوى الكورس: ":"Course level: ")+"</b><em class=\"lv lv-"+(d.lv||"i")+"\">"+label+"</em> <span>"+txt+"</span>"+(d.go?' <a href="#'+d.go+'">'+(ar?"دروس التمهيد ←":"Primer lessons \u2192")+"</a>":"");
     const o=area.querySelector(".course-obj");if(o)o.insertAdjacentElement("afterend",el);else area.insertBefore(el,area.firstChild);
   });
 }

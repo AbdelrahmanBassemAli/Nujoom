@@ -3,7 +3,7 @@
 
 The first product of **Nujoom Space Engineers**: a bilingual (English and Arabic) learning lab for robotics, space and AI in Python.
 
-- 208 bilingual lessons (198 in the adult catalogue, plus kids versions) that explain each topic simply, in English and Arabic
+- 210 bilingual lessons (200 in the adult catalogue, plus kids versions) that explain each topic simply, in English and Arabic
 - 138 narrated video lessons, each in English and Arabic (276 videos, plus kids versions — about 410 video files in all)
 - 16 adult labs (robotics, space, CubeSats, rovers, AI, UAE space, advanced orbital mechanics/control/satellite ML and more), 7 kids labs, 7 adult tracks and 4 kids tracks
 - Interactive orbit and GNSS simulators, real Arduino and Raspberry Pi boards, quizzes

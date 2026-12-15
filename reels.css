@@ -240,3 +240,10 @@ html[dir=rtl] .rl-reel.act .rl-title{animation-name:rlTitleAr}
 .rl-wrap.cameo .rl-najm{opacity:1;transform:none}
 .rl-wrap.rm .rl-najm{display:none}
 @media(min-width:760px){.rl-najm{width:76px;inset-inline-end:26px}}
+
+/* exported MP4 reels (Arabic narration, burned-in captions) + download chip */
+.rl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02030a;z-index:3}
+.rl-wrap.mp4 .rl-stage{z-index:3}
+.rl-wrap.mp4 .rl-track,.rl-wrap.mp4 .rl-narr,.rl-wrap.mp4 .rl-hint{visibility:hidden}
+.rl-dl{border:2px solid #0b1230;background:#ffd479;color:#0b1230;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;text-decoration:none;flex:none;direction:ltr}
+.rl-dl:hover{background:#f4f8ff}

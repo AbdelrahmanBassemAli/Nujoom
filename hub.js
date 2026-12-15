@@ -28,7 +28,7 @@ Object.assign(STR.en,{
  quizCorrect:"Correct!",quizWrong:"Not quite. The right answer is highlighted.",quizNext:"Next",quizFinish:"See score",quizAgain:"Try again",quizScore:"Your score",shareScore:"Share my score",
  credTitle:"Photo credits and licences",credBody:"Photographs come from Wikimedia Commons and are shown under their original licences. Tap a photo name to open its source page. The NOVA icon and the diagrams are original to Mission Lab.",
  close:"Close",profileBtn:"My notes",profileTitle:"My notes for NOVA",profileHint:"Optional. Write a few facts about yourself (role, skills, projects). They are saved on this device. If you use Listen mode, they are sent with your request to a third-party AI service to personalise suggestions, so never include secrets or personal details.",profileSave:"Save",
- openSource:"Source page",resPart:"Board part",resLesson:"Lesson"});
+ openSource:"Source page",resPart:"Board part",resLesson:"Lesson",resVideo:"Transcript"});
 Object.assign(STR.ar,{
  tagline:"روبوتكس · فضاء · ذكاء اصطناعي",navHome:"الرئيسية",navNova:"اسأل نوفا",navBooks:"المكتبة",install:"ثبّت التطبيق",
  heroKicker:"تعلّم وأنت تبني",hsVids:"درس بالفيديو",hsReels:"ريل قصير",hsTracks:"مسارات",hsLessons:"مقال مكتوب",hsLangs:"لغتين",
@@ -56,7 +56,7 @@ Object.assign(STR.ar,{
  quizCorrect:"صح!",quizWrong:"ليس بالضبط. الإجابة الصحيحة مظلّلة.",quizNext:"التالي",quizFinish:"شاهد النتيجة",quizAgain:"حاول مرة أخرى",quizScore:"نتيجتك",shareScore:"شارك نتيجتك",
  credTitle:"حقوق الصور والتراخيص",credBody:"الصور من ويكيميديا كومنز وتظهر بتراخيصها الأصلية. اضغط على اسم الصورة لفتح صفحة المصدر. أيقونة نوفا والرسوم التوضيحية أصلية لمعمل المهام.",
  close:"إغلاق",profileBtn:"ملاحظاتي",profileTitle:"ملاحظاتي لنوفا",profileHint:"اختياري. اكتب بعض المعلومات عنك (عملك ومهاراتك ومشاريعك). تُحفظ على جهازك. وإذا استخدمت وضع الاستماع فإنها تُرسل مع طلبك إلى خدمة ذكاء اصطناعي تابعة لجهة أخرى لتخصيص الاقتراحات، فلا تكتب أسرارًا ولا بيانات شخصية.",profileSave:"حفظ",
- openSource:"صفحة المصدر",resPart:"جزء من اللوحة",resLesson:"درس"});
+ openSource:"صفحة المصدر",resPart:"جزء من اللوحة",resLesson:"درس",resVideo:"النص المكتوب"});
 
 /* ---------- extra content wired into the existing arrays ---------- */
 (function wire(){
@@ -128,8 +128,10 @@ function openModal(html,cls){
 function injectPanels(){
   const rob=$("#area-robotics");
   const python=$("#python");
+  /* Robotics order: boards, then electronics (safety first) before any wiring/code lesson, then Python/Arduino, then projects. */
+  python.insertAdjacentHTML("beforebegin",`
+   <section class="panel" id="elec"><h2 data-i18n="elecTitle"></h2><p class="hint" data-i18n="elecHint"></p><div class="lessons" id="elecList"></div></section>`);
   python.insertAdjacentHTML("afterend",`
-   <section class="panel" id="elec"><h2 data-i18n="elecTitle"></h2><p class="hint" data-i18n="elecHint"></p><div class="lessons" id="elecList"></div></section>
    <section class="panel" id="projects"><h2 data-i18n="projTitle"></h2><p class="hint" data-i18n="projHint"></p><div class="lessons" id="projList"></div></section>
    <section class="panel quiz-panel" id="quiz-robotics"><h2 data-i18n="quizTitle"></h2><p class="hint" data-i18n="quizHint"></p><div class="quiz" data-area="robotics"></div></section>`);
   const conc=$("#spConcepts").closest(".panel");
@@ -256,10 +258,13 @@ function gotoNova(){const x=$("#teacher");x.scrollIntoView({behavior:"smooth",bl
 
 /* ---------- search ---------- */
 const SEARCH_ALIAS=[["arduino","اردوينو"],["python","بايثون"],["robot","روبوت"],["raspberry","راسبيري"],["sensor","حساس"],["motor","محرك"],["satellite","قمر صناعي"],["orbit","مدار"],["space","فضاء"],["ai","ذكاء اصطناعي"],["code","برمجة"],["led","ليد"],["battery","بطارية"],["camera","كاميرا"],["wheel","عجلة"],["moon","قمر"],["mars","مريخ"],["earth","ارض"],["sun","شمس"],["star","نجم"]];
+let trIndex=null; /* normalized transcript index, built once transcripts.js loads */
 function runSearch(q){
   const box=$("#searchRes");q=nrm(q.trim());
   const qs=[q];for(const[a,b]of SEARCH_ALIAS){if(q===a||q.includes(a))qs.push(nrm(b));if(q===nrm(b)||q.includes(nrm(b)))qs.push(a)}
   if(q.length<2){box.hidden=true;box.innerHTML="";return}
+  if(!window.NJTRANSCRIPTS&&window.njLoadTranscripts)
+    window.njLoadTranscripts().then(()=>{const si=$("#hubSearch");if(si&&nrm(si.value.trim())===q)runSearch(si.value)}).catch(()=>{});
   const hits=[];
   $$(".lesson").forEach(l=>{
     const title=$(".l-title",l).textContent,txt=nrm(title+" "+$(".l-tag",l).textContent+" "+$(".l-body p",l).textContent);
@@ -269,13 +274,30 @@ function runSearch(q){
     const L=p[LANG],O=p[LANG==="ar"?"en":"ar"],txt=nrm(L.name+" "+L.what+" "+L.does+" "+O.name+" "+O.what+" "+O.does);
     if(qs.some(x=>txt.includes(x)))hits.push({kind:"part",board:b,id:p.id,area:"robotics",title:L.name.split("—")[0].trim()+" ("+(b==="uno"?"Uno":"Pi 4")+")",score:qs.some(x=>nrm(L.name).includes(x))?2:1});
   }));
+  /* transcript phrase search: full normalized query must appear in the
+     narration / derived lesson text (both languages indexed) */
+  if(window.NJTRANSCRIPTS){
+    if(!trIndex)trIndex=Object.keys(window.NJTRANSCRIPTS).map(id=>{
+      const e=window.NJTRANSCRIPTS[id];
+      return{id,e,txt:nrm(((e.title&&e.title.en)||"")+" "+((e.title&&e.title.ar)||"")+" "+e.en+" "+e.ar+(e.kid?" "+e.kid.en+" "+e.kid.ar:""))}});
+    const lessonHitIds=new Set(hits.filter(h=>h.kind==="lesson").map(h=>h.id));
+    trIndex.forEach(x=>{
+      if(x.e.les&&lessonHitIds.has("c-"+x.e.les))return; /* already found as its lesson */
+      if(!document.getElementById(x.id))return; /* kids-only panel not mounted */
+      if(!x.txt.includes(q))return;
+      const raw=((x.e.title&&x.e.title[LANG])||x.id).replace(/^(Watch|Video):\s*/i,"").replace(/^(شاهد|فيديو):\s*/,"");
+      const title=raw.charAt(0).toUpperCase()+raw.slice(1);
+      hits.push({kind:"video",id:x.id,area:x.e.area,title,score:nrm(title).includes(q)?2:1.5});
+    });
+  }
   hits.sort((a,b)=>b.score-a.score);
   const top=hits.slice(0,8);
   box.hidden=false;
-  box.innerHTML=top.length?top.map((h,i)=>`<button type="button" data-i="${i}"><i>${ICON[h.area]}</i><span>${h.title}</span><small>${h.kind==="part"?t("resPart"):t("resLesson")}</small></button>`).join(""):`<p>${t("noRes")}</p>`;
+  box.innerHTML=top.length?top.map((h,i)=>`<button type="button" data-i="${i}"><i>${ICON[h.area]}</i><span>${h.title}</span><small>${h.kind==="part"?t("resPart"):h.kind==="video"?t("resVideo"):t("resLesson")}</small></button>`).join(""):`<p>${t("noRes")}</p>`;
   $$("button",box).forEach(b=>b.addEventListener("click",()=>{
     const h=top[+b.dataset.i];setArea(h.area);
     if(h.kind==="lesson")openLesson(h.id);
+    else if(h.kind==="video"){const el=document.getElementById(h.id);if(el)setTimeout(()=>{el.scrollIntoView({behavior:"smooth",block:"start"});const tb=el.querySelector(".vid-tr-btn");if(tb&&tb.getAttribute("aria-expanded")!=="true")tb.click()},80)}
     else{switchBoard(h.board);selectPart(h.id,false);setTimeout(()=>$("#boards").scrollIntoView({behavior:"smooth"}),80)}
   }));
 }
