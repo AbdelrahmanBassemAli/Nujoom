@@ -103,8 +103,15 @@ body:has(.najm-bubble.on) .g-top{visibility:hidden;pointer-events:none}   /* arr
 /* Search results above floating buttons; hide floating buttons while searching.
    (.search is inside .hero, whose stacking context can cap .search-res z-index,
    so hiding the fixed buttons is the reliable fix, not z-index alone.) */
-.search{position:relative;z-index:210}
-.search-res{z-index:200!important;max-height:min(60vh,60dvh);overflow:auto;padding-bottom:96px;scroll-padding-bottom:96px}
+/* glow.css ".hero>*:not(.orb){z-index:3}" outranks a plain ".search" rule,
+   so search and .quick shared z-index:3 and the later .quick painted over the
+   dropdown. Out-specify it, un-clip the hero while open, and hide the quick
+   actions + stats underneath so results are fully readable/clickable. */
+.hero>.search{position:relative;z-index:60!important}
+.search-res{z-index:61!important;max-height:min(60vh,60dvh);overflow:auto;padding-bottom:16px;scroll-padding-bottom:16px}
+body:has(.search-res:not([hidden])) .hero{overflow:visible}
+body:has(.search-res:not([hidden])) .hero>.quick,
+body:has(.search-res:not([hidden])) .hero>.hero-stats,
 body:has(.search-res:not([hidden])) .najm-wrap,
 body:has(.search-res:not([hidden])) .g-top{visibility:hidden!important;pointer-events:none!important}
 /* Quiz letters must not overlap Arabic option text */
