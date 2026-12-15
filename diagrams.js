@@ -78,7 +78,7 @@ const DIAG={
  <path d="M63 121l21-10" stroke="${DG_M}" stroke-width="2.4"/>
  ${dgT(48,148,l==="ar"?"زر":"button",DG_M,10)}
  <path d="M52 132h16M55 136h10M58 140h4" stroke="${DG_M}" stroke-width="1.8"/>
- ${dgT(160,168,l==="ar"?"Pull-up: غير مضغوط = HIGH، مضغوط = LOW":"pull-up: released = HIGH, pressed = LOW",DG_M,11)}`),
+ ${dgT(160,168,l==="ar"?"Pull-up: غير مضغوط = HIGH ، مضغوط = LOW":"pull-up: released = HIGH, pressed = LOW",DG_M,11)}`),
 /* --- electronics --- */
 "ohm":l=>dgWrap(`
  <path d="M160 30L70 140h180z" fill="#071026" stroke="${DG_C}" stroke-width="2" stroke-linejoin="round"/>

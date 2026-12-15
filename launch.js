@@ -2,10 +2,10 @@
 /* Mission Lab launch layer: Nujoom credit + achievements strip. No deps, additive, idempotent. */
 (function(){
 const TXT={
- en:{pill:"A <b>Nujoom Space Engineers</b> product",arts:"written articles",lessons:"narrated video lessons",langs:"English + Arabic",
+ en:{pill:"A <b>Nujoom Space Engineers</b> product",arts:"written lessons",lessons:"narrated video lessons",langs:"English + Arabic",
   mas:"<b>Najm</b> (نجم, \"star\") is the lab's official mascot. Mission Lab, with written articles and narrated videos, is the first product of <b>Nujoom Space Engineers</b>, a UAE space and robotics education startup. Nujoom (نجوم) means \"stars\".",
   foot:"Mission Lab is the first product of <b>Nujoom Space Engineers</b>"},
- ar:{pill:"منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>",arts:"مقال مكتوب",lessons:"درس فيديو بالشرح",langs:"عربي + إنجليزي",
+ ar:{pill:"منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>",arts:"درس مكتوب",lessons:"درس فيديو بالشرح",langs:"عربي + إنجليزي",
   mas:"<b>نجم</b>&nbsp;هي التميمة الرسمية للمعمل. معمل المهام أول منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>، شركة ناشئة إماراتية لتعليم الفضاء والروبوتكس (<b>نجوم</b> تعني النجوم).",
   foot:"معمل المهام أول منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>"}
 };
@@ -15,7 +15,7 @@ const FACTS={
  t:{en:"Star fact",ar:"معلومة نجمية"}};
 function fact(){const d=Math.floor(Date.now()/864e5),l=lang();return '<div class="ach-f"><i aria-hidden="true">✦</i><div><small>'+FACTS.t[l]+'</small><p>'+FACTS[l][d%FACTS[l].length]+'</p></div></div>'}
 function lang(){try{return LANG==="ar"?"ar":"en"}catch(e){return "en"}}
-function nArt(){let n=0;for(const k of ["LESSONS","ELEC","PROJECTS","ORBTYPES","CONCEPTS","SPACE_MORE","AI_MORE","AILESS"]){try{const a=eval(k);if(a&&a.length)n+=a.length}catch(e){}}return n||70}
+function nArt(){let n=0;for(const k of ["LESSONS","ELEC","PROJECTS","ORBTYPES","CONCEPTS","SPACE_MORE","AI_MORE","AILESS"]){try{const a=eval(k);if(a&&a.length)n+=a.length}catch(e){}}try{n=Math.max(n,document.querySelectorAll('.lesson').length)}catch(e){}return n||198}
 function nVid(){const d=window.NJVIDEOS&&window.NJVIDEOS.length;if(d)return d;const n=document.querySelectorAll("[id^=vid-],#orbvideo").length;return n>=66?n:138}
 function build(){
   const L=TXT[lang()],n=nVid();

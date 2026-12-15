@@ -177,3 +177,5 @@ html[dir=rtl] .brand,html[dir=rtl] .cont-btn,html[dir=rtl] .search{direction:rtl
 .fz-bar{display:flex;gap:8px;margin-bottom:8px}.fz-bar button{width:44px;height:44px;font-size:22px;border-radius:10px}
 .fz-scroll{overflow:auto;max-height:68vh;border-radius:10px;background:#000;-webkit-overflow-scrolling:touch}.fz-scroll img{display:block;max-width:none;width:100%;height:auto}
 .fz-cap{font-size:13px;color:var(--muted);margin:8px 0 0}.fz-cap a{color:var(--cyan)}
+
+.q-why{display:block;margin-top:6px;font-weight:400;color:var(--ink,#e8ecff);line-height:1.6}

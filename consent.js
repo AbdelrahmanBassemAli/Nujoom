@@ -10,7 +10,7 @@ const T={
   ok:"Continue",no:"Not now",withdraw:"Stop using AI features",close:"Close",
   foot:"AI features send what you type or say to other companies' AI services (Listen mode also sends your saved My notes), so please do not share private things. Your progress and notes stay on this device and leave it only when you use an AI feature.",link:"AI privacy",on:"You agreed on this device."},
  ar:{h:"قبل استخدام مزايا الذكاء الاصطناعي",
-  p1:"يرسل «اسأل نوفا» ووضع الاستماع ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي من شركات أخرى (ch.at التي تشغّل GPT-4o، وPollinations) حتى تجيبك. وفي وضع الاستماع يذهب نص «ملاحظاتي» المحفوظ أيضًا، أما «اسأل نوفا» فلا يرسل ملاحظاتك.",
+  p1:"يرسل «اسأل نوفا» ووضع الاستماع ما تكتبه أو تقوله إلى خدمات ذكاء اصطناعي من شركات أخرى (ch.at التي تشغّل GPT-4o، و Pollinations) حتى تجيبك. وفي وضع الاستماع يذهب نص «ملاحظاتي» المحفوظ أيضًا، أما «اسأل نوفا» فلا يرسل ملاحظاتك.",
   p2:"يحوّل متصفحك صوتك إلى نص (جوجل في كروم، وآبل في سفاري)، وقد تسمع هذه الخدمة صوتك.",
   p3:"من فضلك لا تكتب ولا تقل أشياء خاصة بك: اسمك أو رقم هاتفك أو أرقام الهوية أو كلمات السر. الدروس والفيديوهات والاختبارات لا ترسل أي شيء أبدًا.",
   ok:"متابعة",no:"ليس الآن",withdraw:"أوقف مزايا الذكاء الاصطناعي",close:"إغلاق",

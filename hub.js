@@ -37,8 +37,8 @@ Object.assign(STR.ar,{
  searchPh:"ابحث في الدروس والأجزاء والمواضيع…",noRes:"لا توجد نتيجة. جرّب كلمة أخرى أو اسأل نوفا.",
  startArea:"افتح",learnedOf:"تم تعلّمه",bestQuiz:"أفضل اختبار",
  areaDescRobotics:"اضغط على صورة أردوينو أونو وراسبيري باي 4 الحقيقية، وتعلّم الإلكترونيات، وابنِ مشاريع، وبرمج ببايثون.",
- areaDescSpace:"محاكيات للمدارات والـGNSS، وصور أقمار حقيقية، وأفكار الملاحة والإطلاق والاتصالات.",
- areaDescAi:"تعلّم الآلة من الصفر: عروض حية للانحدار وk-NN، ودروس بايثون يمكنك تشغيلها.",
+ areaDescSpace:"محاكيات للمدارات والـ GNSS ، وصور أقمار حقيقية، وأفكار الملاحة والإطلاق والاتصالات.",
+ areaDescAi:"تعلّم الآلة من الصفر: عروض حية للانحدار وk-NN ، ودروس بايثون يمكنك تشغيلها.",
  qaNova:"اسأل نوفا",qaListen:"وضع الاستماع",qaQuiz:"اختبار سريع",qaCode:"معمل الكود",qaCap:"مشروع المهمة",qaProg:"تقدمي",
  contTitle:"أكمل من حيث توقفت",contNone:"افتح أي درس وسيظهر هنا.",
  factTitle:"هل تعلم؟",
@@ -297,7 +297,7 @@ function renderQuiz(root){
   const pick=i=>{
     if(st.picked!=null)return;st.picked=i;const ok=i===Q[st.i].a;if(ok)st.score++;else{try{window.njMistake&&njMistake(Q[st.i])}catch(e){}}
     opts.forEach((b,j)=>{b.disabled=true;if(j===Q[st.i].a)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
-    $(".q-fb",root).textContent=ok?t("quizCorrect"):t("quizWrong");
+    $(".q-fb",root).innerHTML=(ok?t("quizCorrect"):t("quizWrong"))+((window.QUIZ_WHY&&QUIZ_WHY[Q[st.i].en.q]&&QUIZ_WHY[Q[st.i].en.q][LANG])?'<span class="q-why" dir="auto">'+QUIZ_WHY[Q[st.i].en.q][LANG]+'</span>':"");
     const last=st.i===Q.length-1;
     $(".q-nav",root).innerHTML=`<button type="button" class="primary">${last?t("quizFinish"):t("quizNext")}</button>`;
     $(".q-nav button",root).addEventListener("click",()=>{
@@ -346,7 +346,7 @@ function renderSubnav(){
 /* bottom nav (mobile) */
 function renderBnav(){
   const items=[["home","navHome"],["robotics","areaRobotics"],["space","areaSpace"],["ai","areaAi"],["cubesat","areaCubesat"],["rover","areaRover"],["rsense","areaRsense"],["astro","areaAstro"],["speng","areaSpeng"],["uae","areaUae"],["mphys","areaMphys"],["wx","areaWx"],["sdata","areaSdata"],["gnav","areaGnav"],["satml","areaSatml"],["ctrlest","areaCtrlest"],["orbmech","areaOrbmech"],["kphys","areaKphys"],["books","navBooks"],["nova","navNova"]];
-  $("#bnav").innerHTML=items.filter(([k])=>{const kd=typeof kidMode==="function"&&kidMode();return k==="mphys"||k==="wx"||k==="sdata"||k==="gnav"||k==="orbmech"||k==="ctrlest"||k==="satml"?!kd:k==="kphys"?kd:k==="uae"?!kd:true}).map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
+  $("#bnav").innerHTML=items.filter(([k])=>{const kd=typeof kidMode==="function"&&kidMode();return k==="mphys"||k==="wx"||k==="sdata"||k==="gnav"||k==="orbmech"||k==="ctrlest"||k==="satml"?!kd:k==="kphys"?kd:true}).map(([k,l])=>`<button type="button" data-k="${k}" class="${k===curArea?"on":""}"><i>${ICON[k]}</i><span>${t(l)}</span></button>`).join("");
 
   $$("#bnav button").forEach(b=>b.addEventListener("click",()=>{b.dataset.k==="nova"?gotoNova():(setArea(b.dataset.k),window.scrollTo({top:0,behavior:"smooth"}))}));
 }

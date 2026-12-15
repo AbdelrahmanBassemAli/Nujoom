@@ -8,7 +8,7 @@ function ar(){try{return localStorage.getItem("lab-lang")==="ar"}catch(e){return
 function T(e,a){return ar()?a:e}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function render(){
- var kid=localStorage.getItem("nj-aud")==="kid",o=D.getElementById("njLabs"),labs=kid?LABS.concat(["kphys"]):LABS.concat(["rsense","astro","speng","uae","mphys","wx","sdata","gnav","satml","ctrlest","orbmech"]);
+ var kid=localStorage.getItem("nj-aud")==="kid",o=D.getElementById("njLabs"),labs=kid?LABS.concat(["rsense","astro","speng","uae","kphys"]):LABS.concat(["rsense","astro","speng","uae","mphys","wx","sdata","gnav","satml","ctrlest","orbmech"]);
 
  if(!o){o=D.createElement("div");o.id="njLabs";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");D.body.appendChild(o)}
  o.dir=ar()?"rtl":"ltr";

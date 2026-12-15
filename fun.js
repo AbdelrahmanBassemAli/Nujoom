@@ -347,7 +347,7 @@ const FACTS=[
  ["A day on Venus is longer than its year.","اليوم على الزهرة أطول من سنتها."],
  ["The ISS circles Earth every ~90 minutes: about 16 sunrises a day.","تدور محطة الفضاء حول الأرض كل 90 دقيقة تقريبًا: 16 شروقًا في اليوم."],
  ["The UAE's Hope probe reached Mars orbit in February 2021.","مسبار الأمل الإماراتي وصل لمدار المريخ في فبراير 2021."],
- ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـGPS إلى 4 أقمار على الأقل ليحدد مكانك والوقت."],
+ ["GPS needs at least 4 satellites to fix your position and the time.","يحتاج الـ GPS إلى 4 أقمار على الأقل ليحدد مكانك والوقت."],
  ["Python is named after Monty Python, not the snake.","جاء اسم بايثون من فرقة Monty Python لا من الثعبان."],
  ["The first computer 'bug' was a real moth stuck in a relay, in 1947.","أول 'باج' في الحاسوب كان عثة حقيقية عالقة في مرحّل سنة 1947."],
  ["Sputnik 1 launched in 1957 and kept beeping for about three weeks.","سبوتنيك 1 أُطلق عام 1957 وظل يصفّر حوالي 3 أسابيع."],
