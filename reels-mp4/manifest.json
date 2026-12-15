@@ -1,0 +1,1699 @@
+{
+ "voice": "ar_JO-kareem-medium (Piper, offline)",
+ "lang": "ar",
+ "size": "720x1280",
+ "encoding": "base64 text (.mp4.b64); reels.js decodes to a Blob because the GitHub push is UTF-8 text only",
+ "reels": [
+  {
+   "i": 0,
+   "file": "reels-mp4/reel-001.mp4.b64",
+   "title": {
+    "en": "print(): your program talks",
+    "ar": "print(): برنامجك يتحدث"
+   },
+   "lesson": "Hello, Space! — your first program",
+   "track": "python",
+   "duration": 13.5,
+   "beats": [
+    0.9,
+    4.45,
+    9.63
+   ],
+   "bytes": 269239,
+   "mp4": "reels-mp4/reel-001.mp4",
+   "b64_bytes": 363712
+  },
+  {
+   "i": 1,
+   "file": "reels-mp4/reel-002.mp4.b64",
+   "title": {
+    "en": "Comments: notes Python ignores",
+    "ar": "التعليقات: ملاحظات يتجاهلها بايثون"
+   },
+   "lesson": "Hello, Space! — your first program",
+   "track": "python",
+   "duration": 12.66,
+   "beats": [
+    0.9,
+    4.11,
+    8.0
+   ],
+   "bytes": 257161,
+   "mp4": "reels-mp4/reel-002.mp4",
+   "b64_bytes": 347396
+  },
+  {
+   "i": 2,
+   "file": "reels-mp4/reel-003.mp4.b64",
+   "title": {
+    "en": "Indentation is grammar",
+    "ar": "المسافات في أول السطر قواعد وليست زينة"
+   },
+   "lesson": "Hello, Space! — your first program",
+   "track": "python",
+   "duration": 16.8,
+   "beats": [
+    0.9,
+    5.86,
+    10.7
+   ],
+   "bytes": 329224,
+   "mp4": "reels-mp4/reel-003.mp4",
+   "b64_bytes": 444744
+  },
+  {
+   "i": 3,
+   "file": "reels-mp4/reel-004.mp4.b64",
+   "title": {
+    "en": "A variable is a labeled box",
+    "ar": "المتغير علبة عليها اسم"
+   },
+   "lesson": "Variables — naming things",
+   "track": "python",
+   "duration": 13.68,
+   "beats": [
+    0.9,
+    4.42,
+    9.18
+   ],
+   "bytes": 257450,
+   "mp4": "reels-mp4/reel-004.mp4",
+   "b64_bytes": 347785
+  },
+  {
+   "i": 4,
+   "file": "reels-mp4/reel-005.mp4.b64",
+   "title": {
+    "en": "Four types: str, int, float, bool",
+    "ar": "أربع أنواع: نص، صحيح، كسر، صح/غلط"
+   },
+   "lesson": "Variables — naming things",
+   "track": "python",
+   "duration": 15.73,
+   "beats": [
+    0.9,
+    5.65,
+    10.67
+   ],
+   "bytes": 301673,
+   "mp4": "reels-mp4/reel-005.mp4",
+   "b64_bytes": 407525
+  },
+  {
+   "i": 5,
+   "file": "reels-mp4/reel-006.mp4.b64",
+   "title": {
+    "en": "for: count through a range",
+    "ar": "for: عد في مدى"
+   },
+   "lesson": "Loops — do it again",
+   "track": "python",
+   "duration": 13.68,
+   "beats": [
+    0.9,
+    4.64,
+    9.43
+   ],
+   "bytes": 257928,
+   "mp4": "reels-mp4/reel-006.mp4",
+   "b64_bytes": 348430
+  },
+  {
+   "i": 6,
+   "file": "reels-mp4/reel-007.mp4.b64",
+   "title": {
+    "en": "range(5) starts at zero",
+    "ar": "range(5) يبدأ من صفر"
+   },
+   "lesson": "Loops — do it again",
+   "track": "python",
+   "duration": 18.04,
+   "beats": [
+    0.9,
+    6.62,
+    12.29
+   ],
+   "bytes": 326279,
+   "mp4": "reels-mp4/reel-007.mp4",
+   "b64_bytes": 440765
+  },
+  {
+   "i": 7,
+   "file": "reels-mp4/reel-008.mp4.b64",
+   "title": {
+    "en": "while: keep going while it is true",
+    "ar": "while: واصل ما دام الشرط صحيحًا"
+   },
+   "lesson": "Loops — do it again",
+   "track": "python",
+   "duration": 14.46,
+   "beats": [
+    0.9,
+    4.93,
+    9.82
+   ],
+   "bytes": 279944,
+   "mp4": "reels-mp4/reel-008.mp4",
+   "b64_bytes": 378172
+  },
+  {
+   "i": 8,
+   "file": "reels-mp4/reel-009.mp4.b64",
+   "title": {
+    "en": "def: package steps under a name",
+    "ar": "def: لمّ الخطوات تحت اسم"
+   },
+   "lesson": "Functions — your own commands",
+   "track": "python",
+   "duration": 12.7,
+   "beats": [
+    0.9,
+    4.22,
+    8.56
+   ],
+   "bytes": 245497,
+   "mp4": "reels-mp4/reel-009.mp4",
+   "b64_bytes": 331639
+  },
+  {
+   "i": 9,
+   "file": "reels-mp4/reel-010.mp4.b64",
+   "title": {
+    "en": "Arguments feed the function",
+    "ar": "المدخلات تغذّي الدالة"
+   },
+   "lesson": "Functions — your own commands",
+   "track": "python",
+   "duration": 15.35,
+   "beats": [
+    0.9,
+    5.27,
+    10.43
+   ],
+   "bytes": 284062,
+   "mp4": "reels-mp4/reel-010.mp4",
+   "b64_bytes": 383736
+  },
+  {
+   "i": 10,
+   "file": "reels-mp4/reel-011.mp4.b64",
+   "title": {
+    "en": "return hands back a result",
+    "ar": "return ترجع النتيجة"
+   },
+   "lesson": "Functions — your own commands",
+   "track": "python",
+   "duration": 12.96,
+   "beats": [
+    0.9,
+    4.88,
+    9.1
+   ],
+   "bytes": 255585,
+   "mp4": "reels-mp4/reel-011.mp4",
+   "b64_bytes": 345264
+  },
+  {
+   "i": 11,
+   "file": "reels-mp4/reel-012.mp4.b64",
+   "title": {
+    "en": "gpiozero: an LED in two lines",
+    "ar": "gpiozero: LED بسطرين"
+   },
+   "lesson": "GPIO — Python meets hardware",
+   "track": "python",
+   "duration": 14.2,
+   "beats": [
+    0.9,
+    6.26,
+    10.14
+   ],
+   "bytes": 270433,
+   "mp4": "reels-mp4/reel-012.mp4",
+   "b64_bytes": 365325
+  },
+  {
+   "i": 12,
+   "file": "reels-mp4/reel-013.mp4.b64",
+   "title": {
+    "en": "GPIO17 is a BCM number",
+    "ar": "GPIO17 رقم BCM"
+   },
+   "lesson": "GPIO — Python meets hardware",
+   "track": "python",
+   "duration": 15.37,
+   "beats": [
+    0.9,
+    6.72,
+    10.42
+   ],
+   "bytes": 278335,
+   "mp4": "reels-mp4/reel-013.mp4",
+   "b64_bytes": 376000
+  },
+  {
+   "i": 13,
+   "file": "reels-mp4/reel-014.mp4.b64",
+   "title": {
+    "en": "Button: reading the world",
+    "ar": "Button: قراءة العالم"
+   },
+   "lesson": "Button input — reading the world",
+   "track": "python",
+   "duration": 13.11,
+   "beats": [
+    0.9,
+    5.61,
+    9.25
+   ],
+   "bytes": 247044,
+   "mp4": "reels-mp4/reel-014.mp4",
+   "b64_bytes": 333727
+  },
+  {
+   "i": 14,
+   "file": "reels-mp4/reel-015.mp4.b64",
+   "title": {
+    "en": "when_pressed: events",
+    "ar": "when_pressed: الأحداث"
+   },
+   "lesson": "Button input — reading the world",
+   "track": "python",
+   "duration": 11.82,
+   "beats": [
+    0.9,
+    4.58,
+    8.63
+   ],
+   "bytes": 235563,
+   "mp4": "reels-mp4/reel-015.mp4",
+   "b64_bytes": 318217
+  },
+  {
+   "i": 15,
+   "file": "reels-mp4/reel-016.mp4.b64",
+   "title": {
+    "en": "Ohm's law: V = I × R",
+    "ar": "قانون أوم: V = I × R"
+   },
+   "lesson": "Ohm's law and resistors",
+   "track": "robotics",
+   "duration": 17.14,
+   "beats": [
+    0.9,
+    6.85,
+    12.14
+   ],
+   "bytes": 311194,
+   "mp4": "reels-mp4/reel-016.mp4",
+   "b64_bytes": 420388
+  },
+  {
+   "i": 16,
+   "file": "reels-mp4/reel-017.mp4.b64",
+   "title": {
+    "en": "Why an LED needs a resistor",
+    "ar": "لماذا يحتاج الـ LED إلى مقاومة"
+   },
+   "lesson": "Ohm's law and resistors",
+   "track": "robotics",
+   "duration": 14.2,
+   "beats": [
+    0.9,
+    4.76,
+    9.52
+   ],
+   "bytes": 267425,
+   "mp4": "reels-mp4/reel-017.mp4",
+   "b64_bytes": 361260
+  },
+  {
+   "i": 17,
+   "file": "reels-mp4/reel-018.mp4.b64",
+   "title": {
+    "en": "Hidden strips: 5 holes connected",
+    "ar": "شرايح مخفية: 5 فتحات موصولة"
+   },
+   "lesson": "Breadboard basics",
+   "track": "robotics",
+   "duration": 13.93,
+   "beats": [
+    0.9,
+    5.71,
+    10.17
+   ],
+   "bytes": 262390,
+   "mp4": "reels-mp4/reel-018.mp4",
+   "b64_bytes": 354460
+  },
+  {
+   "i": 18,
+   "file": "reels-mp4/reel-019.mp4.b64",
+   "title": {
+    "en": "Power rails and common ground",
+    "ar": "قضبان الطاقة والأرضي المشترك"
+   },
+   "lesson": "Breadboard basics",
+   "track": "robotics",
+   "duration": 14.61,
+   "beats": [
+    0.9,
+    5.73,
+    9.47
+   ],
+   "bytes": 278791,
+   "mp4": "reels-mp4/reel-019.mp4",
+   "b64_bytes": 376616
+  },
+  {
+   "i": 19,
+   "file": "reels-mp4/reel-020.mp4.b64",
+   "title": {
+    "en": "The middle gap protects chips",
+    "ar": "الفجوة في الوسط تحمي الشرائح"
+   },
+   "lesson": "Breadboard basics",
+   "track": "robotics",
+   "duration": 12.59,
+   "beats": [
+    0.9,
+    4.57,
+    9.26
+   ],
+   "bytes": 246461,
+   "mp4": "reels-mp4/reel-020.mp4",
+   "b64_bytes": 332940
+  },
+  {
+   "i": 20,
+   "file": "reels-mp4/reel-021.mp4.b64",
+   "title": {
+    "en": "Digital: HIGH or LOW",
+    "ar": "الرقمي: HIGH أو LOW"
+   },
+   "lesson": "Digital vs analog signals",
+   "track": "robotics",
+   "duration": 14.1,
+   "beats": [
+    0.9,
+    4.95,
+    10.04
+   ],
+   "bytes": 267355,
+   "mp4": "reels-mp4/reel-021.mp4",
+   "b64_bytes": 361167
+  },
+  {
+   "i": 21,
+   "file": "reels-mp4/reel-022.mp4.b64",
+   "title": {
+    "en": "Analog: any value 0 to 1023",
+    "ar": "التماثلي: أي قيمة من 0 لـ 1023"
+   },
+   "lesson": "Digital vs analog signals",
+   "track": "robotics",
+   "duration": 16.17,
+   "beats": [
+    0.9,
+    5.73,
+    11.16
+   ],
+   "bytes": 300195,
+   "mp4": "reels-mp4/reel-022.mp4",
+   "b64_bytes": 405527
+  },
+  {
+   "i": 22,
+   "file": "reels-mp4/reel-023.mp4.b64",
+   "title": {
+    "en": "Duty cycle: how long it stays ON",
+    "ar": "دورة التشغيل: كم يبقى ON"
+   },
+   "lesson": "PWM: faking analog with a digital pin",
+   "track": "robotics",
+   "duration": 14.86,
+   "beats": [
+    0.9,
+    6.15,
+    9.83
+   ],
+   "bytes": 282501,
+   "mp4": "reels-mp4/reel-023.mp4",
+   "b64_bytes": 381625
+  },
+  {
+   "i": 23,
+   "file": "reels-mp4/reel-024.mp4.b64",
+   "title": {
+    "en": "analogWrite and servo pulses",
+    "ar": "analogWrite ونبضات السيرفو"
+   },
+   "lesson": "PWM: faking analog with a digital pin",
+   "track": "robotics",
+   "duration": 17.44,
+   "beats": [
+    0.9,
+    6.73,
+    11.79
+   ],
+   "bytes": 326638,
+   "mp4": "reels-mp4/reel-024.mp4",
+   "b64_bytes": 441251
+  },
+  {
+   "i": 24,
+   "file": "reels-mp4/reel-025.mp4.b64",
+   "title": {
+    "en": "UART: two wires, two devices",
+    "ar": "UART: سلكين وجهازين"
+   },
+   "lesson": "Talking to chips: UART, I2C and SPI",
+   "track": "robotics",
+   "duration": 15.29,
+   "beats": [
+    0.9,
+    5.96,
+    11.52
+   ],
+   "bytes": 284500,
+   "mp4": "reels-mp4/reel-025.mp4",
+   "b64_bytes": 384328
+  },
+  {
+   "i": 25,
+   "file": "reels-mp4/reel-026.mp4.b64",
+   "title": {
+    "en": "I2C: one bus, many addresses",
+    "ar": "I2C: ناقل واحد وعناوين كثيرة"
+   },
+   "lesson": "Talking to chips: UART, I2C and SPI",
+   "track": "robotics",
+   "duration": 15.16,
+   "beats": [
+    0.9,
+    5.79,
+    9.43
+   ],
+   "bytes": 284952,
+   "mp4": "reels-mp4/reel-026.mp4",
+   "b64_bytes": 384936
+  },
+  {
+   "i": 26,
+   "file": "reels-mp4/reel-027.mp4.b64",
+   "title": {
+    "en": "SPI: four wires, fast",
+    "ar": "SPI: 4 أسلاك وسريع"
+   },
+   "lesson": "Talking to chips: UART, I2C and SPI",
+   "track": "robotics",
+   "duration": 16.51,
+   "beats": [
+    0.9,
+    5.58,
+    12.99
+   ],
+   "bytes": 310209,
+   "mp4": "reels-mp4/reel-027.mp4",
+   "b64_bytes": 419055
+  },
+  {
+   "i": 27,
+   "file": "reels-mp4/reel-028.mp4.b64",
+   "title": {
+    "en": "Why a pin can't drive a motor",
+    "ar": "لماذا لا يستطيع الطرف تشغيل محرك"
+   },
+   "lesson": "Motors and drivers",
+   "track": "robotics",
+   "duration": 13.37,
+   "beats": [
+    0.9,
+    5.46,
+    8.8
+   ],
+   "bytes": 262812,
+   "mp4": "reels-mp4/reel-028.mp4",
+   "b64_bytes": 355027
+  },
+  {
+   "i": 28,
+   "file": "reels-mp4/reel-029.mp4.b64",
+   "title": {
+    "en": "H-bridge: reverse and speed",
+    "ar": "H-bridge: عكس الاتجاه والسرعة"
+   },
+   "lesson": "Motors and drivers",
+   "track": "robotics",
+   "duration": 15.21,
+   "beats": [
+    0.9,
+    5.2,
+    9.99
+   ],
+   "bytes": 292081,
+   "mp4": "reels-mp4/reel-029.mp4",
+   "b64_bytes": 394569
+  },
+  {
+   "i": 29,
+   "file": "reels-mp4/reel-030.mp4.b64",
+   "title": {
+    "en": "3.3V Pi vs 5V Uno",
+    "ar": "باي 3.3 فولت وأونو 5 فولت"
+   },
+   "lesson": "Power and safety rules",
+   "track": "robotics",
+   "duration": 14.62,
+   "beats": [
+    0.9,
+    7.11,
+    10.68
+   ],
+   "bytes": 273940,
+   "mp4": "reels-mp4/reel-030.mp4",
+   "b64_bytes": 370062
+  },
+  {
+   "i": 30,
+   "file": "reels-mp4/reel-031.mp4.b64",
+   "title": {
+    "en": "Polarity, shorts and clean power",
+    "ar": "القطبية والشورت والطاقة النظيفة"
+   },
+   "lesson": "Power and safety rules",
+   "track": "robotics",
+   "duration": 15.32,
+   "beats": [
+    0.9,
+    5.95,
+    10.92
+   ],
+   "bytes": 298239,
+   "mp4": "reels-mp4/reel-031.mp4",
+   "b64_bytes": 402885
+  },
+  {
+   "i": 31,
+   "file": "reels-mp4/reel-032.mp4.b64",
+   "title": {
+    "en": "Floating pins and pull-ups",
+    "ar": "الأطراف العايمة والـ pull-up"
+   },
+   "lesson": "Buttons: pull-ups and debouncing",
+   "track": "robotics",
+   "duration": 12.77,
+   "beats": [
+    0.9,
+    5.53,
+    9.69
+   ],
+   "bytes": 246428,
+   "mp4": "reels-mp4/reel-032.mp4",
+   "b64_bytes": 332896
+  },
+  {
+   "i": 32,
+   "file": "reels-mp4/reel-033.mp4.b64",
+   "title": {
+    "en": "Debouncing: one press, one count",
+    "ar": "Debounce: ضغطة واحدة = عدّة واحدة"
+   },
+   "lesson": "Buttons: pull-ups and debouncing",
+   "track": "robotics",
+   "duration": 14.65,
+   "beats": [
+    0.9,
+    4.76,
+    9.05
+   ],
+   "bytes": 279517,
+   "mp4": "reels-mp4/reel-033.mp4",
+   "b64_bytes": 377596
+  },
+  {
+   "i": 33,
+   "file": "reels-mp4/reel-034.mp4.b64",
+   "title": {
+    "en": "Night light: LDR + PWM",
+    "ar": "نور ليلي: LDR و PWM"
+   },
+   "lesson": "Night light with a light sensor",
+   "track": "robotics",
+   "duration": 14.84,
+   "beats": [
+    0.9,
+    5.14,
+    11.51
+   ],
+   "bytes": 278103,
+   "mp4": "reels-mp4/reel-034.mp4",
+   "b64_bytes": 375683
+  },
+  {
+   "i": 34,
+   "file": "reels-mp4/reel-035.mp4.b64",
+   "title": {
+    "en": "Parking sensor: sound time-of-flight",
+    "ar": "حساس ركن: زمن ذهاب وإياب الصوت"
+   },
+   "lesson": "Parking sensor with ultrasonic distance",
+   "track": "robotics",
+   "duration": 13.39,
+   "beats": [
+    0.9,
+    4.67,
+    9.32
+   ],
+   "bytes": 261639,
+   "mp4": "reels-mp4/reel-035.mp4",
+   "b64_bytes": 353443
+  },
+  {
+   "i": 35,
+   "file": "reels-mp4/reel-036.mp4.b64",
+   "title": {
+    "en": "Line follower: two IR eyes",
+    "ar": "روبوت يتبع خطًا: عينان IR"
+   },
+   "lesson": "Line-following robot",
+   "track": "robotics",
+   "duration": 12.31,
+   "beats": [
+    0.9,
+    4.48,
+    8.65
+   ],
+   "bytes": 237105,
+   "mp4": "reels-mp4/reel-036.mp4",
+   "b64_bytes": 320300
+  },
+  {
+   "i": 36,
+   "file": "reels-mp4/reel-037.mp4.b64",
+   "title": {
+    "en": "Logger: sense, stamp, store",
+    "ar": "لوجر: حس، وقّت، خزّن"
+   },
+   "lesson": "Pi temperature and humidity logger",
+   "track": "robotics",
+   "duration": 13.7,
+   "beats": [
+    0.9,
+    4.33,
+    9.01
+   ],
+   "bytes": 267091,
+   "mp4": "reels-mp4/reel-037.mp4",
+   "b64_bytes": 360810
+  },
+  {
+   "i": 37,
+   "file": "reels-mp4/reel-038.mp4.b64",
+   "title": {
+    "en": "Motion alarm: frame differencing",
+    "ar": "إنذار حركة: طرح الفريمات"
+   },
+   "lesson": "Pi camera motion alarm",
+   "track": "robotics",
+   "duration": 13.1,
+   "beats": [
+    0.9,
+    4.58,
+    9.14
+   ],
+   "bytes": 252455,
+   "mp4": "reels-mp4/reel-038.mp4",
+   "b64_bytes": 341038
+  },
+  {
+   "i": 38,
+   "file": "reels-mp4/reel-039.mp4.b64",
+   "title": {
+    "en": "CanSat: a satellite in a soda can",
+    "ar": "كان سات: قمر صناعي في علبة صودا"
+   },
+   "lesson": "CanSat-style telemetry probe",
+   "track": "space",
+   "duration": 14.25,
+   "beats": [
+    0.9,
+    5.85,
+    10.0
+   ],
+   "bytes": 271859,
+   "mp4": "reels-mp4/reel-039.mp4",
+   "b64_bytes": 367250
+  },
+  {
+   "i": 39,
+   "file": "reels-mp4/reel-040.mp4.b64",
+   "title": {
+    "en": "LEO: close, fast, crowded",
+    "ar": "LEO: قريب وسريع وزحمة"
+   },
+   "lesson": "LEO — Low Earth Orbit",
+   "track": "space",
+   "duration": 11.68,
+   "beats": [
+    0.9,
+    4.44,
+    8.49
+   ],
+   "bytes": 223599,
+   "mp4": "reels-mp4/reel-040.mp4",
+   "b64_bytes": 302055
+  },
+  {
+   "i": 40,
+   "file": "reels-mp4/reel-041.mp4.b64",
+   "title": {
+    "en": "MEO: the navigation neighbourhood",
+    "ar": "MEO: حي أنظمة الملاحة"
+   },
+   "lesson": "MEO — Medium Earth Orbit",
+   "track": "space",
+   "duration": 14.77,
+   "beats": [
+    0.9,
+    4.23,
+    10.56
+   ],
+   "bytes": 275291,
+   "mp4": "reels-mp4/reel-041.mp4",
+   "b64_bytes": 371886
+  },
+  {
+   "i": 41,
+   "file": "reels-mp4/reel-042.mp4.b64",
+   "title": {
+    "en": "GEO: hanging over one spot",
+    "ar": "GEO: واقف فوق نقطة واحدة"
+   },
+   "lesson": "GEO — Geostationary Orbit",
+   "track": "space",
+   "duration": 14.4,
+   "beats": [
+    0.9,
+    5.25,
+    10.28
+   ],
+   "bytes": 268112,
+   "mp4": "reels-mp4/reel-042.mp4",
+   "b64_bytes": 362188
+  },
+  {
+   "i": 42,
+   "file": "reels-mp4/reel-043.mp4.b64",
+   "title": {
+    "en": "SSO: same light every pass",
+    "ar": "SSO: نفس الإضاءة كل عبور"
+   },
+   "lesson": "SSO — Sun-synchronous orbit",
+   "track": "space",
+   "duration": 14.29,
+   "beats": [
+    0.9,
+    5.54,
+    10.13
+   ],
+   "bytes": 271303,
+   "mp4": "reels-mp4/reel-043.mp4",
+   "b64_bytes": 366500
+  },
+  {
+   "i": 43,
+   "file": "reels-mp4/reel-044.mp4.b64",
+   "title": {
+    "en": "Molniya: a stretched ellipse",
+    "ar": "مولنيا: قطع ناقص ممتد"
+   },
+   "lesson": "HEO — Molniya and other elliptical orbits",
+   "track": "space",
+   "duration": 13.28,
+   "beats": [
+    0.9,
+    4.59,
+    9.07
+   ],
+   "bytes": 250289,
+   "mp4": "reels-mp4/reel-044.mp4",
+   "b64_bytes": 338112
+  },
+  {
+   "i": 44,
+   "file": "reels-mp4/reel-045.mp4.b64",
+   "title": {
+    "en": "Falling that keeps missing",
+    "ar": "سقوط دائم يخطئ الأرض"
+   },
+   "lesson": "What is an orbit?",
+   "track": "space",
+   "duration": 13.04,
+   "beats": [
+    0.9,
+    5.22,
+    9.68
+   ],
+   "bytes": 248377,
+   "mp4": "reels-mp4/reel-045.mp4",
+   "b64_bytes": 335530
+  },
+  {
+   "i": 45,
+   "file": "reels-mp4/reel-046.mp4.b64",
+   "title": {
+    "en": "Why astronauts float",
+    "ar": "لماذا يطفو رواد الفضاء"
+   },
+   "lesson": "What is an orbit?",
+   "track": "space",
+   "duration": 14.1,
+   "beats": [
+    0.9,
+    4.72,
+    9.89
+   ],
+   "bytes": 265968,
+   "mp4": "reels-mp4/reel-046.mp4",
+   "b64_bytes": 359291
+  },
+  {
+   "i": 46,
+   "file": "reels-mp4/reel-047.mp4.b64",
+   "title": {
+    "en": "Kepler 1: orbits are ellipses",
+    "ar": "كبلر 1: المدارات قطع ناقص"
+   },
+   "lesson": "Kepler's three laws",
+   "track": "space",
+   "duration": 14.5,
+   "beats": [
+    0.9,
+    6.36,
+    10.41
+   ],
+   "bytes": 268229,
+   "mp4": "reels-mp4/reel-047.mp4",
+   "b64_bytes": 362346
+  },
+  {
+   "i": 47,
+   "file": "reels-mp4/reel-048.mp4.b64",
+   "title": {
+    "en": "Kepler 2: equal areas, equal times",
+    "ar": "كبلر 2: مساحات متساوية في أزمنة متساوية"
+   },
+   "lesson": "Kepler's three laws",
+   "track": "space",
+   "duration": 15.03,
+   "beats": [
+    0.9,
+    6.16,
+    11.05
+   ],
+   "bytes": 287750,
+   "mp4": "reels-mp4/reel-048.mp4",
+   "b64_bytes": 388717
+  },
+  {
+   "i": 48,
+   "file": "reels-mp4/reel-049.mp4.b64",
+   "title": {
+    "en": "Kepler 3: the period law",
+    "ar": "كبلر 3: قانون زمن الدورة"
+   },
+   "lesson": "Kepler's three laws",
+   "track": "space",
+   "duration": 14.08,
+   "beats": [
+    0.9,
+    5.86,
+    9.92
+   ],
+   "bytes": 268823,
+   "mp4": "reels-mp4/reel-049.mp4",
+   "b64_bytes": 363149
+  },
+  {
+   "i": 49,
+   "file": "reels-mp4/reel-050.mp4.b64",
+   "title": {
+    "en": "Payload and bus",
+    "ar": "الحمولة والـ bus"
+   },
+   "lesson": "Anatomy of a satellite",
+   "track": "space",
+   "duration": 14.99,
+   "beats": [
+    0.9,
+    5.2,
+    10.57
+   ],
+   "bytes": 280346,
+   "mp4": "reels-mp4/reel-050.mp4",
+   "b64_bytes": 378715
+  },
+  {
+   "i": 50,
+   "file": "reels-mp4/reel-051.mp4.b64",
+   "title": {
+    "en": "CubeSat: 10 cm units",
+    "ar": "كيوبسات: وحدات 10 سم"
+   },
+   "lesson": "Anatomy of a satellite",
+   "track": "space",
+   "duration": 13.34,
+   "beats": [
+    0.9,
+    5.53,
+    9.74
+   ],
+   "bytes": 252819,
+   "mp4": "reels-mp4/reel-051.mp4",
+   "b64_bytes": 341528
+  },
+  {
+   "i": 51,
+   "file": "reels-mp4/reel-052.mp4.b64",
+   "title": {
+    "en": "Attitude: which way it faces",
+    "ar": "Attitude: نحو أين يتجه وجه القمر"
+   },
+   "lesson": "Attitude control (ADCS)",
+   "track": "space",
+   "duration": 13.59,
+   "beats": [
+    0.9,
+    5.52,
+    9.2
+   ],
+   "bytes": 263788,
+   "mp4": "reels-mp4/reel-052.mp4",
+   "b64_bytes": 356348
+  },
+  {
+   "i": 52,
+   "file": "reels-mp4/reel-053.mp4.b64",
+   "title": {
+    "en": "Actuators: wheels and magnets",
+    "ar": "المنفّذات: عجلات ومغناطيسات"
+   },
+   "lesson": "Attitude control (ADCS)",
+   "track": "space",
+   "duration": 13.98,
+   "beats": [
+    0.9,
+    5.06,
+    10.22
+   ],
+   "bytes": 268187,
+   "mp4": "reels-mp4/reel-053.mp4",
+   "b64_bytes": 362290
+  },
+  {
+   "i": 53,
+   "file": "reels-mp4/reel-054.mp4.b64",
+   "title": {
+    "en": "Kalman filter: one best guess",
+    "ar": "فلتر كالمان: أحسن تقدير واحد"
+   },
+   "lesson": "Attitude control (ADCS)",
+   "track": "space",
+   "duration": 12.62,
+   "beats": [
+    0.9,
+    4.72,
+    8.66
+   ],
+   "bytes": 245649,
+   "mp4": "reels-mp4/reel-054.mp4",
+   "b64_bytes": 331842
+  },
+  {
+   "i": 54,
+   "file": "reels-mp4/reel-055.mp4.b64",
+   "title": {
+    "en": "Hohmann: two burns",
+    "ar": "هومان: حرقتين"
+   },
+   "lesson": "Hohmann transfer and delta-v",
+   "track": "space",
+   "duration": 11.29,
+   "beats": [
+    0.9,
+    4.37,
+    8.37
+   ],
+   "bytes": 213105,
+   "mp4": "reels-mp4/reel-055.mp4",
+   "b64_bytes": 287879
+  },
+  {
+   "i": 55,
+   "file": "reels-mp4/reel-056.mp4.b64",
+   "title": {
+    "en": "Delta-v: the fuel budget",
+    "ar": "Delta-v: ميزانية الوقود"
+   },
+   "lesson": "Hohmann transfer and delta-v",
+   "track": "space",
+   "duration": 14.8,
+   "beats": [
+    0.9,
+    4.07,
+    9.61
+   ],
+   "bytes": 278649,
+   "mp4": "reels-mp4/reel-056.mp4",
+   "b64_bytes": 376421
+  },
+  {
+   "i": 56,
+   "file": "reels-mp4/reel-057.mp4.b64",
+   "title": {
+    "en": "Pass window: 5 to 15 minutes",
+    "ar": "نافذة العبور: 5 لـ 15 دقيقة"
+   },
+   "lesson": "Ground stations and Doppler",
+   "track": "space",
+   "duration": 14.91,
+   "beats": [
+    0.9,
+    6.47,
+    10.93
+   ],
+   "bytes": 276714,
+   "mp4": "reels-mp4/reel-057.mp4",
+   "b64_bytes": 373807
+  },
+  {
+   "i": 57,
+   "file": "reels-mp4/reel-058.mp4.b64",
+   "title": {
+    "en": "Doppler: the frequency shifts",
+    "ar": "دوبلر: التردد يتغير"
+   },
+   "lesson": "Ground stations and Doppler",
+   "track": "space",
+   "duration": 14.56,
+   "beats": [
+    0.9,
+    4.53,
+    10.4
+   ],
+   "bytes": 263403,
+   "mp4": "reels-mp4/reel-058.mp4",
+   "b64_bytes": 355826
+  },
+  {
+   "i": 58,
+   "file": "reels-mp4/reel-059.mp4.b64",
+   "title": {
+    "en": "Link budget",
+    "ar": "ميزانية الوصلة"
+   },
+   "lesson": "Ground stations and Doppler",
+   "track": "space",
+   "duration": 14.14,
+   "beats": [
+    0.9,
+    5.12,
+    9.98
+   ],
+   "bytes": 271509,
+   "mp4": "reels-mp4/reel-059.mp4",
+   "b64_bytes": 366776
+  },
+  {
+   "i": 59,
+   "file": "reels-mp4/reel-060.mp4.b64",
+   "title": {
+    "en": "GNSS: a family of constellations",
+    "ar": "GNSS: عيلة كوكبات"
+   },
+   "lesson": "GNSS constellations and accuracy",
+   "track": "space",
+   "duration": 13.75,
+   "beats": [
+    0.9,
+    5.82,
+    10.38
+   ],
+   "bytes": 257006,
+   "mp4": "reels-mp4/reel-060.mp4",
+   "b64_bytes": 347185
+  },
+  {
+   "i": 60,
+   "file": "reels-mp4/reel-061.mp4.b64",
+   "title": {
+    "en": "What spoils the accuracy",
+    "ar": "ما الذي يفسد الدقة"
+   },
+   "lesson": "GNSS constellations and accuracy",
+   "track": "space",
+   "duration": 12.88,
+   "beats": [
+    0.9,
+    4.34,
+    9.14
+   ],
+   "bytes": 244452,
+   "mp4": "reels-mp4/reel-061.mp4",
+   "b64_bytes": 330225
+  },
+  {
+   "i": 61,
+   "file": "reels-mp4/reel-062.mp4.b64",
+   "title": {
+    "en": "Fixes: dual-frequency, SBAS, RTK",
+    "ar": "الحلول: ثنائي التردد و SBAS و RTK"
+   },
+   "lesson": "GNSS constellations and accuracy",
+   "track": "space",
+   "duration": 15.54,
+   "beats": [
+    0.9,
+    4.38,
+    10.84
+   ],
+   "bytes": 296088,
+   "mp4": "reels-mp4/reel-062.mp4",
+   "b64_bytes": 399979
+  },
+  {
+   "i": 62,
+   "file": "reels-mp4/reel-063.mp4.b64",
+   "title": {
+    "en": "Relativity fixes GPS clocks",
+    "ar": "النسبية تضبط ساعات GPS"
+   },
+   "lesson": "Relativity inside your phone",
+   "track": "space",
+   "duration": 17.56,
+   "beats": [
+    0.9,
+    5.34,
+    11.76
+   ],
+   "bytes": 325745,
+   "mp4": "reels-mp4/reel-063.mp4",
+   "b64_bytes": 440043
+  },
+  {
+   "i": 63,
+   "file": "reels-mp4/reel-064.mp4.b64",
+   "title": {
+    "en": "Sensor fusion: no single sensor",
+    "ar": "دمج الحساسات: لا يكفي حساس واحد"
+   },
+   "lesson": "Navigation for robots and spacecraft",
+   "track": "space",
+   "duration": 14.46,
+   "beats": [
+    0.9,
+    5.66,
+    9.75
+   ],
+   "bytes": 278008,
+   "mp4": "reels-mp4/reel-064.mp4",
+   "b64_bytes": 375558
+  },
+  {
+   "i": 64,
+   "file": "reels-mp4/reel-065.mp4.b64",
+   "title": {
+    "en": "SLAM: map while you locate",
+    "ar": "SLAM: ارسم الخريطة وأنت تحدد مكانك"
+   },
+   "lesson": "Navigation for robots and spacecraft",
+   "track": "space",
+   "duration": 14.02,
+   "beats": [
+    0.9,
+    5.36,
+    9.66
+   ],
+   "bytes": 267160,
+   "mp4": "reels-mp4/reel-065.mp4",
+   "b64_bytes": 360904
+  },
+  {
+   "i": 65,
+   "file": "reels-mp4/reel-066.mp4.b64",
+   "title": {
+    "en": "Tracking and avoiding",
+    "ar": "التتبع وتجنب التصادم"
+   },
+   "lesson": "Space debris and safety",
+   "track": "space",
+   "duration": 14.74,
+   "beats": [
+    0.9,
+    7.03,
+    10.58
+   ],
+   "bytes": 271180,
+   "mp4": "reels-mp4/reel-066.mp4",
+   "b64_bytes": 366334
+  },
+  {
+   "i": 66,
+   "file": "reels-mp4/reel-067.mp4.b64",
+   "title": {
+    "en": "Kessler syndrome",
+    "ar": "متلازمة كيسلر"
+   },
+   "lesson": "Space debris and safety",
+   "track": "space",
+   "duration": 13.42,
+   "beats": [
+    0.9,
+    5.05,
+    9.27
+   ],
+   "bytes": 259949,
+   "mp4": "reels-mp4/reel-067.mp4",
+   "b64_bytes": 351161
+  },
+  {
+   "i": 67,
+   "file": "reels-mp4/reel-068.mp4.b64",
+   "title": {
+    "en": "The UAE in space",
+    "ar": "الإمارات في الفضاء"
+   },
+   "lesson": "The UAE in space",
+   "track": "space",
+   "duration": 16.41,
+   "beats": [
+    0.9,
+    7.15,
+    12.08
+   ],
+   "bytes": 299386,
+   "mp4": "reels-mp4/reel-068.mp4",
+   "b64_bytes": 404437
+  },
+  {
+   "i": 68,
+   "file": "reels-mp4/reel-069.mp4.b64",
+   "title": {
+    "en": "Rocket equation: Δv = ve × ln(m0/mf)",
+    "ar": "معادلة الصاروخ: Δv = ve × ln(m0/mf)"
+   },
+   "lesson": "Rockets and the rocket equation",
+   "track": "space",
+   "duration": 14.83,
+   "beats": [
+    0.9,
+    5.57,
+    8.92
+   ],
+   "bytes": 286983,
+   "mp4": "reels-mp4/reel-069.mp4",
+   "b64_bytes": 387679
+  },
+  {
+   "i": 69,
+   "file": "reels-mp4/reel-070.mp4.b64",
+   "title": {
+    "en": "Reaching orbit: 9.3–10 km/s",
+    "ar": "الوصول للمدار: 9.3–10 كم/ث"
+   },
+   "lesson": "Rockets and the rocket equation",
+   "track": "space",
+   "duration": 15.13,
+   "beats": [
+    0.9,
+    6.24,
+    10.31
+   ],
+   "bytes": 282524,
+   "mp4": "reels-mp4/reel-070.mp4",
+   "b64_bytes": 381657
+  },
+  {
+   "i": 70,
+   "file": "reels-mp4/reel-071.mp4.b64",
+   "title": {
+    "en": "Bands: seeing more than light",
+    "ar": "النطاقات: نرى أكثر من الضوء"
+   },
+   "lesson": "Earth observation and remote sensing",
+   "track": "space",
+   "duration": 14.62,
+   "beats": [
+    0.9,
+    4.47,
+    10.25
+   ],
+   "bytes": 287730,
+   "mp4": "reels-mp4/reel-071.mp4",
+   "b64_bytes": 388688
+  },
+  {
+   "i": 71,
+   "file": "reels-mp4/reel-072.mp4.b64",
+   "title": {
+    "en": "NDVI and resolution",
+    "ar": "NDVI والدقة"
+   },
+   "lesson": "Earth observation and remote sensing",
+   "track": "space",
+   "duration": 15.15,
+   "beats": [
+    0.9,
+    6.31,
+    11.15
+   ],
+   "bytes": 283252,
+   "mp4": "reels-mp4/reel-072.mp4",
+   "b64_bytes": 382642
+  },
+  {
+   "i": 72,
+   "file": "reels-mp4/reel-073.mp4.b64",
+   "title": {
+    "en": "Bands: low carries, high carries more",
+    "ar": "النطاقات: المنخفض يعبر والعالي ينقل أكثر"
+   },
+   "lesson": "Radio links and frequency bands",
+   "track": "space",
+   "duration": 14.76,
+   "beats": [
+    0.9,
+    5.3,
+    9.98
+   ],
+   "bytes": 285568,
+   "mp4": "reels-mp4/reel-073.mp4",
+   "b64_bytes": 385770
+  },
+  {
+   "i": 73,
+   "file": "reels-mp4/reel-074.mp4.b64",
+   "title": {
+    "en": "Path loss: 6 dB per doubling",
+    "ar": "فقد المسار: 6 ديسيبل لكل ضعف"
+   },
+   "lesson": "Radio links and frequency bands",
+   "track": "space",
+   "duration": 13.17,
+   "beats": [
+    0.9,
+    5.3,
+    9.18
+   ],
+   "bytes": 257340,
+   "mp4": "reels-mp4/reel-074.mp4",
+   "b64_bytes": 347635
+  },
+  {
+   "i": 74,
+   "file": "reels-mp4/reel-075.mp4.b64",
+   "title": {
+    "en": "Solar wind, flares and CMEs",
+    "ar": "الرياح الشمسية والتوهجات"
+   },
+   "lesson": "Space weather and radiation",
+   "track": "space",
+   "duration": 14.51,
+   "beats": [
+    0.9,
+    4.55,
+    9.9
+   ],
+   "bytes": 272946,
+   "mp4": "reels-mp4/reel-075.mp4",
+   "b64_bytes": 368717
+  },
+  {
+   "i": 75,
+   "file": "reels-mp4/reel-076.mp4.b64",
+   "title": {
+    "en": "Van Allen belts and protection",
+    "ar": "أحزمة فان ألين والحماية"
+   },
+   "lesson": "Space weather and radiation",
+   "track": "space",
+   "duration": 13.83,
+   "beats": [
+    0.9,
+    4.88,
+    9.76
+   ],
+   "bytes": 267099,
+   "mp4": "reels-mp4/reel-076.mp4",
+   "b64_bytes": 360818
+  },
+  {
+   "i": 76,
+   "file": "reels-mp4/reel-077.mp4.b64",
+   "title": {
+    "en": "Rules vs examples",
+    "ar": "قواعد مقابل أمثلة"
+   },
+   "lesson": "What is machine learning?",
+   "track": "ai",
+   "duration": 15.62,
+   "beats": [
+    0.9,
+    5.28,
+    11.12
+   ],
+   "bytes": 287583,
+   "mp4": "reels-mp4/reel-077.mp4",
+   "b64_bytes": 388490
+  },
+  {
+   "i": 77,
+   "file": "reels-mp4/reel-078.mp4.b64",
+   "title": {
+    "en": "NumPy arrays: many numbers at once",
+    "ar": "مصفوفات NumPy: أرقام كثيرة دفعة واحدة"
+   },
+   "lesson": "Data with NumPy",
+   "track": "ai",
+   "duration": 12.31,
+   "beats": [
+    0.9,
+    3.8,
+    8.1
+   ],
+   "bytes": 241519,
+   "mp4": "reels-mp4/reel-078.mp4",
+   "b64_bytes": 326266
+  },
+  {
+   "i": 78,
+   "file": "reels-mp4/reel-079.mp4.b64",
+   "title": {
+    "en": "Linear regression: predict a number",
+    "ar": "الانحدار الخطي: توقّع رقم"
+   },
+   "lesson": "Your first model: linear regression",
+   "track": "ai",
+   "duration": 13.64,
+   "beats": [
+    0.9,
+    5.24,
+    10.18
+   ],
+   "bytes": 263039,
+   "mp4": "reels-mp4/reel-079.mp4",
+   "b64_bytes": 355335
+  },
+  {
+   "i": 79,
+   "file": "reels-mp4/reel-080.mp4.b64",
+   "title": {
+    "en": "k-NN: let the neighbours vote",
+    "ar": "k-NN: الجيران يصوّتون"
+   },
+   "lesson": "Classification with k-NN",
+   "track": "ai",
+   "duration": 11.7,
+   "beats": [
+    0.9,
+    4.16,
+    7.72
+   ],
+   "bytes": 222462,
+   "mp4": "reels-mp4/reel-080.mp4",
+   "b64_bytes": 300519
+  },
+  {
+   "i": 80,
+   "file": "reels-mp4/reel-081.mp4.b64",
+   "title": {
+    "en": "Overfitting: memorising isn't learning",
+    "ar": "Overfitting: الحفظ ليس فهمًا"
+   },
+   "lesson": "Overfitting: memorising is not learning",
+   "track": "ai",
+   "duration": 11.05,
+   "beats": [
+    0.9,
+    3.4,
+    7.3
+   ],
+   "bytes": 223092,
+   "mp4": "reels-mp4/reel-081.mp4",
+   "b64_bytes": 301370
+  },
+  {
+   "i": 81,
+   "file": "reels-mp4/reel-082.mp4.b64",
+   "title": {
+    "en": "Neuron: weights, bias, activation",
+    "ar": "النيورون: أوزان و bias و activation"
+   },
+   "lesson": "A tiny neural network",
+   "track": "ai",
+   "duration": 12.19,
+   "beats": [
+    0.9,
+    4.17,
+    7.93
+   ],
+   "bytes": 230279,
+   "mp4": "reels-mp4/reel-082.mp4",
+   "b64_bytes": 311080
+  },
+  {
+   "i": 82,
+   "file": "reels-mp4/reel-083.mp4.b64",
+   "title": {
+    "en": "Layers and training",
+    "ar": "الطبقات والتدريب"
+   },
+   "lesson": "A tiny neural network",
+   "track": "ai",
+   "duration": 14.97,
+   "beats": [
+    0.9,
+    4.33,
+    9.02
+   ],
+   "bytes": 281785,
+   "mp4": "reels-mp4/reel-083.mp4",
+   "b64_bytes": 380660
+  },
+  {
+   "i": 83,
+   "file": "reels-mp4/reel-084.mp4.b64",
+   "title": {
+    "en": "Accuracy can fool you",
+    "ar": "الـ accuracy ممكن تضحك عليك"
+   },
+   "lesson": "Is the model any good? Accuracy, precision, recall",
+   "track": "ai",
+   "duration": 14.83,
+   "beats": [
+    0.9,
+    5.56,
+    10.51
+   ],
+   "bytes": 277398,
+   "mp4": "reels-mp4/reel-084.mp4",
+   "b64_bytes": 374731
+  },
+  {
+   "i": 84,
+   "file": "reels-mp4/reel-085.mp4.b64",
+   "title": {
+    "en": "Precision and recall",
+    "ar": "Precision و recall"
+   },
+   "lesson": "Is the model any good? Accuracy, precision, recall",
+   "track": "ai",
+   "duration": 14.11,
+   "beats": [
+    0.9,
+    5.22,
+    9.81
+   ],
+   "bytes": 266110,
+   "mp4": "reels-mp4/reel-085.mp4",
+   "b64_bytes": 359485
+  },
+  {
+   "i": 85,
+   "file": "reels-mp4/reel-086.mp4.b64",
+   "title": {
+    "en": "Cleaning data with pandas",
+    "ar": "تنظيف البيانات بـ pandas"
+   },
+   "lesson": "Cleaning data with pandas",
+   "track": "ai",
+   "duration": 14.62,
+   "beats": [
+    0.9,
+    5.27,
+    9.78
+   ],
+   "bytes": 266796,
+   "mp4": "reels-mp4/reel-086.mp4",
+   "b64_bytes": 360409
+  },
+  {
+   "i": 86,
+   "file": "reels-mp4/reel-087.mp4.b64",
+   "title": {
+    "en": "Garbage in, garbage out",
+    "ar": "Garbage in, garbage out"
+   },
+   "lesson": "Cleaning data with pandas",
+   "track": "ai",
+   "duration": 13.41,
+   "beats": [
+    0.9,
+    4.62,
+    8.34
+   ],
+   "bytes": 256721,
+   "mp4": "reels-mp4/reel-087.mp4",
+   "b64_bytes": 346800
+  },
+  {
+   "i": 87,
+   "file": "reels-mp4/reel-088.mp4.b64",
+   "title": {
+    "en": "OpenCV: how a robot sees",
+    "ar": "OpenCV: كيف يرى الروبوت"
+   },
+   "lesson": "Seeing with OpenCV",
+   "track": "ai",
+   "duration": 14.62,
+   "beats": [
+    0.9,
+    6.01,
+    10.83
+   ],
+   "bytes": 272812,
+   "mp4": "reels-mp4/reel-088.mp4",
+   "b64_bytes": 368539
+  },
+  {
+   "i": 88,
+   "file": "reels-mp4/reel-089.mp4.b64",
+   "title": {
+    "en": "z-score: spot a bad reading",
+    "ar": "z-score: اكتشف القراءة الغلط"
+   },
+   "lesson": "Space project: spot a bad sensor reading",
+   "track": "ai",
+   "duration": 12.05,
+   "beats": [
+    0.9,
+    3.3,
+    7.87
+   ],
+   "bytes": 227420,
+   "mp4": "reels-mp4/reel-089.mp4",
+   "b64_bytes": 307218
+  }
+ ]
+}
