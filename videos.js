@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "56";
+const VIDEO_V = "57";
 /* Videos and posters are served from the separate nujoom-media Pages site (keeps this repo small). The old local media/ folder was removed from this repo; to self-host again, copy the files back and set MEDIA_BASE="". */
 const MEDIA_BASE = "https://abdelrahmanbassemali.github.io/nujoom-media/";
 const mu = s => MEDIA_BASE + s.replace(/^media\//,"");
@@ -11,13 +11,15 @@ window.njMediaUrl = mu;
 /* Kids mode (EN + AR): adult video id -> kids file stem in media/<stem>-kid-<lang>.mp4 */
 const KIDV={"vid-kal":"kal","vid-irq":"irq","vid-pid":"pid","vid-can":"can","vid-cam":"cam","vid-tpl":"tpl","vid-lnf":"lnf","vid-prk":"prk","vid-inp":"inp","vid-gio":"gio","vid-fun":"fun","vid-loo":"loo","vid-var":"var","vid-prn":"prn","vid-nlt":"nlt","vid-btn":"btn","vid-pwr":"pwr","vid-mot":"mot","vid-bus":"bus","vid-pwm":"pwm","vid-sig":"sig","vid-brd":"brd","vid-ohm":"ohm","vid-v01":"kv01","vid-v02":"kv02","vid-v03":"kv03","vid-v04":"kv04","vid-v05":"kv05","vid-v06":"kv06","vid-v07":"kv07","vid-v08":"kv08","vid-v09":"kv09","vid-v10":"kv10","vid-c01":"kc01","vid-c02":"kc02","vid-c03":"kc03","vid-c04":"kc04","vid-c05":"kc05","vid-c06":"kc06","vid-c07":"kc07","vid-c08":"kc08","vid-c09":"kc09","vid-mlw":"ka01","vid-npy":"ka02","vid-reg":"ka03","vid-knn":"ka04","vid-ovr":"ka05","vid-net":"ka06","vid-ocv":"ka07","vid-ano":"ka08","vid-leo":"sk01","vid-meo":"sk02","vid-geo":"sk03","vid-sso":"sk04","vid-heo":"sk05","orbvideo":"sk06","vid-orb":"sk07","vid-kep":"sk08","vid-sat":"sk09","vid-adc":"sk10","vid-hoh":"sk11","vid-dop":"sk12","vid-gns":"sk13","vid-rel":"sk14","vid-nav":"sk15","vid-deb":"sk16"};
 function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){return false}}
-/* Remade Arabic kids videos (batch 1: k01-k08, scripts/export-kids.py) are hosted
-   in this repo as base64 text (kids-mp4/<id>-kid-ar.mp4.b64 + poster .jpg.b64),
-   because the GitHub connector push is UTF-8 only and nujoom-media cannot take
-   binary uploads that way. Same fetch+decode-to-Blob pattern as reels.js
-   (rlDecodeB64); on any error the player falls back to the nujoom-media copy.
-   English versions are not remade yet and keep using MEDIA_BASE. */
-const KID_B64={"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08"};
+/* Remade kids videos (batch 1: k01-k08 Arabic; batch 2: ka04/ka07/sk03/sk14/kal
+   Arabic + k01-k08 English; scripts/export-kids.py + export-kids2.py) are hosted
+   in this repo as base64 text (kids-mp4/<stem>-kid-<lang>.mp4.b64 + poster
+   .jpg.b64), because the GitHub connector push is UTF-8 only and nujoom-media
+   cannot take binary uploads that way. Same fetch+decode-to-Blob pattern as
+   reels.js (rlDecodeB64); on any error the player falls back to the
+   nujoom-media copy. Kids mode only: adults keep their own videos. */
+const KID_B64={ar:{"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08","vid-knn":"ka04","vid-ocv":"ka07","vid-geo":"sk03","vid-rel":"sk14","vid-kal":"kal"},
+ en:{"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08"}};
 function kidDecodeB64(text,type){
  const t=String(text).replace(/\s+/g,"");
  if(!t||t.length%4)throw new Error("bad base64 length");
@@ -29,8 +31,8 @@ function kidDecodeB64(text,type){
  }
  return new Blob(parts,{type:type});
 }
-function kidB64Url(stem,ext,type){
- return fetch("kids-mp4/"+stem+"-kid-ar."+ext+".b64?v="+VIDEO_V)
+function kidB64Url(stem,lang,ext,type){
+ return fetch("kids-mp4/"+stem+"-kid-"+lang+"."+ext+".b64?v="+VIDEO_V)
   .then(r=>{if(!r.ok)throw new Error("fetch "+r.status);return r.text()})
   .then(text=>URL.createObjectURL(kidDecodeB64(text,type)));
 }
@@ -1071,7 +1073,7 @@ function mount(v){
  const q="?v="+VIDEO_V;
  const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
-  <div class="vid-wrap"><video controls playsinline preload="none"${l==="ar"&&KID_B64[v.id]?` data-b64="${KID_B64[v.id]}"`:""} data-poster="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
+  <div class="vid-wrap"><video controls playsinline preload="none"${isKid()&&KID_B64[l]&&KID_B64[l][v.id]?` data-b64="${KID_B64[l][v.id]}:${l}"`:""} data-poster="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  if(v.recap){const [p1,p2,q,a]=v.recap[l];const T=TX[l];sec.insertAdjacentHTML("beforeend",`<div class="vid-text"><h3>${T.lt}</h3><p>${p1}</p><p>${p2}</p><div class="vid-chk"><h3>${T.ck}</h3><p class="vc-q">${q}</p><details><summary>${T.show}</summary><p class="vc-a">${a}</p></details></div></div>`)}
  mountTranscript(sec,v);lazyVid(sec);fillText(sec,v);
@@ -1081,9 +1083,9 @@ let IO=null;
 function lazyVid(sec){const vid=sec.querySelector("video");if(!vid)return;
  const go=()=>{
   if(vid.dataset.b64){
-   const stem=vid.dataset.b64;
-   kidB64Url(stem,"jpg","image/jpeg").then(u=>{vid.poster=u}).catch(()=>{vid.poster=vid.dataset.poster});
-   kidB64Url(stem,"mp4","video/mp4").then(u=>{vid.src=u;vid.preload="none"})
+   const [stem,blang]=vid.dataset.b64.split(":");
+   kidB64Url(stem,blang,"jpg","image/jpeg").then(u=>{vid.poster=u}).catch(()=>{vid.poster=vid.dataset.poster});
+   kidB64Url(stem,blang,"mp4","video/mp4").then(u=>{vid.src=u;vid.preload="none"})
     .catch(()=>{vid.src=vid.dataset.src;vid.preload="none"});
   }else{vid.poster=vid.dataset.poster;vid.src=vid.dataset.src;vid.preload="none"}
  };
