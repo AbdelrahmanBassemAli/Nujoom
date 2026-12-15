@@ -8,12 +8,17 @@ if(typeof document==="undefined")return;
    To self-host (recommended for schools): copy the Pyodide v0.26.4 "full" files to  pyodide/v0.26.4/full/  and set PY_BASE to that relative path. */
 var PY_VER="v0.26.4";
 var PY_BASE="https://cdn.jsdelivr.net/pyodide/"+PY_VER+"/full/";
-/* Fallback mirrors: if one CDN is blocked/slow, try the next automatically. */
+/* Fallback mirrors for the full Pyodide engine: if one CDN is blocked/slow, try the next
+   automatically in the background. The vendored same-origin Skulpt engine (see pyworker.js)
+   is ready instantly either way, so Code Lab works even if every CDN below is blocked. */
 var PY_BASES=[PY_BASE,
  "https://fastly.jsdelivr.net/pyodide/"+PY_VER+"/full/",
+ "https://gcore.jsdelivr.net/pyodide/"+PY_VER+"/full/",
+ "https://testingcf.jsdelivr.net/pyodide/"+PY_VER+"/full/",
+ "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/",
  "https://unpkg.com/pyodide@0.26.4/"];
-var pyBaseIdx=0;
-var RUN_LIMIT_MS=6000, LOAD_LIMIT_MS=90000;
+var pyBaseIdx=0, pyDone=false;
+var RUN_LIMIT_MS=6000, LOAD_LIMIT_MS=30000;
 var KEY="nj-pylab";
 
 function isAr(){try{return LANG==="ar"}catch(e){return false}}
@@ -124,28 +129,40 @@ function markDone(id){var s=load();s.done=s.done||{};s.done[id]=1;save(s)}
 function doneCount(){var s=load();return s.done?Object.keys(s.done).length:0}
 
 /* ---------- engine ---------- */
-function killWorker(){if(W){try{W.terminate()}catch(e){}}W=null;S.ready=false;S.loading=false;clearTimeout(loadTimer)}
+function killWorker(){if(W){try{W.terminate()}catch(e){}}W=null;S.ready=false;S.loading=false;pyBaseIdx=0;pyDone=false;clearTimeout(loadTimer)}
+function pyInit(){if(W&&!pyDone)W.postMessage({t:"pyinit",base:new URL(PY_BASES[pyBaseIdx%PY_BASES.length],document.baseURI).href})}
 function ensureWorker(){
  if(W)return W;
- try{W=new Worker("pyworker.js?v=1")}catch(e){W=null;engineFail(T("This browser cannot start the Python engine.","هذا المتصفح لا يستطيع تشغيل محرك بايثون."));return null}
+ try{W=new Worker("pyworker.js?v=2")}catch(e){W=null;engineFail(T("This browser cannot start the Python engine.","هذا المتصفح لا يستطيع تشغيل محرك بايثون."));return null}
  W.onmessage=onMsg;
- W.onerror=function(){engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))};
+ W.onerror=function(){if(!S.ready)engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))};
  S.loading=true;S.fail="";
  clearTimeout(loadTimer);loadTimer=setTimeout(function(){if(!S.ready)engineFail(T("Loading the Python engine took too long. Check your internet connection and try again.","استغرق تحميل محرك بايثون وقتاً طويلاً. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))},LOAD_LIMIT_MS);
- W.postMessage({t:"init",base:new URL(PY_BASES[pyBaseIdx%PY_BASES.length],document.baseURI).href});
+ W.postMessage({t:"init"});
  return W;
 }
 function engineFail(msg){
- /* Try the next mirror before giving up; keep the pending run queued. */
- if(pyBaseIdx<PY_BASES.length-1){pyBaseIdx++;killWorker();ensureWorker();setStatus();return}
- pyBaseIdx=0;killWorker();pending=null;
+ /* Only reached when even the same-origin engine failed; the CDN engine is a background bonus. */
+ killWorker();pending=null;
  S.fail=msg+" "+T("Press Run to try again.","اضغط «شغّل» للمحاولة مرة أخرى.");
  S.busy=false;clearTimeout(runTimer);setStatus();setBusy()}
 var pending=null;
 function onMsg(ev){
  var m=ev.data||{};
- if(m.t==="ready"){pyBaseIdx=0;S.ready=true;S.loading=false;clearTimeout(loadTimer);setStatus();if(pending)send()}
- else if(m.t==="fail"){engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))}
+ if(m.t==="ready"){S.ready=true;S.loading=false;clearTimeout(loadTimer);setStatus();if(pending)send();pyInit()}
+ else if(m.t==="pyready"){pyDone=true;if(!S.ready){S.ready=true;S.loading=false;clearTimeout(loadTimer);if(pending)send()}setStatus()}
+ else if(m.t==="pyfail"){
+   /* Background upgrade failed on this mirror: quietly try the next one.
+      If Skulpt also failed and no mirrors remain, surface the failure. */
+   if(pyBaseIdx<PY_BASES.length-1){pyBaseIdx++;pyInit()}
+   else{pyDone=true;if(!S.ready)engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى.")+(m.error?" ("+String(m.error).slice(0,120)+")":""))}
+ }
+ else if(m.t==="skfail"){
+   /* Same-origin engine failed (very unlikely): fall back to waiting for the CDN engine. */
+   clearTimeout(loadTimer);loadTimer=setTimeout(function(){if(!S.ready)engineFail(T("Loading the Python engine took too long. Check your internet connection and try again.","استغرق تحميل محرك بايثون وقتاً طويلاً. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))},90000);
+   pyInit();
+ }
+ else if(m.t==="fail"){if(!S.ready)engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))}
  else if(m.t==="started"){clearTimeout(runTimer);runTimer=setTimeout(function(){tooLong(m.id)},RUN_LIMIT_MS)}
  else if(m.t==="result"){if(!pending||m.id!==pending.id)return;clearTimeout(runTimer);var p=pending;pending=null;finish(p,m.data)}
 }
@@ -246,10 +263,10 @@ function setStatus(){
  var el=root&&root.querySelector("#plStatus");if(!el)return;
  var t;
  if(S.fail)t='<span class="bad">'+esc(S.fail)+'</span>';
- else if(S.busy&&!S.ready)t=T("Starting Python for the first time (about 10 MB). This can take a few seconds...","جارٍ تشغيل بايثون لأول مرة (حوالي 10 ميغابايت). قد يستغرق ثوانٍ...");
+ else if(S.busy&&!S.ready)t=T("Starting Python...","جارٍ تشغيل بايثون...");
  else if(S.busy)t=T("Running...","جارٍ التشغيل...");
  else if(S.ready)t='<span class="ok">●</span> '+T("Python is ready.","بايثون جاهزة.");
- else t=T("The first Run downloads the Python engine (about 10 MB) from a public CDN, once. Your code stays on your device.","أول تشغيل يحمّل محرك بايثون (حوالي 10 ميغابايت) من شبكة عامة مرة واحدة. كودك يبقى على جهازك.");
+ else t=T("Python runs in your browser. Your code stays on your device.","بايثون تعمل داخل متصفحك. كودك يبقى على جهازك.");
  el.innerHTML=t;
 }
 
@@ -294,7 +311,7 @@ function open(id){
  if(!root||!S.open){S.open=true;build()}
  if(id&&(id==="free"||chOf(id)))select(id);
  else if(S.cur==="free"&&!load().seen){var s=load();s.seen=1;save(s);var first=CH.filter(function(c){return !isDone(c.id)})[0];if(first&&doneCount()===0)select(first.id)}
- root.classList.add("on");document.documentElement.classList.add("pl-open");
+ root.classList.add("on");document.documentElement.classList.add("pl-open");ensureWorker();setStatus();
  var ta=root.querySelector(".pl-code");if(ta)setTimeout(function(){try{ta.focus({preventScroll:true})}catch(e){}},50);
  try{if(location.hash!=="#codelab")window.history.replaceState(null,"","#codelab")}catch(e){}
 }

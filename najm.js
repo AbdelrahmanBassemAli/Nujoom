@@ -237,6 +237,7 @@ function greet(){
  show("أهلًا بك في معمل المهام! أنا "+NAME_AR+"، دليلك هنا. أشرح لك الأقسام في دقيقة ثم تذاكر وأنت فاهم كل شيء. هيا؟",
   "Welcome to Mission Lab! I'm "+NAME_EN+". One-minute tour of how everything works, then you study knowing where things are. Ready?",
   [["هيا بنا 🚀",startTour],["لاحقًا / Later",function(){hideBubble();idleNudge()},true]]);
+ hideT=setTimeout(hideBubble,12000);
 }
 window.najmToast=function(ar,en){try{toast(ar,en)}catch(e){}};
 function menu(){
