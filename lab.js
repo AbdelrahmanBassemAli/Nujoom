@@ -480,16 +480,31 @@ function askRemote(msgs){
   return Promise.any(ENDPOINTS.map((ep,i)=>one(ep,i*4000))).catch(()=>null);
 }
 function norm(s){return String(s||"").toLowerCase().replace(/[\u0640\u064B-\u0652]/g,"").replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647").replace(/\s+/g," ").trim()}
+function kbHit(s,k){const n=norm(k);if(!n)return false;
+  /* Latin keys must match whole words: "sso" must not fire inside "lesson" */
+  if(/^[a-z0-9][a-z0-9 +#.-]*$/.test(n))return new RegExp("(^|[^a-z0-9])"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z0-9]|$)").test(s);
+  return s.includes(n)}
 function kbBest(s){let best=null,score=0;
-  for(const e of KB){let sc=0;for(const k of e.keys){if(k&&s.includes(norm(k)))sc+=(e.boost||1)*Math.min(norm(k).length,12)}if(sc>score){score=sc;best=e}}
+  for(const e of KB){let sc=0;for(const k of e.keys){if(k&&kbHit(s,k))sc+=(e.boost||1)*Math.min(norm(k).length,12)}if(sc>score){score=sc;best=e}}
   return best}
 function kbBestNew(s,ctxN){let best=null,score=0;
-  for(const e of KB){let sc=0;for(const k of e.keys){if(k&&!ctxN.includes(norm(k))&&s.includes(norm(k)))sc+=(e.boost||1)*Math.min(norm(k).length,12)}if(sc>score){score=sc;best=e}}
+  for(const e of KB){let sc=0;for(const k of e.keys){if(k&&!ctxN.includes(norm(k))&&kbHit(s,k))sc+=(e.boost||1)*Math.min(norm(k).length,12)}if(sc>score){score=sc;best=e}}
   return best}
 let KB_CTX="",KB_TOPIC=null;
 function topicLabel(e,ar){const ks=e.keys.filter(k=>/[\u0600-\u06FF]/.test(k)===ar);return ks[0]||e.keys[0]}
 function kbAnswer(q){
   const ar=isAr(q),s=norm(q);
+  /* "Explain this lesson simply: <title>" must answer about THAT lesson:
+     match on the title only, never on the wrapper words. */
+  const lm=String(q).match(/^(?:explain this lesson simply|اشرح لي هذا الدرس ببساطة)\s*[:：]\s*(.+)$/i);
+  if(lm){
+    const title=lm[1].trim(),hit=kbBest(norm(title));
+    if(hit){KB_CTX=q;KB_TOPIC=hit;return ar?hit.ar:hit.en}
+    let body="";
+    try{const p=window.__novaLesson;if(p)body=(p.innerText||"").replace(/\s+/g," ").trim().slice(0,420)}catch(e){}
+    return ar?("هذا الدرس عن «"+title+"». "+(body?("أهم ما فيه: "+body+" "):"")+"افتح الدرس وجرّب أزرار الأسئلة الجاهزة تحته، أو اسألني عن كلمة معينة فيه وسأشرحها ببساطة.")
+             :("This lesson is about \""+title+"\". "+(body?("The key part: "+body+" "):"")+"Open the lesson and try its preset question buttons, or ask me about a specific word in it and I will explain it simply.");
+  }
   const direct=kbBest(s);
   if(direct){KB_CTX=q;KB_TOPIC=direct;return ar?direct.ar:direct.en}
   if(KB_CTX){

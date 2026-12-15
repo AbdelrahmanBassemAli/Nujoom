@@ -301,7 +301,7 @@ const VIDEOS=[
  {id:"vid-nlt",area:"robotics",before:"elec",sub:"subVidNlt",land:1,
   src:{en:"media/nlt-msa-en.mp4",ar:"media/nlt-msa-ar.mp4"},
   poster:{en:"media/nlt-msa-en.jpg",ar:"media/nlt-msa-ar.jpg"},
-  title:{en:"Watch: build a night light",ar:"شاهد: ابني أباجورة بالحساس"},
+  title:{en:"Watch: build a night light",ar:"شاهد: ابنِ أباجورة بالحساس"},
   hint:{en:"Narrated project: an LDR night light, a voltage divider for sensing, a PWM pin for dimming, and three lines of code.",ar:"مشروع بالشرح الصوتي: أباجورة بالـLDR، مقسّم جهد للإحساس، وطرف PWM للتعتيم، وتلات سطور كود."}},
  {id:"vid-prn",area:"robotics",before:"python",sub:"subVidPrn",land:1,
   src:{en:"media/prn-msa-en.mp4",ar:"media/prn-msa-ar.mp4"},

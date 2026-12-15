@@ -8,6 +8,11 @@ if(typeof document==="undefined")return;
    To self-host (recommended for schools): copy the Pyodide v0.26.4 "full" files to  pyodide/v0.26.4/full/  and set PY_BASE to that relative path. */
 var PY_VER="v0.26.4";
 var PY_BASE="https://cdn.jsdelivr.net/pyodide/"+PY_VER+"/full/";
+/* Fallback mirrors: if one CDN is blocked/slow, try the next automatically. */
+var PY_BASES=[PY_BASE,
+ "https://fastly.jsdelivr.net/pyodide/"+PY_VER+"/full/",
+ "https://unpkg.com/pyodide@0.26.4/"];
+var pyBaseIdx=0;
 var RUN_LIMIT_MS=6000, LOAD_LIMIT_MS=90000;
 var KEY="nj-pylab";
 
@@ -127,14 +132,19 @@ function ensureWorker(){
  W.onerror=function(){engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))};
  S.loading=true;S.fail="";
  clearTimeout(loadTimer);loadTimer=setTimeout(function(){if(!S.ready)engineFail(T("Loading the Python engine took too long. Check your internet connection and try again.","استغرق تحميل محرك بايثون وقتاً طويلاً. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))},LOAD_LIMIT_MS);
- W.postMessage({t:"init",base:new URL(PY_BASE,document.baseURI).href});
+ W.postMessage({t:"init",base:new URL(PY_BASES[pyBaseIdx%PY_BASES.length],document.baseURI).href});
  return W;
 }
-function engineFail(msg){killWorker();S.fail=msg;S.busy=false;clearTimeout(runTimer);setStatus();setBusy()}
+function engineFail(msg){
+ /* Try the next mirror before giving up; keep the pending run queued. */
+ if(pyBaseIdx<PY_BASES.length-1){pyBaseIdx++;killWorker();ensureWorker();setStatus();return}
+ pyBaseIdx=0;killWorker();pending=null;
+ S.fail=msg+" "+T("Press Run to try again.","اضغط «شغّل» للمحاولة مرة أخرى.");
+ S.busy=false;clearTimeout(runTimer);setStatus();setBusy()}
 var pending=null;
 function onMsg(ev){
  var m=ev.data||{};
- if(m.t==="ready"){S.ready=true;S.loading=false;clearTimeout(loadTimer);setStatus();if(pending)send()}
+ if(m.t==="ready"){pyBaseIdx=0;S.ready=true;S.loading=false;clearTimeout(loadTimer);setStatus();if(pending)send()}
  else if(m.t==="fail"){engineFail(T("Could not load the Python engine. Check your internet connection and try again.","تعذّر تحميل محرك بايثون. تأكد من اتصالك بالإنترنت وحاول مرة أخرى."))}
  else if(m.t==="started"){clearTimeout(runTimer);runTimer=setTimeout(function(){tooLong(m.id)},RUN_LIMIT_MS)}
  else if(m.t==="result"){if(!pending||m.id!==pending.id)return;clearTimeout(runTimer);var p=pending;pending=null;finish(p,m.data)}

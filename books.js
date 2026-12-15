@@ -139,4 +139,5 @@ function render(){
 window.LESSON_BOOKS=LESSON_BOOKS;window.BOOKS_BY_ID=BOOKS_BY_ID;
 try{(window.EXT_RENDER=window.EXT_RENDER||[]).push(render)}catch(e){}
 window.addEventListener("load",()=>setTimeout(render,0));
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
 })();

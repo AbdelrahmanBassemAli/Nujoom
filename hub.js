@@ -36,7 +36,7 @@ Object.assign(STR.ar,{
  homeSub:"لوحات حقيقية ومحاكيات حية ودروس بايثون ونوفا، معلّم ذكي يردّ بالعربية والإنجليزية.",
  searchPh:"ابحث في الدروس والأجزاء والمواضيع…",noRes:"لا توجد نتيجة. جرّب كلمة أخرى أو اسأل نوفا.",
  startArea:"افتح",learnedOf:"تم تعلّمه",bestQuiz:"أفضل اختبار",
- areaDescRobotics:"اضغط على صورة أردوينو أونو وراسبيري باي 4 الحقيقية، وتعلّم الإلكترونيات، وابني مشاريع، وبرمج ببايثون.",
+ areaDescRobotics:"اضغط على صورة أردوينو أونو وراسبيري باي 4 الحقيقية، وتعلّم الإلكترونيات، وابنِ مشاريع، وبرمج ببايثون.",
  areaDescSpace:"محاكيات للمدارات والـGNSS، وصور أقمار حقيقية، وأفكار الملاحة والإطلاق والاتصالات.",
  areaDescAi:"تعلّم الآلة من الصفر: عروض حية للانحدار وk-NN، ودروس بايثون يمكنك تشغيلها.",
  qaNova:"اسأل نوفا",qaListen:"وضع الاستماع",qaQuiz:"اختبار سريع",qaCode:"معمل الكود",qaCap:"مشروع المهمة",qaProg:"تقدمي",
@@ -50,7 +50,7 @@ Object.assign(STR.ar,{
  subSim:"محاكي المدارات",subTypes:"أنواع المدارات",subGnss:"عرض GNSS",subGallery:"الصور",subConcepts:"المفاهيم",
  subRegress:"الانحدار",subKnn:"k-NN",subLessons:"الدروس",subGame:"اللعبة",
  elecTitle:"أساسيات الإلكترونيات",elecHint:"ابدأ بقواعد الأمان، ثم النظرية المختصرة خلف كل دائرة، من قانون أوم إلى الأزرار.",
- projTitle:"ابني مشاريع",projHint:"ستة مشاريع، من مصباح مكتبي إلى مجسّ على طريقة CanSat. في كل مشروع القطع والفكرة وشيفرة البداية.",
+ projTitle:"ابنِ مشاريع",projHint:"ستة مشاريع، من مصباح مكتبي إلى مجسّ على طريقة CanSat. في كل مشروع القطع والفكرة وشيفرة البداية.",
  galTitle:"أقمار ومهمات حقيقية",galHint:"صور حقيقية لمركبات فضائية ومحطات أرضية. اضغط على الصورة لتكبيرها.",
  quizTitle:"اختبر نفسك",quizHint:"أسئلة سريعة بحسب مستواك. تُحفظ أفضل نتيجة على جهازك.",
  quizCorrect:"صح!",quizWrong:"ليس بالضبط. الإجابة الصحيحة مظلّلة.",quizNext:"التالي",quizFinish:"شاهد النتيجة",quizAgain:"حاول مرة أخرى",quizScore:"نتيجتك",shareScore:"شارك نتيجتك",
@@ -218,7 +218,7 @@ function renderHome(){
     <h2>${t("homeTitle")}</h2><p>${t("homeSub")}</p>
     <div class="search"><input id="hubSearch" type="search" autocomplete="off" placeholder="${t("searchPh")}" aria-label="${t("searchPh")}"><div class="search-res" id="searchRes" hidden></div></div>
     <div class="quick"><button type="button" data-qa="nova">${ic("nova")} ${t("qaNova")}</button><button type="button" data-qa="listen">${ic("mic")} ${t("qaListen")}</button><button type="button" data-qa="quiz">${ic("quiz")} ${t("qaQuiz")}</button><button type="button" data-qa="code"><span class="ic" aria-hidden="true" style="font:700 14px ui-monospace,monospace">{ }</span> ${t("qaCode")}</button><button type="button" data-qa="cap"><span class="ic" aria-hidden="true">🚀</span> ${t("qaCap")}</button><button type="button" data-qa="prog"><span class="ic" aria-hidden="true">📈</span> ${t("qaProg")}</button></div>
-    <div class="hero-stats"><div><b data-cv="${nVids()}">${nVids()}</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">${nReels}</b><span>${t("hsReels")}</span></div><div><b data-cv="5">5</b><span>${t("hsTracks")}</span></div></div>
+    <div class="hero-stats"><div><b data-cv="${nVids()}">${nVids()}</b><span>${t("hsVids")}</span></div><div><b data-cv="${nReels}">${nReels}</b><span>${t("hsReels")}</span></div><div><b data-cv="${kidH?4:7}">${kidH?4:7}</b><span>${t("hsTracks")}</span></div></div>
   </section>
   <div class="area-cards">${cards}</div>
   <div class="home-row">
@@ -255,17 +255,19 @@ function openLesson(id){
 function gotoNova(){const x=$("#teacher");x.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#chatInput").focus({preventScroll:true}),500)}
 
 /* ---------- search ---------- */
+const SEARCH_ALIAS=[["arduino","اردوينو"],["python","بايثون"],["robot","روبوت"],["raspberry","راسبيري"],["sensor","حساس"],["motor","محرك"],["satellite","قمر صناعي"],["orbit","مدار"],["space","فضاء"],["ai","ذكاء اصطناعي"],["code","برمجة"],["led","ليد"],["battery","بطارية"],["camera","كاميرا"],["wheel","عجلة"],["moon","قمر"],["mars","مريخ"],["earth","ارض"],["sun","شمس"],["star","نجم"]];
 function runSearch(q){
   const box=$("#searchRes");q=nrm(q.trim());
+  const qs=[q];for(const[a,b]of SEARCH_ALIAS){if(q===a||q.includes(a))qs.push(nrm(b));if(q===nrm(b)||q.includes(nrm(b)))qs.push(a)}
   if(q.length<2){box.hidden=true;box.innerHTML="";return}
   const hits=[];
   $$(".lesson").forEach(l=>{
     const title=$(".l-title",l).textContent,txt=nrm(title+" "+$(".l-tag",l).textContent+" "+$(".l-body p",l).textContent);
-    if(txt.includes(q)){const a=l.closest(".area").id.replace("area-","");hits.push({kind:"lesson",id:l.id,area:a,title,score:nrm(title).includes(q)?2:1})}
+    if(qs.some(x=>txt.includes(x))){const a=l.closest(".area").id.replace("area-","");hits.push({kind:"lesson",id:l.id,area:a,title,score:qs.some(x=>nrm(title).includes(x))?2:1})}
   });
   ["uno","rpi"].forEach(b=>BOARDS[b].parts.forEach((p,i)=>{
-    const L=p[LANG],txt=nrm(L.name+" "+L.what+" "+L.does);
-    if(txt.includes(q))hits.push({kind:"part",board:b,id:p.id,area:"robotics",title:L.name.split("—")[0].trim()+" ("+(b==="uno"?"Uno":"Pi 4")+")",score:nrm(L.name).includes(q)?2:1});
+    const L=p[LANG],O=p[LANG==="ar"?"en":"ar"],txt=nrm(L.name+" "+L.what+" "+L.does+" "+O.name+" "+O.what+" "+O.does);
+    if(qs.some(x=>txt.includes(x)))hits.push({kind:"part",board:b,id:p.id,area:"robotics",title:L.name.split("—")[0].trim()+" ("+(b==="uno"?"Uno":"Pi 4")+")",score:qs.some(x=>nrm(L.name).includes(x))?2:1});
   }));
   hits.sort((a,b)=>b.score-a.score);
   const top=hits.slice(0,8);

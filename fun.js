@@ -205,7 +205,7 @@ document.addEventListener("click",e=>{
  /* lesson opened (curiosity XP, once each) */
  const lb=t.closest(".lesson>button");
  if(lb){const l=lb.parentElement;setTimeout(()=>{
-  if(l.classList.contains("open")&&l.id&&!S.opened[l.id]){S.opened[l.id]=1;save();add(2,"open",lb)}
+  if(l.classList.contains("open")&&l.id&&!S.opened[l.id]){S.opened[l.id]=1;save()/* no XP for merely opening */}
  },40);return}
  /* quiz answer */
  const o=t.closest(".q-opts button");
@@ -245,7 +245,7 @@ document.addEventListener("click",e=>{
  }
  /* language switch */
  if(t.closest("#langEn,#langAr")){
-  setTimeout(()=>{S.langs[isAr()?"ar":"en"]=1;save();if(S.langs.en&&S.langs.ar)unlock("poly")},80);
+  setTimeout(()=>{S.langs[isAr()?"ar":"en"]=1;save()/* switching language earns no badge/XP */},80);
  }
  /* logo taps: 7 quick taps launch a rocket */
  if(t.closest("#brand")){
@@ -264,13 +264,13 @@ function comboPill(n){
 document.addEventListener("submit",e=>{
  if(!e.target||e.target.id!=="chatForm")return;
  const inp=$("#chatInput");if(!inp||!inp.value.trim())return;
- dayRoll();unlock("curious");
- if(S.nova.n<5){S.nova.n++;save();add(4,"nova",$("#chatSend"))}
+ dayRoll();/* chatting with NOVA earns no XP */
+ if(S.nova.n<5){S.nova.n++;save()}
 },true);
 /* areas explored */
 addEventListener("areachange",()=>{
  const a=typeof curArea!=="undefined"?curArea:"";
- if(a&&a!=="home"){S.areas[a]=1;save();if(["robotics","space","ai","cubesat","rover","rsense","astro","speng","uae"].every(x=>S.areas[x])){unlock("explore")}}
+ if(a&&a!=="home"){S.areas[a]=1;save();/* visiting areas earns no badge/XP */}
  setTimeout(mountHome,0);
 });
 /* reels poll + level queue */

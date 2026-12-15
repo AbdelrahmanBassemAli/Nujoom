@@ -98,3 +98,20 @@ body:has(.najm-bubble.on) .g-top{visibility:hidden;pointer-events:none}   /* arr
 .vid-write .vw-st{color:#7ee0a5;font-size:.85rem}
 .vid-write .vw-model{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(86,228,255,.08)}
 .vid-write .vw-model p{margin:4px 0 8px}.vid-write .vw-model ul{margin:4px 0 0;padding-inline-start:20px}
+
+/* ---- Stage 1 audit fixes ---- */
+/* Search results above floating buttons; hide mascot while searching */
+.search-res{z-index:200!important;max-height:60vh;overflow:auto}
+body:has(.search-res:not([hidden])) .najm-wrap{visibility:hidden;pointer-events:none}
+/* Quiz letters must not overlap Arabic option text */
+.q-opts button{padding-inline-start:52px!important}
+.q-opts button::before{inset-inline-start:13px!important}
+/* Objectives box: solid readable background, no white glow wash */
+.course-obj{background:#0b1530e6!important;color:#e9edff!important;box-shadow:none!important}
+.course-obj h3,.course-obj li{color:#e9edff!important;text-shadow:none!important}
+.hero .orb{opacity:.35}
+/* Invisible level modal must never block clicks */
+.fun-modal:not(.in){pointer-events:none!important}
+/* Mascot bubble smaller so it covers less video */
+.najm-bubble{max-width:min(280px,78vw)!important}
+@media(max-width:759px){.najm-bubble{max-width:72vw!important}}

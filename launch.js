@@ -5,9 +5,9 @@ const TXT={
  en:{pill:"A <b>Nujoom Space Engineers</b> product",arts:"written articles",lessons:"narrated video lessons",langs:"English + Arabic",
   mas:"<b>Najm</b> (نجم, \"star\") is the lab's official mascot. Mission Lab, with written articles and narrated videos, is the first product of <b>Nujoom Space Engineers</b>, a UAE space and robotics education startup. Nujoom (نجوم) means \"stars\".",
   foot:"Mission Lab is the first product of <b>Nujoom Space Engineers</b>"},
- ar:{pill:"منتج من <b>نجوم لمهندسي الفضاء</b>",arts:"مقال مكتوب",lessons:"درس فيديو بالشرح",langs:"عربي + إنجليزي",
-  mas:"<b>نجم</b> هي التميمة الرسمية للمعمل. معمل المهام أول منتج من <b>نجوم لمهندسي الفضاء</b>، شركة ناشئة إماراتية لتعليم الفضاء والروبوتكس (<b>نجوم</b> تعني النجوم).",
-  foot:"معمل المهام أول منتج من <b>نجوم لمهندسي الفضاء</b>"}
+ ar:{pill:"منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>",arts:"مقال مكتوب",lessons:"درس فيديو بالشرح",langs:"عربي + إنجليزي",
+  mas:"<b>نجم</b>&nbsp;هي التميمة الرسمية للمعمل. معمل المهام أول منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>، شركة ناشئة إماراتية لتعليم الفضاء والروبوتكس (<b>نجوم</b> تعني النجوم).",
+  foot:"معمل المهام أول منتج من&nbsp;<b>نجوم لمهندسي الفضاء</b>"}
 };
 const FACTS={
  en:["The Sun is a star. About 1.3 million Earths could fit inside it.","Sunlight takes about 8 minutes to reach Earth.","On Venus, one day is longer than one year.","Stars are born inside giant clouds of gas and dust called nebulae.","A teaspoon of a neutron star would weigh billions of tons.","The space station circles Earth every 90 minutes, so the crew sees about 16 sunrises a day.","The UAE's Hope probe reached Mars in February 2021.","There is no sound in space, because there is no air to carry it.","Jupiter's Great Red Spot is a storm bigger than Earth.","A satellite does not float. It keeps falling around Earth while moving sideways very fast.","Footprints on the Moon can last for a very long time, because there is no wind there.","Some of the stars you see at night are much bigger than our Sun."],
