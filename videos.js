@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "62";
+const VIDEO_V = "63";
 /* Videos and posters are served from the separate nujoom-media Pages site (keeps this repo small). The old local media/ folder was removed from this repo; to self-host again, copy the files back and set MEDIA_BASE="". */
 const MEDIA_BASE = "https://abdelrahmanbassemali.github.io/nujoom-media/";
 const mu = s => MEDIA_BASE + s.replace(/^media\//,"");
@@ -20,7 +20,7 @@ function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){retu
    cannot take binary uploads that way. Same fetch+decode-to-Blob pattern as
    reels.js (rlDecodeB64); on any error the player falls back to the
    nujoom-media copy. Kids mode only: adults keep their own videos. */
-const KID_B64={ar:{"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08","vid-knn":"ka04","vid-ocv":"ka07","vid-geo":"sk03","vid-rel":"sk14","vid-kal":"kal","vid-reg":"ka03","vid-ovr":"ka05","vid-hoh":"sk11","vid-heo":"sk05","vid-orb":"sk07","vid-kep":"sk08","vid-gns":"sk13","vid-meo":"sk02","vid-dop":"sk12","vid-v05":"kv05","vid-c07":"kc07","vid-mlw":"ka01","vid-v10":"kv10","vid-net":"ka06","vid-sat":"sk09","vid-sso":"sk04","vid-ano":"ka08","orbvideo":"sk06","vid-leo":"sk01","vid-c05":"kc05","vid-c03":"kc03","vid-v06":"kv06","vid-deb":"sk16","vid-adc":"sk10","vid-c02":"kc02","vid-nav":"sk15","vid-v04":"kv04","vid-npy":"ka02","vid-v02":"kv02","vid-c09":"kc09","vid-v08":"kv08","vid-btn":"btn","vid-c04":"kc04","vid-var":"var","vid-c06":"kc06"},
+const KID_B64={ar:{}, /* Arabic remakes disabled 2026-12-16: Abdo rejected Piper kareem voice; old originals serve from nujoom-media. Files kept in kids-mp4 for future voice redo. */
  en:{"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08","vid-knn":"ka04","vid-ocv":"ka07","vid-geo":"sk03","vid-rel":"sk14","vid-kal":"kal","vid-reg":"ka03","vid-ovr":"ka05","vid-hoh":"sk11","vid-heo":"sk05","vid-orb":"sk07","vid-kep":"sk08","vid-gns":"sk13","vid-meo":"sk02","vid-dop":"sk12","vid-v05":"kv05","vid-c07":"kc07","vid-mlw":"ka01","vid-v10":"kv10","vid-net":"ka06","vid-sat":"sk09","vid-sso":"sk04","vid-ano":"ka08","orbvideo":"sk06","vid-leo":"sk01","vid-c05":"kc05","vid-c03":"kc03","vid-v06":"kv06","vid-deb":"sk16","vid-adc":"sk10","vid-c02":"kc02","vid-nav":"sk15","vid-v04":"kv04","vid-npy":"ka02","vid-v02":"kv02","vid-c09":"kc09"}};
 function kidDecodeB64(text,type){
  const t=String(text).replace(/\s+/g,"");
