@@ -2,7 +2,7 @@
 /* Mission Lab — interactive bilingual tutor (Arduino · Raspberry Pi · Python) */
 
 const STR={
-en:{back:"← Back to portfolio",title:"Mission Lab",subtitle:"Tap the boards, learn Python, ask your AI teacher — English & العربية",
+en:{contactLead:"For schools, teachers, partnerships or feedback:",back:"← Back to portfolio",title:"Mission Lab",subtitle:"Tap the boards, learn Python, ask your AI teacher — English & العربية",
 tabBoards:"Boards",tabPython:"Python",tabTeacher:"AI Teacher",
 boardsTitle:"Tap a part to learn it",boardsHint:"Every numbered part of the board opens a short explanation: what it is, what it does, and one thing to remember.",
 pickPart:"Pick a numbered part on the board, or use the chips below.",
@@ -13,7 +13,7 @@ placeholder:"Type your question…",send:"Ask",online:"Live AI teacher online",o
 thinking:"NOVA is thinking…",who:"NOVA",
 greet:"Hi! I'm NOVA, your AI teacher. I can see the lesson you are on, so ask me about it, or tap a question below.",
 photoBy:"Photo",diagramNote:"Simplified diagram of the board.",viewPhoto:"Photo",viewDiagram:"Diagram",foot:"Mission Lab · learn robotics, space and AI in English & Arabic",back2:"Photo credits"},
-ar:{back:"→ رجوع للموقع",title:"معمل المهام",subtitle:"اضغط على اللوحات، وتعلّم بايثون، واسأل معلّمك الذكي — بالعربية و English",
+ar:{contactLead:"للمدارس والمدرّسين والشراكات والملاحظات:",back:"→ رجوع للموقع",title:"معمل المهام",subtitle:"اضغط على اللوحات، وتعلّم بايثون، واسأل معلّمك الذكي — بالعربية و English",
 tabBoards:"اللوحات",tabPython:"بايثون",tabTeacher:"المعلّم الذكي",
 boardsTitle:"اضغط على أي جزء لتتعرف عليه",boardsHint:"كل جزء مرقّم في اللوحة يفتح شرحًا قصيرًا: ما هو، وماذا يفعل، ومعلومة تتذكرها.",
 pickPart:"اختر جزءًا مرقّمًا على اللوحة، أو من الأزر تحت.",
@@ -367,7 +367,7 @@ RULES
 - Explain like a kind teacher to a beginner: simple words, tiny steps, a small real-life analogy when it helps.
 - Answer in the SAME language the student writes in (English, Arabic or Egyptian Arabic).
 - Keep answers short: 3-6 sentences or up to 5 short numbered steps. Plain text, no markdown symbols, no emojis.
-- If a tiny code example helps, include it on its own lines.
+- If a tiny code example helps, include it on its own lines.\n- Never use the student's name, and never invent one: address them as "you".\n- Name the language of any code you show. Arduino code is C++ (setup/loop, pinMode, digitalWrite, semicolons). Raspberry Pi and general code is Python. Never label C++ as Python, or Python as C++.
 - This is one continuing conversation: the earlier messages above are previous turns with the same student. Read short follow-ups (like "and its pins?", "why?", "tell me more", "وإيه تاني؟", "ليه؟") as referring to the current topic from the history and answer them directly. Never say you do not know what the student means when the history makes the topic clear.
 - If the student writes in Egyptian Arabic, answer in friendly Egyptian Arabic.
 - If a question is ambiguous, answer the most likely meaning first, then offer the other reading in one short sentence.

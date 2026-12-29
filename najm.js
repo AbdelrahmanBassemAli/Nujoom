@@ -200,7 +200,7 @@ function dizzy(){
  bud.classList.add("nj-spin");setTimeout(function(){bud.classList.remove("nj-spin")},1300);
  toast(pick([["أشعر بالدوار! رفقًا بي 😵","Easy! I'm dizzy."],["يكفي، أنا لست دولاب ملاهي 🎡","Okay okay, I'm not a theme park ride."]]));
 }
-function hideBubble(){clearTimeout(hideT);bub.classList.remove("on")}
+function hideBubble(){clearTimeout(hideT);if(!bub)return;bub.classList.remove("on")}
 /* never leave a stale-language bubble on screen after switching language */
 new MutationObserver(function(){hideBubble()}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
 var BTN_EN={"هيا بنا 🚀":"Let's go 🚀","جولة سريعة 🚀":"Quick tour 🚀","نكتة 😄":"Joke 😄","من أنت؟":"Who are you?","اختفي 👋":"Hide 👋","نكتة أخرى 😄":"Another joke 😄","يكفي 👍":"Enough 👍","جولة 🚀":"Tour 🚀","تمام 👍":"OK 👍","تمّ ✨":"Done ✨","إنهاء الجولة":"Stop tour","تمام 👌":"OK 👌","← عُد":"Back","هيا نذاكر 💪":"Let's study 💪"};

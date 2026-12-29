@@ -126,3 +126,17 @@ body:has(.search-res:not([hidden])) .g-top{visibility:hidden!important;pointer-e
 /* Mascot bubble smaller so it covers less video */
 .najm-bubble{max-width:min(280px,78vw)!important}
 @media(max-width:759px){.najm-bubble{max-width:72vw!important}}
+
+/* ---- Nujoom review fixes (30 Dec 2026) ---- */
+/* code lines inside NOVA answers: give each line its own direction, so Python/Arduino
+   lines read left-to-right inside an Arabic answer instead of turning into a bidi jumble */
+.msg{unicode-bidi:plaintext}
+/* the sticky section/video chip bar must never tuck under a notched status bar,
+   and needs a hairline so scrolling content does not look cut in half */
+.subnav{top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 #ffffff14,0 10px 22px -14px #000}
+/* footer contact line */
+.foot-contact{flex:1 0 100%;width:100%;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;margin:10px 0 2px}
+.foot-contact a{color:var(--cyan,#56e4ff);text-decoration:none;border-bottom:1px solid #56e4ff55;padding-bottom:1px;font-weight:700}
+.foot-contact a:hover{border-bottom-color:var(--cyan,#56e4ff)}
+html[dir=rtl] .foot-contact{direction:rtl}
+@media(max-width:520px){.foot-contact{font-size:14px;line-height:1.6;padding:0 14px}}

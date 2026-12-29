@@ -1040,7 +1040,7 @@ ar:{loading:"جارٍ تحميل النص المكتوب…",error:"تعذّر �
 function mountTranscript(sec,v){
  const wrap=sec.querySelector(".vid-wrap");if(!wrap)return;
  const btn=document.createElement("button");btn.type="button";btn.className="vid-tr-btn";
- btn.textContent="النص المكتوب / Transcript";btn.setAttribute("aria-expanded","false");
+ btn.textContent=L()==="ar"?"النص المكتوب":"Transcript";btn.setAttribute("aria-expanded","false");
  const box=document.createElement("div");box.className="vid-transcript";box.hidden=true;
  box.id="tr-"+v.id;btn.setAttribute("aria-controls",box.id);
  wrap.insertAdjacentElement("afterend",box);wrap.insertAdjacentElement("afterend",btn);
