@@ -1075,8 +1075,7 @@ function mount(v){
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
  const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
- sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
-  ${kidNote?`<p class="vid-kidnote">${KIDNOTE[l]}</p>`:""}
+ sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}${kidNote?`<span class="vid-kidnote">${KIDNOTE[l]}</span>`:""}</p>
   <div class="vid-wrap"><video controls playsinline preload="none"${isKid()&&KID_B64[l]&&KID_B64[l][v.id]?` data-b64="${KID_B64[l][v.id]}:${l}"`:""} data-poster="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  if(v.recap){const [p1,p2,q,a]=v.recap[l];const T=TX[l];sec.insertAdjacentHTML("beforeend",`<div class="vid-text"><h3>${T.lt}</h3><p>${p1}</p><p>${p2}</p><div class="vid-chk"><h3>${T.ck}</h3><p class="vc-q">${q}</p><details><summary>${T.show}</summary><p class="vc-a">${a}</p></details></div></div>`)}
