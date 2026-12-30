@@ -3,7 +3,7 @@
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "63";
+const VIDEO_V = "64";
 /* Videos and posters are served from the separate nujoom-media Pages site (keeps this repo small). The old local media/ folder was removed from this repo; to self-host again, copy the files back and set MEDIA_BASE="". */
 const MEDIA_BASE = "https://abdelrahmanbassemali.github.io/nujoom-media/";
 const mu = s => MEDIA_BASE + s.replace(/^media\//,"");
