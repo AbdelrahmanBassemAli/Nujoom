@@ -22,6 +22,7 @@ function isKid(){try{return localStorage.getItem("nj-aud")==="kid"}catch(e){retu
    nujoom-media copy. Kids mode only: adults keep their own videos. */
 const KID_B64={ar:{}, /* Arabic remakes disabled 2026-12-16: Abdo rejected Piper kareem voice; old originals serve from nujoom-media. Files kept in kids-mp4 for future voice redo. */
  en:{"vid-k01":"k01","vid-k02":"k02","vid-k03":"k03","vid-k04":"k04","vid-k05":"k05","vid-k06":"k06","vid-k07":"k07","vid-k08":"k08","vid-knn":"ka04","vid-ocv":"ka07","vid-geo":"sk03","vid-rel":"sk14","vid-kal":"kal","vid-reg":"ka03","vid-ovr":"ka05","vid-hoh":"sk11","vid-heo":"sk05","vid-orb":"sk07","vid-kep":"sk08","vid-gns":"sk13","vid-meo":"sk02","vid-dop":"sk12","vid-v05":"kv05","vid-c07":"kc07","vid-mlw":"ka01","vid-v10":"kv10","vid-net":"ka06","vid-sat":"sk09","vid-sso":"sk04","vid-ano":"ka08","orbvideo":"sk06","vid-leo":"sk01","vid-c05":"kc05","vid-c03":"kc03","vid-v06":"kv06","vid-deb":"sk16","vid-adc":"sk10","vid-c02":"kc02","vid-nav":"sk15","vid-v04":"kv04","vid-npy":"ka02","vid-v02":"kv02","vid-c09":"kc09"}};
+const KIDNOTE={en:"The kids version of this video isn't ready yet. This is the full lesson video.",ar:"نسخة الأطفال من هذا الفيديو لم تجهَّز بعد. هذا فيديو الدرس الكامل."};
 function kidDecodeB64(text,type){
  const t=String(text).replace(/\s+/g,"");
  if(!t||t.length%4)throw new Error("bad base64 length");
@@ -1070,11 +1071,12 @@ function mount(v){
   const ref=document.getElementById(v.before);
   if(ref&&ref.parentNode)ref.parentNode.insertBefore(sec,ref);else area.firstElementChild&&area.firstElementChild.prepend(sec);
  }
- const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const key=l+(isKid()&&v.area==="robotics"?"k":kd?"k":"");if(sec.dataset.l===key)return;sec.dataset.l=key;
+ const l=L();const kd=isKid()&&KIDV[v.id]?KIDV[v.id]:"";const kidNote=isKid()&&!kd&&!/-kid-/.test(v.src.en);const key=l+(isKid()?(v.area==="robotics"||kd?"k":"K"):"");if(sec.dataset.l===key)return;sec.dataset.l=key;
  sec.classList.toggle("land",!!v.land||(l==="ar"&&!!v.landAr));
  const q="?v="+VIDEO_V;
  const sq=seqInfo(v);const seq=l==="ar"?`الدرس ${sq.n} من ${sq.N}`+(sq.next?` · التالي: ${clean(sq.next.title.ar)}`:" · الدرس الأخير"):`Lesson ${sq.n} of ${sq.N}`+(sq.next?` · Next: ${clean(sq.next.title.en)}`:" · Last one");
  sec.innerHTML=`<h2>${v.title[l]}</h2><p class="vid-seq">${seq}</p><p class="hint">${v.hint[l]}</p>
+  ${kidNote?`<p class="vid-kidnote">${KIDNOTE[l]}</p>`:""}
   <div class="vid-wrap"><video controls playsinline preload="none"${isKid()&&KID_B64[l]&&KID_B64[l][v.id]?` data-b64="${KID_B64[l][v.id]}:${l}"`:""} data-poster="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".jpg":v.poster[l])}${q}" data-src="${mediaUrl(v,kd?"media/"+kd+"-kid-"+l+".mp4":v.src[l])}${q}"></video></div>
   ${v.credit?`<p class="vid-credit">${v.credit[l]}</p>`:""}`;
  if(v.recap){const [p1,p2,q,a]=v.recap[l];const T=TX[l];sec.insertAdjacentHTML("beforeend",`<div class="vid-text"><h3>${T.lt}</h3><p>${p1}</p><p>${p2}</p><div class="vid-chk"><h3>${T.ck}</h3><p class="vc-q">${q}</p><details><summary>${T.show}</summary><p class="vc-a">${a}</p></details></div></div>`)}
