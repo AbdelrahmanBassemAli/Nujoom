@@ -140,3 +140,11 @@ body:has(.search-res:not([hidden])) .g-top{visibility:hidden!important;pointer-e
 .foot-contact a:hover{border-bottom-color:var(--cyan,#56e4ff)}
 html[dir=rtl] .foot-contact{direction:rtl}
 @media(max-width:520px){.foot-contact{font-size:14px;line-height:1.6;padding:0 14px}}
+
+/* 2026-12-29: every narrated video has its captions burned into the bottom of
+   the frame, right where the player's own control bar draws. Give the element a
+   strip below the picture so the controls sit on it and the caption stays
+   readable while paused or hovered. */
+.vid-wrap video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;
+  padding-bottom:44px;box-sizing:content-box;background:#070b22;border-radius:12px}
+@media (max-width:600px){.vid-wrap video{padding-bottom:34px}}
