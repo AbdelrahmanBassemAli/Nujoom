@@ -56,6 +56,19 @@ for p in sorted(glob.glob(os.path.join(ROOT, "scripts", "*", "*.txt"))):
     aud = "kid" if kind.startswith("kids") else "adult"
     with open(p, encoding="utf8") as f:
         scripts.setdefault((stem, aud), {})[lang] = f.read().strip()
+# Recovered transcripts: scripts/asr-recovered.json holds narration text for
+# lessons that never had a .txt script, transcribed from the rendered audio
+# (so it matches what the video says). A .txt of the same stem and audience
+# wins over the JSON entry.
+asr_path = os.path.join(ROOT, "scripts", "asr-recovered.json")
+if os.path.exists(asr_path):
+    with open(asr_path, encoding="utf8") as f:
+        for key, pair in json.load(f).items():
+            if key.startswith("_"):
+                continue
+            stem, aud = key.split("|")
+            scripts.setdefault((stem, aud), {})["en"] = pair["en"]
+            scripts.setdefault((stem, aud), {})["ar"] = pair["ar"]
 for k, v in scripts.items():
     if set(v) != {"en", "ar"}:
         sys.exit("script pair incomplete: %s %s" % (k, sorted(v)))
@@ -70,7 +83,7 @@ for m in re.finditer(
 ):
     vid, area, src_en, t_en, t_ar = m.groups()
     stem = re.sub(r"-(msa|kid)-(en|ar)\.mp4$", "", os.path.basename(src_en))
-    videos.append({"id": vid, "area": area, "stem": stem,
+    videos.append({"id": vid, "area": area, "stem": stem, "src_en": src_en,
                    "title": {"en": dec(t_en), "ar": dec(t_ar)}})
 kidv = dict(re.findall(r'"(vid-[^"]+|orbvideo)":"([^"]+)"',
                        re.search(r"const KIDV=(\{[^}]+\})", vsrc).group(1)))
@@ -142,7 +155,12 @@ stats = {"script": 0, "derived": 0, "kid": 0, "derived_no_body": []}
 for v in videos:
     entry = {"area": v["area"], "les": les.get(v["id"]),
              "title": v["title"]}
+    kid_stem = kidv.get(v["id"], v["stem"])
+    kid = scripts.get((kid_stem, "kid"))
     adult = scripts.get((v["stem"], "adult"))
+    if not adult and kid and "-kid-" in v["src_en"]:
+        # a kids-only video narrates the kids script, so that is its transcript
+        adult, kid = kid, None
     if adult:
         entry.update(en=adult["en"], ar=adult["ar"], src="script")
         stats["script"] += 1
@@ -154,8 +172,6 @@ for v in videos:
         stats["derived"] += 1
         if v["id"] != "vid-robotintro" and les.get(v["id"]) not in lessons:
             stats["derived_no_body"].append(v["id"])
-    kid_stem = kidv.get(v["id"], v["stem"])
-    kid = scripts.get((kid_stem, "kid"))
     if kid:
         entry["kid"] = {"en": kid["en"], "ar": kid["ar"]}
         stats["kid"] += 1
