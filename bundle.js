@@ -9631,7 +9631,7 @@ function loadTranscripts(){
  if(window.NJTRANSCRIPTS)return Promise.resolve(window.NJTRANSCRIPTS);
  if(trPromise)return trPromise;
  trPromise=new Promise((resolve,reject)=>{
-  const s=document.createElement("script");s.src="transcripts.js?v=1";s.async=true;
+  const s=document.createElement("script");s.src="transcripts.js?v=2";s.async=true;
   s.onload=()=>window.NJTRANSCRIPTS?resolve(window.NJTRANSCRIPTS):reject(new Error("transcripts empty"));
   s.onerror=()=>{trPromise=null;s.remove();reject(new Error("transcripts load failed"))};
   document.head.appendChild(s)});
