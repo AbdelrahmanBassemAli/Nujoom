@@ -91,6 +91,98 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <link rel="stylesheet" href="gnav.css?v=1">
 <link rel="stylesheet" href="advtracks.css?v=1">
 <link rel="stylesheet" href="fixes.css?v=10">
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https://abdelrahmanbassemali.github.io/; font-src 'self' data:; connect-src 'self' https://abdelrahmanbassemali.github.io https://celestrak.org https://ch.at https://text.pollinations.ai; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nujoom Mission Lab: Robotics, Space &amp; AI in Python</title>
+<meta name="description" content="Mission Lab: 210 bilingual lessons and 138 narrated video lessons in English and Arabic on robotics, space and AI in Python, with live simulators, quizzes and NOVA the AI teacher. By Nujoom Space Engineers.">
+<meta name="theme-color" content="#050b1b">
+<script>(function(){try{var t=new URLSearchParams(location.search).get("theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t=localStorage.getItem("nj-theme");if(["light","dark","emerald","mars","nebula","ocean","desert"].indexOf(t)<0)t=localStorage.getItem("nj-aud")==="kid"?"nebula":"dark";document.documentElement.dataset.theme=t;if(localStorage.getItem("nj-calm")==="1")document.documentElement.classList.add("calm")}catch(e){document.documentElement.dataset.theme="dark"}})()</script>
+<script>(function(){try{if(/[?&](lesson|open)=/.test(location.search))localStorage.setItem("najm-lab-hello-v1","1")}catch(e){}})()</script>
+<meta name="application-name" content="Nujoom Mission Lab">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nujoom Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Nujoom Mission Lab: Robotics, Space &amp; AI">
+<meta property="og:description" content="Bilingual (English/Arabic) learning hub with real photos, interactive boards, orbit and GNSS simulators, AI in Python, and NOVA the AI teacher.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nujoom Space Engineers">
+<meta property="og:url" content="https://abdelrahmanbassemali.github.io/Nujoom/">
+<meta property="og:image" content="https://abdelrahmanbassemali.github.io/Nujoom/assets/og-card.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mission Lab: robotics, space and AI in Python, with Najm the robot mascot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nujoom Mission Lab: Robotics, Space &amp; AI">
+<meta name="twitter:description" content="210 bilingual lessons and 138 narrated video lessons in English and Arabic. The first product of Nujoom Space Engineers.">
+<meta name="twitter:image" content="https://abdelrahmanbassemali.github.io/Nujoom/assets/og-card.jpg?v=4">
+<script>(function(){try{var m=window.matchMedia.bind(window),ls=null;try{ls=localStorage.getItem("nj-motion")}catch(e){}
+var qv=(location.search.match(/[?&]motion=(full|lite)/)||[])[1];if(qv)ls=qv==="lite"?"0":"1"; /* override, for testing */
+var ph=m("(max-width:900px)").matches||m("(pointer:coarse)").matches||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||"")));
+if(!ph||ls==="1")return;
+/* Start lite, then upgrade capable phones to full motion. The reduced-motion
+   override is a live getter, so scripts re-read it after an upgrade. */
+var RM={media:"(prefers-reduced-motion: reduce)",onchange:null,
+ get matches(){return window.__njLite!==false},
+ addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}};
+window.__njLite=true;document.documentElement.classList.add("lite");
+window.matchMedia=function(qq){if(/prefers-reduced-motion:\s*reduce/.test(qq))return RM;return m(qq)};
+function full(){if(window.__njLite===false)return;window.__njLite=false;var c=document.documentElement.classList;c.remove("lite");c.add("motion-full")}
+if(ls==="0")return; /* forced lite */
+var mem=navigator.deviceMemory||0,cores=navigator.hardwareConcurrency||0;
+if((mem&&mem<=3)||(cores&&cores<=4))return; /* weak phone: stay lite */
+if(mem>=6&&cores>=6){full();return} /* clearly capable: full motion */
+/* borderline: upgrade only if a quick probe runs smoothly */
+var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requestAnimationFrame(tick);return}n++;if(ts-t0<700)requestAnimationFrame(tick);else if(n/((ts-t0)/1000)>=45)full()});
+}catch(e){}})()</script>
+<link rel="canonical" href="https://abdelrahmanbassemali.github.io/Nujoom/">
+<link rel="icon" type="image/svg+xml" href="assets/nova.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="lab.css?v=56">
+<link rel="stylesheet" href="hub.css?v=158">
+<link rel="stylesheet" href="polish.css?v=52">
+<link rel="stylesheet" href="najm.css">
+<link rel="stylesheet" href="glow.css">
+<link rel="stylesheet" href="reels.css?v=22">
+<link rel="stylesheet" href="studio.css?v=22">
+<link rel="stylesheet" href="fun.css?v=23">
+<link rel="stylesheet" href="worlds.css?v=24">
+<link rel="stylesheet" href="reels4.css?v=33"><link rel="stylesheet" href="reels5.css?v=3">
+<link rel="stylesheet" href="launch.css?v=40">
+<link rel="stylesheet" href="theme-auto.css?v=53">
+<link rel="stylesheet" href="theme.css?v=44">
+<link rel="stylesheet" href="cert.css?v=46">
+<link rel="stylesheet" href="paths-live.css?v=1">
+<link rel="stylesheet" href="class.css?v=48">
+<link rel="stylesheet" href="perf.css?v=4">
+<link rel="stylesheet" href="uae.css?v=1">
+<link rel="stylesheet" href="kids.css?v=5">
+<link rel="stylesheet" href="station.css?v=3">
+<link rel="stylesheet" href="profile.css?v=1"><link rel="stylesheet" href="learn.css?v=2"><link rel="stylesheet" href="flash.css?v=1"><link rel="stylesheet" href="labs.css?v=2">
+<link rel="stylesheet" href="gates.css?v=6">
+<link rel="stylesheet" href="opening.css?v=2">
+<link rel="stylesheet" href="mission.css?v=1">
+<link rel="stylesheet" href="touch.css?v=1">
+<link rel="stylesheet" href="emerald-auto.css?v=2">
+<link rel="stylesheet" href="emerald.css?v=3">
+<link rel="stylesheet" href="mars-auto.css?v=2">
+<link rel="stylesheet" href="mars.css?v=1">
+<link rel="stylesheet" href="nebula-auto.css?v=2">
+<link rel="stylesheet" href="nebula.css?v=1">
+<link rel="stylesheet" href="ocean-auto.css?v=2">
+<link rel="stylesheet" href="ocean.css?v=1">
+<link rel="stylesheet" href="desert-auto.css?v=2">
+<link rel="stylesheet" href="desert.css?v=1">
+<link rel="stylesheet" href="phys.css?v=4">
+<link rel="stylesheet" href="sdata.css?v=1">
+<link rel="stylesheet" href="gnav.css?v=1">
+<link rel="stylesheet" href="advtracks.css?v=1">
+<link rel="stylesheet" href="fixes.css?v=10">
 <link rel="stylesheet" href="pylab.css?v=1"><link rel="stylesheet" href="capstone.css?v=1"><link rel="stylesheet" href="progress.css?v=1"><link rel="stylesheet" href="placement.css?v=1"><link rel="stylesheet" href="check.css?v=1">
 
 </head>
@@ -259,6 +351,6 @@ var t0=null,n=0;requestAnimationFrame(function tick(ts){if(t0===null){t0=ts;requ
 <div id="listenRoot"></div>
 <div id="reelsRoot"></div>
 <div id="modalRoot"></div>
-<script src="bundle-v17.js?v=285" defer></script>
+<script src="bundle-v18.js?v=286" defer></script>
 </body>
 </html>
