@@ -464,3 +464,26 @@ html[data-theme="light"] .nj-cta-foot{color:rgba(243,239,230,.45)}
 body{font-family:var(--f-ar)}
 html[lang="en"] body{font-family:var(--f-en)}
 button,input,select,textarea{font-family:inherit}
+
+/* ---------- area / lesson pages: cinematic dark ---------- */
+.area.on{background:linear-gradient(180deg,#05070c 0%,#070b14 55%,#05070c 100%)!important;color:var(--nj-ink)}
+.area.on .panel,.area.on .course-obj,.area.on .course-lv,.area.on .lesson,.area.on .vid-panel,.area.on .dl-panel,.area.on .cert-panel{background:rgba(11,15,24,.72)!important;border:1px solid rgba(243,239,230,.11)!important;border-radius:4px!important;box-shadow:none!important;backdrop-filter:blur(4px)}
+.area.on h2,.area.on h3,.area.on h4{color:#f3efe6}
+.area.on p,.area.on li,.area.on small,.area.on .hint,.area.on .vid-seq{color:rgba(243,239,230,.72)}
+.area.on .lesson{transition:border-color .2s}
+.area.on .lesson:hover{border-color:var(--nj-amber)!important}
+.area.on .lesson .l-title{color:#f3efe6}
+.area.on .course-obj{border-left:2px solid var(--nj-amber)!important}
+.area.on .course-obj h3,.area.on .course-lv b{color:var(--nj-amber)}
+.area.on .vid-panel{background:rgba(9,12,20,.8)!important}
+.area.on .vid-wrap{border-radius:4px;overflow:hidden}
+.area.on .ck-open,.area.on .vid-tr-btn,.area.on .vid-nav button{border-radius:999px!important}
+#subnav{background:rgba(5,7,12,.85)!important;border-bottom:1px solid rgba(243,239,230,.08);backdrop-filter:blur(8px)}
+.area.on .ts-banner,.area.on .ts-track,.area.on [class*="ts-"]{background:rgba(11,15,24,.78)!important;border:1px solid rgba(243,239,230,.11)!important;border-radius:4px!important;box-shadow:none!important}
+.area.on .ts-banner b,.area.on .ts-track h3{color:#f3efe6!important}
+.area.on .ts-banner,.area.on .ts-banner *{color:rgba(243,239,230,.75)}
+.area.on .ts-track button,.area.on .ts-track a{border-radius:999px!important}
+#subnav button,#subnav a{border-radius:999px!important}
+.area.on:before,.area.on .globe,.area.on .earth-bg{opacity:.35!important}
+.area.on .nj-intro,.area.on .nj-ih{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;min-height:0!important}
+.area.on .nj-intro .nj-ih>*{background:rgba(11,15,24,.78)!important;border:1px solid rgba(243,239,230,.11)!important;border-radius:4px!important}
