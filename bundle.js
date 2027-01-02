@@ -8605,7 +8605,7 @@ window.LOBJ={
    TO SWAP A VIDEO: overwrite lab/media/<name>-en.mp4 (or -ar.mp4) and the matching .jpg poster, then bump VIDEO_V below.
    Add another video by adding one object to VIDEOS. The panel follows the EN / عربي toggle. */
 (function(){
-const VIDEO_V = "64";
+const VIDEO_V = "65";
 /* Videos and posters are served from the separate nujoom-media Pages site (keeps this repo small). The old local media/ folder was removed from this repo; to self-host again, copy the files back and set MEDIA_BASE="". */
 const MEDIA_BASE = "https://abdelrahmanbassemali.github.io/nujoom-media/";
 const mu = s => MEDIA_BASE + s.replace(/^media\//,"");
@@ -9407,6 +9407,7 @@ if(typeof STR!=="undefined"){
  STR.en.subVidA06="Video: galaxies";STR.ar.subVidA06="فيديو: المجرات";
  STR.en.subVidA07="Video: telescopes";STR.ar.subVidA07="فيديو: التلسكوبات";
  STR.en.subVidA08="Video: expansion";STR.ar.subVidA08="فيديو: التوسع";
+ STR.en.subVidF01="Video: 6,000 worlds";STR.ar.subVidF01="فيديو: ستة آلاف عالم";STR.en.subVidF02="Video: Voyager 1";STR.ar.subVidF02="فيديو: فوياجر 1";STR.en.subVidF03="Video: black hole shadow";STR.ar.subVidF03="فيديو: ظل ثقب أسود";
  STR.en.subVidE01="Video: what is it";STR.ar.subVidE01="فيديو: ما هي";
  STR.en.subVidE02="Video: propulsion";STR.ar.subVidE02="فيديو: الدفع";
  STR.en.subVidE03="Video: structures";STR.ar.subVidE03="فيديو: الهياكل";
